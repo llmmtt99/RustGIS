@@ -683,7 +683,7 @@ fn future_format_and_nbformat_files_are_refused() {
         for cmd in ["presentation.import", "report.open", "notebook.open", "bookmark.import"] {
             let err = s.run(cmd, &json!({"text": payload})).unwrap_err();
             assert!(
-                err.contains("newer RustGIS") || err.contains("future-feature"),
+                err.contains("newer MappaGIS") || err.contains("future-feature"),
                 "{cmd} should refuse future format/requires, got: {err}"
             );
         }
@@ -691,7 +691,7 @@ fn future_format_and_nbformat_files_are_refused() {
         let dl_b64 = base64::engine::general_purpose::STANDARD.encode(dl_zip);
         let err = s.run("dl.import", &json!({"data": dl_b64})).unwrap_err();
         assert!(
-            err.contains("newer RustGIS") || err.contains("future-feature"),
+            err.contains("newer MappaGIS") || err.contains("future-feature"),
             "dl.import should refuse future format/requires, got: {err}"
         );
     }

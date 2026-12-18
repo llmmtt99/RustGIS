@@ -1,6 +1,6 @@
 //! The tools the model calls, and what they do to the session.
 //!
-//! Every RustGIS action is a command, so a handful of tools reach all of them: the model finds a
+//! Every MappaGIS action is a command, so a handful of tools reach all of them: the model finds a
 //! command or geoprocessing tool by searching, then runs it by id. Runs go through
 //! [`Session::run`], so each is one undo step and is restored if it fails. Commands that reach
 //! beyond the project (files, the network, the user's own automation) need the user's approval
@@ -59,7 +59,7 @@ pub fn defs() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "search_commands",
-            description: "Search RustGIS commands (map navigation, layers, symbology, labels, selection, editing, layouts, export…) by words. Returns each command's id, label, ribbon location and parameters.",
+            description: "Search MappaGIS commands (map navigation, layers, symbology, labels, selection, editing, layouts, export…) by words. Returns each command's id, label, ribbon location and parameters.",
             schema: json!({
                 "type": "object",
                 "properties": {
@@ -71,7 +71,7 @@ pub fn defs() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "run_command",
-            description: "Run a RustGIS command by id with JSON parameters (see search_commands for ids and parameters). Project edits are undoable. For edit.addPoint, newLayer:true creates a new Points layer regardless of selection (omit layer). Source publication and other external file writes cannot be undone. Commands that read or write files, use the network or replace the project ask the user first. A notice that reports lost data with a loss code is also in the result's losses, as {code, kind, text, action}; for an assumed.* code, ask the user rather than guess.",
+            description: "Run a MappaGIS command by id with JSON parameters (see search_commands for ids and parameters). Project edits are undoable. For edit.addPoint, newLayer:true creates a new Points layer regardless of selection (omit layer). Source publication and other external file writes cannot be undone. Commands that read or write files, use the network or replace the project ask the user first. A notice that reports lost data with a loss code is also in the result's losses, as {code, kind, text, action}; for an assumed.* code, ask the user rather than guess.",
             schema: json!({
                 "type": "object",
                 "properties": {
@@ -116,7 +116,7 @@ pub fn defs() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "run",
-            description: "Run several RustGIS commands in one call, as one undo step (none when its lines only read the project, moved the view, exported, left a request, or ran a command that reports it changed nothing, such as a move to where the layers already are; a line that sets a value to the one it has still counts): a script with one `command-id {json}` per line (# starts a comment), e.g. `map.basemap {\"name\": \"ocean\"}`. A failing line stops the script, nothing it did to the project is kept (a file an earlier line wrote stays written), and the error names the line. Returns {success, result (the last command's), lines, layersAdded, notices, losses ({code, kind, text, action} for each notice that reports lost data with a loss code), error, duration_s}. Each line follows the same rules as run_command.",
+            description: "Run several MappaGIS commands in one call, as one undo step (none when its lines only read the project, moved the view, exported, left a request, or ran a command that reports it changed nothing, such as a move to where the layers already are; a line that sets a value to the one it has still counts): a script with one `command-id {json}` per line (# starts a comment), e.g. `map.basemap {\"name\": \"ocean\"}`. A failing line stops the script, nothing it did to the project is kept (a file an earlier line wrote stays written), and the error names the line. Returns {success, result (the last command's), lines, layersAdded, notices, losses ({code, kind, text, action} for each notice that reports lost data with a loss code), error, duration_s}. Each line follows the same rules as run_command.",
             schema: json!({
                 "type": "object",
                 "properties": {"script": {"type": "string", "description": "One command per line: id {json}"}},
@@ -151,7 +151,7 @@ pub fn defs() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "search_docs",
-            description: "Search the RustGIS documentation (user guide, command line, plugins, installation…) by words. Returns the best matching sections: page, section, address and a snippet; read_doc reads one.",
+            description: "Search the MappaGIS documentation (user guide, command line, plugins, installation…) by words. Returns the best matching sections: page, section, address and a snippet; read_doc reads one.",
             schema: json!({
                 "type": "object",
                 "properties": {
@@ -163,7 +163,7 @@ pub fn defs() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "read_doc",
-            description: "Read a RustGIS documentation page as Markdown, or one section of it (page paths come from search_docs). Long pages read best one section at a time. Results are budgeted; continue at next_offset when present.",
+            description: "Read a MappaGIS documentation page as Markdown, or one section of it (page paths come from search_docs). Long pages read best one section at a time. Results are budgeted; continue at next_offset when present.",
             schema: json!({
                 "type": "object",
                 "properties": {
@@ -662,7 +662,7 @@ fn run_read(s: &mut Session, call: &ToolCall, tokens: usize) -> Result<String, S
             )
             .map(|v| v.to_string());
         }
-        // Fails the way a bug in RustGIS would, for the agent's panic guard.
+        // Fails the way a bug in MappaGIS would, for the agent's panic guard.
         #[cfg(test)]
         "test_panic" => panic!("a test tool panicked"),
         other => return Err(format!("unknown tool '{other}'")),

@@ -132,12 +132,12 @@ A mosaic takes at least one panel.	მოზაიკას სჭირდე�
 A mosaic takes at most {max} panels.	მოზაიკას აქვს მაქსიმუმ {max} პანელი.
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	სახელი ან EPSG კოდი, WKT ან PROJ სტრიქონი; ცარიელი: რუკის საკუთარი, თუ ის დაპროექტებულია, სხვა შემთხვევაში UTM ზონა ხედის ცენტრში
 a name, or owner/name such as giswqs/geospatial	სახელი ან მფლობელი/სახელი, მაგალითად giswqs/geospatial
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	სახელიანი ბოლო წერტილი, რომლის ხელახლა გამოყენებაც შეგიძლიათ. გასაღებები ინახება RustGIS-ის დახურვამდე, თუ არ აირჩევთ მათ დამახსოვრებას ამ კომპიუტერში; თავად კავშირი მათ არასდროს ინახავს.
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	სახელიანი ბოლო წერტილი, რომლის ხელახლა გამოყენებაც შეგიძლიათ. გასაღებები ინახება MappaGIS-ის დახურვამდე, თუ არ აირჩევთ მათ დამახსოვრებას ამ კომპიუტერში; თავად კავშირი მათ არასდროს ინახავს.
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	სახელიანი ბოლო წერტილი, რომლის ხელახლა გამოყენებაც შეგიძლიათ. პაროლები და გასაღებები მოქმედებს ამ სესიის განმავლობაში, თუ არ აირჩევთ მათ დამახსოვრებას ამ კომპიუტერში; თავად კავშირი მათ არასოდეს ინახავს.
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	სახელიანი ბოლო წერტილი, რომლის ხელახლა გამოყენებაც შეგიძლიათ. პაროლები მოქმედებს ამ სესიის განმავლობაში, თუ არ აირჩევთ მათ დამახსოვრებას ამ კომპიუტერის პაროლების საცავში.
 A new GeoPackage	ახალი GeoPackage
 A new table in a GeoPackage	ახალი ცხრილი GeoPackage-ში
-a newer RustGIS saved them in a form this version can't read	RustGIS-ის უფრო ახალმა ვერსიამ ისინი ისეთი ფორმით შეინახა, რომელსაც ეს ვერსია ვერ კითხულობს
+a newer MappaGIS saved them in a form this version can't read	MappaGIS-ის უფრო ახალმა ვერსიამ ისინი ისეთი ფორმით შეინახა, რომელსაც ეს ვერსია ვერ კითხულობს
 A node cannot connect to itself.	კვანძი საკუთარ თავს ვერ დაუკავშირდება.
 A notebook of text and command cells.	ტექსტისა და ბრძანების უჯრედების რვეული.
 a number	რიცხვი
@@ -203,8 +203,8 @@ A zone is a polygon layer's name or id.	ზონა არის პოლი�
 A5 Grid	A5 ბადე
 About	შესახებ
 About plugins	დანამატების შესახებ
-About RustGIS	RustGIS-ის შესახებ
-About RustGIS.	RustGIS-ის შესახებ.
+About MappaGIS	MappaGIS-ის შესახებ
+About MappaGIS.	MappaGIS-ის შესახებ.
 Above	ზემოთ
 Above Left	ზემოთ მარცხნივ
 Above Right	ზემოთ მარჯვნივ
@@ -434,8 +434,8 @@ Agent threads	აგენტის თემები
 Agent threads stopped: {n}.	შეჩერებული აგენტის ნაკადები: {n}.
 Agent work	Agent work
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	აგენტებს სრული წვდომა აქვთ: მათ შეუძლიათ სკრიპტების, დავალებების, მოდელებისა და დანამატების გაშვება. დააწკაპუნეთ MCP რელეს გასაჩერებლად
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	ამ კომპიუტერზე აგენტებს კვლავ შეუძლიათ RustGIS-ის მართვა: ეს გაფართოების ნაწილი არ არის. შესაჩერებლად დააწკაპუნეთ მის სტატუსზე სტატუსის ზოლში.
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	ამ კომპიუტერის დაკავშირებული აგენტები (Claude Code, Codex, Cursor და სხვები) აქ გახსნილ რუკაზე RustGIS-ის ხელსაწყოებით მუშაობენ: შეუძლიათ ფაილების გახსნა და შენახვა და ვების გამოყენება. სკრიპტები და მოდულების მართვა გამორთული რჩება.
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	ამ კომპიუტერზე აგენტებს კვლავ შეუძლიათ MappaGIS-ის მართვა: ეს გაფართოების ნაწილი არ არის. შესაჩერებლად დააწკაპუნეთ მის სტატუსზე სტატუსის ზოლში.
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	ამ კომპიუტერის დაკავშირებული აგენტები (Claude Code, Codex, Cursor და სხვები) აქ გახსნილ რუკაზე MappaGIS-ის ხელსაწყოებით მუშაობენ: შეუძლიათ ფაილების გახსნა და შენახვა და ვების გამოყენება. სკრიპტები და მოდულების მართვა გამორთული რჩება.
 Agents then run commands, change files and use the web on this computer without asking you.	აგენტები ამ კომპიუტერზე შეკითხვის გარეშე გაუშვებენ ბრძანებებს, შეცვლიან ფაილებს და გამოიყენებენ ვებს.
 Agents without MCP can write a script (one command per line) to:	MCP-ის გარეშე აგენტებს შეუძლიათ დაწერონ სკრიპტი (თითო ბრძანება სტრიქონზე), რათა:
 Aggregate Points to A5	წერტილების აგრეგაცია A5-ში
@@ -467,12 +467,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	ობიექტების მონიშვნის დაშვება
 Allow only certain combinations of values across fields.	მხოლოდ ველებს შორის მნიშვნელობების გარკვეული კომბინაციების დაშვება.
 Allow this action?	დაგეშვათ ეს მოქმედება?
-Allow this agent's RustGIS action?	დავუშვათ ამ აგენტის RustGIS-ის მოქმედება?
+Allow this agent's MappaGIS action?	დავუშვათ ამ აგენტის MappaGIS-ის მოქმედება?
 Along lines	ხაზების გასწვრივ
 Along Selected Line	მონიშნული ხაზის გასწვრივ
 Alpine	ალპური
 Also opens supported files and creates new exports in the saved project's folder.	ასევე ხსნის მხარდაჭერილ ფაილებს და ქმნის ახალ ექსპორტებს შენახული პროექტის საქაღალდეში.
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	RustGIS-ის დახურვამდე ასევე იყენებს ფაილებს, ინტერნეტს, სკრიპტებსა და დაყენებულ დანამატებს. დაცულ ფაილებზე, SQL-სა და აპის პარამეტრების ცვლილებებზე მაინც გკითხავთ.
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	MappaGIS-ის დახურვამდე ასევე იყენებს ფაილებს, ინტერნეტს, სკრიპტებსა და დაყენებულ დანამატებს. დაცულ ფაილებზე, SQL-სა და აპის პარამეტრების ცვლილებებზე მაინც გკითხავთ.
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -485,11 +485,11 @@ Always	ყოველთვის
 Always allow	ყოველთვის დაშვება
 Always on a box	ყოველთვის ყუთზე
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3 ან S3-თან თავსებადი სერვისი (MinIO, Cloudflare R2, Wasabi…) მისი ბოლო წერტილით. გასაღებები ინახება RustGIS-ის დახურვამდე; შენახული კავშირი ინახავს სახელს, ბოლო წერტილსა და რეგიონს, მაგრამ არასდროს საიდუმლო გასაღებს.
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3 ან S3-თან თავსებადი სერვისი (MinIO, Cloudflare R2, Wasabi…) მისი ბოლო წერტილით. გასაღებები ინახება MappaGIS-ის დახურვამდე; შენახული კავშირი ინახავს სახელს, ბოლო წერტილსა და რეგიონს, მაგრამ არასდროს საიდუმლო გასაღებს.
 Ambient	გაბნეული განათება
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	მოქმედება თქვენს თანხმობას ელოდება.
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	აგენტი უკავშირდება გაშვებისას, მას შემდეგ რაც RustGIS მას დაემატება. HTTP-ის გამომყენებელი აგენტი დაკავშირებული არ რჩება: აქ მხოლოდ მისი გამოძახებები ჩანს.
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	აგენტი უკავშირდება გაშვებისას, მას შემდეგ რაც MappaGIS მას დაემატება. HTTP-ის გამომყენებელი აგენტი დაკავშირებული არ რჩება: აქ მხოლოდ მისი გამოძახებები ჩანს.
 An agent on this computer asks to:	ამ კომპიუტერის აგენტი ითხოვს:
 An agent's own shell, files and web access follow that agent's permissions.	აგენტის საკუთარი გარსი, ფაილები და ვებ წვდომა ამ აგენტის ნებართვებს ექვემდებარება.
 An API key in the URL path is saved as typed, not in the credential store.	API გასაღები URL-ის გზაში ინახება ისე, როგორც აკრიფეთ, და არა ავტორიზაციის მონაცემთა საცავში.
@@ -522,7 +522,7 @@ Annotate	ანოტირება
 Annotation export uses GeoJSON.	ანოტაციების ექსპორტი იყენებს GeoJSON-ს.
 Annotations	ანოტაციები
 Another AI…	სხვა AI…
-another copy of RustGIS kept its preferences busy	RustGIS-ის სხვა ასლს მისი პარამეტრები დაკავებული ჰქონდა
+another copy of MappaGIS kept its preferences busy	MappaGIS-ის სხვა ასლს მისი პარამეტრები დაკავებული ჰქონდა
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	კიდევ ერთი ჩაგდებული ფაილი არ გაიხსნა: შეუნახავ ცვლილებებზე პასუხის შემდეგ ისევ ჩააგდეთ.
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	სხვა ფაილი არ გაიხსნა: გახსენით ხელახლა, როცა შეუნახავ ცვლილებებზე უპასუხებთ.
 Another layer has a listed layer's name: rename one of them	სხვა ფენას აქვს ჩამოთვლილი ფენის სახელი: გადაარქვით სახელი ერთ-ერთს
@@ -593,9 +593,9 @@ As listed	ჩამონათვალით
 As percentages	პროცენტებად
 As the provider counts them, under the last reply. Some servers don't say.	პროვაიდერის დათვლით, ბოლო პასუხის ქვეშ. ზოგი სერვერი ამას არ აცნობებს.
 Ask	შეკითხვა
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	დასვით შეკითხვა თქვენი მონაცემების შესახებ ან აღწერეთ, რა უნდა გაკეთდეს რუკაზე. ასისტენტი RustGIS-ის ბრძანებებს თავად გაუშვებს. პროექტის ცვლილებების გაუქმება შესაძლებელია, მის მიერ ჩაწერილი ფაილებისა კი არა.
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	დასვით შეკითხვა თქვენი მონაცემების შესახებ ან აღწერეთ, რა უნდა გაკეთდეს რუკაზე. ასისტენტი MappaGIS-ის ბრძანებებს თავად გაუშვებს. პროექტის ცვლილებების გაუქმება შესაძლებელია, მის მიერ ჩაწერილი ფაილებისა კი არა.
 Ask about the map, or tell it what to do…	დასვით შეკითხვა რუკის შესახებ ან მიუთითეთ, რა გააკეთოს…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	ჰკითხეთ რუკის შესახებ ან უთხარით ასისტენტს, რა გააკეთოს მასთან. ის თქვენთვის RustGIS-ის ბრძანებებს უშვებს. პროექტის ცვლილებების გაუქმება შესაძლებელია; მის მიერ ჩაწერილი ფაილების კი არა.
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	ჰკითხეთ რუკის შესახებ ან უთხარით ასისტენტს, რა გააკეთოს მასთან. ის თქვენთვის MappaGIS-ის ბრძანებებს უშვებს. პროექტის ცვლილებების გაუქმება შესაძლებელია; მის მიერ ჩაწერილი ფაილების კი არა.
 Ask about your data, or tell the assistant what to do with the map.	დასვით შეკითხვა თქვენი მონაცემების შესახებ ან უთხარით ასისტენტს, რა გააკეთოს რუკაზე.
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	სთხოვეთ OpenRouter-ს გამორიცხოს ბოლო წერტილები, რომლებიც მოთხოვნის მონაცემებს აგროვებენ. ამის გამორთვა მეტ ბოლო წერტილს უშვებს, თქვენი OpenRouter-ის ანგარიშის პარამეტრების შესაბამისად.
 Ask Which Layers to Add	კითხვა, რომელი ფენები დაემატოს
@@ -1145,7 +1145,7 @@ Colormap	ფერთა რუკა
 Colors from the raster's own color table.	ფერები რასტრის საკუთარი ფერთა ცხრილიდან.
 Colour	ფერი
 Colour ramps	ფერთა გრადიენტები
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	ფერთა შკალები (RustGIS, QGIS, GDAL, GMT)
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	ფერთა შკალები (MappaGIS, QGIS, GDAL, GMT)
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	გაფერადება თქვენ მიერ მითითებულ სიმჭიდროვემდე, რათა რამდენიმე ადგილის რუკები შედარებადი იყოს. გამორთული: ხედში ყველაზე მჭიდრო ადგილამდე.
 Coloured light	ფერადი შუქი
 Colours	ფერები
@@ -1192,7 +1192,7 @@ Connect to S3	S3-თან დაკავშირება
 Connect, or pick a layer	დაუკავშირდით ან აირჩიეთ ფენა
 Connected agent access	დაკავშირებული აგენტის წვდომა
 Connected agent approval	დაკავშირებული აგენტის დამტკიცება
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	დაკავშირებულ აგენტებს და ფაილური ხიდით გაგზავნილ სკრიპტებს შეუძლიათ გახსნილ რუკაზე მუშაობა. არჩევანი გაშვებებს შორის ინახება; სრული წვდომა RustGIS-ის დახურვამდე გრძელდება.
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	დაკავშირებულ აგენტებს და ფაილური ხიდით გაგზავნილ სკრიპტებს შეუძლიათ გახსნილ რუკაზე მუშაობა. არჩევანი გაშვებებს შორის ინახება; სრული წვდომა MappaGIS-ის დახურვამდე გრძელდება.
 Connected agents: {n}	დაკავშირებული აგენტები: {n}
 Connected agents: {n} ({names})	დაკავშირებული აგენტები: {n} ({names})
 Connected for editing: {db}	დაკავშირებულია რედაქტირებისთვის: {db}
@@ -1520,7 +1520,7 @@ Delete Task	ამოცანის წაშლა
 Delete Task Step	ამოცანის საფეხურის წაშლა
 Delete the certificate option from Options and tick Trust the server's certificate instead	წაშალეთ სერტიფიკატის პარამეტრი Options-დან და სანაცვლოდ მონიშნეთ „სერვერის სერტიფიკატის ნდობა“
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	წაშალეთ სერტიფიკატის პარამეტრი Options-დან: „სერვერის სერტიფიკატის ნდობის“ მოუნიშნავად დატოვებაც იგივეს აკეთებს
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	RustGIS-ის მიერ დაინსტალირებული GeoLibre-ის გამშვების წაშლა. ნებისმიერ დროს შეგიძლიათ ხელახლა დააინსტალიროთ.
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	MappaGIS-ის მიერ დაინსტალირებული GeoLibre-ის გამშვების წაშლა. ნებისმიერ დროს შეგიძლიათ ხელახლა დააინსტალიროთ.
 Delete the layout {name}?	წაიშალოს განლაგება {name}?
 Delete the map {name}?	წაიშალოს რუკა {name}?
 Delete the selected features.	მონიშნული ობიექტების წაშლა.
@@ -1844,7 +1844,7 @@ Elevation model	სიმაღლის მოდელი
 Elevation profile	სიმაღლის პროფილი
 Elevation profiles along lines, cross sections and more.	სიმაღლის პროფილები ხაზების გასწვრივ, განივი ჭრილები და სხვა.
 Elevation Raster	სიმაღლის რასტრი
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	RustGIS-ის შესაბამისი მოთხოვნები თქვენს ChatGPT გეგმას იყენებს. გამოყენების მართვა ChatGPT-ის პარამეტრებშია შესაძლებელი.
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	MappaGIS-ის შესაბამისი მოთხოვნები თქვენს ChatGPT გეგმას იყენებს. გამოყენების მართვა ChatGPT-ის პარამეტრებშია შესაძლებელი.
 Ellipse	ელიფსი
 Embedded sessions open peer project JSON only	ჩაშენებული სესიები ხსნის მხოლოდ თანატოლი პროექტის JSON-ს
 Embedded sessions receive projects from the host page	ჩაშენებული სესიები პროექტებს მასპინძელი გვერდიდან იღებს
@@ -1997,7 +1997,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	ვექ�
 Export…	ექსპორტი…
 Expression	გამოსახულება
 Extensions	გაფართოებები
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	გაფართოებები RustGIS-ის არჩევითი ნაწილებია: ჩამოსატვირთი არაფერია. გამორთეთ ერთი, რომ დაიმალოს მისი ღილაკები და ბრძანებები.
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	გაფართოებები MappaGIS-ის არჩევითი ნაწილებია: ჩამოსატვირთი არაფერია. გამორთეთ ერთი, რომ დაიმალოს მისი ღილაკები და ბრძანებები.
 Extensions…	გაფართოებები…
 Extent	ფარგლები
 Extent in	ფარგლების ერთეული
@@ -2120,7 +2120,7 @@ Find any command by name (Ctrl+K).	ნებისმიერი ბრძა�
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	პოულობს ყველა წლის თითოეული ფილის ფაილს; „წლების დამატება“ მათ აჩვენებს ერთ ფენად, რომელიც მიჰყვება დროის სლაიდერს
 Find Items	ელემენტების პოვნა
 Find Place	ადგილის პოვნა
-Find plugins in the RustGIS plugin registry.	დანამატების პოვნა RustGIS-ის დანამატების რეესტრში.
+Find plugins in the MappaGIS plugin registry.	დანამატების პოვნა MappaGIS-ის დანამატების რეესტრში.
 Find Similar	მსგავსის პოვნა
 Find Tools	ხელსაწყოების პოვნა
 Finding routes…	მარშრუტების ძიება…
@@ -2177,7 +2177,7 @@ Font	შრიფტი
 font URL has no file name	შრიფტის URL-ს ფაილის სახელი არ აქვს
 Footprint	კვალი
 for a store that doesn't say	საცავისთვის, რომელიც ამას არ უთითებს
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ArcGIS Online-ისთვის კლიენტის ID არის RustGIS-ის საკუთარი აპი. ArcGIS Enterprise-ის პორტალისთვის დაარეგისტრირეთ მასზე OAuth აპი (Content › New item › Developer credentials), რომლის გადამისამართების URL არის {redirect}, და მიუთითეთ მისი კლიენტის ID.
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ArcGIS Online-ისთვის კლიენტის ID არის MappaGIS-ის საკუთარი აპი. ArcGIS Enterprise-ის პორტალისთვის დაარეგისტრირეთ მასზე OAuth აპი (Content › New item › Developer credentials), რომლის გადამისამართების URL არის {redirect}, და მიუთითეთ მისი კლიენტის ID.
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	img1.tiff-ისთვის შემოთავაზებულია img1.geojson. მდებარეობა აირჩიეთ შენახვის დიალოგში.
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	ამ პანელის ასისტენტისთვის. დაკავშირებული აგენტები და აგენტის ფანჯრები საკუთარ პარამეტრებს ინარჩუნებს.
 for the layers that change with time, as they list their times (2024-06-01, 1995)	დროში ცვალებადი ფენებისთვის, ისე, როგორც ისინი თავიანთ დროებს ჩამოთვლიან (2024-06-01, 1995)
@@ -2197,8 +2197,8 @@ format is pdf, png or svg	format არის pdf, png ან svg
 Formatted	ფორმატირებული
 Formula	ფორმულა
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	ნაპოვნია ამ კომპიუტერზე: {names}. შეგიძლიათ ერთ-ერთი დააკავშიროთ, რომ ამ რუკაზე საკუთარი შესვლით იმუშაოს, აქაურ ასისტენტთან ერთად.
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	ნაპოვნია: {names}. აგენტის სამუშაო ინახება Documents › RustGIS › Agent work საქაღალდეში.
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	მოიძებნა: {names}. აგენტი ამ რუკაზე მუშაობს RustGIS-ის ხელსაწყოებით და საკუთარით (ვები, სკრიპტები, ფაილები), საკუთარ საქაღალდეში, რომელიც ინახება აქ: დოკუმენტები › RustGIS › Agent work. ყოველი მოქმედების წინ გეკითხებათ.
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	ნაპოვნია: {names}. აგენტის სამუშაო ინახება Documents › MappaGIS › Agent work საქაღალდეში.
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	მოიძებნა: {names}. აგენტი ამ რუკაზე მუშაობს MappaGIS-ის ხელსაწყოებით და საკუთარით (ვები, სკრიპტები, ფაილები), საკუთარ საქაღალდეში, რომელიც ინახება აქ: დოკუმენტები › MappaGIS › Agent work. ყოველი მოქმედების წინ გეკითხებათ.
 Fr	პა
 fraction dropped	წილადი ნაწილი გამოტოვებულია
 Frame	ჩარჩო
@@ -2475,7 +2475,7 @@ How near on the page a point must lie to be drawn apart.	რა მანძი�
 How near on the page a point must lie to join a cluster.	რა მანძილზე უნდა იყოს წერტილი გვერდზე, რომ კლასტერს შეუერთდეს.
 How near points are drawn apart, and how.	რა მანძილზე და როგორ იხატება წერტილები ერთმანეთისგან დაშორებულად.
 How near points join, and the clusters' symbol.	როგორ უერთდება წერტილები ერთმანეთს და კლასტერების სიმბოლო.
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	რამდენად ხშირად ინახავს RustGIS შეუნახავი სამუშაოს ასლს, რომ ავარიის შემდეგ შემოგთავაზოთ.
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	რამდენად ხშირად ინახავს MappaGIS შეუნახავი სამუშაოს ასლს, რომ ავარიის შემდეგ შემოგთავაზოთ.
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	რამდენად რბილია დაცემული ჩრდილების კიდეები: მზის ხილული ზომის ნახევარი, 0.5°-დან (მკვეთრი) 15°-მდე
 How tall the line and polygon patches are, in points at the default text size	რა სიმაღლისაა ხაზისა და პოლიგონის ნიმუშები, პუნქტებში ნაგულისხმევი ტექსტის ზომისას
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	როგორ იკითხება მიწა დამკვირვებელსა და უჯრედს შორის: უჯრედი, რომელშიც თითოეული წერტილი ხვდება, ან უჯრედების ცენტრებს შორის. უჯრედებს შორისაც შეფასებაა, მაგრამ უფრო ზუსტია ამობურცულ მიწაზე, მაგალითად მწვერვალიდან დანახულ ბორცვზე, სადაც უახლოესმა უჯრედმა შეიძლება ჰორიზონტის ახლოს მდებარე უჯრედები დამალოს.
@@ -2572,7 +2572,7 @@ In place, holding a {w} × {h} overview	ადგილზე, {w} × {h} მი
 In Progress	მიმდინარეობს
 in progress	მიმდინარეობს
 In project	პროექტში
-In RustGIS, it can:	RustGIS-ში მას შეუძლია:
+In MappaGIS, it can:	MappaGIS-ში მას შეუძლია:
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	ბრაუზერში ერთად აირჩიეთ .shp და .dbf ნებისმიერ თანმხლებ ფაილთან ერთად, ან აირჩიეთ ZIP. ჩანაცვლება ვრცელდება ZIP-ში არსებულ ყველა Shapefile-ზე.
 In the coordinate system's units, or degrees without one	კოორდინატთა სისტემის ერთეულებში, ან გრადუსებში, თუ სისტემა არ არის
 In the coordinate system's units: metres for UTM.	კოორდინატთა სისტემის ერთეულებში: UTM-ისთვის მეტრი.
@@ -2705,7 +2705,7 @@ its default	მისი ნაგულისხმევი
 Its default: {default}. Its times: {times}	მისი ნაგულისხმევი: {default}. მისი დროები: {times}
 its drawing thread ended unexpectedly	მისი ხატვის ნაკადი მოულოდნელად დასრულდა
 Its file isn't open.	მისი ფაილი გახსნილი არ არის.
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	მისმა ფაიერვოლმა ({firewall}) დაბლოკა RustGIS. სერვისი შესაძლოა მხოლოდ ზოგიერთ აპლიკაციას უშვებდეს: დაუკავშირდით მის ადმინისტრატორს და გაუგზავნეთ ქვემოთ მოცემული დეტალები.
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	მისმა ფაიერვოლმა ({firewall}) დაბლოკა MappaGIS. სერვისი შესაძლოა მხოლოდ ზოგიერთ აპლიკაციას უშვებდეს: დაუკავშირდით მის ადმინისტრატორს და გაუგზავნეთ ქვემოთ მოცემული დეტალები.
 its layer was removed	მისი ფენა წაიშალა
 Its own colour for its text and lines; off, the default dark grey	საკუთარი ფერი ტექსტისა და ხაზებისთვის; გამორთულისას ნაგულისხმევი მუქი ნაცრისფერი
 Its place is not shown in the frame	მისი ადგილი ჩარჩოში არ ჩანს
@@ -2755,12 +2755,12 @@ Keep Them	შენარჩუნება
 Keep this endpoint under Data Sources › Connections, without its password or keys	ამ ბოლო წერტილის შენახვა მონაცემთა წყაროები › კავშირები განყოფილებაში, პაროლისა და გასაღებების გარეშე
 Keep this result	ამ შედეგის შენარჩუნება
 Keep Tool	ხელსაწყოს დაკავება
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	განაგრძეთ Claude Code-ის, Codex-ის, Cursor-ის ან სხვა აგენტის გამოყენება მის საკუთარ ტერმინალში ან აპში, საკუთარი შესვლით. ის აქ გახსნილ რუკაზე RustGIS-ის ხელსაწყოებით მუშაობს.
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	განაგრძეთ Claude Code-ის, Codex-ის, Cursor-ის ან სხვა აგენტის გამოყენება მის საკუთარ ტერმინალში ან აპში, საკუთარი შესვლით. ის აქ გახსნილ რუკაზე MappaGIS-ის ხელსაწყოებით მუშაობს.
 Keep value	მნიშვნელობის შენარჩუნება
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	ინახავს წვდომის გასაღების ID-სა და საიდუმლო წვდომის გასაღებს ამ კომპიუტერის ავტორიზაციის მონაცემთა საცავში, არასდროს კავშირში ან პროექტში.
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	ტოვებს ორი პოლიგონური ფენის იმ ნაწილებს, რომლებსაც მხოლოდ ერთი მათგანი ფარავს, იმ ფენის ატრიბუტებით.
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	ინახავს ტოკენს სისტემის მონაცემთა საცავში, რათა RustGIS-ის ხელახლა გაშვებისას ხელმისაწვდომი იყოს. მოუნიშნავისას ადრე დამახსოვრებული ტოკენი იშლება სხვის შენახვისას.
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	ინახავს მომხმარებლის სახელს და პაროლს სისტემის ავტორიზაციის მონაცემთა საცავში, რათა RustGIS ხელახლა გაშვებისას თავად შევიდეს. არ არის განკუთვნილი ორფაქტორიანი ავთენტიფიკაციის მქონე ანგარიშისთვის. მოუნიშნავისას ადრე დამახსოვრებული შესვლა წაიშლება, როცა შეხვალთ.
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	ინახავს ტოკენს სისტემის მონაცემთა საცავში, რათა MappaGIS-ის ხელახლა გაშვებისას ხელმისაწვდომი იყოს. მოუნიშნავისას ადრე დამახსოვრებული ტოკენი იშლება სხვის შენახვისას.
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	ინახავს მომხმარებლის სახელს და პაროლს სისტემის ავტორიზაციის მონაცემთა საცავში, რათა MappaGIS ხელახლა გაშვებისას თავად შევიდეს. არ არის განკუთვნილი ორფაქტორიანი ავთენტიფიკაციის მქონე ანგარიშისთვის. მოუნიშნავისას ადრე დამახსოვრებული შესვლა წაიშლება, როცა შეხვალთ.
 Kept in the order you give them, with ▲ and ▼	ინახება თქვენ მიერ მიცემული რიგით, ▲ და ▼ ღილაკებით
 Kernel Density	ბირთვის სიმჭიდროვე
 Kernel Type	ბირთვის ტიპი
@@ -2906,7 +2906,7 @@ Length {length} · gain {gain} · loss {loss}	სიგრძე {length} · ა
 Less	ნაკლები
 Let the assistant hand tasks to agents on this computer	ასისტენტს ამ კომპიუტერის აგენტებისთვის დავალებების გადაცემის ნება მიეცით
 Let the legend share its rows out among its columns again	ლეგენდამ კვლავ გაანაწილოს თავისი სტრიქონები სვეტებს შორის
-Let your Agents Control RustGIS	მიეცით თქვენს აგენტებს RustGIS-ის მართვის საშუალება
+Let your Agents Control MappaGIS	მიეცით თქვენს აგენტებს MappaGIS-ის მართვის საშუალება
 Letter spacing	ასოებს შორის ინტერვალი
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	დამბები, ტერასები და არაღრმა არხები 4°-ზე ბრტყელ რელიეფზე, განათებული მათი სიმაღლით გარშემო ზედაპირთან შედარებით, 0-დან (არაფერი) 1-მდე
 Level	დონე
@@ -2983,7 +2983,7 @@ List this class in the legend	ამ კლასის ჩამოთვლა
 List this layer in the legend	ამ ფენის ჩვენება ლეგენდაში
 List what it holds	შიგთავსის ჩვენება
 List {class} of {name}	{name}-ის {class}-ის ჩამოთვლა
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	ნაჩვენებია გასაცნობად: RustGIS ჯერ ვერ კითხულობს ამ მონაცემთა ნაკრებს. მისი მონაცემებისა და სტატიის ბმულები ზემოთაა.
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	ნაჩვენებია გასაცნობად: MappaGIS ჯერ ვერ კითხულობს ამ მონაცემთა ნაკრებს. მისი მონაცემებისა და სტატიის ბმულები ზემოთაა.
 Listing datasets…	მონაცემთა ნაკრებების ჩამოთვლა…
 Listing…	სიის მიღება…
 Lit	განათებული
@@ -3058,8 +3058,8 @@ Low Percentile	დაბალი პროცენტილი
 Lower Priority	პრიორიტეტის დაწევა
 Lowest Elevation	უდაბლესი სიმაღლე
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	შექმნილია RustGIS-ში: ნიმუშები, ნახაზები და ხელსაწყოების შედეგები
-Made with RustGIS · {date}	შექმნილია RustGIS-ით · {date}
+Made in MappaGIS: samples, drawings and tool outputs	შექმნილია MappaGIS-ში: ნიმუშები, ნახაზები და ხელსაწყოების შედეგები
+Made with MappaGIS · {date}	შექმნილია MappaGIS-ით · {date}
 Magnifier	გამადიდებელი
 Major Lakes	მსხვილი ტბები
 Major Rivers	მსხვილი მდინარეები
@@ -3169,7 +3169,7 @@ Measurement units must be metric or imperial	საზომი ერთეუ�
 Measurements so far.	აქამდე გაზომილი.
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	ზომავს 10-85 მონაკვეთს და, აუზებთან ერთად, თითოეული ყველაზე გრძელი დინების გზის ცენტროიდულ მონაკვეთს: სიგრძე, ზედა და ქვედა დინების სიმაღლეები და საშუალო დახრილობა, სიმაღლის მოდელიდან წაკითხული.
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	ზომავს ყველაზე იაფი გზის ღირებულებას და სიგრძეს ხაზოვანი ქსელის გასწვრივ თითოეული საწყისი პუნქტიდან თითოეულ დანიშნულების პუნქტამდე.
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	მეხსიერების ლიმიტი ყველა ობიექტის წასაკითხად წყაროდან, რომელიც ნაწილ-ნაწილ იკითხება; ეძლევა მეხსიერების სამი მეოთხედი, RustGIS-ის მიერ დაკავებულის გამოკლებით.
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	მეხსიერების ლიმიტი ყველა ობიექტის წასაკითხად წყაროდან, რომელიც ნაწილ-ნაწილ იკითხება; ეძლევა მეხსიერების სამი მეოთხედი, MappaGIS-ის მიერ დაკავებულის გამოკლებით.
 Mensuration	მენსურაცია
 Mensuration Tools	მენსურაციის ხელსაწყოები
 Merge	გაერთიანება
@@ -3260,7 +3260,7 @@ More room between the middle and the ring, or between a grid's places.	მეტ
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	ამ ბაკეტების წაკითხვა ერთზე მეტ შენახულ კავშირს შეუძლია. აირჩიეთ ის, რომელიც თითოეულს კითხულობს; პროექტის წყაროები, რომლებიც მას კითხულობს, დახურული დარჩება, სანამ ამას არ გააკეთებთ.
 more than {bound}	{bound}-ზე მეტი
 more than {n}	{n}-ზე მეტი
-More unsaved changes will be offered next time RustGIS starts.	RustGIS-ის შემდეგი გაშვებისას შემოგთავაზებთ კიდევ შეუნახავ ცვლილებებს.
+More unsaved changes will be offered next time MappaGIS starts.	MappaGIS-ის შემდეგი გაშვებისას შემოგთავაზებთ კიდევ შეუნახავ ცვლილებებს.
 Morocco	მაროკო
 Mosaic	მოზაიკა
 Mosaic images into an orthomosaic	სურათების მოზაიკა ორთომოზაიკად
@@ -3347,7 +3347,7 @@ Nearest cell	უახლოესი უჯრედი
 Nearest Neighbor	უახლოესი მეზობელი
 Neatline	შემომსაზღვრელი ჩარჩო
 Needed to make a token from a password	საჭიროა პაროლიდან ტოკენის შესაქმნელად
-Needs RustGIS {min}	საჭიროა RustGIS {min}
+Needs MappaGIS {min}	საჭიროა MappaGIS {min}
 Needs three or more bands.	საჭიროა სამი ან მეტი არხი.
 Needs two or more numeric fields.	საჭიროა ორი ან მეტი რიცხვითი ველი.
 Needs {what}, which isn't given: {place}.	საჭიროა {what}, რომელიც მოცემული არ არის: {place}.
@@ -3442,7 +3442,7 @@ no data	მონაცემების გარეშე
 No data at the points picked.	არჩეულ წერტილებში მონაცემები არ არის.
 No data cube matches	შესაბამისი მონაცემთა კუბი არ არის
 No datasets match.	შესაბამისი მონაცემთა ნაკრებები არ არის.
-No datasets with data RustGIS can add	არ არის მონაცემთა ნაკრებები, რომლებსაც RustGIS დაამატებს
+No datasets with data MappaGIS can add	არ არის მონაცემთა ნაკრებები, რომლებსაც MappaGIS დაამატებს
 no date in the name	სახელში თარიღი არ არის
 No diagnostic entries match this filter.	ამ ფილტრს დიაგნოსტიკური ჩანაწერი არ შეესაბამება.
 no document	დოკუმენტი არ არის
@@ -3561,9 +3561,9 @@ Not a GeoLibre project	არ არის GeoLibre-ის პროექტი
 not a number	არ არის რიცხვი
 Not a number: {fields}	არ არის რიცხვი: {fields}
 not a picture	სურათი არ არის
-not a RustGIS layout	ეს RustGIS-ის განლაგება არ არის
-Not a RustGIS project	არ არის RustGIS პროექტი
-not a RustGIS project	არ არის RustGIS-ის პროექტი
+not a MappaGIS layout	ეს MappaGIS-ის განლაგება არ არის
+Not a MappaGIS project	არ არის MappaGIS პროექტი
+not a MappaGIS project	არ არის MappaGIS-ის პროექტი
 not a UTM or MGRS grid reference	არ არის UTM ან MGRS ბადის მითითება
 not a valid request address	არ არის მოთხოვნის სწორი მისამართი
 not a value the field holds	არ არის მნიშვნელობა, რომელსაც ველი ინახავს
@@ -3587,7 +3587,7 @@ not needed	საჭირო არ არის
 Not Now	ახლა არა
 Not now	ახლა არა
 Not numbers	არ არის რიცხვები
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	არა ტელეფონზე: ეს ხელსაწყოები ცალკე პროგრამად მუშაობს, რომლის გაშვებაც ტელეფონს არ შეუძლია. გამოიყენეთ ისინი RustGIS-ში კომპიუტერზე.
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	არა ტელეფონზე: ეს ხელსაწყოები ცალკე პროგრამად მუშაობს, რომლის გაშვებაც ტელეფონს არ შეუძლია. გამოიყენეთ ისინი MappaGIS-ში კომპიუტერზე.
 Not opened: answer about the unsaved changes first, then open it again.	არ გაიხსნა: ჯერ უპასუხეთ შეუნახავი ცვლილებების შესახებ, შემდეგ კვლავ გახსენით.
 Not run, because another project opened: {commands}.	არ გაეშვა, რადგან სხვა პროექტი გაიხსნა: {commands}.
 Not sandboxed	იზოლაციის გარეშე
@@ -3681,9 +3681,9 @@ One per line: code=name	თითო ხაზზე ერთი: კოდი=
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	ხედის ერთი სურათი: სიმბოლოები და წარწერები ფილების კიდეებზე არ იჭრება და სერვისს თითო ხედზე ერთხელ ეკითხება. ფილებად იხატება გლობუსზე, დახრილ რუკაზე ან პროექციაში, რომელსაც სერვისი არ გვთავაზობს.
 One row	ერთი სტრიქონი
 One set of unsaved changes is damaged.	ერთი ნაკრები შეუნახავი ცვლილება დაზიანებულია.
-One set of unsaved changes needs a newer version of RustGIS.	ერთი ნაკრები შეუნახავი ცვლილება RustGIS-ის უფრო ახალ ვერსიას საჭიროებს.
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	ერთი ნაკრები შეუნახავი ცვლილება RustGIS-ის უფრო ახალ ვერსიას საჭიროებს. ერთი ნაკრები შეუნახავი ცვლილება დაზიანებულია.
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	ერთი ნაკრები შეუნახავი ცვლილება RustGIS-ის უფრო ახალ ვერსიას საჭიროებს. შეუნახავი ცვლილებების {damaged} ნაკრები დაზიანებულია.
+One set of unsaved changes needs a newer version of MappaGIS.	ერთი ნაკრები შეუნახავი ცვლილება MappaGIS-ის უფრო ახალ ვერსიას საჭიროებს.
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	ერთი ნაკრები შეუნახავი ცვლილება MappaGIS-ის უფრო ახალ ვერსიას საჭიროებს. ერთი ნაკრები შეუნახავი ცვლილება დაზიანებულია.
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	ერთი ნაკრები შეუნახავი ცვლილება MappaGIS-ის უფრო ახალ ვერსიას საჭიროებს. შეუნახავი ცვლილებების {damaged} ნაკრები დაზიანებულია.
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	ერთი შტრიხი, სიმბოლოდან. დაამატეთ შტრიხები გარსებისთვის, პარალელური ხაზებისა და წანაცვლებებისთვის.
 One-time code	ერთჯერადი კოდი
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	შეკეთება შეიძლება მხოლოდ ფაილიდან წაკითხული ფილების არქივის (PMTiles ან MBTiles).
@@ -3712,7 +3712,7 @@ open a layout first	ჯერ გახსენით განლაგებ�
 Open a layout first.	ჯერ გახსენით განლაგება.
 Open a model file (*.model.json)	მოდელის ფაილის გახსნა (*.model.json)
 Open a model of this project	ამ პროექტის მოდელის გახსნა
-Open a RustGIS or Jupyter notebook.	RustGIS-ის ან Jupyter-ის რვეულის გახსნა.
+Open a MappaGIS or Jupyter notebook.	MappaGIS-ის ან Jupyter-ის რვეულის გახსნა.
 open a standalone table first	ჯერ გახსენით დამოუკიდებელი ცხრილი
 Open an attribute table first.	ჯერ გახსენით ატრიბუტების ცხრილი.
 Open an offline area to edit.	ოფლაინ არეალის გახსნა სარედაქტიროდ.
@@ -3743,7 +3743,7 @@ Open the layer's attribute table.	ფენის ატრიბუტები
 Open the layer's table.	ფენის ცხრილის გახსნა.
 Open the plugin's panel.	მოდულის პანელის გახსნა.
 Open the Release Page	რელიზის გვერდის გახსნა
-Open the RustGIS user guide.	RustGIS-ის მომხმარებლის სახელმძღვანელოს გახსნა.
+Open the MappaGIS user guide.	MappaGIS-ის მომხმარებლის სახელმძღვანელოს გახსნა.
 Open the selected layer's table.	არჩეული ფენის ცხრილის გახსნა.
 Open the Symbology pane.	სიმბოლიზაციის პანელის გახსნა.
 Open the task's steps	ამოცანის საფეხურების გახსნა
@@ -4001,9 +4001,9 @@ Plugin Panel State	მოდულის პანელის მდგომ�
 Plugin registry	დანამატების რეესტრი
 Plugins	დანამატები
 Plugins are .rgplugin files. Install only plugins from people you trust.	დანამატები .rgplugin ფაილებია. დააყენეთ მხოლოდ იმ ადამიანების დანამატები, ვისაც ენდობით.
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	დანამატების დაყენება iOS-ზე შეუძლებელია: Apple არ აძლევს აპლიკაციას უფლებას, ჩამოტვირთოს კოდი, რომელიც მის შესაძლებლობებს ამატებს. გამოიყენეთ ისინი RustGIS-ში კომპიუტერზე ან ბრაუზერში.
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	დანამატების დაყენება iOS-ზე შეუძლებელია: Apple არ აძლევს აპლიკაციას უფლებას, ჩამოტვირთოს კოდი, რომელიც მის შესაძლებლობებს ამატებს. გამოიყენეთ ისინი MappaGIS-ში კომპიუტერზე ან ბრაუზერში.
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	„იზოლაციის გარეშე“ მონიშნული დანამატები სამაგიეროდ მუშაობს როგორც პროგრამები თქვენს კომპიუტერზე და შეუძლია ყველაფერი, რაც თქვენ შეგიძლიათ.
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	დანამატები იზოლირებულ გარემოში მუშაობს: ისინი ვერ წვდებიან თქვენს ფაილებსა და ქსელს. პროექტს ცვლიან მხოლოდ RustGIS-ის საკუთარი ბრძანებებით, თქვენ მიერ მიღებული ნებართვების ფარგლებში.
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	დანამატები იზოლირებულ გარემოში მუშაობს: ისინი ვერ წვდებიან თქვენს ფაილებსა და ქსელს. პროექტს ცვლიან მხოლოდ MappaGIS-ის საკუთარი ბრძანებებით, თქვენ მიერ მიღებული ნებართვების ფარგლებში.
 Plugins › Extensions	დანამატები › გაფართოებები
 PMTiles archive	PMTiles არქივი
 PNG	PNG
@@ -4116,7 +4116,7 @@ projected system (EPSG:32616), or degrees	დაპროექტებულ�
 Projected, on a map projection	დაპროექტებული, რუკის პროექციაზე
 Projection	პროექცია
 Projections	პროექციები
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	პროექტები და JSON მონაცემები (RustGIS, QGIS, GeoLibre)
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	პროექტები და JSON მონაცემები (MappaGIS, QGIS, GeoLibre)
 Properties	თვისებები
 Properties…	თვისებები…
 Property	თვისება
@@ -4214,7 +4214,7 @@ Read the picture from a PNG or JPEG file, and remember the file	სურათ�
 Read the points in the view, coloured by their principal components	ხედში არსებული წერტილების წაკითხვა, შეფერილი მათი მთავარი კომპონენტების მიხედვით
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	კითხულობს არჩეული ფენის ლოკალურ წყაროს ხელახლა. საქაღალდეები იტვირთება ხელახლა მხოლოდ მაშინ, როცა აირჩევთ „მონაცემების გადატვირთვას“; მათზე დაკვირვება არ ხდება. გაუქმება აღადგენს მეხსიერებაში არსებულ მონაცემებსა და კონფიგურაციას და არა გადაწერილ ფაილებს ან ნაკადის ისტორიულ შიგთავსს.
 Read the user guide	მომხმარებლის სახელმძღვანელო წაიკითხა
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	გრანულის ფაილების წასაკითხად საჭიროა Earthdata Login-ის ტოკენი, რომელიც ყველა NASA DAAC-ისთვის მუშაობს. ის ინახება RustGIS-ის დახურვამდე, თუ არ მონიშნავთ „დამახსოვრებას“, არასოდეს ინახება პროექტში და იგზავნება მხოლოდ NASA-ს Earthdata-ს მონაცემთა სერვერებზე.
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	გრანულის ფაილების წასაკითხად საჭიროა Earthdata Login-ის ტოკენი, რომელიც ყველა NASA DAAC-ისთვის მუშაობს. ის ინახება MappaGIS-ის დახურვამდე, თუ არ მონიშნავთ „დამახსოვრებას“, არასოდეს ინახება პროექტში და იგზავნება მხოლოდ NASA-ს Earthdata-ს მონაცემთა სერვერებზე.
 Reading dates…	თარიღების წაკითხვა…
 Reading for {command}…	კითხვა ბრძანებისთვის {command}…
 Reading full-resolution pixel…	სრული გარჩევადობის პიქსელის წაკითხვა…
@@ -4507,44 +4507,44 @@ Running…	მიმდინარეობს გაშვება…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	ამ პროვაიდერით გაშვებები ნაბიჯების მიხედვით აღარ პაუზდება. პარამეტრებში ისევ ჩაირთვება.
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	უშვებს {agent}-ს ამ კომპიუტერზე. მოქმედებს მისი საკუთარი შესვლა, ლიმიტები და ხარჯები. მისი გარსი, ფაილები და ვებ წვდომა მის ნებართვებს ექვემდებარება.
 Russia	რუსეთი
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	RustGIS-ის მოქმედებები: {access} აგენტის საკუთარი გარსი, ფაილები და ვებ წვდომა მის ნებართვებს ექვემდებარება.
-RustGIS bookmarks	RustGIS-ის სანიშნეები
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	RustGIS-მა ვერ დაადასტურა, რომ ადრე შენახული გასაღები წაიშალა სისტემის გასაღებების საცავიდან.
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS-მა ვერ შეინახა GeoLibre-ის ხელსაწყოების სია; ის შემდეგ ვიზიტზე ხელახლა ჩამოითვლება
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS-მა ვერ გახსნა {file}, ამიტომ ბოლო ავტოშენახვამდე შეტანილი თქვენი ცვლილებები ცალკე ასლად გაიხსნება.
-RustGIS couldn't reach the server.	RustGIS სერვერს ვერ დაუკავშირდა.
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS-მა ზოგიერთი ცვლილება ვერ ჩაიწერა, ამიტომ ინახავს ახალ აღდგენის ასლს.
-RustGIS couldn't record which changes are missing. {error}	RustGIS-მა ვერ ჩაიწერა, რომელი ცვლილებები აკლია. {error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS-მა ვერ გადადო თქვენი ცვლილებების თავდაპირველი ჩანაწერი.
-RustGIS deep learning package	RustGIS-ის ღრმა სწავლების პაკეტი
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	წინა ჯერზე RustGIS სწორად არ დაიხურა, ამიტომ ის თქვენი საწყისი პროექტის ნაცვლად World Atlas-ით გაეშვა. როცა მზად იქნებით, გახსენით პროექტი მენიუდან „პროექტი“.
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS-ს ეს ხელსაწყო არ აქვს. დააინსტალირეთ ხელსაწყოები, რომლებსაც ის ეკუთვნის, ან წაშალეთ კვანძი.
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS ცვლილებების ჩაწერას ჩამორჩა, ამიტომ ინახავს ახალ აღდგენის ასლს.
-RustGIS field package	RustGIS საველე პაკეტი
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS არის უფასო, ღია კოდის GIS, სუფთა Rust-ზე დაწერილი. ის მუშაობს დესკტოპზე და ბრაუზერში. ყოველი მოქმედება ბრძანებაა, რომლის გაშვებაც ბრძანებათა ხაზიდანაც შეიძლება.
-RustGIS is closing	RustGIS იხურება
-RustGIS items	RustGIS-ის ელემენტები
-RustGIS layer file	RustGIS-ის ფენის ფაილი
-RustGIS layers, maps and projects	RustGIS-ის ფენები, რუკები და პროექტები
-RustGIS layout	RustGIS-ის განლაგება
-RustGIS maps and projects	RustGIS-ის რუკები და პროექტები
-RustGIS model	RustGIS-ის მოდელი
-RustGIS or Jupyter notebook	RustGIS-ის ან Jupyter-ის რვეული
-RustGIS plugin	RustGIS-ის დანამატი
-RustGIS presentation	RustGIS-ის პრეზენტაცია
-RustGIS project	RustGIS-ის პროექტი
-RustGIS project template	RustGIS-ის პროექტის შაბლონი
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	RustGIS-ს ბოლოს შიდა შეცდომა შეექმნა. დეტალები იხილეთ აქ: {path}; გთხოვთ, დაურთოთ ისინი შეცდომის შეტყობინებას.
-RustGIS report or report template	RustGIS-ის ანგარიში ან ანგარიშის შაბლონი
-RustGIS runs it and writes the outcome to:	RustGIS მას უშვებს და შედეგს წერს აქ:
-RustGIS styles	RustGIS-ის სტილები
-RustGIS task	RustGIS-ის ამოცანა
-RustGIS was updated to {version}.	RustGIS განახლდა {version} ვერსიამდე.
-RustGIS {latest} is available.	ხელმისაწვდომია RustGIS {latest}.
-RustGIS {version} installs when RustGIS closes.	RustGIS {version} დაინსტალირდება RustGIS-ის დახურვისას.
-RustGIS {version} is the latest version.	RustGIS {version} უახლესი ვერსიაა.
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version} არ დაინსტალირდა: ხელახლა სცადეთ დახმარება › განახლებების შემოწმება, ან დააინსტალირეთ გამოშვების გვერდიდან.
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	MappaGIS-ის მოქმედებები: {access} აგენტის საკუთარი გარსი, ფაილები და ვებ წვდომა მის ნებართვებს ექვემდებარება.
+MappaGIS bookmarks	MappaGIS-ის სანიშნეები
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	MappaGIS-მა ვერ დაადასტურა, რომ ადრე შენახული გასაღები წაიშალა სისტემის გასაღებების საცავიდან.
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS-მა ვერ შეინახა GeoLibre-ის ხელსაწყოების სია; ის შემდეგ ვიზიტზე ხელახლა ჩამოითვლება
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS-მა ვერ გახსნა {file}, ამიტომ ბოლო ავტოშენახვამდე შეტანილი თქვენი ცვლილებები ცალკე ასლად გაიხსნება.
+MappaGIS couldn't reach the server.	MappaGIS სერვერს ვერ დაუკავშირდა.
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS-მა ზოგიერთი ცვლილება ვერ ჩაიწერა, ამიტომ ინახავს ახალ აღდგენის ასლს.
+MappaGIS couldn't record which changes are missing. {error}	MappaGIS-მა ვერ ჩაიწერა, რომელი ცვლილებები აკლია. {error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS-მა ვერ გადადო თქვენი ცვლილებების თავდაპირველი ჩანაწერი.
+MappaGIS deep learning package	MappaGIS-ის ღრმა სწავლების პაკეტი
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	წინა ჯერზე MappaGIS სწორად არ დაიხურა, ამიტომ ის თქვენი საწყისი პროექტის ნაცვლად World Atlas-ით გაეშვა. როცა მზად იქნებით, გახსენით პროექტი მენიუდან „პროექტი“.
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS-ს ეს ხელსაწყო არ აქვს. დააინსტალირეთ ხელსაწყოები, რომლებსაც ის ეკუთვნის, ან წაშალეთ კვანძი.
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS ცვლილებების ჩაწერას ჩამორჩა, ამიტომ ინახავს ახალ აღდგენის ასლს.
+MappaGIS field package	MappaGIS საველე პაკეტი
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS არის უფასო, ღია კოდის GIS, სუფთა Rust-ზე დაწერილი. ის მუშაობს დესკტოპზე და ბრაუზერში. ყოველი მოქმედება ბრძანებაა, რომლის გაშვებაც ბრძანებათა ხაზიდანაც შეიძლება.
+MappaGIS is closing	MappaGIS იხურება
+MappaGIS items	MappaGIS-ის ელემენტები
+MappaGIS layer file	MappaGIS-ის ფენის ფაილი
+MappaGIS layers, maps and projects	MappaGIS-ის ფენები, რუკები და პროექტები
+MappaGIS layout	MappaGIS-ის განლაგება
+MappaGIS maps and projects	MappaGIS-ის რუკები და პროექტები
+MappaGIS model	MappaGIS-ის მოდელი
+MappaGIS or Jupyter notebook	MappaGIS-ის ან Jupyter-ის რვეული
+MappaGIS plugin	MappaGIS-ის დანამატი
+MappaGIS presentation	MappaGIS-ის პრეზენტაცია
+MappaGIS project	MappaGIS-ის პროექტი
+MappaGIS project template	MappaGIS-ის პროექტის შაბლონი
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	MappaGIS-ს ბოლოს შიდა შეცდომა შეექმნა. დეტალები იხილეთ აქ: {path}; გთხოვთ, დაურთოთ ისინი შეცდომის შეტყობინებას.
+MappaGIS report or report template	MappaGIS-ის ანგარიში ან ანგარიშის შაბლონი
+MappaGIS runs it and writes the outcome to:	MappaGIS მას უშვებს და შედეგს წერს აქ:
+MappaGIS styles	MappaGIS-ის სტილები
+MappaGIS task	MappaGIS-ის ამოცანა
+MappaGIS was updated to {version}.	MappaGIS განახლდა {version} ვერსიამდე.
+MappaGIS {latest} is available.	ხელმისაწვდომია MappaGIS {latest}.
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS {version} დაინსტალირდება MappaGIS-ის დახურვისას.
+MappaGIS {version} is the latest version.	MappaGIS {version} უახლესი ვერსიაა.
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version} არ დაინსტალირდა: ხელახლა სცადეთ დახმარება › განახლებების შემოწმება, ან დააინსტალირეთ გამოშვების გვერდიდან.
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4560,7 +4560,7 @@ S3…	S3…
 Sa	შა
 Same	იგივე
 Sample data (Natural Earth)	სანიმუშო მონაცემები (Natural Earth)
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	სანიმუშო მონაცემები © Natural Earth (საჯარო დომენი). RustGIS ლიცენზირებულია Apache-2.0-ით.
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	სანიმუშო მონაცემები © Natural Earth (საჯარო დომენი). MappaGIS ლიცენზირებულია Apache-2.0-ით.
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	სანიმუშო მონაცემები: Natural Earth (საჯარო დომენი). ლიცენზია: Apache-2.0.
 Sans-serif	უსერიფო
 Satellite Embedding Change	სატელიტური ემბედინგის ცვლილება
@@ -4761,7 +4761,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	შეცდომის ანგარიშისთვის საჭირო დიაგნოსტიკის ნახვა, შემდეგ მისი კოპირება ან GitHub-ზე შეცდომის ანგარიშის გახსნა.
 See the map as people with colour vision deficiencies do.	რუკის ნახვა ისე, როგორც ფერთა აღქმის დარღვევის მქონე ადამიანები ხედავენ.
 See the tools you've run.	თქვენ მიერ გაშვებული ხელსაწყოების ნახვა.
-See whether a newer RustGIS has been released.	შემოწმება, გამოვიდა თუ არა RustGIS-ის უფრო ახალი ვერსია.
+See whether a newer MappaGIS has been released.	შემოწმება, გამოვიდა თუ არა MappaGIS-ის უფრო ახალი ვერსია.
 SELECT	SELECT
 Select	მონიშვნა
 Select (click)	მონიშვნა (დაწკაპუნებით)
@@ -4873,7 +4873,7 @@ Set the pixels inside a polygon	პოლიგონში მოხვედ�
 Set the pixels inside a polygon.	პოლიგონში მოხვედრილი პიქსელების მნიშვნელობის დაყენება.
 Set Up the Assistant	ასისტენტის გამართვა
 Settings	პარამეტრები
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	პარამეტრები დაკავებულია. მთლიანი წაკითხვის მეხსიერების ლიმიტი ამ გაშვებისთვის შეიცვალა. RustGIS ხელახლა სცდის მის შენახვას.
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	პარამეტრები დაკავებულია. მთლიანი წაკითხვის მეხსიერების ლიმიტი ამ გაშვებისთვის შეიცვალა. MappaGIS ხელახლა სცდის მის შენახვას.
 Settings › Customize	პარამეტრები › მორგება
 Settings › Customize › Keyboard Shortcuts	პარამეტრები › მორგება › კლავიატურის მალსახმობები
 Settings › Datum Grids	პარამეტრები › დატუმის ბადეები
@@ -5044,8 +5044,8 @@ signed in	შესულია
 Signed in as {name}.	შესული ხართ როგორც {name}.
 Signed in to {portal}	შესულია {portal}-ში
 Signed in to {portal} as {user}	შესულია {portal}-ში როგორც {user}
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	ამ კომპიუტერზე გამოსვლა შესრულდა, მაგრამ OpenAI-მ ეს არ დაადასტურა. RustGIS-ის გათიშვა ChatGPT-ის პარამეტრებში შეგიძლიათ.
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	ამ კომპიუტერზე გამოსვლა შესრულდა, მაგრამ სისტემის გასაღებების საცავი ვერ წაიკითხა, ამიტომ OpenAI-ს სესიის დასრულება არ მოეთხოვა. RustGIS-ის გათიშვა ChatGPT-ის პარამეტრებში შეგიძლიათ.
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	ამ კომპიუტერზე გამოსვლა შესრულდა, მაგრამ OpenAI-მ ეს არ დაადასტურა. MappaGIS-ის გათიშვა ChatGPT-ის პარამეტრებში შეგიძლიათ.
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	ამ კომპიუტერზე გამოსვლა შესრულდა, მაგრამ სისტემის გასაღებების საცავი ვერ წაიკითხა, ამიტომ OpenAI-ს სესიის დასრულება არ მოეთხოვა. MappaGIS-ის გათიშვა ChatGPT-ის პარამეტრებში შეგიძლიათ.
 Significance level	მნიშვნელოვნობის დონე
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	ChatGPT-ით შესვლა დესკტოპის ინტერფეისში იმართება: მეტი › დესკტოპის ინტერფეისის გამოყენება.
 Signing in with ChatGPT works in the desktop app.	ChatGPT-ით შესვლა მუშაობს სამუშაო მაგიდის აპში.
@@ -5106,7 +5106,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	ზოგიერთი შიგთავსი ჯერ კიდევ იტვირთებოდა: ხელახლა დასახატად დააჭირეთ „წინასწარ ხედს“.
 Some images aren't shown: the notebook's images use all the memory set aside for them.	ზოგიერთი სურათი არ ჩანს: რვეულის სურათებმა მათთვის გამოყოფილი მთელი მეხსიერება გამოიყენა.
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	პროექტის ზოგიერთი S3 წყარო ელოდება, რომ აირჩიოთ შენახული კავშირი, რომელიც მათ კითხულობს
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	ამ სესიაში შეცვლილი ზოგიერთი პარამეტრი RustGIS-ის დახურვისას არ შეინახა: {why}.
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	ამ სესიაში შეცვლილი ზოგიერთი პარამეტრი MappaGIS-ის დახურვისას არ შეინახა: {why}.
 something assumed	რაღაც ნავარაუდევია
 Sort	დალაგება
 Sort by	დალაგების საფუძველი
@@ -5423,10 +5423,10 @@ The agent exited. Send a message to start a new session.	აგენტი დ�
 The agent session closed after being idle. Send a message to start a new session.	აგენტის სესია უმოქმედობის შემდეგ დაიხურა. ახალი სესიის დასაწყებად გაგზავნეთ შეტყობინება.
 The agent session closed.	აგენტის სესია დაიხურა.
 The agent stopped before it could start.	აგენტი გაშვებამდე შეჩერდა.
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	აგენტის საკუთარი გარსი, ფაილები და ვებ წვდომა ამ აგენტის ნებართვებს ექვემდებარება. RustGIS მხოლოდ იმას აკონტროლებს, რასაც ის RustGIS-ით აკეთებს.
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	აგენტის საკუთარი გარსი, ფაილები და ვებ წვდომა ამ აგენტის ნებართვებს ექვემდებარება. MappaGIS მხოლოდ იმას აკონტროლებს, რასაც ის MappaGIS-ით აკეთებს.
 The agent's requests that offer a one-time approval are allowed automatically.	აგენტის მოთხოვნები, რომლებიც ერთჯერად თანხმობას გვთავაზობს, ავტომატურად დაიშვება.
 The AI Assistant is off. Pictures not attached: {n}.	AI ასისტენტი გამორთულია. მიუმაგრებელი სურათები: {n}.
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	AI ასისტენტის საუბარი ინახება RustGIS-ის დახურვამდე: მის სანახავად ხელახლა ჩართეთ გაფართოება.
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	AI ასისტენტის საუბარი ინახება MappaGIS-ის დახურვამდე: მის სანახავად ხელახლა ჩართეთ გაფართოება.
 The AI Assistant's full access ended.	AI ასისტენტის სრული წვდომა დასრულდა.
 The AI Assistant's running request was stopped; what it had already done stays.	AI ასისტენტის მიმდინარე მოთხოვნა შეჩერდა; რაც უკვე გაკეთდა, რჩება.
 The angles run counterclockwise, as in mathematics	კუთხეები საათის ისრის საწინააღმდეგოდ იზომება, როგორც მათემატიკაში
@@ -5442,7 +5442,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	აკრეფილი არეალი ±180°-ს კვეთს: ის იქ იჭრება.
 The arrangement picked is no longer saved: pick the placement again.	არჩეული განლაგება აღარ არის შენახული: ხელახლა აირჩიეთ განთავსება.
 The arrangement that moves the surrounds least off their corners and covers the map least.	განლაგება, რომელიც გარემომცველ ელემენტებს თავიანთი კუთხეებიდან ყველაზე ნაკლებად გადაწევს და რუკას ყველაზე ნაკლებად ფარავს.
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	ასისტენტს შეუძლია შეკითხვის გარეშე გამოიყენოს ფაილები, ინტერნეტი, სკრიპტები და დაყენებული დანამატები. ის მაინც გკითხავთ დაცულ ან ამოუცნობ ფაილის მისამართებზე, SQL მოთხოვნებზე, დანამატების დაყენებაზე, კავშირებზე, შესვლებზე, შენახულ ავტორიზაციის მონაცემებზე, აპის პარამეტრებსა და პროექტის ჩანაცვლებაზე. მოქმედებს RustGIS-ის დახურვამდე.
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	ასისტენტს შეუძლია შეკითხვის გარეშე გამოიყენოს ფაილები, ინტერნეტი, სკრიპტები და დაყენებული დანამატები. ის მაინც გკითხავთ დაცულ ან ამოუცნობ ფაილის მისამართებზე, SQL მოთხოვნებზე, დანამატების დაყენებაზე, კავშირებზე, შესვლებზე, შენახულ ავტორიზაციის მონაცემებზე, აპის პარამეტრებსა და პროექტის ჩანაცვლებაზე. მოქმედებს MappaGIS-ის დახურვამდე.
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	ასისტენტი უნარის გამოყენებისას მის ინსტრუქციებს მიჰყვება. რაც არ უნდა ეწეროს მათში, ბრძანებები, რომლებსაც თქვენი თანხმობა სჭირდება, მაინც გკითხავთ.
 The assistant is busy; stop it or wait for it to finish.	ასისტენტი დაკავებულია; შეაჩერეთ ან დაელოდეთ დასრულებას.
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	ასისტენტი ფაილებს, ინტერნეტს, სკრიპტებსა და დანამატებს შეკითხვის გარეშე იყენებს. დააწკაპუნეთ „შეკითხვაზე“ დასაბრუნებლად
@@ -5463,7 +5463,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	ბრაუზერმა ტაიმერის დაგეგმვა ვერ შეძლო
 the browser could not schedule the next part of the read	ბრაუზერმა წაკითხვის შემდეგი ნაწილის დაგეგმვა ვერ შეძლო
 the browser couldn't process the authenticated request	ბრაუზერმა ავთენტიფიცირებული მოთხოვნის დამუშავება ვერ შეძლო
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	ბრაუზერმა RustGIS-ს გაცვლის ბუფერი არ მისცა ({why}): ჩასვით {keys}-ით.
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	ბრაუზერმა MappaGIS-ს გაცვლის ბუფერი არ მისცა ({why}): ჩასვით {keys}-ით.
 the browser kept neither a copy of it nor where to download it	ბრაუზერმა არ შეინახა არც მისი ასლი და არც ჩამოტვირთვის მისამართი
 the browser refused the read	ბრაუზერმა წაკითხვა უარყო
 the browser refused the removal	ბრაუზერმა წაშლა უარყო
@@ -5495,17 +5495,17 @@ The cross is off the map: move the map under it.	ჯვარი რუკის
 the CSV being imported	იმპორტირებადი CSV
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	მიმდინარე სიმაღლე ძალაში რჩება, სანამ შეყვანის ველებს არედაქტირებთ. მნიშვნელობისა და ერთეულების გამოსაყენებლად დააწკაპუნეთ „სიმაღლის გამოყენება“.
 The cursor's line and column, and how many characters are selected	კურსორის სტრიქონი და სვეტი, და რამდენი სიმბოლოა მონიშნული
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	მონაცემთა წყაროები ჯერ არ შენახულა: RustGIS-ის სხვა ასლს მისი პარამეტრები დაკავებული აქვს. ხელახლა ვცდილობთ.
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	მონაცემთა წყაროები არ შეინახა: RustGIS-ის უფრო ახალმა ვერსიამ ისინი ისეთი ფორმით შეინახა, რომელსაც ეს ვერსია ვერ კითხულობს, ამიტომ ისინი უცვლელად რჩება.
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	ამ სესიაში შეცვლილი მონაცემთა წყაროები RustGIS-ის დახურვისას არ შეინახა: {why}.
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	მონაცემთა წყაროები ჯერ არ შენახულა: MappaGIS-ის სხვა ასლს მისი პარამეტრები დაკავებული აქვს. ხელახლა ვცდილობთ.
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	მონაცემთა წყაროები არ შეინახა: MappaGIS-ის უფრო ახალმა ვერსიამ ისინი ისეთი ფორმით შეინახა, რომელსაც ეს ვერსია ვერ კითხულობს, ამიტომ ისინი უცვლელად რჩება.
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	ამ სესიაში შეცვლილი მონაცემთა წყაროები MappaGIS-ის დახურვისას არ შეინახა: {why}.
 The database's table names for completion couldn't be read: {reason}	მონაცემთა ბაზის ცხრილების სახელების წაკითხვა ავტოშევსებისთვის ვერ მოხერხდა: {reason}
-The dataset has nothing RustGIS can add	მონაცემთა ნაკრებში არაფერია, რისი დამატებაც RustGIS-ს შეუძლია
+The dataset has nothing MappaGIS can add	მონაცემთა ნაკრებში არაფერია, რისი დამატებაც MappaGIS-ს შეუძლია
 The default: projection and datum, filled in on the sheet	ნაგულისხმევი: პროექცია და დატუმი, ფურცელზე შევსებული
 The default: projection, datum and graticule, filled in on the sheet	ნაგულისხმევი: პროექცია, დატუმი და გრატიკულა, ფურცელზე შევსებული
 the deletion	წაშლა
 The desktop app adds data cubes	მონაცემთა კუბებს დესკტოპ აპლიკაცია ამატებს
 The desktop interface is on. View › Touch Interface brings this one back.	დესკტოპის ინტერფეისი ჩართულია. ხედი › სენსორული ინტერფეისი ამას დააბრუნებს.
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	მოწყობილობას მეხსიერება ეწურება: RustGIS-მა გადაყარა რუკის ფილები და ნახაზები, რომლებსაც სწრაფი ხატვისთვის ინახავდა. საჭიროებისას ისინი ხელახლა შეიქმნება ან ჩამოიტვირთება.
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	მოწყობილობას მეხსიერება ეწურება: MappaGIS-მა გადაყარა რუკის ფილები და ნახაზები, რომლებსაც სწრაფი ხატვისთვის ინახავდა. საჭიროებისას ისინი ხელახლა შეიქმნება ან ჩამოიტვირთება.
 The distance between lines, as a multiple of the usual	მანძილი სტრიქონებს შორის, ჩვეულებრივის ჯერადად
 The distance between two marks along the line	მანძილი ორ ნიშანს შორის ხაზის გასწვრივ
 The distance to widen by is a number, 0 or more	გაფართოების მანძილი არის რიცხვი, 0 ან მეტი
@@ -5565,13 +5565,13 @@ The image context changed. Select the image again before drawing.	გამო�
 the images' projected system, else degrees	გამოსახულებების დაპროექტებული სისტემა, სხვა შემთხვევაში გრადუსები
 The index was started, but the formula was not remembered: {why}	ინდექსი დაიწყო, მაგრამ ფორმულა არ დაიმახსოვრა: {why}
 The installed GeoLibre runner lists no tools.	დაინსტალირებული GeoLibre-ის გამშვები ხელსაწყოებს არ ჩამოთვლის.
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	ინსტალატორი ჩამოტვირთულია და შემოწმებულია. RustGIS დაიხურება, დააინსტალირებს განახლებას და ხელახლა გაიხსნება.
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	ინსტალატორი ჩამოტვირთულია და შემოწმებულია. MappaGIS დაიხურება, დააინსტალირებს განახლებას და ხელახლა გაიხსნება.
 The instance after the backslash is empty: name it, or take the backslash out	უკუდახრილი ხაზის შემდეგ ინსტანსი ცარიელია: მიუთითეთ მისი სახელი ან წაშალეთ უკუდახრილი ხაზი
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	ინტერფეისის ფერები, დაშორებები და ტექსტის ზომები: ჩაშენებული თემა ან ფაილი თემების საქაღალდიდან.
 The interface thread was held {held}, over {limit}: {steps}	ინტერფეისის ნაკადი დაკავებული იყო {held}, ლიმიტზე მეტ ხანს {limit}: {steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	ინტერნეტი, ექსპორტირებული ფაილების ჩამოტვირთვა, სკრიპტები და დაყენებული დანამატები შეკითხვის გარეშე სრულდება. ის მაინც გკითხავთ დანამატების დაყენებამდე, კავშირების, შესვლების, შენახული ავტორიზაციის მონაცემების ან აპის პარამეტრების შეცვლამდე და პროექტის ჩანაცვლებამდე. მოქმედებს, სანამ ამ გვერდს არ დახურავთ ან ხელახლა არ ჩატვირთავთ.
 the item's id or collection is too long to check against its document	ელემენტის id ან კოლექცია ძალიან გრძელია მის დოკუმენტთან შესამოწმებლად
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	ელემენტის საკუთარი დოკუმენტი ვერ წაიკითხა: {e}. სანაცვლოდ RustGIS-მა მისგან ეს წაიკითხა: პირველი 100 მარტივი თვისება, გრძელი ტექსტი შემოკლებულია.
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	ელემენტის საკუთარი დოკუმენტი ვერ წაიკითხა: {e}. სანაცვლოდ MappaGIS-მა მისგან ეს წაიკითხა: პირველი 100 მარტივი თვისება, გრძელი ტექსტი შემოკლებულია.
 The job covers the map view	სამუშაო მოიცავს რუკის ხედს
 The kept tool translations can't be read: {error}	შენახული ხელსაწყოების თარგმანების წაკითხვა შეუძლებელია: {error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	გასაღები ამ მისამართზე ყოველ მოთხოვნას ემატება ამ პარამეტრად. ის არასოდეს ინახება კავშირში ან პროექტში.
@@ -5602,7 +5602,7 @@ the layout export	განლაგების ექსპორტი
 The legend couldn't be loaded.	ლეგენდა ვერ ჩაიტვირთა.
 The level every feature's outline draws at, over that level's fills	დონე, რომელზეც თითოეული ობიექტის კონტური იხატება, ამ დონის შევსებების ზემოთ
 The link doesn't say its STAC API: Find Items searches {api}	ბმული არ მიუთითებს თავის STAC API-ს: „ელემენტების პოვნა“ ეძებს {api}-ში
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	დანამატების სია დასათვალიერებლად. დატოვეთ ცარიელი RustGIS-ის დანამატების რეესტრისთვის.
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	დანამატების სია დასათვალიერებლად. დატოვეთ ცარიელი MappaGIS-ის დანამატების რეესტრისთვის.
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	ლოკატორი და ლეგენდა ამ სტილის სვეტშია: ამ კუთხეებს მხოლოდ ჩრდილოეთის ისარი და მასშტაბის ხაზი იკავებს.
 The log cut it short or took its secrets out: it would run only in part	ჟურნალმა ის შეამოკლა ან საიდუმლოებები ამოიღო: ის მხოლოდ ნაწილობრივ გაეშვება
 The login is available for this session but was not remembered on this computer.	შესვლა ხელმისაწვდომია ამ სესიისთვის, მაგრამ ამ კომპიუტერში არ დამახსოვრებულა.
@@ -5622,7 +5622,7 @@ The map has no raster with a colour scale.	რუკას არ აქვს �
 The map has no tile archive read from a file.	რუკას არ აქვს ფაილიდან წაკითხული ფილების არქივი.
 The map is drawn in this system already	რუკა უკვე ამ სისტემაში იხატება
 The map is tilted. Circle and box editing requires zero pitch.	რუკა დახრილია. წრისა და მართკუთხედის რედაქტირებას ნულოვანი დახრა სჭირდება.
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	რუკა RustGIS-ში ეკრანზე არ არის (ნაჩვენებია განლაგება ან კატალოგი), ამიტომ ის ეკრანის გარეთ დაიხატა
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	რუკა MappaGIS-ში ეკრანზე არ არის (ნაჩვენებია განლაგება ან კატალოგი), ამიტომ ის ეკრანის გარეთ დაიხატა
 the map it was asked for isn't open	მოთხოვნილი რუკა არ არის გახსნილი
 The map view as it is now	რუკის ხედი ახლა როგორიც არის
 The map was switched or renamed since the bookmark was picked: pick it again.	სანიშნის არჩევის შემდეგ რუკა გადაირთო ან გადაერქვა: ხელახლა აირჩიეთ.
@@ -5752,11 +5752,11 @@ The same size on the screen at every zoom.	ერთი და იგივე �
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	სანიმუშო ფილა ცვლის კავშირის წარმოშობას. შენახული შესვლით შესამოწმებლად გამოიყენეთ კონკრეტული ჰოსტის სახელი.
 The saved area coordinates are invalid	შენახული არეალის კოორდინატები არასწორია
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	პუბლიკაციის განლაგებების შენახული წყობების წაკითხვა შეუძლებელია: ისინი უცვლელად რჩება, ახლა შენახული წყობები კი მხოლოდ აპლიკაციის დახურვამდე იარსებებს.
-The saved changes were modified while RustGIS was restoring them.	შენახული ცვლილებები შეიცვალა, სანამ RustGIS მათ აღადგენდა.
+The saved changes were modified while MappaGIS was restoring them.	შენახული ცვლილებები შეიცვალა, სანამ MappaGIS მათ აღადგენდა.
 The saved coordinate format isn't known to this version, so map coordinates are shown.	შენახული კოორდინატების ფორმატი ამ ვერსიისთვის უცნობია, ამიტომ ნაჩვენებია რუკის კოორდინატები.
 The saved copy of your changes is damaged.	თქვენი ცვლილებების შენახული ასლი დაზიანებულია.
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	პუბლიკაციის განლაგებების შენახული რჩეული დალაგება ვერ გამოიყენება ({why}), ამიტომ გამოიყენება „classic“.
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	შენახული ფორმულები ვერ იკითხება (დაზიანებულია ან RustGIS-ის უფრო ახალი ვერსიიდანაა), ამიტომ ისინი უცვლელი რჩება
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	შენახული ფორმულები ვერ იკითხება (დაზიანებულია ან MappaGIS-ის უფრო ახალი ვერსიიდანაა), ამიტომ ისინი უცვლელი რჩება
 The saved login could not be forgotten. The connection was not changed.	შენახული შესვლის დავიწყება ვერ მოხერხდა. კავშირი არ შეცვლილა.
 The saved login could not be used. Enter it again.	შენახული შესვლის გამოყენება ვერ მოხერხდა. ხელახლა შეიყვანეთ.
 The saved login is unavailable. Enter it for this session.	შენახული შესვლა მიუწვდომელია. შეიყვანეთ ის ამ სესიისთვის.
@@ -5769,7 +5769,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	შენახული რელიეფის წინასწარი პარამეტრები აპის გაშვებისას ვერ წაიკითხა, ამიტომ ეს ცვლილება პარამეტრებთან არ ინახება: ის აპის დახურვამდე მოქმედებს.
 The saved S3 connection no longer matches this source.	შენახული S3 კავშირი აღარ შეესაბამება ამ წყაროს.
 The saved sign-in changed. Select your account again.	შენახული შესვლა შეიცვალა. ხელახლა აირჩიეთ თქვენი ანგარიში.
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	შენახული ნაკადების პარამეტრი „{value}“ არ არის რიცხვი 1-დან 1024-მდე; RustGIS იყენებს ნაგულისხმევს.
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	შენახული ნაკადების პარამეტრი „{value}“ არ არის რიცხვი 1-დან 1024-მდე; MappaGIS იყენებს ნაგულისხმევს.
 The saved whole-read memory cap couldn't be read. Using Automatic.	შენახული მთლიანი წაკითხვის მეხსიერების ლიმიტი ვერ წაიკითხა. გამოიყენება ავტომატური.
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	შენახული მთლიანი წაკითხვის მეხსიერების ლიმიტი ამ ვერსიაში მხარდაჭერილი არ არის. გამოიყენება ავტომატური.
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	შენახული მსოფლმხედველობა '{code}' ამ ვერსიისთვის უცნობია, ამიტომ იგნორირებულია, სანამ არ აირჩევთ ახალს
@@ -5825,7 +5825,7 @@ The slider's span, step and playback are on View › Time.	სლაიდერ
 The smallest size the label shrinks to.	უმცირესი ზომა, რომლამდეც წარწერა მცირდება.
 The source changed. Preview the conversion again.	წყარო შეიცვალა. ხელახლა ნახეთ გარდაქმნის წინასწარი ხედი.
 The start-up project {path} didn't open: {error}	საწყისი პროექტი {path} ვერ გაიხსნა: {error}
-The start-up project {path} isn't a RustGIS project file.	საწყისი პროექტი {path} არ არის RustGIS-ის პროექტის ფაილი.
+The start-up project {path} isn't a MappaGIS project file.	საწყისი პროექტი {path} არ არის MappaGIS-ის პროექტის ფაილი.
 the start-up projection	საწყისი პროექცია
 The statistic wasn't added: each field takes at most {limit} characters.	სტატისტიკა არ დაემატა: თითოეული ველი მაქსიმუმ {limit} სიმბოლოს იღებს.
 The step's layer {name} isn't in the map.	საფეხურის ფენა {name} რუკაზე არ არის.
@@ -5839,7 +5839,7 @@ The summary failed unexpectedly	შეჯამება მოულოდნ�
 The summary finished after another project was opened, so it wasn't added	შეჯამება დასრულდა სხვა პროექტის გახსნის შემდეგ, ამიტომ არ დაემატა
 The system keychain could not complete the request.	სისტემის გასაღებების საცავმა ვერ შეასრულა მოთხოვნა.
 The system keychain is locked or access was refused.	სისტემის გასაღებების საცავი ჩაკეტილია ან წვდომაზე უარი ითქვა.
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	სისტემის გასაღებების საცავი მიუწვდომელია, ამიტომ ეს შესვლა არ დამახსოვრდება: ის RustGIS-ის დახურვამდე გრძელდება.
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	სისტემის გასაღებების საცავი მიუწვდომელია, ამიტომ ეს შესვლა არ დამახსოვრდება: ის MappaGIS-ის დახურვამდე გრძელდება.
 The system keychain is unavailable.	სისტემის გასაღებების საცავი მიუწვდომელია.
 The system refused a thread to do this on ({error}); try again	სისტემამ ამისთვის ნაკადი არ გამოყო ({error}); სცადეთ ხელახლა
 the system refused a thread to read them on ({error})	სისტემამ მათ წასაკითხად ნაკადი არ გამოყო ({error})
@@ -5921,8 +5921,8 @@ There is nothing to frame there: pick another map extent.	იქ ჩარჩო
 Thermal	თერმული
 These changes can't be restored because {file} can't be opened.	ეს ცვლილებები ვერ აღდგება, რადგან {file} ვერ იხსნება.
 These changes can't be restored because {file} was changed since.	ეს ცვლილებები ვერ აღდგება, რადგან {file} მას შემდეგ შეიცვალა.
-These changes need a newer version of RustGIS.	ეს ცვლილებები RustGIS-ის უფრო ახალ ვერსიას საჭიროებს.
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	ეს დიაგნოსტიკა ეხმარება ვინმეს გაარკვიოს, რა მოხდა არასწორად: ეს RustGIS და კომპიუტერი, შემხვედრი შეცდომები, ბოლო ბრძანებები სკრიპტად, რომელიც მათ ხელახლა გაუშვებს, და შეტყობინებები. RustGIS-ისთვის ცნობადი შესვლის მონაცემები და საიდუმლოებები ამოღებულია, მაგრამ ყველა პაროლის გარჩევა სხვა ტექსტისგან შეუძლებელია, ხოლო ფაილების გზები და ფენების სახელები რჩება. ჯერ წაიკითხეთ და წაშალეთ ყველაფერი, რისი გაზიარებაც არ გსურთ: კოპირება და GitHub-ზე შეტყობინება იყენებს ტექსტს ისე, როგორც დატოვებთ.
+These changes need a newer version of MappaGIS.	ეს ცვლილებები MappaGIS-ის უფრო ახალ ვერსიას საჭიროებს.
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	ეს დიაგნოსტიკა ეხმარება ვინმეს გაარკვიოს, რა მოხდა არასწორად: ეს MappaGIS და კომპიუტერი, შემხვედრი შეცდომები, ბოლო ბრძანებები სკრიპტად, რომელიც მათ ხელახლა გაუშვებს, და შეტყობინებები. MappaGIS-ისთვის ცნობადი შესვლის მონაცემები და საიდუმლოებები ამოღებულია, მაგრამ ყველა პაროლის გარჩევა სხვა ტექსტისგან შეუძლებელია, ხოლო ფაილების გზები და ფენების სახელები რჩება. ჯერ წაიკითხეთ და წაშალეთ ყველაფერი, რისი გაზიარებაც არ გსურთ: კოპირება და GitHub-ზე შეტყობინება იყენებს ტექსტს ისე, როგორც დატოვებთ.
 These layers share no numeric field.	ამ ფენებს საერთო რიცხვითი ველი არ აქვთ.
 Thesis figure, full page (160 × 225 mm)	დისერტაციის ფიგურა, სრული გვერდი (160 × 225 მმ)
 Thesis figure, half page (160 × 110 mm)	დისერტაციის ფიგურა, ნახევარი გვერდი (160 × 110 მმ)
@@ -5963,22 +5963,22 @@ This font isn't installed here, so the text is drawn in the serif	ეს შრ�
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	ეს გამოსახულება ვერ იქნება მარკერი: მას {side} × {side}-ზე მეტი პიქსელი აქვს; შეამცირეთ ის
 This image can't be a marker: it is an SVG that isn't UTF-8 text	ეს გამოსახულება ვერ იქნება მარკერი: ის არის SVG, რომელიც UTF-8 ტექსტი არ არის
 This image can't be a marker: it is an SVG too small to draw	ეს გამოსახულება ვერ იქნება მარკერი: ის არის დასახატად ძალიან პატარა SVG
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	ეს გამოსახულება ვერ იქნება მარკერი: ის არის SVG, რომლის სტილის ცხრილების, ელემენტის ატრიბუტების, სახელთა სივრცეების ან ერთეულების წაკითხვა იმაზე მეტს მოითხოვს, ვიდრე RustGIS უშვებს
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	ეს გამოსახულება ვერ იქნება მარკერი: ის არის SVG რადიუსით, რომლის ზომაც RustGIS-მა ვერ გაიგოს (em-ში ან ex-ში, ან em-ში ან ex-ში მოცემული ზომის %-ში, ან 100%-ზე მეტი %-ით მოცემული ჩადგმული ზომის %-ში)
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	ეს გამოსახულება ვერ იქნება მარკერი: ის არის SVG ფილტრებით, ტექსტით, გამოსახულებებით, ანიმაციით ან სხვა ფაილების ბმულებით, რომლებსაც RustGIS მარკერის გამოსახულებებში არ ხატავს
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	ეს გამოსახულება ვერ იქნება მარკერი: ის არის SVG, რომლის სტილის ცხრილების, ელემენტის ატრიბუტების, სახელთა სივრცეების ან ერთეულების წაკითხვა იმაზე მეტს მოითხოვს, ვიდრე MappaGIS უშვებს
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	ეს გამოსახულება ვერ იქნება მარკერი: ის არის SVG რადიუსით, რომლის ზომაც MappaGIS-მა ვერ გაიგოს (em-ში ან ex-ში, ან em-ში ან ex-ში მოცემული ზომის %-ში, ან 100%-ზე მეტი %-ით მოცემული ჩადგმული ზომის %-ში)
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	ეს გამოსახულება ვერ იქნება მარკერი: ის არის SVG ფილტრებით, ტექსტით, გამოსახულებებით, ანიმაციით ან სხვა ფაილების ბმულებით, რომლებსაც MappaGIS მარკერის გამოსახულებებში არ ხატავს
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	ეს გამოსახულება ვერ იქნება მარკერი: ის არის SVG 40,000-ზე მეტი XML კვანძით ან 64 დონეზე ღრმად ჩადგმული
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	ეს გამოსახულება ვერ იქნება მარკერი: ის არის SVG, რომელშიც დასახატი იმაზე მეტია, ვიდრე {side} × {side} გამოსახულებაში
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	ეს გამოსახულება ვერ იქნება მარკერი: base64-ად ის {mib} MiB-ზე დიდია; შეამცირეთ
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	ეს გამოსახულება ვერ იქნება მარკერი: ის არ არის წაკითხვადი PNG, JPEG ან SVG
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	ეს გამოსახულება ვერ იქნება მარკერი: RustGIS-მა გადატვირთვამდე იმდენი მარკერის გამოსახულება გაშიფრა, რამდენიც შეუძლია; გადატვირთეთ, რომ სხვა გამოიყენოთ
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	ეს გამოსახულება ვერ იქნება მარკერი: MappaGIS-მა გადატვირთვამდე იმდენი მარკერის გამოსახულება გაშიფრა, რამდენიც შეუძლია; გადატვირთეთ, რომ სხვა გამოიყენოთ
 This image is too large for a marker: at most about 1.5 MiB	ეს გამოსახულება მარკერისთვის ზედმეტად დიდია: მაქსიმუმ დაახლოებით 1,5 MiB
 This image is unavailable. Choose another image or No image.	ეს გამოსახულება მიუწვდომელია. აირჩიეთ სხვა გამოსახულება ან „გამოსახულების გარეშე“.
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	ეს არის pull request-ის წინასწარი ხედი. წინასწარი ხედები ბრაუზერის საცავს ერთმანეთთან იზიარებს, ამიტომ ეს იქ არაფერს ინახავს: პარამეტრები, AI პროვაიდერების გასაღებები და მისამართები და დანამატების პარამეტრები გვერდის დახურვამდე მოქმედებს.
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	ეს ჩვეულებრივი პოლიგონია. ზუსტ ფორმად რედაქტირებისთვის დააწკაპუნეთ მასზე მარჯვენა ღილაკით და აირჩიეთ „ფორმად გარდაქმნა…“; სხვა შემთხვევაში გამოიყენეთ „წვეროების რედაქტირება“.
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	ამ ელემენტს არ აქვს წასაკითხი საკუთარი მისამართი, ამიტომ RustGIS-მა მისგან ეს წაიკითხა: პირველი 100 მარტივი თვისება, გრძელი ტექსტი შემოკლებულია.
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	ამ ელემენტს არ აქვს წასაკითხი საკუთარი მისამართი, ამიტომ MappaGIS-მა მისგან ეს წაიკითხა: პირველი 100 მარტივი თვისება, გრძელი ტექსტი შემოკლებულია.
 This item has no band {names}	ამ ელემენტს არ აქვს არხი {names}
 This item is from a local or private network, whose files Bands and Index don't read yet	ეს ელემენტი ლოკალური ან კერძო ქსელიდანაა, რომლის ფაილებსაც „არხები“ და „ინდექსი“ ჯერ ვერ კითხულობს
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	ამ ელემენტის საკუთარი მისამართი წასაკითხად ძალიან გრძელია (2,000 სიმბოლოზე მეტი), ამიტომ RustGIS-მა მისგან ეს წაიკითხა: პირველი 100 მარტივი თვისება, გრძელი ტექსტი შემოკლებულია.
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	ამ ელემენტის საკუთარი მისამართი წასაკითხად ძალიან გრძელია (2,000 სიმბოლოზე მეტი), ამიტომ MappaGIS-მა მისგან ეს წაიკითხა: პირველი 100 მარტივი თვისება, გრძელი ტექსტი შემოკლებულია.
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	ამ ფენას აქვს ცვლილებები, რომლებიც მის ფაილში ჯერ არ არის. „წყაროში გამოქვეყნება“ მათ ფაილში ჩაწერს.
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	ამ ფენას აქვს ცვლილებები, რომლებიც მის ფაილში არ არის, და ფაილი წაკითხვის შემდეგ დისკზე შეიცვალა. „წყაროში გამოქვეყნება“ უარს ამბობს, ნაცვლად იმისა, რომ ეს ცვლილება გადააწეროს; „ობიექტების ექსპორტი“ ცვლილებებს ახალ ფაილში ინახავს.
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	ამ ფენას აქვს ცვლილებები, რომლებიც მის ფაილში არ არის. „წყაროში გამოქვეყნება“ ვერ ჩაწერს მათ, სანამ ფაილი არ დაუბრუნდება წაკითხვისდროინდელ მდგომარეობას; „ობიექტების ექსპორტი“ მათ ახალ ფაილში ინახავს.
@@ -5997,7 +5997,7 @@ This map's thumbnail, from an image.	ამ რუკის მინიატ�
 This map's thumbnail, from the view.	ამ რუკის მინიატურა ხედიდან.
 This platform does not report the system theme	ეს პლატფორმა არ აცნობებს სისტემის თემას
 This plugin can:	ამ დანამატს შეუძლია:
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	ეს დანამატი მუშაობს როგორც პროგრამა თქვენს კომპიუტერზე, RustGIS-ის იზოლირებული გარემოს გარეთ. მას შეუძლია ყველაფერი, რაც თქვენ შეგიძლიათ: თქვენი ფაილების წაკითხვა და შეცვლა, ქსელის გამოყენება და სხვა პროგრამების გაშვება. დააინსტალირეთ მხოლოდ მაშინ, თუ მის ავტორს ენდობით.
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	ეს დანამატი მუშაობს როგორც პროგრამა თქვენს კომპიუტერზე, MappaGIS-ის იზოლირებული გარემოს გარეთ. მას შეუძლია ყველაფერი, რაც თქვენ შეგიძლიათ: თქვენი ფაილების წაკითხვა და შეცვლა, ქსელის გამოყენება და სხვა პროგრამების გაშვება. დააინსტალირეთ მხოლოდ მაშინ, თუ მის ავტორს ენდობით.
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	ეს პოლიგონი რედაქტირებაში დაიწყო. აქტიური კლასის გამოსაყენებლად აირჩიეთ „მინიჭება არჩეულ ანოტაციაზე“.
 This project	ეს პროექტი
 This project uses a connection for {origin} that is not saved on this computer.	ეს პროექტი იყენებს კავშირს {origin}-ისთვის, რომელიც ამ კომპიუტერზე შენახული არ არის.
@@ -6016,8 +6016,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	ეს ნაბიჯი
 This step names no tool to show.	ეს საფეხური საჩვენებელ ხელსაწყოს არ ასახელებს.
 This value cannot be shown as a list. Edit its JSON below.	ამ მნიშვნელობის სიად ჩვენება შეუძლებელია. დაარედაქტირეთ მისი JSON ქვემოთ.
-This version of RustGIS can't check {file} to restore these changes.	RustGIS-ის ამ ვერსიას არ შეუძლია {file}-ის შემოწმება ამ ცვლილებების აღსადგენად.
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS-ის ამ ვერსიას არ შეუძლია {file}-ის შემოწმება, ამიტომ ბოლო ავტოშენახვამდე შეტანილი თქვენი ცვლილებები ცალკე ასლად გაიხსნება.
+This version of MappaGIS can't check {file} to restore these changes.	MappaGIS-ის ამ ვერსიას არ შეუძლია {file}-ის შემოწმება ამ ცვლილებების აღსადგენად.
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS-ის ამ ვერსიას არ შეუძლია {file}-ის შემოწმება, ამიტომ ბოლო ავტოშენახვამდე შეტანილი თქვენი ცვლილებები ცალკე ასლად გაიხსნება.
 Threads	ნაკადები
 Thumbnail	მინიატურა
 Tick length	დანაყოფის სიგრძე
@@ -6157,7 +6157,7 @@ Turn Labels Off	წარწერების გამორთვა
 Turn labels on or off.	წარწერების ჩართვა ან გამორთვა.
 Turn Off	გამორთვა
 Turn off for collections without eo:cloud_cover	გამორთეთ eo:cloud_cover-ის არმქონე კოლექციებისთვის
-Turn on or off the optional parts of RustGIS, such as Imagery.	ჩართეთ ან გამორთეთ RustGIS-ის არჩევითი ნაწილები, როგორიცაა Imagery.
+Turn on or off the optional parts of MappaGIS, such as Imagery.	ჩართეთ ან გამორთეთ MappaGIS-ის არჩევითი ნაწილები, როგორიცაა Imagery.
 Turn on the Basemaps plugin	საბაზისო რუკების დანამატის ჩართვა
 Turn the mark by the layer's rotation field, its offset with it	ნიშნის მობრუნება ფენის მობრუნების ველით, მის წანაცვლებასთან ერთად
 Turn the time slider off: every feature shows again.	დროის სლაიდერის გამორთვა: ყველა ობიექტი ისევ გამოჩნდება.
@@ -6232,7 +6232,7 @@ Unknown shortcut binding field.	მალსახმობის მიბმ�
 Unknown shortcut command.	მალსახმობის უცნობი ბრძანება.
 unknown tab: give general, source, display, query or time	უცნობი ჩანართი: მიუთითეთ general, source, display, query ან time
 UNKNOWN TOOL	უცნობი ხელსაწყო
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	GeoLibre-ის ხელსაწყოების გამოტვირთვა და RustGIS-ის გაშვებისას მათი ჩატვირთვის შეწყვეტა.
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	GeoLibre-ის ხელსაწყოების გამოტვირთვა და MappaGIS-ის გაშვებისას მათი ჩატვირთვის შეწყვეტა.
 Unsaved changes	შეუნახავი ცვლილებები
 Unsplit Line	ხაზების შეერთება
 Unsplit Lines	ხაზების გაუერთიანებლობა
@@ -6438,7 +6438,7 @@ Weekly usage	კვირის გამოყენება
 Weight	წონა
 Weight Statistics	წონითი სტატისტიკა
 Weights	წონები
-Welcome to RustGIS	მოგესალმებით RustGIS-ში
+Welcome to MappaGIS	მოგესალმებით MappaGIS-ში
 West	დასავლეთი
 West must be less than East, and South less than North.	დასავლეთი უნდა იყოს აღმოსავლეთზე ნაკლები, ხოლო სამხრეთი ჩრდილოეთზე ნაკლები.
 West {west}, South {south}, East {east}, North {north}	დასავლეთი {west}, სამხრეთი {south}, აღმოსავლეთი {east}, ჩრდილოეთი {north}
@@ -6449,8 +6449,8 @@ WGS 84 / Web Mercator	WGS 84 / ვებ მერკატორი
 What each slice or bar says beside it: its value, its share in percent, or both	რა ეწერება თითოეულ სექტორს ან სვეტს გვერდით: მნიშვნელობა, წილი პროცენტებში ან ორივე
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	რა დაუთმობს, როცა სტრიქონები ყუთში არ ეტევა: ტექსტის ზომა, სვეტები, ან არაფერი, ბოლო სტრიქონების გამოტოვებით
 What happened	რა მოხდა
-What RustGIS opens with: the World Atlas sample or a blank map.	რას გახსნის RustGIS გაშვებისას: World Atlas-ის ნიმუშს ან ცარიელ რუკას.
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	რას გახსნის RustGIS გაშვებისას: World Atlas-ის ნიმუშს, ცარიელ რუკას, თქვენ მიერ არჩეულ პროექტს ან ბოლოს გახსნილ ან შენახულ პროექტს.
+What MappaGIS opens with: the World Atlas sample or a blank map.	რას გახსნის MappaGIS გაშვებისას: World Atlas-ის ნიმუშს ან ცარიელ რუკას.
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	რას გახსნის MappaGIS გაშვებისას: World Atlas-ის ნიმუშს, ცარიელ რუკას, თქვენ მიერ არჩეულ პროექტს ან ბოლოს გახსნილ ან შენახულ პროექტს.
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	რას ხატავს გრატიკულა: განედები და გრძედები, გაზომილი ბადე, UTM ზონები ან MGRS ბადე.
 What the map view shows.	რას აჩვენებს რუკის ხედი.
 What the walls stand on: the ground, a field or the constant Base (m).	რაზე დგას კედლები: მიწაზე, ველზე ან მუდმივ ფუძეზე (მ).
@@ -6465,8 +6465,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	აკრეფილი არ შენარჩუნდა: აკრეფისას შეტყობინება გაიგზავნა.
 What's near a point	რა არის წერტილის ახლოს
 What's new	რა არის ახალი
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	როცა კოორდინატთა სისტემის ყველაზე ზუსტ დატუმის გარდაქმნას სჭირდება ბადე, რომელიც RustGIS-ს არ აქვს, ის ჩამოიტვირთება PROJ-ის ბადეების სერვერიდან (cdn.proj.org). გამორთულისას უკვე ჩამოტვირთული ბადეები ამ სესიაში კვლავ გამოიყენება.
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	როცა კოორდინატთა სისტემის ყველაზე ზუსტ დატუმის გარდაქმნას სჭირდება ბადე, რომელიც RustGIS-ს არ აქვს, ის ჩამოიტვირთება PROJ-ის ბადეების სერვერიდან (cdn.proj.org). გამორთულისას უკვე ჩამოტვირთული ბადეები კვლავ გამოიყენება: მათი გამოყენების შესაწყვეტად წაშალეთ datum-grids საქაღალდე RustGIS-ის აპის მონაცემებში და ხელახლა გაუშვით RustGIS (PROJ-ისთვის დაინსტალირებული ბადეები მაინც გამოიყენება).
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	როცა კოორდინატთა სისტემის ყველაზე ზუსტ დატუმის გარდაქმნას სჭირდება ბადე, რომელიც MappaGIS-ს არ აქვს, ის ჩამოიტვირთება PROJ-ის ბადეების სერვერიდან (cdn.proj.org). გამორთულისას უკვე ჩამოტვირთული ბადეები ამ სესიაში კვლავ გამოიყენება.
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	როცა კოორდინატთა სისტემის ყველაზე ზუსტ დატუმის გარდაქმნას სჭირდება ბადე, რომელიც MappaGIS-ს არ აქვს, ის ჩამოიტვირთება PROJ-ის ბადეების სერვერიდან (cdn.proj.org). გამორთულისას უკვე ჩამოტვირთული ბადეები კვლავ გამოიყენება: მათი გამოყენების შესაწყვეტად წაშალეთ datum-grids საქაღალდე MappaGIS-ის აპის მონაცემებში და ხელახლა გაუშვით MappaGIS (PROJ-ისთვის დაინსტალირებული ბადეები მაინც გამოიყენება).
 When a file holds several layers, choose the ones to add instead of adding them all.	როცა ფაილს რამდენიმე ფენა აქვს, აირჩიეთ დასამატებელი ფენები ყველას ნაცვლად.
 When its place is taken, the label tries the other places round the point, corners first.	როცა ადგილი დაკავებულია, წარწერა ცდის სხვა ადგილებს წერტილის გარშემო, ჯერ კუთხეებს.
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	როცა წარწერა თავის ზომაზე არსად ეტევა, ის ყველა ადგილს ხელახლა სცდის სამ უფრო მცირე ზომაზე, ამ ზომამდე. არ ვრცელდება ხელით გადაადგილებულ წარწერაზე ან კლასზე, რომელიც ყველა წარწერას აჩვენებს; არც ხაზის მართკუთხა ან მეგზურის გასწვრივ წარწერაზე, სადაც ის მას პოულობს.

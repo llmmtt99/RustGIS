@@ -1,4 +1,4 @@
-//! A Model Context Protocol server: RustGIS for any MCP client (Claude Code, Claude Desktop,
+//! A Model Context Protocol server: MappaGIS for any MCP client (Claude Code, Claude Desktop,
 //! Cursor, VS Code…). The client's model drives a session through the assistant's tools
 //! ([`crate::tools`]), sees the map as an image and reads the built-in documentation
 //! ([`crate::docs`]).
@@ -30,12 +30,12 @@ pub const MAX_SNAPSHOT_WAIT: f64 = 30.0;
 const SNAPSHOT_WAIT: f64 = 5.0;
 
 /// What the model is told about the server when it connects.
-const INSTRUCTIONS: &str = "RustGIS is a desktop GIS. This server holds one RustGIS project in memory and acts on it.\n\
+const INSTRUCTIONS: &str = "MappaGIS is a desktop GIS. This server holds one MappaGIS project in memory and acts on it.\n\
 - list_layers shows the map. view_map shows it as an image: look after changing it. snapshot adds the view's extent and scale, and can save the image.\n\
 - Every action is a command: search_commands finds one, run_command runs it (navigation, layers, symbology, labels, selection, editing, layouts, export…). run runs several commands at once, as one undo step.\n\
 - Geoprocessing: search_tools, then describe_tool for its parameters, then run_tool; its output is a new layer, or a standalone table.\n\
 - read_features reads rows of a layer or table, with a where clause and read-only computed values.\n\
-- search_docs and read_doc look things up in the RustGIS documentation.\n\
+- search_docs and read_doc look things up in the MappaGIS documentation.\n\
 - Before you use a command for the first time, read its params in search_commands, and pass only the keys it lists.\n\
 - Read every result's notices. A \"<command> ignores …\" notice names the skipped keys and says which keys the command reads, if any. A successful call ran without those keys. Check the result against the requested change and apply only the remaining work, passing the keys it reads. After a failed call, check the project state before retrying a change.\n\
 - File paths: a command's path may start with ~ (the home folder) or be relative to the saved project's folder; with the project not saved yet, in other file parameters and in plugin commands, give a full path.\n\
@@ -44,11 +44,11 @@ Open data with the layer.addData command ({\"path\": …}) and save with project
 the server checks access before running operations.";
 
 /// Added to [`INSTRUCTIONS`] on the desktop app's relay, where the session is the user's own.
-const LIVE: &str = "\nThis is the project the user has open in RustGIS, and they watch the map change as you work.\n\
+const LIVE: &str = "\nThis is the project the user has open in MappaGIS, and they watch the map change as you work.\n\
 - Call list_layers before acting on a project you haven't seen; name layers in your commands rather than relying on the one the user has selected.\n\
 - Call view_map after any visual change and check it before you say it worked.\n\
 - Each command is a step in the user's own undo history; don't undo what you didn't do.\n\
-- The desktop app sets what can run without asking. When a call waits for approval, let the user answer in RustGIS.\n\
+- The desktop app sets what can run without asking. When a call waits for approval, let the user answer in MappaGIS.\n\
 - A long geoprocessing run keeps the app busy: say what you are about to run first.";
 
 /// The server: the session's access policy. The session itself is the caller's.
@@ -437,7 +437,7 @@ impl Server {
     fn snapshot(&self, s: &mut Session, a: &Value, scope: &Scope) -> Result<Value, String> {
         let note = match a.get("mode").and_then(Value::as_str) {
             Some("screen") if self.users_project => Some(
-                "the map isn't on screen in RustGIS (a layout or the catalog is shown, or the window is hidden), so it was drawn offscreen",
+                "the map isn't on screen in MappaGIS (a layout or the catalog is shown, or the window is hidden), so it was drawn offscreen",
             ),
             Some("screen") => {
                 Some("screen capture works only through the desktop app's MCP relay (rustgis-cli mcp --attach); drawn offscreen")
@@ -481,7 +481,7 @@ impl Server {
                 "uri": format!("rustgis://docs/{}", p.path),
                 "name": p.path,
                 "title": p.title(),
-                "description": format!("RustGIS documentation: {} ({})", p.title(), p.url()),
+                "description": format!("MappaGIS documentation: {} ({})", p.title(), p.url()),
                 "mimeType": "text/markdown",
             })
         });
@@ -490,7 +490,7 @@ impl Server {
                 "uri": format!("rustgis://skills/{}", s.name),
                 "name": format!("skills/{}", s.name),
                 "title": s.name,
-                "description": format!("RustGIS skill: {}", s.description),
+                "description": format!("MappaGIS skill: {}", s.description),
                 "mimeType": "text/markdown",
             })
         });
@@ -519,7 +519,7 @@ fn initialize(params: &Value, instructions: &str) -> Value {
     json!({
         "protocolVersion": version,
         "capabilities": {"tools": {"listChanged": false}, "resources": {"listChanged": false}, "prompts": {"listChanged": false}},
-        "serverInfo": {"name": "rustgis", "title": "RustGIS", "version": env!("CARGO_PKG_VERSION")},
+        "serverInfo": {"name": "rustgis", "title": "MappaGIS", "version": env!("CARGO_PKG_VERSION")},
         "instructions": instructions,
     })
 }
@@ -539,10 +539,10 @@ fn tool_list() -> Vec<Value> {
         .into_iter()
         .map(|d| {
             let description = match d.name {
-                "run_command" => "Run a RustGIS command by id with JSON parameters (see search_commands for ids and parameters). Each run that changes the project is one undo step (edit.undo undoes it). For edit.addPoint, newLayer:true creates a new Points layer regardless of selection (omit layer). File and network commands follow the desktop access level and approval prompts, or the standalone server's --access level (or legacy --yes grant). A notice that reports lost data with a loss code is also in the result's losses, as {code, kind, text, action}; for an assumed.* code, ask the user rather than guess.".to_string(),
+                "run_command" => "Run a MappaGIS command by id with JSON parameters (see search_commands for ids and parameters). Each run that changes the project is one undo step (edit.undo undoes it). For edit.addPoint, newLayer:true creates a new Points layer regardless of selection (omit layer). File and network commands follow the desktop access level and approval prompts, or the standalone server's --access level (or legacy --yes grant). A notice that reports lost data with a loss code is also in the result's losses, as {code, kind, text, action}; for an assumed.* code, ask the user rather than guess.".to_string(),
                 "read_doc" => {
                     let pages: Vec<&str> = docs::PAGES.iter().map(|p| p.path).collect();
-                    format!("Read a RustGIS documentation page or section as Markdown. Use next_offset to continue budgeted results. Pages: {}.", pages.join(", "))
+                    format!("Read a MappaGIS documentation page or section as Markdown. Use next_offset to continue budgeted results. Pages: {}.", pages.join(", "))
                 }
                 _ => d.description.to_string(),
             };
@@ -551,7 +551,7 @@ fn tool_list() -> Vec<Value> {
         .collect();
     out.push(json!({
         "name": "snapshot",
-        "description": "The map as a PNG image with JSON metadata (mode, size, lon/lat extent, centre, scale, projection, render_settled). mode \"screen\" is exactly what the user sees in the RustGIS window, after waiting up to wait_s for drawing and tiles to finish (desktop app relay only); \"render\" draws the same layers, view and styling offscreen at max_width, which works while the window is hidden; \"auto\" (default) captures the screen when the map is on it. save_path writes the PNG to a file and follows the desktop access level and approval prompts, or the standalone server's --access level (or legacy --yes grant).",
+        "description": "The map as a PNG image with JSON metadata (mode, size, lon/lat extent, centre, scale, projection, render_settled). mode \"screen\" is exactly what the user sees in the MappaGIS window, after waiting up to wait_s for drawing and tiles to finish (desktop app relay only); \"render\" draws the same layers, view and styling offscreen at max_width, which works while the window is hidden; \"auto\" (default) captures the screen when the map is on it. save_path writes the PNG to a file and follows the desktop access level and approval prompts, or the standalone server's --access level (or legacy --yes grant).",
         "inputSchema": {
             "type": "object",
             "properties": {

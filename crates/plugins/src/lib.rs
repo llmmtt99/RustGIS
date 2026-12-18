@@ -3,7 +3,7 @@
 //! ids for scripts and the command line) and geoprocessing tools.
 //!
 //! Plugins run sandboxed (see [`runtime`]): they can't touch files or the network, and they
-//! reach the project only through RustGIS's own commands, within the permissions their
+//! reach the project only through MappaGIS's own commands, within the permissions their
 //! manifest declares and the user accepted. The same module runs on the desktop, on the
 //! command line and in the browser.
 //!
@@ -61,7 +61,7 @@ pub const PREFIX: &str = "plugin:";
 pub const INSTALLS: bool = !cfg!(target_os = "ios");
 
 /// Why a plugin can't be installed here, when [`INSTALLS`] is false.
-pub const NOT_INSTALLED_HERE: &str = "Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.";
+pub const NOT_INSTALLED_HERE: &str = "Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.";
 
 /// `Ok` where plugins can be installed ([`INSTALLS`]), or why not.
 pub fn may_install() -> Result<(), String> {

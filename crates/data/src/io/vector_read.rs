@@ -491,7 +491,7 @@ pub(crate) fn xml(input: BytesInput<'_>) -> Result<Vec<LayerRead>> {
             kml
         } else {
             return Err(DataError::Format(format!(
-                "{}: an XML file RustGIS doesn't read (it reads GeoRSS, LandXML, CityGML, KML and GPX)",
+                "{}: an XML file MappaGIS doesn't read (it reads GeoRSS, LandXML, CityGML, KML and GPX)",
                 input.file_name
             )));
         }

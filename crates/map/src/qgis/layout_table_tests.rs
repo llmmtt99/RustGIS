@@ -1,5 +1,5 @@
 //! A QGIS layout's attribute tables (piece 12c of #882), written in the shapes QGIS 4.4 writes
-//! them: the layer they list, their columns, sort, rows, header and text, and what a RustGIS
+//! them: the layer they list, their columns, sort, rows, header and text, and what a MappaGIS
 //! table draws otherwise.
 
 use super::*;
@@ -79,7 +79,7 @@ fn column(attribute: &str, heading: &str, attrs: &str) -> String {
     format!(r#"<column {}><backgroundColor alpha="0" red="0" green="0" blue="0"/></column>"#, merged(&defaults, attrs))
 }
 
-/// QGIS's defaults for an attribute table, as it writes them, its grid switched off (RustGIS's
+/// QGIS's defaults for an attribute table, as it writes them, its grid switched off (MappaGIS's
 /// table bands its rows instead).
 const DEFAULTS: &[(&str, &str)] = &[
     ("backgroundColor", "255,255,255,255"),
@@ -234,7 +234,7 @@ fn a_table_is_sorted_by_its_first_sort_column() {
     assert!(!said(&report, "sorted by several columns"));
 }
 
-/// Its most rows within RustGIS's, those past 500 said as left out and none as one; its header
+/// Its most rows within MappaGIS's, those past 500 said as left out and none as one; its header
 /// off when QGIS shows none.
 #[test]
 fn rows_and_header() {
@@ -249,7 +249,7 @@ fn rows_and_header() {
         let p = read(&project(&table(&[("maxFeatures", max), ("headerMode", "2")], &plain_children(""), &["170,10"])), &mut report);
         let ElementKind::Table { rows: r, header, .. } = &tables(&p).0[0].kind else { panic!("a table") };
         assert_eq!((*r, *header), (rows, false), "{max}");
-        assert_eq!(said(&report, "attribute tables' rows past the 500 RustGIS's table lists (1)"), past, "{max}");
+        assert_eq!(said(&report, "attribute tables' rows past the 500 MappaGIS's table lists (1)"), past, "{max}");
         let one = report.notes.iter().find(|n| n.text.contains("attribute tables showing no row, showing one (1)"));
         assert_eq!(one.is_some(), raised, "{max}");
         // Showing more than asked isn't a loss.
@@ -261,7 +261,7 @@ fn rows_and_header() {
     assert!(*header);
 }
 
-/// Its cells' text size (in its unit) and colour, faded by its opacity; a size outside RustGIS's
+/// Its cells' text size (in its unit) and colour, faded by its opacity; a size outside MappaGIS's
 /// at the nearest, a face or font of its own and a header unlike its cells said.
 #[test]
 fn text_size_and_colour() {
@@ -296,13 +296,13 @@ fn text_size_and_colour() {
     assert!(said(&report, "attribute tables' text bold"));
 }
 
-/// What a RustGIS table draws otherwise, each said once a table, and not at QGIS's defaults.
+/// What a MappaGIS table draws otherwise, each said once a table, and not at QGIS's defaults.
 #[test]
 fn what_a_table_draws_otherwise_is_said() {
     let cases: &[(&[(&str, &str)], &str)] = &[
-        (&[("showGrid", "1")], "attribute tables' grid lines, drawn as RustGIS's banded rows (1)"),
-        (&[("showGrid", "1"), ("verticalGrid", "0")], "attribute tables' grid lines, drawn as RustGIS's banded rows (1)"),
-        (&[("showGrid", "1"), ("horizontalGrid", "0")], "attribute tables' grid lines, drawn as RustGIS's banded rows (1)"),
+        (&[("showGrid", "1")], "attribute tables' grid lines, drawn as MappaGIS's banded rows (1)"),
+        (&[("showGrid", "1"), ("verticalGrid", "0")], "attribute tables' grid lines, drawn as MappaGIS's banded rows (1)"),
+        (&[("showGrid", "1"), ("horizontalGrid", "0")], "attribute tables' grid lines, drawn as MappaGIS's banded rows (1)"),
         (&[("backgroundColor", "250,240,200,255")], "attribute tables' background colours and cell styles"),
         (&[("useConditionalStyling", "1")], "attribute tables' background colours and cell styles"),
         (&[("cellMargin", "2")], "attribute tables' column widths, alignment, margins"),
@@ -360,7 +360,7 @@ fn a_tables_first_frame_comes_in() {
     assert!(said(&report, "attribute tables' frames past their first, their rows left out (1)"), "{:?}", layout_notes(&report));
 }
 
-/// A table RustGIS can't list is left out, said: on a page without a map, of the atlas's feature
+/// A table MappaGIS can't list is left out, said: on a page without a map, of the atlas's feature
 /// or a relation's children, of a layer that didn't come in, or showing no column.
 #[test]
 fn a_table_that_cant_be_listed_is_left_out() {
@@ -445,7 +445,7 @@ fn a_turned_table_keeps_its_turn() {
     }
 }
 
-/// A table with no text format RustGIS reads is drawn at QGIS's default, said.
+/// A table with no text format MappaGIS reads is drawn at QGIS's default, said.
 #[test]
 fn a_table_of_no_text_format_is_said() {
     let mut report = Report::default();
@@ -647,12 +647,12 @@ fn a_table_records_its_layer_and_codes_its_losses() {
     assert_eq!(columns.loss, Some(rustgis_data::loss::LossCode::DroppedColumn));
 }
 
-/// Rows a table doesn't show, past RustGIS's most or in frames added as they need them, are said
+/// Rows a table doesn't show, past MappaGIS's most or in frames added as they need them, are said
 /// with their code.
 #[test]
 fn rows_not_shown_are_said_with_their_code() {
     for (changes, part) in [
-        (&[("maxFeatures", "900")][..], "rows past the 500 RustGIS's table lists"),
+        (&[("maxFeatures", "900")][..], "rows past the 500 MappaGIS's table lists"),
         (&[("resizeMode", "1")][..], "adding frames as their rows need them"),
     ] {
         let mut report = Report::default();

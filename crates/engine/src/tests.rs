@@ -820,7 +820,7 @@ fn an_image_marker_past_the_runs_budget_is_said_with_its_caps() {
     assert_eq!(
         said,
         [
-            "Image markers in \"Cities\" are past what RustGIS decodes of marker images until it restarts (256 megapixels, 128 MiB) and are drawn as circles"
+            "Image markers in \"Cities\" are past what MappaGIS decodes of marker images until it restarts (256 megapixels, 128 MiB) and are drawn as circles"
         ]
     );
 }
@@ -844,12 +844,12 @@ fn svg_image_markers_that_dont_draw_are_said_with_why() {
         ),
         (
             MarkerRefusal::SvgUndrawn,
-            "Image markers in \"Cities\", \"Rivers\" are SVGs with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images, and are drawn as circles",
+            "Image markers in \"Cities\", \"Rivers\" are SVGs with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images, and are drawn as circles",
         ),
         (MarkerRefusal::TooManyBytes, "Image markers in \"Cities\", \"Rivers\" are longer than 2 MiB as base64 and are drawn as circles"),
         (
             MarkerRefusal::SvgTooMuchToRead,
-            "Image markers in \"Cities\", \"Rivers\" are SVGs whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows and are drawn as circles",
+            "Image markers in \"Cities\", \"Rivers\" are SVGs whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows and are drawn as circles",
         ),
         (
             MarkerRefusal::SvgTooNested,
@@ -857,7 +857,7 @@ fn svg_image_markers_that_dont_draw_are_said_with_why() {
         ),
         (
             MarkerRefusal::SvgUnknownRadius,
-            "Image markers in \"Cities\", \"Rivers\" are SVGs with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%), and are drawn as circles",
+            "Image markers in \"Cities\", \"Rivers\" are SVGs with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%), and are drawn as circles",
         ),
         (MarkerRefusal::SvgTooSmall, "Image markers in \"Cities\", \"Rivers\" are SVGs too small to draw and are drawn as circles"),
         (MarkerRefusal::SvgNotUtf8, "Image markers in \"Cities\", \"Rivers\" are SVGs that aren't UTF-8 text and are drawn as circles"),
@@ -2143,7 +2143,7 @@ fn qgis_raster_image_markers_read_their_files_from_the_style_folder() {
         assert!(notes(&r).is_empty(), "{file}: {:?}", notes(&r));
     }
     for (file, note) in [
-        ("pins/pin.gif", "raster image markers whose image isn't a PNG, JPEG or SVG RustGIS reads, drawn as circles"),
+        ("pins/pin.gif", "raster image markers whose image isn't a PNG, JPEG or SVG MappaGIS reads, drawn as circles"),
         ("pins/gone.png", "raster image markers whose image file doesn't open, drawn as circles"),
         ("pins/big.png", "raster image markers whose image is past 2 MiB of base64, drawn as circles"),
         ("pins/many.png", "raster image markers whose image has more pixels than 2048 × 2048, drawn as circles"),
@@ -2159,7 +2159,7 @@ fn qgis_raster_image_markers_read_their_files_from_the_style_folder() {
     let path = dir.join("pins.qml");
     std::fs::write(&path, qml("pins/empty.png")).unwrap();
     let r = s.run("style.importQgis", &json!({"layer": "Cities", "path": path.to_string_lossy()})).unwrap();
-    assert_eq!(notes(&r), ["raster image markers whose image isn't a PNG, JPEG or SVG RustGIS reads, drawn as circles"]);
+    assert_eq!(notes(&r), ["raster image markers whose image isn't a PNG, JPEG or SVG MappaGIS reads, drawn as circles"]);
     // A named pipe isn't opened: opening one waits for a writer, which would hold the import.
     #[cfg(unix)]
     if std::process::Command::new("mkfifo").arg(dir.join("pins/pipe.png")).status().is_ok_and(|s| s.success()) {
@@ -2197,7 +2197,7 @@ fn qgis_raster_image_markers_read_their_files_from_the_style_folder() {
         said,
         [
             ("raster image markers past the bytes of images an import reads, drawn as circles".to_string(), 1),
-            ("raster image markers whose image isn't a PNG, JPEG or SVG RustGIS reads, drawn as circles".to_string(), 2),
+            ("raster image markers whose image isn't a PNG, JPEG or SVG MappaGIS reads, drawn as circles".to_string(), 2),
         ]
     );
     // A file past what a marker keeps is charged for what was read of it: two take the budget.
@@ -3411,7 +3411,7 @@ fn imported_tasks_name_outputs_and_steps_are_edited() {
     // plain output name stays in the session there too.
     assert!(!crate::cmd::items::touches_files(&s, "gp.spatialJoin", &json!({"target": "Cities", "join": "Countries", "output": "Joined"})));
     assert!(!crate::cmd::items::touches_files(&s, "gp.zonalStats", &json!({"raster": "dem", "polygons": "Countries", "output": "Zones"})));
-    // Only a plain layer name, only gp.run's (and those two's), only for RustGIS's own tools.
+    // Only a plain layer name, only gp.run's (and those two's), only for MappaGIS's own tools.
     for (command, params) in [
         ("gp.run", json!({"tool": "buffer", "params": {"output": "x.shp"}})),
         ("gp.run", json!({"tool": "buffer", "params": {"output": "sub/x"}})),
@@ -3419,7 +3419,7 @@ fn imported_tasks_name_outputs_and_steps_are_edited() {
         ("gp.run", json!({"tool": "buffer", "params": {"output": ".bashrc"}})),
         ("gp.run", json!({"tool": "geolibre:slope", "params": {"output": "slope"}})),
         ("gp.run", json!({"tool": "plugin:kit/hex", "params": {"output": "hex"}})),
-        // Not one of RustGIS's own tools, even without a prefix.
+        // Not one of MappaGIS's own tools, even without a prefix.
         ("gp.run", json!({"tool": "someOtherTool", "params": {"output": "x"}})),
         ("gp.run", json!({"tool": "buffer", "params": {"input": "Cities", "nested": {"output": "x"}}})),
         ("layer.rename", json!({"layer": "Cities", "output": "x"})),
@@ -4358,7 +4358,7 @@ fn an_adapted_light_out_of_range_in_a_file_is_set_within_it_and_said() {
 /// Shaded Relief presets (#3150): a built-in one lights the layer with its settings and the
 /// defaults for the rest, keeping its band and colour ramp, as one Undo step; the layer's light is
 /// saved by name with the preferences (no Undo step, not in the project), applied back, replaced
-/// and removed; built-in names can't be taken or removed; a newer RustGIS's unknown setting is said.
+/// and removed; built-in names can't be taken or removed; a newer MappaGIS's unknown setting is said.
 #[test]
 fn relief_presets_apply_save_and_remove() {
     let mut s = with_raster();
@@ -4427,7 +4427,7 @@ fn relief_presets_apply_save_and_remove() {
     assert!(crate::cmd::relief_presets::settings_of(&s, "Nowhere").is_none());
     s.run("raster.saveReliefPreset", &json!({"remove": "Meu Relevo"})).unwrap();
     assert!(s.relief_presets.is_empty());
-    // A preset a newer RustGIS saved, with a setting this one doesn't know: applied without it, said.
+    // A preset a newer MappaGIS saved, with a setting this one doesn't know: applied without it, said.
     s.relief_presets.insert("Newer".into(), json!({"altitude": 25, "glow": 0.5}));
     let mark = s.notices.len();
     s.run("raster.reliefPreset", &json!({"preset": "Newer"})).unwrap();
@@ -4561,7 +4561,7 @@ fn relief_presets_never_overwrite_what_this_version_passed_over() {
     let before = (s.relief_presets.clone(), s.relief_presets_unread.clone());
     assert!(s.run("raster.saveReliefPreset", &json!({"remove": "p0", "save": "Alpine"})).is_err(), "a built-in name");
     assert_eq!((s.relief_presets.clone(), s.relief_presets_unread.clone()), before);
-    // A kept preset removed with settings a newer RustGIS saved: removed as asked, and what went
+    // A kept preset removed with settings a newer MappaGIS saved: removed as asked, and what went
     // with it is said, with its code.
     s.relief_presets.insert("Newest".into(), json!({"altitude": 30, "glow": 1}));
     let mark = s.notices.len();
@@ -4589,7 +4589,7 @@ fn relief_presets_never_overwrite_what_this_version_passed_over() {
     assert!(s.relief_presets_unread.contains_key("Elsewhere"), "kept as it was");
     let e = s.run("raster.reliefPreset", &json!({"preset": "ELSEWHERE"})).unwrap_err();
     assert!(e.contains("is saved, but this version can't use it"), "{e}");
-    // A kept preset with a setting a newer RustGIS saved isn't saved over, so it isn't lost.
+    // A kept preset with a setting a newer MappaGIS saved isn't saved over, so it isn't lost.
     s.relief_presets.remove("p6");
     s.relief_presets.insert("Glowing".into(), json!({"altitude": 30, "glow": 1, "flats": {"amount": 0.5, "mode": "x"}}));
     let before = (s.relief_presets.clone(), s.relief_presets_unread.clone());
@@ -5625,7 +5625,7 @@ fn every_drawing_of_the_map_says_a_layer_drawn_without_its_cast_shadows() {
     drop(hold);
 }
 
-/// A GeoTIFF of `bands` bands, 20 × 15 pixels, written by RustGIS into `dir`, at `gt` in `crs`.
+/// A GeoTIFF of `bands` bands, 20 × 15 pixels, written by MappaGIS into `dir`, at `gt` in `crs`.
 fn info_tiff(
     dir: &std::path::Path,
     name: &str,
@@ -5734,7 +5734,7 @@ fn raster_info_reports_the_stretch_the_extent_in_its_system_and_the_file() {
     assert_eq!(info["extentInCrs"], json!({"xmin": 10.0, "ymin": 42.5, "xmax": 20.0, "ymax": 50.0, "unit": "degrees"}), "{info}");
     assert_eq!((info["cellSizeUnit"].as_str(), info["cellSizeText"].as_str()), (Some("degrees"), Some("0.5 × 0.5°")), "{info}");
 
-    // A file RustGIS wrote: Deflate, no overviews, and no `.ovr` beside it.
+    // A file MappaGIS wrote: Deflate, no overviews, and no `.ovr` beside it.
     assert_eq!(
         info["file"],
         json!({"format": "GeoTIFF", "compression": "Deflate", "overviews": {"internal": 0, "external": null}}),
@@ -5979,7 +5979,7 @@ fn raster_masks_hide_values() {
 }
 
 /// Shards of `hostile_params_never_panic`: each takes every eighth command, so the parts run side by
-/// side (opengeos/RustGIS#1201).
+/// side (opengeos/MappaGIS#1201).
 const HOSTILE_SHARDS: usize = 8;
 const _: () = assert!(HOSTILE_SHARDS == 8, "add a hostile_params_never_panic_N test for each shard");
 
@@ -6384,7 +6384,7 @@ fn hostile_skips(id: &str) -> bool {
                     | "boundaries.countries"
                     // Asks Source Cooperative for its featured products.
                     | "sourcecoop.products"
-                    // Starts a sign-in's callback server (RustGIS's own app on ArcGIS Online).
+                    // Starts a sign-in's callback server (MappaGIS's own app on ArcGIS Online).
                     | "arcgis.signIn"
                     // Signs every session out, which the process's other tests use (its junk is
                     // covered by an_arcgis_token_in_a_service_address_reaches_its_layers).
@@ -15261,15 +15261,15 @@ fn registry_downloads_are_checked() {
     assert_eq!(crate::cmd::plugins::entry_status(&e)["installed"], "1.0.0");
     assert_eq!(crate::cmd::plugins::entry_status(&e)["runtime"], "wasm");
     assert!(crate::cmd::plugins::entry_status(&e).get("unavailable").is_none());
-    // A newer release needing a newer RustGIS is listed, not installed or offered as the update
-    // (#1405); one this RustGIS meets is.
+    // A newer release needing a newer MappaGIS is listed, not installed or offered as the update
+    // (#1405); one this MappaGIS meets is.
     let needs = rustgis_plugins::registry::Entry { version: "2.0.0".into(), min_rustgis_version: "999.0.0".into(), ..e.clone() };
     assert_eq!(needs.needs_rustgis(), Some("999.0.0"));
     let err = crate::cmd::plugins::install_checked(&needs, &bytes).unwrap_err();
-    assert!(err.starts_with("Reg needs RustGIS 999.0.0 or newer (this is ") && err.ends_with("; it wasn't installed"), "{err}");
+    assert!(err.starts_with("Reg needs MappaGIS 999.0.0 or newer (this is ") && err.ends_with("; it wasn't installed"), "{err}");
     let status = crate::cmd::plugins::entry_status(&needs);
     assert_eq!((&status["available"], &status["update"]), (&json!(false), &json!(false)));
-    assert!(status["unavailable"].as_str().is_some_and(|w| w.starts_with("Reg needs RustGIS 999.0.0")), "{status}");
+    assert!(status["unavailable"].as_str().is_some_and(|w| w.starts_with("Reg needs MappaGIS 999.0.0")), "{status}");
     let meets = rustgis_plugins::registry::Entry { min_rustgis_version: "0.1.0".into(), ..needs.clone() };
     assert_eq!(meets.needs_rustgis(), None);
     assert_eq!(crate::cmd::plugins::entry_status(&meets)["update"], json!(true));
@@ -15648,11 +15648,11 @@ fn jupyter_python_notebooks_survive_open_and_save() {
         assert_eq!(opened.cells[0].output.as_deref(), Some("2\nab"));
         s.run("notebook.remove", &json!({"notebook": s.project.notebooks.len() - 1})).unwrap();
     }
-    // A notebook with more cells than RustGIS holds is refused rather than cut short.
+    // A notebook with more cells than MappaGIS holds is refused rather than cut short.
     let many = json!({"nbformat": 4, "cells": vec![json!({"cell_type": "markdown", "source": "x"}); 1001]});
     let e = s.run("notebook.open", &json!({"text": many.to_string()})).unwrap_err();
     assert!(e.contains("1001 cells"), "{e}");
-    // So is one too large in RustGIS's own format.
+    // So is one too large in MappaGIS's own format.
     let many = json!({"name": "Big", "cells": vec![json!({"kind": "markdown", "source": "x"}); 1001]});
     assert!(s.run("notebook.open", &json!({"text": many.to_string()})).unwrap_err().contains("1001 cells"));
     // Nor one with a cell that isn't an object.
@@ -15661,7 +15661,7 @@ fn jupyter_python_notebooks_survive_open_and_save() {
     // Nor is an nbformat 3 notebook, whose cells are in worksheets.
     let v3 = json!({"nbformat": 3, "worksheets": [{"cells": [{"cell_type": "code", "input": "1"}]}]});
     assert!(s.run("notebook.open", &json!({"text": v3.to_string()})).unwrap_err().contains("nbformat 3"));
-    // Nor is a cell longer than RustGIS keeps.
+    // Nor is a cell longer than MappaGIS keeps.
     let long = json!({"nbformat": 4, "cells": [{"cell_type": "code", "source": "x".repeat(200_001)}]});
     assert!(s.run("notebook.open", &json!({"text": long.to_string()})).unwrap_err().contains("cell 1"));
     let long = json!({"name": "Long", "cells": [{"kind": "code", "source": "x".repeat(200_001)}]});
@@ -15753,7 +15753,7 @@ fn jupyter_python_notebooks_survive_open_and_save() {
     let id = saved["cells"][4]["id"].as_str().unwrap();
     assert!(!id.is_empty() && !["intro", "load", "boom", "raw"].contains(&id), "{id}");
     assert_eq!(saved["cells"][4]["outputs"], json!([]));
-    // A RustGIS command notebook saved as Jupyter still opens as commands.
+    // A MappaGIS command notebook saved as Jupyter still opens as commands.
     s.run("notebook.new", &json!({"name": "Commands"})).unwrap();
     s.run("notebook.save", &json!({"path": path.to_str().unwrap()})).unwrap();
     s.run("notebook.open", &json!({"path": path.to_str().unwrap()})).unwrap();
@@ -16912,7 +16912,7 @@ fn serve_files(files: Vec<(String, Vec<u8>)>) -> (String, std::sync::Arc<std::sy
     (base, asked)
 }
 
-/// A registry that lists a platform's package RustGIS can't use (#1821) says so, with which;
+/// A registry that lists a platform's package MappaGIS can't use (#1821) says so, with which;
 /// one read whole says nothing.
 #[test]
 fn a_skipped_platform_package_is_said() {
@@ -18161,7 +18161,7 @@ fn services_list_and_add_layers() {
     let r = s.run("service.add", &json!({"url": api, "layer": "lakes", "text": collections})).unwrap();
     assert_eq!(r["features"], 1);
     assert!(s.map().layer_by_name("Lakes").is_some());
-    // A document read from the internet (the app's record of it) can't send RustGIS into the
+    // A document read from the internet (the app's record of it) can't send MappaGIS into the
     // local network; its own address on its own record, as the record is process-wide.
     let inward = WMS.replace("https://maps.example.com/wms?", "http://127.0.0.1:8080/wms?");
     let web = "https://maps-web-inward.example.com/wms";
@@ -18662,8 +18662,8 @@ fn arcgis_layer_read_in_protocol_buffer_pages() {
 }
 
 /// An ArcGIS layer added through service.add is drawn as its description's `drawingInfo` says:
-/// its symbol and transparency, with a notice of what RustGIS draws otherwise; a layer whose
-/// description says nothing keeps RustGIS's own symbol (#2080), and one whose description couldn't
+/// its symbol and transparency, with a notice of what MappaGIS draws otherwise; a layer whose
+/// description says nothing keeps MappaGIS's own symbol (#2080), and one whose description couldn't
 /// be read keeps it too, said (#2152).
 #[test]
 fn an_arcgis_layer_comes_in_with_its_services_symbology() {
@@ -18705,13 +18705,13 @@ fn an_arcgis_layer_comes_in_with_its_services_symbology() {
     s.run("service.add", &json!({"url": url, "layer": "Plain", "text": service})).unwrap();
     let plain = s.map().layer_by_name("Plain").unwrap();
     let rustgis_map::Renderer::Single(sym) = &plain.renderer else { panic!("{:?}", plain.renderer) };
-    assert!(sym.default_seed(plain.geometry_type()).is_some(), "RustGIS's own symbol: {sym:?}");
+    assert!(sym.default_seed(plain.geometry_type()).is_some(), "MappaGIS's own symbol: {sym:?}");
     assert!(!s.notices.iter().any(|n| n.text.starts_with("Plain")));
     s.run("service.add", &json!({"url": url, "layer": "Broken", "text": service})).unwrap();
     let broken = s.map().layer_by_name("Broken").unwrap();
     assert!(matches!(&broken.renderer, rustgis_map::Renderer::Single(_)), "{:?}", broken.renderer);
     let texts: Vec<_> = s.notices.iter().map(|n| n.text.as_str()).filter(|t| t.starts_with("Broken")).collect();
-    let (failed, drawn) = ("Broken: its service's symbology, which RustGIS couldn't read (", "), drawn with RustGIS's single symbol");
+    let (failed, drawn) = ("Broken: its service's symbology, which MappaGIS couldn't read (", "), drawn with MappaGIS's single symbol");
     assert!(texts.iter().any(|t| t.starts_with(failed) && t.contains("404") && t.ends_with(drawn)), "{texts:?}");
 }
 
@@ -18751,7 +18751,7 @@ fn an_arcgis_services_picture_markers_draw_their_images() {
     assert!(matches!(park.marker, Marker::Picture(p) if p.base64() == svg && rustgis_render::picture_marker_draws(p)), "{park:?}");
     assert_eq!((school.size, stop.marker), (12.0, Marker::Circle));
     let texts: Vec<_> = s.notices.iter().map(|n| n.text.as_str()).collect();
-    let said = "Places: the service's symbology came in, except: picture markers whose image isn't a PNG, JPEG or SVG RustGIS reads, drawn as circles";
+    let said = "Places: the service's symbology came in, except: picture markers whose image isn't a PNG, JPEG or SVG MappaGIS reads, drawn as circles";
     assert!(texts.contains(&said), "{texts:?}");
     assert_eq!(serde_json::to_value(&s.project).unwrap()["requires"], json!(["picture-markers", "svg-markers"]));
 }
@@ -18976,7 +18976,7 @@ fn wfs_axes_judged_against_the_type_bounds() {
     s.run("service.add", &json!({"url": format!("{}/wfs", ibge.base), "layer": "PNADC:uf", "text": text, "name": "UF"})).unwrap();
     let e = s.map().layer_by_name("UF").unwrap().extent();
     assert_eq!([e.min_x, e.min_y, e.max_x, e.max_y], [-63.3, -29.7, -36.5, -5.8]);
-    // RustGIS asked for EPSG:4326, as the type doesn't list CRS84.
+    // MappaGIS asked for EPSG:4326, as the type doesn't list CRS84.
     assert!(ibge.requests().iter().all(|r| r.query.iter().any(|(k, v)| k == "SRSNAME" && v == "EPSG:4326")));
 
     let text = caps(&hamburg.base, "app:bezirke", "urn:ogc:def:crs:EPSG::25832", "8.41 53.39", "10.34 53.97");
@@ -19061,7 +19061,7 @@ fn a_wcs_coverage_is_in_physical_units_unless_asked_not_to_be() {
 }
 
 /// A WCS coverage (from a local server) becomes a raster of the view, asked for in EPSG:4326 within
-/// its bounds; an error answer is refused. A catalogue's records come with the links RustGIS can
+/// its bounds; an error answer is refused. A catalogue's records come with the links MappaGIS can
 /// follow, those pointing inward left out.
 #[test]
 fn wcs_coverages_and_catalogue_records() {
@@ -23882,7 +23882,7 @@ fn a_migrated_cog_layer_takes_a_free_name() {
     assert!(t.map().layer_by_name("Scene (2)").and_then(|l| l.raster.as_ref()).is_some_and(|r| r.in_place));
 }
 
-/// A project an older RustGIS saved again (it didn't know `in_place`: the layer was missing there,
+/// A project an older MappaGIS saved again (it didn't know `in_place`: the layer was missing there,
 /// and saved without the key) reads its cloud-optimised GeoTIFF in place again: a raster layer
 /// whose path is a plain web address is read no other way.
 #[test]
@@ -23891,7 +23891,7 @@ fn a_project_an_older_rustgis_saved_again_reads_its_cog_in_place() {
     let mut s = Session::new(Project::default());
     s.map_mut().add_raster("Scene".to_string(), rustgis_map::raster::RasterLayer::unread_in_place(format!("{base}/scene.tif")));
     let mut text: Value = serde_json::to_value(&s.project).unwrap();
-    // As the older RustGIS saved it: the path, without `in_place`.
+    // As the older MappaGIS saved it: the path, without `in_place`.
     let raster = text.pointer_mut("/maps/0/layers/0/raster").and_then(Value::as_object_mut).unwrap();
     assert_eq!(raster.remove("in_place"), Some(json!(true)));
     let mut s = Session::new(Project::default());
@@ -24100,7 +24100,7 @@ fn scaled_dir(name: &str) -> ScaledDir {
 
 /// A raster added by path has its band's scale applied by default (28 is 2.8, Float32, said as a
 /// plain notice), keeps it when the project opens again, and keeps its stored values with
-/// `"scaled": false` (said as not applied, with `dropped.scale`); a project saved before RustGIS
+/// `"scaled": false` (said as not applied, with `dropped.scale`); a project saved before MappaGIS
 /// applied scales (no `scaled` key) opens with the values as stored. Undo takes the layer away.
 #[test]
 fn a_raster_added_by_path_is_in_physical_units() {
@@ -24713,7 +24713,7 @@ fn osm_and_boundaries() {
     }
 }
 
-/// Search Open Data against a local CKAN site: datasets with their resources (what RustGIS can't
+/// Search Open Data against a local CKAN site: datasets with their resources (what MappaGIS can't
 /// add dropped, the best format first), one added by its address; bad requests are refused.
 #[test]
 fn open_data_portal_search_and_add() {
@@ -30257,7 +30257,7 @@ fn no_fill_again_is_no_step_to_undo() {
 }
 
 /// No Fill on again with nothing shown since keeps no record, so a project saved by an earlier
-/// RustGIS (No Fill on, nothing kept) still says nothing was kept.
+/// MappaGIS (No Fill on, nothing kept) still says nothing was kept.
 #[test]
 fn no_fill_again_without_a_change_starts_no_record_of_what_was_hidden() {
     let (mut s, id) = no_fill_layer(false);
@@ -30287,7 +30287,7 @@ fn restore_fill_on_a_layer_without_no_fill_is_no_step_to_undo() {
 }
 
 /// A record No Fill on again starts over a project that kept nothing (No Fill saved on by an
-/// earlier RustGIS) holds only what it hid, so Restore Fill still says the rest wasn't kept.
+/// earlier MappaGIS) holds only what it hid, so Restore Fill still says the rest wasn't kept.
 #[test]
 fn no_fill_again_over_nothing_kept_still_says_what_wasnt_kept() {
     for mixed in [false, true] {
@@ -32580,7 +32580,7 @@ fn postgis_edits_live() {
 }
 
 /// Edits go back to one local GeoPackage table atomically, without replacing the file or
-/// losing columns RustGIS doesn't edit. No external database or program is needed.
+/// losing columns MappaGIS doesn't edit. No external database or program is needed.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn geopackage_edits_save_back() {
@@ -39136,7 +39136,7 @@ fn obj_export_is_unchanged() {
     assert_eq!(name, "Mesh.obj");
     // Written by the exporter before the mesh builder was shared with STL.
     let golden = concat!(
-        "# Mesh exported by RustGIS\n",
+        "# Mesh exported by MappaGIS\n",
         "o Mesh\n",
         "v 0.00 0.00 -0.00\n",
         "v 1113.19 0.00 -0.00\n",
@@ -39931,7 +39931,7 @@ fn read_ahead_preparation_panics_return_incident_errors() {
             crate::cmd::reads::read_ahead(&mut s, "identify", &params)
         };
         let error = result.err().expect("a preparation panic becomes a command error");
-        assert!(error.starts_with("Identify failed unexpectedly, a bug in RustGIS (incident "), "{error}");
+        assert!(error.starts_with("Identify failed unexpectedly, a bug in MappaGIS (incident "), "{error}");
         assert!(!error.contains("read preparation regression"), "panic details stay in the incident");
         assert_eq!(rustgis_data::incident::named(&error).unwrap().message, "read preparation regression");
         assert!(s.policy_user(), "the scoped entry restores the original caller");
@@ -40723,7 +40723,7 @@ fn a_scripts_batch_runs_ahead_and_stops_with_its_cancel() {
 /// The Geostatistical Wizard makes its surface in a projected system (#1743): the one given as
 /// `crs`, else the environment's (`gp.env` `crs`, with a cell size in its units), else the projected
 /// one the layer was read in, and says so; `EPSG:4326` asks for degrees. The environment keeps its
-/// system apart from the degree cell size an older RustGIS reads, and saves it with the project.
+/// system apart from the degree cell size an older MappaGIS reads, and saves it with the project.
 #[test]
 fn interpolation_in_a_projected_coordinate_system() {
     use rustgis_data::raster::Crs;
@@ -42910,7 +42910,7 @@ fn a_zarr_window_reads_only_its_chunks_by_range() {
     let mut ranges: Vec<&str> = v.iter().map(|(_, r)| r.as_str()).collect();
     ranges.sort();
     assert_eq!(ranges, ["-68", "36-47"], "{one:?}");
-    // From a folder: the same cells, kept in the project as a GeoTIFF (an older RustGIS would read
+    // From a folder: the same cells, kept in the project as a GeoTIFF (an older MappaGIS would read
     // the folder again by the label, whole), with the folder kept as where its store is.
     let r =
         s.run("layer.addZarr", &json!({"path": dir.join("s.zarr"), "variable": "v", "index": {"time": 1}, "cells": [2, 1, 5, 4]})).unwrap();
@@ -43166,7 +43166,7 @@ fn a_zarr_series_says_its_notes_though_the_read_fails() {
     assert!(last.loss().is_none() && last.text == "just so", "{last:?}");
 }
 
-/// A point's series read off the window (opengeos/RustGIS#2282): `SeriesRun::run` gives what
+/// A point's series read off the window (opengeos/MappaGIS#2282): `SeriesRun::run` gives what
 /// `zarr.series` answers a script, counts the steps read, and Cancel stops it between batches of
 /// requests. A batch already sent finishes, no batch after it is asked, and a cancelled read
 /// gives no series. 130 steps a chunk each: batches of 64, 64 and 2.
@@ -44692,7 +44692,7 @@ fn a_qgis_style_beside_a_file_is_applied_when_it_is_added() {
     let points = r#"{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"n":1},"geometry":{"type":"Point","coordinates":[8.5,47.4]}}]}"#;
     let file = dir.join("sites.geojson");
     std::fs::write(&file, points).unwrap();
-    // Opacity 0.4 (transparency 60), and a blending mode RustGIS draws as Normal, which is noted.
+    // Opacity 0.4 (transparency 60), and a blending mode MappaGIS draws as Normal, which is noted.
     std::fs::write(dir.join("sites.qml"), r#"<qgis version="3.40.0"><layerOpacity>0.4</layerOpacity><blendMode>99</blendMode></qgis>"#)
         .unwrap();
     let path = file.display().to_string();
@@ -44745,7 +44745,7 @@ fn a_qgis_style_beside_a_file_is_applied_when_it_is_added() {
     assert!(r["qgisStyle"]["error"].as_str().is_some_and(|e| e.contains("its root element isn't qgis")), "{r}");
     assert!(s.notices_since(mark).iter().any(|n| n.text.contains("wasn't applied")));
 
-    // A RustGIS project keeps the style its layer has there: reopened, linked or copied, the
+    // A MappaGIS project keeps the style its layer has there: reopened, linked or copied, the
     // layer isn't styled again from the file beside it, which has changed since.
     for stream in [false, true] {
         std::fs::write(dir.join("sites.qml"), r#"<qgis version="3.40.0"><layerOpacity>0.4</layerOpacity></qgis>"#).unwrap();
@@ -44811,7 +44811,7 @@ fn a_qgis_heat_map_style_draws_points_as_a_heat_map() {
     s.run("layer.diagram", &json!({"layer": "shops", "kind": "pie", "fields": ["value"]})).unwrap();
     let r =
         s.run("style.importQgis", &json!({"layer": "shops", "text": style("renderer-heatmapRenderer-weight-field-faded.qml")})).unwrap();
-    assert!(r["notes"].to_string().contains("its diagrams, which RustGIS doesn't draw over a heat map"), "{r}");
+    assert!(r["notes"].to_string().contains("its diagrams, which MappaGIS doesn't draw over a heat map"), "{r}");
     // Saved, it needs the heat map capability.
     let saved = serde_json::to_value(&s.project).unwrap();
     assert!(saved["requires"].as_array().is_some_and(|r| r.iter().any(|c| c == "heat-map")), "{}", saved["requires"]);
@@ -44865,7 +44865,7 @@ fn a_qgis_two_and_a_half_d_style_raises_a_projected_layer() {
     assert!(!r["notes"].to_string().contains("extrusion"), "{r}");
     assert!(!r["notes"].to_string().contains("order-by"), "a raster has no features to order: {r}");
 
-    // In a project, the notes stand for the layer that is raised alone: a raster RustGIS opens
+    // In a project, the notes stand for the layer that is raised alone: a raster MappaGIS opens
     // for a layer QGIS styled as features takes none.
     let dir = std::env::temp_dir().join(format!("rustgis-qgis-25d-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
@@ -44911,7 +44911,7 @@ fn a_qgis_two_and_a_half_d_style_raises_a_projected_layer() {
     let ordered = |layer: &str| {
         r["notes"].as_array().unwrap().iter().any(|n| n["layer"] == layer && n["text"].as_str().unwrap().contains("order-by"))
     };
-    assert!(!ordered("houses") && !ordered("dem") && !ordered("tiles"), "raised, RustGIS paints by depth: {r}");
+    assert!(!ordered("houses") && !ordered("dem") && !ordered("tiles"), "raised, MappaGIS paints by depth: {r}");
 }
 
 #[test]
@@ -45363,7 +45363,7 @@ fn a_long_document_address_lists_fewer_layers() {
     let cut = format!("only the first {listed} of 600 layers are listed; service.add takes any of them by name");
     assert_eq!(long["listedNote"], json!(cut));
     let why = format!(
-        "each listed layer repeats its document's address, {bytes} bytes long here, and RustGIS lists at most 8 MiB of them (at least one layer)"
+        "each listed layer repeats its document's address, {bytes} bytes long here, and MappaGIS lists at most 8 MiB of them (at least one layer)"
     );
     assert!(says(&long, &why) && says(&long, &cut), "{}", long["notes"]);
     let e = s.run("service.add", &json!({"url": url, "layer": "nao", "text": text})).unwrap_err();

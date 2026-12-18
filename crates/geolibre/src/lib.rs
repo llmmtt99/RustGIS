@@ -1,7 +1,7 @@
 //! L3: the GeoLibre tool suite (Whitebox's tools plus GeoLibre's own: 1,000+ raster, vector,
 //! LiDAR, hydrology and terrain tools) as geoprocessing tools.
 //!
-//! RustGIS doesn't link the suite; a runner runs it. Natively that is the `geolibre` program, an
+//! MappaGIS doesn't link the suite; a runner runs it. Natively that is the `geolibre` program, an
 //! optional download run as a subprocess (see `runner`). In the browser it is geolibre-rust's
 //! WASI runner, which the web app loads on demand and runs asynchronously
 //! ([`set_manifests`], then `external_start` → `Services::geolibre_run` → `external_complete`
@@ -152,12 +152,12 @@ const MAX_OUTPUT_NAME: usize = 200;
 /// The Raster Calculator's tool id: its inputs are bound to the names its expression quotes
 /// ([`calculator_order`]).
 const CALCULATOR: &str = "raster_calculator";
-/// GeoLibre's Define Projection for vector layers, which RustGIS refuses ([`prepare_with`]).
+/// GeoLibre's Define Projection for vector layers, which MappaGIS refuses ([`prepare_with`]).
 const ASSIGN_PROJECTION_VECTOR: &str = "assign_projection_vector";
 /// How the Raster Calculator's inputs meet its expression, added to the `inputs` field's help.
 const CALCULATOR_INPUTS_HELP: &str = "Each name quoted in the expression is the name of one of these layers (or a file's path, file name or name without extension), and is read from that input whatever the order here. With only files listed and no quoted name matching any of them, the k-th quoted name is the k-th file.";
 
-/// `p` is the [`OUTPUT`] field RustGIS adds, not one of the manifest's parameters.
+/// `p` is the [`OUTPUT`] field MappaGIS adds, not one of the manifest's parameters.
 pub fn is_output_name(p: &ParamSpec) -> bool {
     p.name == OUTPUT && p.label == OUTPUT_LABEL && p.kind == ParamKind::Text
 }
@@ -290,8 +290,8 @@ fn misread(id: &str, name: &str, role: Option<&str>, data: Option<&str>) -> Opti
     }
 }
 
-/// RustGIS's own summary for a tool whose runner summary says it does what it doesn't: the tool's
-/// id, the words the runner's says it with, and RustGIS's, taken only while the runner's still
+/// MappaGIS's own summary for a tool whose runner summary says it does what it doesn't: the tool's
+/// id, the words the runner's says it with, and MappaGIS's, taken only while the runner's still
 /// says them. Runner 1.8.3's Mosaic says it applies "weighted blending" where its inputs overlap,
 /// but it keeps one input's cells there (the first in the list, as measured with that runner),
 /// with no value between them, so the seam is a hard edge (#4239).
@@ -306,7 +306,7 @@ fn own_summary<'a>(id: &str, summary: &'a str) -> &'a str {
     OWN_SUMMARIES.iter().find(|(tool, says, _)| *tool == id && summary.contains(says)).map_or(summary, |(.., own)| own)
 }
 
-/// Whether `summary` is one of RustGIS's own ([`OWN_SUMMARIES`]): a language pack's text is for
+/// Whether `summary` is one of MappaGIS's own ([`OWN_SUMMARIES`]): a language pack's text is for
 /// the runner's, so it isn't given for it.
 pub(crate) fn is_own_summary(summary: &str) -> bool {
     OWN_SUMMARIES.iter().any(|(.., own)| *own == summary)
@@ -493,7 +493,7 @@ fn working_crs(rasters: &[Crs], vectors: &[Extent]) -> Crs {
 /// zone, and, when the data reach far enough from its central meridian that lengths there come out
 /// more than [`STAGING_SCALE_WARN`] too large, by how much at most (#4195). A tool measuring on the
 /// plane measures in the zone, so a feature far from its meridian is measured too large, by the
-/// zone's scale there; RustGIS can't tell which tools do. Longitude/latitude is said for data too
+/// zone's scale there; MappaGIS can't tell which tools do. Longitude/latitude is said for data too
 /// wide for one zone; nothing for no data. The warning is a loss
 /// ([`LossCode::ApproximatedStagingScale`]); the rest are plain notes.
 fn staging_note(crs: Crs, e: &Extent, tf: &Transformer) -> Option<Note> {
@@ -708,7 +708,7 @@ fn stage(inputs: &dyn Inputs, value: &str, data: Data, tf: &Transformer, job: &m
                 None => format!("{value}: its file is unavailable: Reload Data or Repair Data Source first"),
             });
         }
-        // The parts of a large GeoTIFF the web app read are RustGIS's own: written out below instead.
+        // The parts of a large GeoTIFF the web app read are MappaGIS's own: written out below instead.
         if let Some((file_name, bytes)) = r.embedded.filter(|(_, b)| !rustgis_data::raster::cog::Sparse::is_container(b)) {
             // The tools tell formats apart by extension.
             let ext = Path::new(file_name).extension().and_then(|e| e.to_str()).map(safe).unwrap_or_else(|| "tif".into());
@@ -759,7 +759,7 @@ fn quoted_names(expression: &str) -> Vec<&str> {
 
 /// The Raster Calculator's `list` of inputs in the order its `expression` first quotes them,
 /// and a notice when they keep their order instead. The runner binds the k-th quoted name to the
-/// k-th input whatever that input is called, and RustGIS stages a layer under a file name of its
+/// k-th input whatever that input is called, and MappaGIS stages a layer under a file name of its
 /// own, so without this a layer's name in the expression reads another layer's cells, silently.
 /// A quoted name matches an input by layer name, or, for a file, by its path, file name or name
 /// without extension; ASCII case aside, as layers are found by name, with an exact match first.
@@ -989,7 +989,7 @@ fn prepare_with(spec: &ToolSpec, meta: &Meta, inputs: &dyn Inputs, params: &Valu
     // named by its path is passed as it is, so its own numbers are labelled, as before.
     if id == ASSIGN_PROJECTION_VECTOR && input_names(meta, params)?.into_iter().any(|n| inputs.dataset(n).is_some()) {
         return Err(format!(
-            "{}: RustGIS stages the layer in a working system, not in its own coordinates, so this tool would label the wrong numbers and move the layer; use Define Projection (`layer.defineProjection` with \"layer\" and \"crs\"), which keeps the layer's own numbers and gives them the system",
+            "{}: MappaGIS stages the layer in a working system, not in its own coordinates, so this tool would label the wrong numbers and move the layer; use Define Projection (`layer.defineProjection` with \"layer\" and \"crs\"), which keeps the layer's own numbers and gives them the system",
             spec.name
         ));
     }
@@ -1242,7 +1242,7 @@ const CANCEL_EVERY: usize = 1 << 20;
 
 /// A JSON object (after white space; [`json_not_tiff`] has left out a byte-order mark) whose own
 /// `type` ([`own_type`]) is one of GeoJSON's (a feature collection, a feature or a geometry),
-/// TopoJSON's or CityJSON's, which RustGIS reads as layers. Whether the document parses doesn't
+/// TopoJSON's or CityJSON's, which MappaGIS reads as layers. Whether the document parses doesn't
 /// matter: GeoJSON cut short while it was written is read, so the reader's error is shown rather
 /// than its text. Anything else is a report: a list, plain text, or an object with no `type`, with
 /// a `type` that isn't text, or with another one.
@@ -1381,9 +1381,9 @@ fn asked_epsg(job: &Job) -> Option<u64> {
 
 /// Holds a vector output read back in longitude/latitude in the system its run asked for
 /// ([`asked_epsg`]), so its exports and `.prj` default to that system, as a layer read from a file
-/// in it does (#4164). The runner does reproject to it, but writes the GeoJSON RustGIS asks for in
+/// in it does (#4164). The runner does reproject to it, but writes the GeoJSON MappaGIS asks for in
 /// longitude/latitude, as RFC 7946 has it, so the file no longer says it. Positions are converted
-/// back from longitude/latitude by RustGIS. Where RustGIS doesn't know the code, or a place can't
+/// back from longitude/latitude by MappaGIS. Where MappaGIS doesn't know the code, or a place can't
 /// be held in it, the layer stays in longitude/latitude, and that is a loss.
 fn hold_as_asked(ds: &mut Dataset, layer_name: &str, job: &Job, losses: &mut Vec<LossMessage>) {
     let Some(code) = asked_epsg(job) else { return };
@@ -1398,7 +1398,7 @@ fn hold_as_asked(ds: &mut Dataset, layer_name: &str, job: &Job, losses: &mut Vec
             Ok(()) => return,
             Err(e) => (crs.label(), format!("it can't be held there ({})", e.strip_prefix(&format!("{layer_name}: ")).unwrap_or(&e))),
         },
-        Err(_) => (format!("EPSG:{code}"), "RustGIS doesn't know that system".to_string()),
+        Err(_) => (format!("EPSG:{code}"), "MappaGIS doesn't know that system".to_string()),
     };
     losses.push(LossMessage {
         code: LossCode::DroppedCrsName,
@@ -1593,7 +1593,7 @@ fn load(
             None
         }
         _ => {
-            messages.push(format!("{layer_name}: wrote a .{ext} file, which RustGIS can't open as a layer"));
+            messages.push(format!("{layer_name}: wrote a .{ext} file, which MappaGIS can't open as a layer"));
             None
         }
     }

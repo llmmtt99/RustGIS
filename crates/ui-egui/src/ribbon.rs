@@ -87,7 +87,7 @@ fn extension_tabs(app: &RustGisApp) -> Vec<(String, String)> {
         .collect()
 }
 
-/// RustGIS's tabs, then the tabs of extensions that are on (after Help), then plugins' own tabs:
+/// MappaGIS's tabs, then the tabs of extensions that are on (after Help), then plugins' own tabs:
 /// (tab id, caption in the interface language).
 pub(crate) fn all_tabs(app: &RustGisApp) -> Vec<(String, String)> {
     let mut tabs: Vec<(String, String)> = TABS.iter().map(|t| (t.to_string(), tl!(*t).to_string())).collect();
@@ -96,7 +96,7 @@ pub(crate) fn all_tabs(app: &RustGisApp) -> Vec<(String, String)> {
     tabs
 }
 
-/// Whether tab `tab` (one of RustGIS's, an extension's or a plugin's) is there to show.
+/// Whether tab `tab` (one of MappaGIS's, an extension's or a plugin's) is there to show.
 pub fn tab_exists(app: &RustGisApp, tab: &str) -> bool {
     if tab.starts_with("plugin:") {
         plugin_tabs(app).iter().any(|(id, _)| id == tab)
@@ -286,7 +286,7 @@ fn tab_strip(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
             app.ui.backstage = true;
         }
         ui.add_space(6.0);
-        // RustGIS's tabs, extensions' and plugins' own tabs; the user can hide any of them.
+        // MappaGIS's tabs, extensions' and plugins' own tabs; the user can hide any of them.
         let mut tabs = all_tabs(app);
         tabs.retain(|(id, _)| !app.ui.hidden_tabs.iter().any(|h| h == id));
         // The tabs scroll between the Project button and the right-side controls (the collapse
@@ -1613,7 +1613,7 @@ fn notebook_group(app: &mut RustGisApp, ui: &mut Ui) {
                 app,
                 "open",
                 "Add and Open",
-                "Open a RustGIS or Jupyter notebook.",
+                "Open a MappaGIS or Jupyter notebook.",
                 "ui.openItem",
                 json!({"kind": "notebook"}),
                 false,
@@ -3858,7 +3858,7 @@ fn plugins_tab(app: &mut RustGisApp, ui: &mut Ui) {
                 app,
                 "search",
                 "Browse Plugins",
-                "Find plugins in the RustGIS plugin registry.",
+                "Find plugins in the MappaGIS plugin registry.",
                 "ui.plugins",
                 json!({"open": true, "tab": "browse"}),
                 false,
@@ -3871,7 +3871,7 @@ fn plugins_tab(app: &mut RustGisApp, ui: &mut Ui) {
             app,
             "extension",
             "Extensions",
-            "Turn on or off the optional parts of RustGIS, such as Imagery.",
+            "Turn on or off the optional parts of MappaGIS, such as Imagery.",
             "ui.extensions",
             Value::Null,
             app.extensions.open,
@@ -4184,7 +4184,7 @@ fn settings_tab(app: &mut RustGisApp, ui: &mut Ui) {
     });
     group(ui, "Customize", |ui| {
         let hidden = app.ui.hidden_tabs.clone();
-        // RustGIS's tabs, extensions' and plugins' tabs.
+        // MappaGIS's tabs, extensions' and plugins' tabs.
         let mut all = all_tabs(app);
         all.retain(|(id, _)| !FIXED_TABS.contains(&id.as_str()));
         big_form_menu(ui, app, "settings", "Ribbon", "Choose which tabs the ribbon shows.", move |ui, app| {
@@ -4228,11 +4228,11 @@ fn settings_tab(app: &mut RustGisApp, ui: &mut Ui) {
             // The browser keeps what it downloads for the session; a computer, in a folder.
             let tip = if cfg!(target_arch = "wasm32") {
                 tl!(
-                    "When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off."
+                    "When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off."
                 )
             } else {
                 tl!(
-                    "When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used)."
+                    "When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used)."
                 )
             };
             // On one line: the column is as narrow as its widest row, so a wrapped label is a letter a line.
@@ -4373,7 +4373,7 @@ fn read_budget_menu(app: &mut RustGisApp, ui: &mut Ui) {
         tl!("Whole-Read Memory"),
         setting.map_or_else(|| tl!("Automatic").to_string(), |n| crate::i18n::fmt("{n} MiB", &[("n", &n.to_string())]),)
     );
-    let tip = "Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.";
+    let tip = "Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.";
     big_form_menu(ui, app, "settings", &label, tip, move |ui, app| {
         let draft = ui.scope_id().with("whole-read cap");
         if ui.add(egui::Button::selectable(setting.is_none(), tl!("Automatic"))).clicked() {
@@ -4406,7 +4406,7 @@ fn autosave_interval(minutes: u32) -> String {
 fn autosave_menu(app: &mut RustGisApp, ui: &mut Ui) {
     let minutes = app.autosave.minutes;
     let label = format!("{}\n{}", tl!("Autosave"), autosave_interval(minutes));
-    let tip = "How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.";
+    let tip = "How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.";
     big_menu(ui, app, "save", &label, tip, move |ui, app| {
         for m in crate::autosave::CHOICES {
             if ui.add(egui::Button::selectable(minutes == m, autosave_interval(m))).clicked() {
@@ -4522,9 +4522,9 @@ fn start_project_menu(app: &mut RustGisApp, ui: &mut Ui) {
     let label = format!("{}\n{current}", tl!("Start With"));
     let files = app.opens_files();
     let tip = if files {
-        "What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved."
+        "What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved."
     } else {
-        "What RustGIS opens with: the World Atlas sample or a blank map."
+        "What MappaGIS opens with: the World Atlas sample or a blank map."
     };
     big_menu(ui, app, "map", &label, tip, move |ui, app| {
         for (w, name) in [(StartWith::Sample, tl!("World Atlas")), (StartWith::Blank, tl!("Blank Map"))] {
@@ -4554,7 +4554,7 @@ fn start_project_menu(app: &mut RustGisApp, ui: &mut Ui) {
         let item = if chosen.is_empty() { item } else { item.on_hover_text(chosen) };
         if item.clicked() {
             ui.close();
-            if let Some(path) = crate::dialogs::pick_open(&["rgis", "rgisx"], tl!("RustGIS project"))
+            if let Some(path) = crate::dialogs::pick_open(&["rgis", "rgisx"], tl!("MappaGIS project"))
                 && let Err(e) = app.run("ui.startup", json!({"project": {"path": path}}))
             {
                 app.session.notify(e, true);
@@ -4694,10 +4694,10 @@ fn help_tab(app: &mut RustGisApp, ui: &mut Ui) {
         );
     });
     group(ui, "Learn", |ui| {
-        big(ui, app, "help", "Learning\nResources", "Open the RustGIS user guide.", "ui.learn", Value::Null, false, false);
+        big(ui, app, "help", "Learning\nResources", "Open the MappaGIS user guide.", "ui.learn", Value::Null, false, false);
     });
     group(ui, "Help", |ui| {
-        big(ui, app, "help", "About", "About RustGIS.", "ui.about", Value::Null, false, false);
+        big(ui, app, "help", "About", "About MappaGIS.", "ui.about", Value::Null, false, false);
         big(
             ui,
             app,
@@ -4715,7 +4715,7 @@ fn help_tab(app: &mut RustGisApp, ui: &mut Ui) {
                 app,
                 "update",
                 "Check for\nUpdates",
-                "See whether a newer RustGIS has been released.",
+                "See whether a newer MappaGIS has been released.",
                 "ui.checkUpdate",
                 Value::Null,
                 false,

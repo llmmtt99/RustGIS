@@ -3541,7 +3541,7 @@ pub(crate) fn style_file_within(styles: &[super::StyleItem], out: Output<'_>) ->
 /// object without `format` isn't one: only the list is a style file without a header.
 pub(crate) fn style_file_items(text: &str) -> Result<Vec<super::StyleItem>, String> {
     crate::project::check_format(text, "style file")?;
-    let not_one = |e: serde_json::Error| format!("not a RustGIS style file: {e}");
+    let not_one = |e: serde_json::Error| format!("not a MappaGIS style file: {e}");
     if text.trim_start().starts_with('[') {
         return serde_json::from_str(text).map_err(not_one);
     }
@@ -5210,8 +5210,8 @@ mod tests {
         let bare = String::from_utf8(style_file_within(&sorted, Output::UNLIMITED).unwrap()).unwrap();
         assert!(bare.starts_with('['), "{bare}");
         assert_eq!(style_file_items(&bare).unwrap(), sorted);
-        assert!(style_file_items(r#"{"format": 2}"#).unwrap_err().starts_with("not a RustGIS style file"));
-        assert!(style_file_items(r#"{"styles": []}"#).unwrap_err().starts_with("not a RustGIS style file"));
+        assert!(style_file_items(r#"{"format": 2}"#).unwrap_err().starts_with("not a MappaGIS style file"));
+        assert!(style_file_items(r#"{"styles": []}"#).unwrap_err().starts_with("not a MappaGIS style file"));
 
         // And Add Style takes the header form, as the list.
         let mut s = crate::Session::new(Project::default());
@@ -5472,7 +5472,7 @@ mod tests {
                 imported.extend(required);
             }
         }
-        // The fixtures reach each layout capability this RustGIS reads (#3253 follow-up), not
+        // The fixtures reach each layout capability this MappaGIS reads (#3253 follow-up), not
         // a list kept by hand: one added to `CAPABILITIES` with no fixture fails here. A capability
         // only a command asks for, never a saved layout, is named in `ONLY_FOR_COMMANDS`.
         const ONLY_FOR_COMMANDS: [&str; 6] = [
@@ -6611,7 +6611,7 @@ mod tests {
     }
 
     /// Each chart form's own capability ([`rustgis_map::layout::ChartForm::capability`], #2860) is one
-    /// this RustGIS reads, required by a saved layout with a chart of that form and by a saved
+    /// this MappaGIS reads, required by a saved layout with a chart of that form and by a saved
     /// command that draws one: a form added with a capability these lists miss fails here, rather
     /// than being saved without it for an older reader to draw as bars.
     #[test]

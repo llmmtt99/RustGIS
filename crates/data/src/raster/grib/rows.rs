@@ -1,5 +1,5 @@
 //! The rows of a box of one GRIB record, read from its headers and one run of its data section
-//! (opengeos/RustGIS#3055): with simple packing, value `k` starts at bit `k × bits` of the data
+//! (opengeos/MappaGIS#3055): with simple packing, value `k` starts at bit `k × bits` of the data
 //! section, so each row of the grid is one run of octets. With a bitmap, the values of a row
 //! start after those of the points its bits keep before it, so the headers are read with the
 //! bitmap whole (it comes just before the data section in both editions) and its bits counted.

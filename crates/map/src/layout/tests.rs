@@ -2710,7 +2710,7 @@ fn a_charts_form_is_saved_when_set_and_drawn_only_where_it_adds_up() {
     assert_eq!(ChartForm::from_code(" Treemap "), Some(ChartForm::Treemap));
     assert_eq!(ChartForm::from_code("pie"), None);
     assert_eq!((ChartForm::Bars.capability(), ChartForm::Treemap.capability()), (None, Some("layout-chart-treemap")));
-    // A form a newer RustGIS draws can't be read as one of these.
+    // A form a newer MappaGIS draws can't be read as one of these.
     assert!(
         serde_json::from_value::<ElementKind>(serde_json::json!({"Chart": {"frame": 1, "layer": "t", "field": "people", "form": "pie"}}))
             .is_err()

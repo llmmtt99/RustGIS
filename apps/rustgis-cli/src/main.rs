@@ -1,4 +1,4 @@
-//! RustGIS on the command line. Every command the ribbon runs is available here by id.
+//! MappaGIS on the command line. Every command the ribbon runs is available here by id.
 //!
 //! ```text
 //! rustgis-cli commands                                  # list command ids and parameters
@@ -55,13 +55,13 @@ mod mcp_input;
 
 fn usage() -> ExitCode {
     eprintln!(
-        "usage:\n  rustgis-cli commands | tools\n  rustgis-cli explain [CODE]\n  rustgis-cli plugins [install <file|folder> | uninstall <id> | enable <id> | disable <id> | browse | get <id> | prepare <id>] [--registry URL]\n  rustgis-cli skills [add <SKILL.md|folder|.zip> | remove <name> | enable <name> | disable <name>]\n  rustgis-cli info <data>\n  rustgis-cli logo <out.png|out.ico|out.bmp> [--size N] [--canvas WxH --at X,Y (.bmp only)]\n  rustgis-cli render <data|project> <out.png> [--basemap NAME] [--tiles URL] [--width N] [--height N] [--dpi N] [--worldview auto|default|CODE] [--worldview-detail simplified|original]\n  rustgis-cli run [--sample] [--project P] [--data F]… --cmd 'id={{json}}'… [--save P] [--strict [--allow KIND|CODE]…] [--worldview auto|default|CODE] [--worldview-detail simplified|original]\n  rustgis-cli ask [--sample] [--project P] [--data F]… \"request\" [--image PICTURE]… [--provider P] [--model M] [--base-url URL] [--yes] [--save P]\n  rustgis-cli ask --models [--provider P]\n  rustgis-cli ask --login [--another-account] [--account CLIENT_ID] | --logout\n  rustgis-cli ask --accounts | --account CLIENT_ID | --remove-account CLIENT_ID\n  common options: --use-saved-secrets (use the connections, passwords, keys, ChatGPT sign-in and Earthdata Login token the RustGIS app saved; reads the system keychain), --threads N (the most threads one piece of work uses, 1-1024; default: the cores, up to 16), --read-budget-mib N (memory cap for complete chunked feature reads)\n  rustgis-cli mcp [--sample] [--project P] [--data F]… [--yes | --access ask|project|full] [--save P]\n  rustgis-cli mcp --attach [PORT] [--yes] [--token-file FILE] [--timeout SECONDS (5-600)]\n  rustgis-cli mcp-register [--client claude] [--name NAME] [--port PORT]"
+        "usage:\n  rustgis-cli commands | tools\n  rustgis-cli explain [CODE]\n  rustgis-cli plugins [install <file|folder> | uninstall <id> | enable <id> | disable <id> | browse | get <id> | prepare <id>] [--registry URL]\n  rustgis-cli skills [add <SKILL.md|folder|.zip> | remove <name> | enable <name> | disable <name>]\n  rustgis-cli info <data>\n  rustgis-cli logo <out.png|out.ico|out.bmp> [--size N] [--canvas WxH --at X,Y (.bmp only)]\n  rustgis-cli render <data|project> <out.png> [--basemap NAME] [--tiles URL] [--width N] [--height N] [--dpi N] [--worldview auto|default|CODE] [--worldview-detail simplified|original]\n  rustgis-cli run [--sample] [--project P] [--data F]… --cmd 'id={{json}}'… [--save P] [--strict [--allow KIND|CODE]…] [--worldview auto|default|CODE] [--worldview-detail simplified|original]\n  rustgis-cli ask [--sample] [--project P] [--data F]… \"request\" [--image PICTURE]… [--provider P] [--model M] [--base-url URL] [--yes] [--save P]\n  rustgis-cli ask --models [--provider P]\n  rustgis-cli ask --login [--another-account] [--account CLIENT_ID] | --logout\n  rustgis-cli ask --accounts | --account CLIENT_ID | --remove-account CLIENT_ID\n  common options: --use-saved-secrets (use the connections, passwords, keys, ChatGPT sign-in and Earthdata Login token the MappaGIS app saved; reads the system keychain), --threads N (the most threads one piece of work uses, 1-1024; default: the cores, up to 16), --read-budget-mib N (memory cap for complete chunked feature reads)\n  rustgis-cli mcp [--sample] [--project P] [--data F]… [--yes | --access ask|project|full] [--save P]\n  rustgis-cli mcp --attach [PORT] [--yes] [--token-file FILE] [--timeout SECONDS (5-600)]\n  rustgis-cli mcp-register [--client claude] [--name NAME] [--port PORT]"
     );
     ExitCode::from(2)
 }
 
 /// `explain [CODE]`: what a loss code means and what to do about it, from the text built into
-/// RustGIS, so it reads offline, as a compiler explains its error codes; with no code, every code.
+/// MappaGIS, so it reads offline, as a compiler explains its error codes; with no code, every code.
 fn explain(code: Option<&str>) -> Result<(), String> {
     let Some(id) = code else {
         for code in LossCode::ALL {
@@ -595,7 +595,7 @@ fn ask(s: &mut Session, args: &[String], saved: Option<&Saved>, env: &Environmen
             && let Err(e) = chatgpt::revoke(&r)
         {
             eprintln!(
-                "removed on this computer, but OpenAI didn't confirm the sign-out ({e}); disconnect RustGIS in ChatGPT's settings if needed"
+                "removed on this computer, but OpenAI didn't confirm the sign-out ({e}); disconnect MappaGIS in ChatGPT's settings if needed"
             );
             return Ok(());
         }
@@ -608,7 +608,7 @@ fn ask(s: &mut Session, args: &[String], saved: Option<&Saved>, env: &Environmen
         let out = chatgpt::sign_out()?;
         if let Some(e) = &out.unrevoked {
             eprintln!(
-                "signed out on this computer, but OpenAI wasn't asked to end the session ({e}); disconnect RustGIS in ChatGPT's settings if needed"
+                "signed out on this computer, but OpenAI wasn't asked to end the session ({e}); disconnect MappaGIS in ChatGPT's settings if needed"
             );
             return Ok(());
         }
@@ -619,7 +619,7 @@ fn ask(s: &mut Session, args: &[String], saved: Option<&Saved>, env: &Environmen
         };
         if let Err(e) = chatgpt::revoke(&r) {
             eprintln!(
-                "signed out on this computer, but OpenAI didn't confirm it ({e}); disconnect RustGIS in ChatGPT's settings if needed"
+                "signed out on this computer, but OpenAI didn't confirm it ({e}); disconnect MappaGIS in ChatGPT's settings if needed"
             );
             return Ok(());
         }
@@ -640,7 +640,7 @@ fn ask(s: &mut Session, args: &[String], saved: Option<&Saved>, env: &Environmen
             return Err(rustgis_assistant::Error::new(rustgis_assistant::Recovery::Consent, "").to_string());
         }
         let who = if c.email.is_empty() { "your ChatGPT account" } else { c.email.as_str() };
-        eprintln!("signed in as {who}; RustGIS now uses your ChatGPT plan (manage usage at {})", chatgpt::USAGE_URL);
+        eprintln!("signed in as {who}; MappaGIS now uses your ChatGPT plan (manage usage at {})", chatgpt::USAGE_URL);
         if c.kept == chatgpt::Kept::Session {
             if saved.is_none() {
                 eprintln!(
@@ -704,7 +704,7 @@ fn ask(s: &mut Session, args: &[String], saved: Option<&Saved>, env: &Environmen
             Some(p) => format!(
                 "set {}{}",
                 p.key_env.join(" or "),
-                if saved.is_none() { ", or pass --use-saved-secrets to use the key saved in the RustGIS app" } else { "" }
+                if saved.is_none() { ", or pass --use-saved-secrets to use the key saved in the MappaGIS app" } else { "" }
             ),
             None => String::new(),
         };
@@ -915,7 +915,7 @@ fn attach(port: u16, allow_access: bool, token_file: Option<&str>, timeout: Opti
         None => rustgis_assistant::relay::read_token(port)?,
     };
     let mut stream = std::net::TcpStream::connect(("127.0.0.1", port))
-        .map_err(|e| format!("nothing is listening on 127.0.0.1:{port} ({e}); start RustGIS's MCP Relay command first"))?;
+        .map_err(|e| format!("nothing is listening on 127.0.0.1:{port} ({e}); start MappaGIS's MCP Relay command first"))?;
     let mut hello = json!({"jsonrpc": "2.0", "method": "rustgis/attach", "params": {"access": allow_access, "token": token}});
     // How long each call may wait for the app (5 to 600 seconds; 60 unless asked).
     if let (Some(secs), Some(params)) = (timeout, hello.get_mut("params").and_then(Value::as_object_mut)) {
@@ -925,7 +925,7 @@ fn attach(port: u16, allow_access: bool, token_file: Option<&str>, timeout: Opti
     if allow_access {
         eprintln!("rustgis-cli: --yes applies only to legacy relays. The desktop app uses its Connected agent access setting.");
     }
-    eprintln!("rustgis-cli: MCP server ready (the open RustGIS app at 127.0.0.1:{port})");
+    eprintln!("rustgis-cli: MCP server ready (the open MappaGIS app at 127.0.0.1:{port})");
     let mut input = std::io::BufReader::new(stream.try_clone().map_err(|e| format!("opening the app's replies: {e}"))?);
     let mut stdin = std::io::stdin().lock();
     let mut stdout = std::io::stdout().lock();
@@ -948,7 +948,7 @@ fn attach(port: u16, allow_access: bool, token_file: Option<&str>, timeout: Opti
         }
         let reply = match rustgis_assistant::framing::read_message(&mut input, rustgis_assistant::framing::Oversize::Stop) {
             Ok(Some(reply)) => reply,
-            Ok(None) => return Err("the RustGIS app closed the relay".into()),
+            Ok(None) => return Err("the MappaGIS app closed the relay".into()),
             Err(why) => return Err(format!("the app's reply: {why}")),
         };
         writeln!(stdout, "{reply}").and_then(|()| stdout.flush()).map_err(|e| format!("writing to standard output: {e}"))?;
@@ -1002,7 +1002,7 @@ fn mcp_register(args: &[String]) -> Result<(), String> {
             if !status.success() {
                 return Err(format!("claude mcp add failed ({status})"));
             }
-            eprintln!("rustgis-cli: registered {name} ({url}) with Claude Code; RustGIS serves it while agents are turned on in the app");
+            eprintln!("rustgis-cli: registered {name} ({url}) with Claude Code; MappaGIS serves it while agents are turned on in the app");
             Ok(())
         }
         Some(other) => {
@@ -1238,7 +1238,7 @@ fn main() -> ExitCode {
 
 /// The command line: loads the plugins, then runs the subcommand the arguments name.
 fn cli() -> ExitCode {
-    // Datum grids: RustGIS's own folder, then those PROJ uses on this computer (#2032 A4).
+    // Datum grids: MappaGIS's own folder, then those PROJ uses on this computer (#2032 A4).
     rustgis_engine::data::raster::crs::use_grid_folders();
     // A RUSTGIS_MEMORY_BYTES left set would change every memory limit; say so on each run.
     if rustgis_engine::data::memory::source() == "override"
@@ -1250,6 +1250,12 @@ fn cli() -> ExitCode {
         );
     }
     let args: Vec<String> = std::env::args().skip(1).collect();
+    // Branding: `--version` names this binary and its version, so a script can tell the branded
+    // command line from upstream's, and so `verify.ps1` has something to read back.
+    if args.iter().any(|a| a == "--version" || a == "-V") {
+        println!("{} {}", crate::brand::BRAND_CLI_NAME, env!("CARGO_PKG_VERSION"));
+        return ExitCode::SUCCESS;
+    }
     let Some(cmd) = args.first().map(|s| s.as_str()) else { return usage() };
     let strict = match Strict::from_args(cmd, &args) {
         Ok(strict) => strict,
@@ -1828,7 +1834,7 @@ mod tests {
         let text = "{\"version\":3,\"accounts\":[]}";
         std::fs::write(&path, text).unwrap();
         let error = configuration("chatgpt", &args(&["ask", "hi"]), &bare(), None).err().unwrap();
-        assert!(error.contains("could not read saved ChatGPT sign-ins") && error.contains("newer RustGIS"), "{error}");
+        assert!(error.contains("could not read saved ChatGPT sign-ins") && error.contains("newer MappaGIS"), "{error}");
         assert_eq!(std::fs::read_to_string(&path).unwrap(), text);
         std::fs::remove_file(&path).unwrap();
         assert!(configuration("chatgpt", &args(&["ask", "hi"]), &bare(), None).unwrap().key.is_empty());
@@ -1974,3 +1980,6 @@ mod tests {
         assert_eq!(mode, 0o600, "expected 0600, got {mode:o}");
     }
 }
+
+#[allow(dead_code)]
+mod brand;

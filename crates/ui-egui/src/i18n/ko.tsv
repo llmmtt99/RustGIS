@@ -132,12 +132,12 @@ A mosaic takes at least one panel.	모자이크에는 패널이 하나 이상 �
 A mosaic takes at most {max} panels.	모자이크에는 패널을 최대 {max}개까지 넣을 수 있습니다.
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	이름 또는 EPSG 코드, WKT 또는 PROJ 문자열. 비워 두면: 지도가 투영되어 있으면 지도 자체의 좌표계, 아니면 보기 중심의 UTM 존
 a name, or owner/name such as giswqs/geospatial	이름 또는 giswqs/geospatial 같은 소유자/이름
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	재사용할 수 있는 이름 있는 엔드포인트입니다. 이 컴퓨터에 기억하도록 선택하지 않으면 키는 RustGIS를 닫을 때까지 유지됩니다. 연결 자체는 키를 보관하지 않습니다.
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	재사용할 수 있는 이름 있는 엔드포인트입니다. 이 컴퓨터에 기억하도록 선택하지 않으면 키는 MappaGIS를 닫을 때까지 유지됩니다. 연결 자체는 키를 보관하지 않습니다.
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	재사용할 수 있는 이름 있는 엔드포인트입니다. 이 컴퓨터에 기억하도록 선택하지 않으면 비밀번호와 키는 이 세션 동안만 유지됩니다. 연결 자체는 이를 보관하지 않습니다.
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	재사용할 수 있는 이름 있는 엔드포인트입니다. 이 컴퓨터의 비밀번호 저장소에 기억하도록 선택하지 않으면 비밀번호는 이 세션 동안만 유지됩니다.
 A new GeoPackage	새 GeoPackage
 A new table in a GeoPackage	GeoPackage의 새 테이블
-a newer RustGIS saved them in a form this version can't read	최신 RustGIS가 이 버전에서 읽을 수 없는 형식으로 저장했습니다
+a newer MappaGIS saved them in a form this version can't read	최신 MappaGIS가 이 버전에서 읽을 수 없는 형식으로 저장했습니다
 A node cannot connect to itself.	노드는 자기 자신에 연결할 수 없습니다.
 A notebook of text and command cells.	텍스트 셀과 명령 셀로 이루어진 노트북.
 a number	숫자
@@ -203,8 +203,8 @@ A zone is a polygon layer's name or id.	존은 폴리곤 레이어의 이름 또
 A5 Grid	A5 격자
 About	정보
 About plugins	플러그인 정보
-About RustGIS	RustGIS 정보
-About RustGIS.	RustGIS 정보.
+About MappaGIS	MappaGIS 정보
+About MappaGIS.	MappaGIS 정보.
 Above	위
 Above Left	왼쪽 위
 Above Right	오른쪽 위
@@ -434,8 +434,8 @@ Agent threads	에이전트 스레드
 Agent threads stopped: {n}.	중지된 에이전트 스레드: {n}개.
 Agent work	Agent work
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	에이전트에 전체 액세스 권한이 있습니다: 스크립트, 태스크, 모델, 플러그인을 실행할 수 있습니다. 클릭하면 MCP 릴레이를 중지합니다
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	이 컴퓨터의 에이전트는 여전히 RustGIS를 제어할 수 있습니다. 이는 이 확장 기능에 속하지 않습니다. 중지하려면 상태 표시줄에서 해당 상태를 클릭하세요.
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	연결된 이 컴퓨터의 에이전트(Claude Code, Codex, Cursor 등)는 RustGIS의 도구로 여기 열린 지도에서 작업하며, 파일을 열고 저장하고 웹을 사용할 수 있습니다. 스크립트와 플러그인 관리는 계속 꺼져 있습니다.
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	이 컴퓨터의 에이전트는 여전히 MappaGIS를 제어할 수 있습니다. 이는 이 확장 기능에 속하지 않습니다. 중지하려면 상태 표시줄에서 해당 상태를 클릭하세요.
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	연결된 이 컴퓨터의 에이전트(Claude Code, Codex, Cursor 등)는 MappaGIS의 도구로 여기 열린 지도에서 작업하며, 파일을 열고 저장하고 웹을 사용할 수 있습니다. 스크립트와 플러그인 관리는 계속 꺼져 있습니다.
 Agents then run commands, change files and use the web on this computer without asking you.	에이전트가 묻지 않고 이 컴퓨터에서 명령을 실행하고, 파일을 변경하고, 웹을 사용합니다.
 Agents without MCP can write a script (one command per line) to:	MCP가 없는 에이전트는 스크립트(한 줄에 명령 하나)를 작성하여 다음을 할 수 있습니다:
 Aggregate Points to A5	포인트를 A5로 집계
@@ -467,12 +467,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	피처 선택 허용
 Allow only certain combinations of values across fields.	필드 간 특정 값 조합만 허용합니다.
 Allow this action?	이 작업을 허용하시겠습니까?
-Allow this agent's RustGIS action?	이 에이전트의 RustGIS 작업을 허용하시겠습니까?
+Allow this agent's MappaGIS action?	이 에이전트의 MappaGIS 작업을 허용하시겠습니까?
 Along lines	선을 따라
 Along Selected Line	선택한 라인을 따라
 Alpine	알파인
 Also opens supported files and creates new exports in the saved project's folder.	저장된 프로젝트 폴더에서 지원되는 파일을 열고 새 내보내기 파일을 만들 수도 있습니다.
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	RustGIS를 닫을 때까지 파일, 인터넷, 스크립트, 설치된 플러그인도 사용합니다. 보호된 파일, SQL, 앱 설정 변경은 계속 확인을 요청합니다.
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	MappaGIS를 닫을 때까지 파일, 인터넷, 스크립트, 설치된 플러그인도 사용합니다. 보호된 파일, SQL, 앱 설정 변경은 계속 확인을 요청합니다.
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -485,11 +485,11 @@ Always	항상
 Always allow	항상 허용
 Always on a box	항상 상자 위에
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3 또는 엔드포인트로 지정하는 S3 호환 서비스(MinIO, Cloudflare R2, Wasabi…). 키는 RustGIS를 닫을 때까지 유지됩니다. 저장된 연결에는 이름, 엔드포인트, 리전이 유지되며 비밀 정보는 유지되지 않습니다.
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3 또는 엔드포인트로 지정하는 S3 호환 서비스(MinIO, Cloudflare R2, Wasabi…). 키는 MappaGIS를 닫을 때까지 유지됩니다. 저장된 연결에는 이름, 엔드포인트, 리전이 유지되며 비밀 정보는 유지되지 않습니다.
 Ambient	주변광
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	작업이 승인을 기다리고 있습니다.
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	에이전트는 RustGIS를 추가한 뒤 시작할 때 연결됩니다. HTTP를 사용하는 에이전트는 연결 상태를 유지하지 않으므로 호출만 여기에 표시됩니다.
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	에이전트는 MappaGIS를 추가한 뒤 시작할 때 연결됩니다. HTTP를 사용하는 에이전트는 연결 상태를 유지하지 않으므로 호출만 여기에 표시됩니다.
 An agent on this computer asks to:	이 컴퓨터의 에이전트가 다음을 요청합니다:
 An agent's own shell, files and web access follow that agent's permissions.	에이전트 자체의 셸, 파일, 웹 액세스는 해당 에이전트의 권한을 따릅니다.
 An API key in the URL path is saved as typed, not in the credential store.	URL 경로의 API 키는 자격 증명 저장소가 아니라 입력한 그대로 저장됩니다.
@@ -522,7 +522,7 @@ Annotate	주석
 Annotation export uses GeoJSON.	주석 내보내기는 GeoJSON을 사용합니다.
 Annotations	주석
 Another AI…	다른 AI…
-another copy of RustGIS kept its preferences busy	다른 RustGIS 인스턴스가 기본 설정을 사용 중이었습니다
+another copy of MappaGIS kept its preferences busy	다른 MappaGIS 인스턴스가 기본 설정을 사용 중이었습니다
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	드롭한 다른 파일은 열리지 않았습니다. 저장하지 않은 변경 내용에 답한 뒤 다시 드롭하세요.
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	다른 파일이 열리지 않았습니다. 저장하지 않은 변경 사항에 대해 답한 뒤 다시 여세요.
 Another layer has a listed layer's name: rename one of them	다른 레이어가 목록의 레이어와 같은 이름입니다. 둘 중 하나의 이름을 바꾸세요
@@ -593,9 +593,9 @@ As listed	나열된 순서
 As percentages	백분율로
 As the provider counts them, under the last reply. Some servers don't say.	공급자가 집계한 값으로, 마지막 응답 아래에 표시됩니다. 일부 서버는 알려 주지 않습니다.
 Ask	묻기
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	데이터에 대해 질문하거나 지도로 할 일을 설명하세요. 어시스턴트가 RustGIS 명령을 대신 실행합니다. 프로젝트 변경은 실행 취소할 수 있지만, 어시스턴트가 쓴 파일은 되돌릴 수 없습니다.
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	데이터에 대해 질문하거나 지도로 할 일을 설명하세요. 어시스턴트가 MappaGIS 명령을 대신 실행합니다. 프로젝트 변경은 실행 취소할 수 있지만, 어시스턴트가 쓴 파일은 되돌릴 수 없습니다.
 Ask about the map, or tell it what to do…	지도에 대해 묻거나 할 일을 알려 주세요…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	지도에 대해 묻거나 어시스턴트에게 지도로 할 일을 지시하세요. 어시스턴트가 RustGIS 명령을 대신 실행합니다. 프로젝트 변경은 실행 취소할 수 있지만, 기록한 파일은 되돌릴 수 없습니다.
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	지도에 대해 묻거나 어시스턴트에게 지도로 할 일을 지시하세요. 어시스턴트가 MappaGIS 명령을 대신 실행합니다. 프로젝트 변경은 실행 취소할 수 있지만, 기록한 파일은 되돌릴 수 없습니다.
 Ask about your data, or tell the assistant what to do with the map.	데이터에 대해 묻거나 지도로 할 일을 어시스턴트에게 알려 주세요.
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	요청 데이터를 수집하는 엔드포인트를 제외하도록 OpenRouter에 요청합니다. 끄면 OpenRouter 계정 설정에 따라 더 많은 엔드포인트가 허용됩니다.
 Ask Which Layers to Add	추가할 레이어 묻기
@@ -1145,7 +1145,7 @@ Colormap	컬러맵
 Colors from the raster's own color table.	래스터 자체 색상표의 색상입니다.
 Colour	색상
 Colour ramps	색상 램프
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	색상 램프(RustGIS, QGIS, GDAL, GMT)
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	색상 램프(MappaGIS, QGIS, GDAL, GMT)
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	직접 정한 밀도까지 색을 입혀 여러 지역의 지도를 비교할 수 있게 합니다. 끄면: 보기에서 가장 밀집한 곳까지.
 Coloured light	색이 있는 빛
 Colours	색상
@@ -1192,7 +1192,7 @@ Connect to S3	S3에 연결
 Connect, or pick a layer	연결하거나 레이어 선택
 Connected agent access	연결된 에이전트 액세스
 Connected agent approval	연결된 에이전트 승인
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	연결된 에이전트와 파일 브리지를 통해 보낸 스크립트가 열린 지도에서 작업할 수 있습니다. 선택은 실행할 때마다 기억되며, 전체 액세스는 RustGIS를 닫을 때까지 유지됩니다.
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	연결된 에이전트와 파일 브리지를 통해 보낸 스크립트가 열린 지도에서 작업할 수 있습니다. 선택은 실행할 때마다 기억되며, 전체 액세스는 MappaGIS를 닫을 때까지 유지됩니다.
 Connected agents: {n}	연결된 에이전트: {n}
 Connected agents: {n} ({names})	연결된 에이전트: {n}({names})
 Connected for editing: {db}	편집용으로 연결됨: {db}
@@ -1520,7 +1520,7 @@ Delete Task	태스크 삭제
 Delete Task Step	태스크 단계 삭제
 Delete the certificate option from Options and tick Trust the server's certificate instead	“옵션”에서 인증서 옵션을 삭제하고 대신 “서버 인증서 신뢰”를 선택하세요
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	“옵션”에서 인증서 옵션을 삭제하세요. “서버 인증서 신뢰”를 선택하지 않은 채로 두어도 같습니다
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	RustGIS가 설치한 GeoLibre 실행기를 삭제합니다. 언제든지 다시 설치할 수 있습니다.
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	MappaGIS가 설치한 GeoLibre 실행기를 삭제합니다. 언제든지 다시 설치할 수 있습니다.
 Delete the layout {name}?	레이아웃 {name}을(를) 삭제할까요?
 Delete the map {name}?	지도 {name}을(를) 삭제할까요?
 Delete the selected features.	선택한 피처를 삭제합니다.
@@ -1844,7 +1844,7 @@ Elevation model	고도 모델
 Elevation profile	고도 단면도
 Elevation profiles along lines, cross sections and more.	라인을 따른 고도 단면도, 횡단면 등.
 Elevation Raster	고도 래스터
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	RustGIS의 해당 요청은 ChatGPT 요금제를 사용합니다. 사용량은 ChatGPT 설정에서 관리할 수 있습니다.
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	MappaGIS의 해당 요청은 ChatGPT 요금제를 사용합니다. 사용량은 ChatGPT 설정에서 관리할 수 있습니다.
 Ellipse	타원
 Embedded sessions open peer project JSON only	임베디드 세션은 피어 프로젝트 JSON만 엽니다
 Embedded sessions receive projects from the host page	임베디드 세션은 호스트 페이지에서 프로젝트를 받습니다
@@ -1997,7 +1997,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	벡터 레
 Export…	내보내기…
 Expression	표현식
 Extensions	확장 기능
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	확장 기능은 RustGIS의 선택적 부분입니다: 다운로드할 것이 없습니다. 끄면 해당 버튼과 명령이 숨겨집니다.
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	확장 기능은 MappaGIS의 선택적 부분입니다: 다운로드할 것이 없습니다. 끄면 해당 버튼과 명령이 숨겨집니다.
 Extensions…	확장 기능…
 Extent	범위
 Extent in	범위 단위
@@ -2120,7 +2120,7 @@ Find any command by name (Ctrl+K).	이름으로 명령을 찾습니다(Ctrl+K).
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	각 타일의 모든 연도 파일을 찾습니다. 연도 추가는 이를 시간 슬라이더를 따르는 하나의 레이어로 보여 줍니다
 Find Items	항목 찾기
 Find Place	장소 찾기
-Find plugins in the RustGIS plugin registry.	RustGIS 플러그인 레지스트리에서 플러그인을 찾습니다.
+Find plugins in the MappaGIS plugin registry.	MappaGIS 플러그인 레지스트리에서 플러그인을 찾습니다.
 Find Similar	유사 항목 찾기
 Find Tools	도구 찾기
 Finding routes…	경로를 찾는 중…
@@ -2177,7 +2177,7 @@ Font	글꼴
 font URL has no file name	글꼴 URL에 파일 이름이 없습니다
 Footprint	범위 도형
 for a store that doesn't say	지정하지 않은 저장소의 경우
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ArcGIS Online의 경우 클라이언트 ID는 RustGIS 자체 앱입니다. ArcGIS Enterprise 포털의 경우 포털에 OAuth 앱을 등록하고(콘텐츠 › 새 항목 › 개발자 자격 증명) 리디렉션 URL을 {redirect}로 지정한 뒤 해당 클라이언트 ID를 입력하세요.
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ArcGIS Online의 경우 클라이언트 ID는 MappaGIS 자체 앱입니다. ArcGIS Enterprise 포털의 경우 포털에 OAuth 앱을 등록하고(콘텐츠 › 새 항목 › 개발자 자격 증명) 리디렉션 URL을 {redirect}로 지정한 뒤 해당 클라이언트 ID를 입력하세요.
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	img1.tiff이면 img1.geojson을 제안합니다. 위치는 저장 대화 상자에서 선택하세요.
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	이 창의 어시스턴트용입니다. 연결된 에이전트와 에이전트 창은 각자의 설정을 유지합니다.
 for the layers that change with time, as they list their times (2024-06-01, 1995)	시간에 따라 변하는 레이어에 대해, 레이어가 나열하는 시간 형식으로(2024-06-01, 1995)
@@ -2197,8 +2197,8 @@ format is pdf, png or svg	format은 pdf, png 또는 svg입니다
 Formatted	서식 지정
 Formula	수식
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	이 컴퓨터에서 찾음: {names}. 이 중 하나를 연결해 자체 로그인으로 이 지도에서 작업하게 할 수 있으며, 여기 있는 어시스턴트와 함께 사용할 수 있습니다.
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	찾음: {names}. 에이전트 작업은 Documents › RustGIS › Agent work에 보관됩니다.
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	찾음: {names}. 에이전트는 RustGIS의 도구와 자체 도구(웹, 스크립트, 파일)로 이 지도에서 작업하며, 문서 › RustGIS › Agent work에 보관되는 전용 폴더를 사용합니다. 작업마다 먼저 확인을 요청합니다.
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	찾음: {names}. 에이전트 작업은 Documents › MappaGIS › Agent work에 보관됩니다.
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	찾음: {names}. 에이전트는 MappaGIS의 도구와 자체 도구(웹, 스크립트, 파일)로 이 지도에서 작업하며, 문서 › MappaGIS › Agent work에 보관되는 전용 폴더를 사용합니다. 작업마다 먼저 확인을 요청합니다.
 Fr	금
 fraction dropped	소수 부분 버림
 Frame	프레임
@@ -2475,7 +2475,7 @@ How near on the page a point must lie to be drawn apart.	점을 떨어뜨려 그
 How near on the page a point must lie to join a cluster.	점이 클러스터에 속하려면 페이지에서 얼마나 가까워야 하는지입니다.
 How near points are drawn apart, and how.	가까운 점을 얼마나, 어떻게 떨어뜨려 그릴지 설정합니다.
 How near points join, and the clusters' symbol.	가까운 점이 어떻게 합쳐지는지와 클러스터의 심볼을 설정합니다.
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	RustGIS가 저장하지 않은 작업의 사본을 보관하는 주기입니다. 충돌 후 복구를 제안합니다.
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	MappaGIS가 저장하지 않은 작업의 사본을 보관하는 주기입니다. 충돌 후 복구를 제안합니다.
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	드리운 그림자 가장자리의 부드러움: 태양 시직경의 절반, 0.5°(선명)~15°
 How tall the line and polygon patches are, in points at the default text size	선 및 폴리곤 패치의 높이(기본 텍스트 크기 기준 포인트)
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	관찰자와 셀 사이의 지면을 읽는 방법: 각 점이 속한 셀, 또는 셀 중심들 사이. 셀 사이도 추정이지만, 볼록한 지면(정상에서 본 언덕처럼 가장 가까운 셀이 지평선 바로 안쪽 셀을 가릴 수 있는 곳)에서는 더 정확합니다.
@@ -2572,7 +2572,7 @@ In place, holding a {w} × {h} overview	제자리, {w} × {h} 개요 유지
 In Progress	진행 중
 in progress	진행 중
 In project	프로젝트 내
-In RustGIS, it can:	RustGIS에서 할 수 있는 작업:
+In MappaGIS, it can:	MappaGIS에서 할 수 있는 작업:
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	브라우저에서는 .shp와 .dbf를 부속 파일과 함께 선택하거나 ZIP을 선택하세요. 재정의는 ZIP 안의 모든 Shapefile에 적용됩니다.
 In the coordinate system's units, or degrees without one	좌표계 단위로, 좌표계가 없으면 도 단위
 In the coordinate system's units: metres for UTM.	좌표계 단위: UTM은 미터.
@@ -2705,7 +2705,7 @@ its default	기본값
 Its default: {default}. Its times: {times}	기본값: {default}. 시간: {times}
 its drawing thread ended unexpectedly	그리기 스레드가 예기치 않게 종료되었습니다
 Its file isn't open.	해당 파일이 열려 있지 않습니다.
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	방화벽({firewall})이 RustGIS를 차단했습니다. 이 서비스는 일부 애플리케이션만 허용할 수 있습니다: 관리자에게 연락하여 아래 세부 정보를 보내세요.
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	방화벽({firewall})이 MappaGIS를 차단했습니다. 이 서비스는 일부 애플리케이션만 허용할 수 있습니다: 관리자에게 연락하여 아래 세부 정보를 보내세요.
 its layer was removed	레이어가 제거되었습니다
 Its own colour for its text and lines; off, the default dark grey	텍스트와 선에 자체 색상 사용. 끄면 기본 진회색
 Its place is not shown in the frame	해당 위치가 프레임에 표시되지 않습니다
@@ -2755,12 +2755,12 @@ Keep Them	유지
 Keep this endpoint under Data Sources › Connections, without its password or keys	이 엔드포인트를 비밀번호나 키 없이 데이터 원본 › 연결에 보관합니다
 Keep this result	이 결과 유지
 Keep Tool	도구 유지
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	Claude Code, Codex, Cursor 또는 다른 에이전트를 자체 터미널이나 앱에서 자체 로그인으로 계속 사용하세요. RustGIS의 도구로 여기 열린 지도에서 작업합니다.
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	Claude Code, Codex, Cursor 또는 다른 에이전트를 자체 터미널이나 앱에서 자체 로그인으로 계속 사용하세요. MappaGIS의 도구로 여기 열린 지도에서 작업합니다.
 Keep value	값 유지
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	액세스 키 ID와 비밀 액세스 키를 연결이나 프로젝트가 아닌 이 컴퓨터의 자격 증명 저장소에 보관합니다.
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	두 폴리곤 레이어 중 한쪽만 덮는 부분을 해당 레이어의 속성과 함께 유지합니다.
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	토큰을 시스템의 자격 증명 저장소에 보관하여 RustGIS를 다시 시작해도 사용할 수 있게 합니다. 선택을 해제하면 이전에 기억한 토큰은 다른 토큰을 저장할 때 삭제됩니다.
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	사용자 이름과 비밀번호를 시스템 자격 증명 저장소에 보관해 RustGIS가 다시 시작될 때 자동으로 로그인합니다. 2단계 인증을 사용하는 계정에는 사용할 수 없습니다. 선택을 해제하면 이전에 기억된 로그인은 로그인할 때 삭제됩니다.
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	토큰을 시스템의 자격 증명 저장소에 보관하여 MappaGIS를 다시 시작해도 사용할 수 있게 합니다. 선택을 해제하면 이전에 기억한 토큰은 다른 토큰을 저장할 때 삭제됩니다.
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	사용자 이름과 비밀번호를 시스템 자격 증명 저장소에 보관해 MappaGIS가 다시 시작될 때 자동으로 로그인합니다. 2단계 인증을 사용하는 계정에는 사용할 수 없습니다. 선택을 해제하면 이전에 기억된 로그인은 로그인할 때 삭제됩니다.
 Kept in the order you give them, with ▲ and ▼	▲ 및 ▼로 지정한 순서대로 유지됩니다
 Kernel Density	커널 밀도
 Kernel Type	커널 유형
@@ -2906,7 +2906,7 @@ Length {length} · gain {gain} · loss {loss}	길이 {length} · 상승 {gain} �
 Less	간단히
 Let the assistant hand tasks to agents on this computer	어시스턴트가 이 컴퓨터의 에이전트에게 작업을 맡기도록 허용
 Let the legend share its rows out among its columns again	범례가 행을 열에 다시 나누어 배분하도록 하기
-Let your Agents Control RustGIS	에이전트가 RustGIS를 제어하게 하기
+Let your Agents Control MappaGIS	에이전트가 MappaGIS를 제어하게 하기
 Letter spacing	자간
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	경사 4° 미만의 지면에 있는 제방, 계단식 지형, 얕은 수로를 주변 지면보다 높은 정도로 비춥니다. 0(없음)~1
 Level	수준
@@ -2983,7 +2983,7 @@ List this class in the legend	이 클래스를 범례에 나열
 List this layer in the legend	이 레이어를 범례에 표시
 List what it holds	내용 목록
 List {class} of {name}	{name}의 {class} 나열
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	검색용으로 나열됨: RustGIS는 아직 이 데이터 세트를 읽지 못합니다. 데이터와 논문 링크는 위에 있습니다.
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	검색용으로 나열됨: MappaGIS는 아직 이 데이터 세트를 읽지 못합니다. 데이터와 논문 링크는 위에 있습니다.
 Listing datasets…	데이터 세트 나열 중…
 Listing…	목록을 가져오는 중…
 Lit	밝은 면
@@ -3058,8 +3058,8 @@ Low Percentile	하위 백분위수
 Lower Priority	우선순위 낮추기
 Lowest Elevation	최저 고도
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	RustGIS에서 만든 항목: 샘플, 그리기, 도구 출력
-Made with RustGIS · {date}	RustGIS로 제작 · {date}
+Made in MappaGIS: samples, drawings and tool outputs	MappaGIS에서 만든 항목: 샘플, 그리기, 도구 출력
+Made with MappaGIS · {date}	MappaGIS로 제작 · {date}
 Magnifier	돋보기
 Major Lakes	주요 호수
 Major Rivers	주요 하천
@@ -3169,7 +3169,7 @@ Measurement units must be metric or imperial	측정 단위는 metric 또는 impe
 Measurements so far.	지금까지의 측정값.
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	10-85 구간과, 유역을 사용해 각 가장 긴 흐름 경로의 무게중심 구간을 측정합니다. 길이, 상류와 하류의 높이, 평균 경사를 고도 모델에서 읽습니다.
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	라인 네트워크를 따라 각 출발지에서 각 도착지까지 가장 비용이 적은 경로의 비용과 길이를 측정합니다.
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	청크 단위로 읽을 수 있는 소스에서 모든 피처를 읽을 때의 메모리 상한이며, 메모리에서 RustGIS가 사용 중인 양을 뺀 값의 최대 4분의 3까지 사용합니다.
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	청크 단위로 읽을 수 있는 소스에서 모든 피처를 읽을 때의 메모리 상한이며, 메모리에서 MappaGIS가 사용 중인 양을 뺀 값의 최대 4분의 3까지 사용합니다.
 Mensuration	영상 측량
 Mensuration Tools	영상 측량 도구
 Merge	병합
@@ -3260,7 +3260,7 @@ More room between the middle and the ring, or between a grid's places.	중심과
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	이 버킷을 읽을 수 있는 저장된 연결이 둘 이상 있습니다. 각 버킷을 읽을 연결을 선택하세요. 선택할 때까지 해당 버킷을 읽는 프로젝트 소스는 닫힌 상태로 유지됩니다.
 more than {bound}	{bound} 초과
 more than {n}	{n}개 초과
-More unsaved changes will be offered next time RustGIS starts.	저장하지 않은 변경 내용이 더 있으면 다음에 RustGIS를 시작할 때 안내합니다.
+More unsaved changes will be offered next time MappaGIS starts.	저장하지 않은 변경 내용이 더 있으면 다음에 MappaGIS를 시작할 때 안내합니다.
 Morocco	모로코
 Mosaic	모자이크
 Mosaic images into an orthomosaic	영상을 정사 모자이크로 합성
@@ -3347,7 +3347,7 @@ Nearest cell	가장 가까운 셀
 Nearest Neighbor	최근접 이웃
 Neatline	테두리선
 Needed to make a token from a password	비밀번호로 토큰을 만드는 데 필요
-Needs RustGIS {min}	RustGIS {min} 필요
+Needs MappaGIS {min}	MappaGIS {min} 필요
 Needs three or more bands.	밴드가 3개 이상 필요합니다.
 Needs two or more numeric fields.	숫자 필드가 두 개 이상 필요합니다.
 Needs {what}, which isn't given: {place}.	{what}이(가) 필요하지만 주어지지 않았습니다: {place}.
@@ -3442,7 +3442,7 @@ no data	데이터 없음
 No data at the points picked.	선택한 포인트에 데이터가 없습니다.
 No data cube matches	일치하는 데이터 큐브 없음
 No datasets match.	일치하는 데이터 세트가 없습니다.
-No datasets with data RustGIS can add	RustGIS가 추가할 수 있는 데이터가 있는 데이터 세트가 없습니다
+No datasets with data MappaGIS can add	MappaGIS가 추가할 수 있는 데이터가 있는 데이터 세트가 없습니다
 no date in the name	이름에 날짜 없음
 No diagnostic entries match this filter.	이 필터와 일치하는 진단 항목이 없습니다.
 no document	문서 없음
@@ -3561,9 +3561,9 @@ Not a GeoLibre project	GeoLibre 프로젝트가 아닙니다
 not a number	숫자가 아님
 Not a number: {fields}	숫자가 아닙니다: {fields}
 not a picture	그림이 아닙니다
-not a RustGIS layout	RustGIS 레이아웃이 아닙니다
-Not a RustGIS project	RustGIS 프로젝트가 아닙니다
-not a RustGIS project	RustGIS 프로젝트가 아닙니다
+not a MappaGIS layout	MappaGIS 레이아웃이 아닙니다
+Not a MappaGIS project	MappaGIS 프로젝트가 아닙니다
+not a MappaGIS project	MappaGIS 프로젝트가 아닙니다
 not a UTM or MGRS grid reference	UTM 또는 MGRS 격자 참조가 아닙니다
 not a valid request address	유효한 요청 주소가 아님
 not a value the field holds	필드가 담는 값이 아님
@@ -3587,7 +3587,7 @@ not needed	필요 없음
 Not Now	나중에
 Not now	나중에
 Not numbers	숫자 아님
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	휴대폰에서는 안 됩니다: 이 도구들은 휴대폰에서 실행할 수 없는 별도 프로그램으로 실행됩니다. 컴퓨터의 RustGIS에서 사용하세요.
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	휴대폰에서는 안 됩니다: 이 도구들은 휴대폰에서 실행할 수 없는 별도 프로그램으로 실행됩니다. 컴퓨터의 MappaGIS에서 사용하세요.
 Not opened: answer about the unsaved changes first, then open it again.	열지 않았습니다: 먼저 저장하지 않은 변경 사항에 답한 뒤 다시 여세요.
 Not run, because another project opened: {commands}.	다른 프로젝트가 열려 실행하지 않았습니다: {commands}.
 Not sandboxed	샌드박스 밖
@@ -3681,9 +3681,9 @@ One per line: code=name	한 줄에 하나씩: code=이름
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	보기를 그림 한 장으로: 심볼과 라벨이 타일 가장자리에서 잘리지 않으며, 서비스 요청은 보기마다 한 번입니다. 지구본, 기울인 지도, 서비스가 제공하지 않는 투영에서는 타일로 그립니다.
 One row	한 행
 One set of unsaved changes is damaged.	저장하지 않은 변경 내용 한 세트가 손상되었습니다.
-One set of unsaved changes needs a newer version of RustGIS.	저장하지 않은 변경 내용 한 세트에는 더 새로운 버전의 RustGIS가 필요합니다.
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	저장하지 않은 변경 내용 한 세트에는 더 새로운 버전의 RustGIS가 필요합니다. 저장하지 않은 변경 내용 한 세트가 손상되었습니다.
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	저장하지 않은 변경 내용 한 세트에는 더 새로운 버전의 RustGIS가 필요합니다. 저장하지 않은 변경 내용 {damaged}세트가 손상되었습니다.
+One set of unsaved changes needs a newer version of MappaGIS.	저장하지 않은 변경 내용 한 세트에는 더 새로운 버전의 MappaGIS가 필요합니다.
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	저장하지 않은 변경 내용 한 세트에는 더 새로운 버전의 MappaGIS가 필요합니다. 저장하지 않은 변경 내용 한 세트가 손상되었습니다.
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	저장하지 않은 변경 내용 한 세트에는 더 새로운 버전의 MappaGIS가 필요합니다. 저장하지 않은 변경 내용 {damaged}세트가 손상되었습니다.
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	심볼에서 가져온 선 하나. 외곽선, 평행선, 오프셋을 위해 선을 추가하세요.
 One-time code	일회용 코드
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	파일에서 읽은 타일 아카이브(PMTiles 또는 MBTiles)만 복구할 수 있습니다.
@@ -3712,7 +3712,7 @@ open a layout first	먼저 레이아웃을 여세요
 Open a layout first.	먼저 레이아웃을 여세요.
 Open a model file (*.model.json)	모델 파일(*.model.json) 열기
 Open a model of this project	이 프로젝트의 모델 열기
-Open a RustGIS or Jupyter notebook.	RustGIS 또는 Jupyter 노트북을 엽니다.
+Open a MappaGIS or Jupyter notebook.	MappaGIS 또는 Jupyter 노트북을 엽니다.
 open a standalone table first	먼저 독립 테이블을 여세요
 Open an attribute table first.	먼저 속성 테이블을 여세요.
 Open an offline area to edit.	편집할 오프라인 영역을 엽니다.
@@ -3743,7 +3743,7 @@ Open the layer's attribute table.	레이어의 속성 테이블을 엽니다.
 Open the layer's table.	레이어의 테이블을 엽니다.
 Open the plugin's panel.	플러그인 패널을 엽니다.
 Open the Release Page	릴리스 페이지 열기
-Open the RustGIS user guide.	RustGIS 사용자 가이드를 엽니다.
+Open the MappaGIS user guide.	MappaGIS 사용자 가이드를 엽니다.
 Open the selected layer's table.	선택한 레이어의 테이블을 엽니다.
 Open the Symbology pane.	심볼 창을 엽니다.
 Open the task's steps	태스크 단계 열기
@@ -4001,9 +4001,9 @@ Plugin Panel State	플러그인 패널 상태
 Plugin registry	플러그인 레지스트리
 Plugins	플러그인
 Plugins are .rgplugin files. Install only plugins from people you trust.	플러그인은 .rgplugin 파일입니다. 신뢰할 수 있는 사람의 플러그인만 설치하세요.
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	iOS에서는 플러그인을 설치할 수 없습니다: Apple은 앱이 기능을 추가하는 코드를 다운로드하는 것을 허용하지 않습니다. 컴퓨터나 브라우저의 RustGIS에서 사용하세요.
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	iOS에서는 플러그인을 설치할 수 없습니다: Apple은 앱이 기능을 추가하는 코드를 다운로드하는 것을 허용하지 않습니다. 컴퓨터나 브라우저의 MappaGIS에서 사용하세요.
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	'샌드박스 밖'으로 표시된 플러그인은 컴퓨터의 프로그램으로 실행되며 사용자가 할 수 있는 모든 작업을 할 수 있습니다.
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	플러그인은 샌드박스에서 실행됩니다. 파일이나 네트워크에 접근할 수 없으며, 사용자가 허용한 권한 내에서 RustGIS 자체 명령을 통해서만 프로젝트를 변경합니다.
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	플러그인은 샌드박스에서 실행됩니다. 파일이나 네트워크에 접근할 수 없으며, 사용자가 허용한 권한 내에서 MappaGIS 자체 명령을 통해서만 프로젝트를 변경합니다.
 Plugins › Extensions	플러그인 › 확장 기능
 PMTiles archive	PMTiles 아카이브
 PNG	PNG
@@ -4116,7 +4116,7 @@ projected system (EPSG:32616), or degrees	투영 좌표계(EPSG:32616) 또는 �
 Projected, on a map projection	투영, 지도 투영법 사용
 Projection	투영
 Projections	투영
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	프로젝트 및 JSON 데이터 (RustGIS, QGIS, GeoLibre)
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	프로젝트 및 JSON 데이터 (MappaGIS, QGIS, GeoLibre)
 Properties	속성
 Properties…	속성…
 Property	속성
@@ -4214,7 +4214,7 @@ Read the picture from a PNG or JPEG file, and remember the file	PNG 또는 JPEG 
 Read the points in the view, coloured by their principal components	뷰에 있는 포인트를 읽고 주성분으로 색칠합니다
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	선택한 레이어의 로컬 소스를 다시 읽습니다. 폴더는 데이터 다시 불러오기를 선택할 때만 다시 불러오며, 감시되지 않습니다. 실행 취소는 메모리의 데이터와 구성을 복원하며, 덮어쓴 파일이나 과거 스트리밍 내용은 복원하지 않습니다.
 Read the user guide	사용자 가이드를 읽었습니다
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	그래뉼의 파일을 읽으려면 Earthdata Login 토큰이 필요하며, 모든 NASA DAAC에서 사용할 수 있습니다. 토큰은 '기억'을 선택하지 않으면 RustGIS를 닫을 때까지 유지되고, 프로젝트에는 저장되지 않으며, NASA의 Earthdata 데이터 서버로만 전송됩니다.
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	그래뉼의 파일을 읽으려면 Earthdata Login 토큰이 필요하며, 모든 NASA DAAC에서 사용할 수 있습니다. 토큰은 '기억'을 선택하지 않으면 MappaGIS를 닫을 때까지 유지되고, 프로젝트에는 저장되지 않으며, NASA의 Earthdata 데이터 서버로만 전송됩니다.
 Reading dates…	날짜 읽는 중…
 Reading for {command}…	{command}을(를) 위해 읽는 중…
 Reading full-resolution pixel…	전체 해상도 픽셀을 읽는 중…
@@ -4507,44 +4507,44 @@ Running…	실행 중…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	이 공급자의 실행은 더 이상 단계 수에 따라 일시 중지하지 않습니다. 설정에서 다시 켤 수 있습니다.
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	이 컴퓨터에서 {agent}을(를) 실행합니다. 자체 로그인, 한도, 비용이 적용됩니다. 셸, 파일, 웹 액세스는 해당 권한을 따릅니다.
 Russia	러시아
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	RustGIS 작업: {access} 에이전트 자체의 셸, 파일, 웹 액세스는 해당 권한을 따릅니다.
-RustGIS bookmarks	RustGIS 북마크
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	RustGIS는 이전에 저장한 키가 시스템 키체인에서 삭제되었는지 확인할 수 없습니다.
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS가 GeoLibre 도구 목록을 보관할 수 없습니다. 다음 방문 시 다시 나열됩니다
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS가 {file}을(를) 열 수 없어서 마지막 자동 저장까지의 변경 내용을 별도의 사본으로 엽니다.
-RustGIS couldn't reach the server.	RustGIS가 서버에 연결할 수 없습니다.
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS가 일부 변경 사항을 기록할 수 없어 새 복구 사본을 보관합니다.
-RustGIS couldn't record which changes are missing. {error}	RustGIS가 누락된 변경 사항을 기록할 수 없습니다. {error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS가 변경 사항의 원래 기록을 따로 보관할 수 없습니다.
-RustGIS deep learning package	RustGIS 딥러닝 패키지
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	지난번에 RustGIS가 제대로 종료되지 않아 시작 프로젝트 대신 World Atlas로 시작했습니다. 준비되면 프로젝트 메뉴에서 프로젝트를 여세요.
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS에 이 도구가 없습니다. 이 도구를 제공하는 도구 모음을 설치하거나 노드를 삭제하세요.
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS가 변경 사항 기록에 뒤처져 새 복구 사본을 보관합니다.
-RustGIS field package	RustGIS 현장 패키지
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS는 순수 Rust로 작성된 무료 오픈 소스 GIS입니다. 데스크톱과 브라우저에서 실행되며, 모든 작업은 명령줄에서도 실행할 수 있는 명령입니다.
-RustGIS is closing	RustGIS를 닫는 중입니다
-RustGIS items	RustGIS 항목
-RustGIS layer file	RustGIS 레이어 파일
-RustGIS layers, maps and projects	RustGIS 레이어, 지도 및 프로젝트
-RustGIS layout	RustGIS 레이아웃
-RustGIS maps and projects	RustGIS 지도 및 프로젝트
-RustGIS model	RustGIS 모델
-RustGIS or Jupyter notebook	RustGIS 또는 Jupyter 노트북
-RustGIS plugin	RustGIS 플러그인
-RustGIS presentation	RustGIS 프레젠테이션
-RustGIS project	RustGIS 프로젝트
-RustGIS project template	RustGIS 프로젝트 템플릿
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	지난번에 RustGIS에서 내부 오류가 발생했습니다. 자세한 내용은 {path}에 있습니다. 버그 보고서에 첨부해 주세요.
-RustGIS report or report template	RustGIS 보고서 또는 보고서 템플릿
-RustGIS runs it and writes the outcome to:	RustGIS가 실행하고 결과를 다음 위치에 기록합니다:
-RustGIS styles	RustGIS 스타일
-RustGIS task	RustGIS 태스크
-RustGIS was updated to {version}.	RustGIS가 {version}(으)로 업데이트되었습니다.
-RustGIS {latest} is available.	RustGIS {latest}을(를) 사용할 수 있습니다.
-RustGIS {version} installs when RustGIS closes.	RustGIS {version}은(는) RustGIS를 닫을 때 설치됩니다.
-RustGIS {version} is the latest version.	RustGIS {version}이(가) 최신 버전입니다.
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version}이(가) 설치되지 않았습니다. 도움말 › 업데이트 확인에서 다시 시도하거나 릴리스 페이지에서 설치하세요.
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	MappaGIS 작업: {access} 에이전트 자체의 셸, 파일, 웹 액세스는 해당 권한을 따릅니다.
+MappaGIS bookmarks	MappaGIS 북마크
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	MappaGIS는 이전에 저장한 키가 시스템 키체인에서 삭제되었는지 확인할 수 없습니다.
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS가 GeoLibre 도구 목록을 보관할 수 없습니다. 다음 방문 시 다시 나열됩니다
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS가 {file}을(를) 열 수 없어서 마지막 자동 저장까지의 변경 내용을 별도의 사본으로 엽니다.
+MappaGIS couldn't reach the server.	MappaGIS가 서버에 연결할 수 없습니다.
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS가 일부 변경 사항을 기록할 수 없어 새 복구 사본을 보관합니다.
+MappaGIS couldn't record which changes are missing. {error}	MappaGIS가 누락된 변경 사항을 기록할 수 없습니다. {error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS가 변경 사항의 원래 기록을 따로 보관할 수 없습니다.
+MappaGIS deep learning package	MappaGIS 딥러닝 패키지
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	지난번에 MappaGIS가 제대로 종료되지 않아 시작 프로젝트 대신 World Atlas로 시작했습니다. 준비되면 프로젝트 메뉴에서 프로젝트를 여세요.
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS에 이 도구가 없습니다. 이 도구를 제공하는 도구 모음을 설치하거나 노드를 삭제하세요.
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS가 변경 사항 기록에 뒤처져 새 복구 사본을 보관합니다.
+MappaGIS field package	MappaGIS 현장 패키지
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS는 순수 Rust로 작성된 무료 오픈 소스 GIS입니다. 데스크톱과 브라우저에서 실행되며, 모든 작업은 명령줄에서도 실행할 수 있는 명령입니다.
+MappaGIS is closing	MappaGIS를 닫는 중입니다
+MappaGIS items	MappaGIS 항목
+MappaGIS layer file	MappaGIS 레이어 파일
+MappaGIS layers, maps and projects	MappaGIS 레이어, 지도 및 프로젝트
+MappaGIS layout	MappaGIS 레이아웃
+MappaGIS maps and projects	MappaGIS 지도 및 프로젝트
+MappaGIS model	MappaGIS 모델
+MappaGIS or Jupyter notebook	MappaGIS 또는 Jupyter 노트북
+MappaGIS plugin	MappaGIS 플러그인
+MappaGIS presentation	MappaGIS 프레젠테이션
+MappaGIS project	MappaGIS 프로젝트
+MappaGIS project template	MappaGIS 프로젝트 템플릿
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	지난번에 MappaGIS에서 내부 오류가 발생했습니다. 자세한 내용은 {path}에 있습니다. 버그 보고서에 첨부해 주세요.
+MappaGIS report or report template	MappaGIS 보고서 또는 보고서 템플릿
+MappaGIS runs it and writes the outcome to:	MappaGIS가 실행하고 결과를 다음 위치에 기록합니다:
+MappaGIS styles	MappaGIS 스타일
+MappaGIS task	MappaGIS 태스크
+MappaGIS was updated to {version}.	MappaGIS가 {version}(으)로 업데이트되었습니다.
+MappaGIS {latest} is available.	MappaGIS {latest}을(를) 사용할 수 있습니다.
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS {version}은(는) MappaGIS를 닫을 때 설치됩니다.
+MappaGIS {version} is the latest version.	MappaGIS {version}이(가) 최신 버전입니다.
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version}이(가) 설치되지 않았습니다. 도움말 › 업데이트 확인에서 다시 시도하거나 릴리스 페이지에서 설치하세요.
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4560,7 +4560,7 @@ S3…	S3…
 Sa	토
 Same	동일
 Sample data (Natural Earth)	샘플 데이터(Natural Earth)
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	샘플 데이터 © Natural Earth(퍼블릭 도메인). RustGIS는 Apache-2.0 라이선스를 따릅니다.
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	샘플 데이터 © Natural Earth(퍼블릭 도메인). MappaGIS는 Apache-2.0 라이선스를 따릅니다.
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	샘플 데이터: Natural Earth(퍼블릭 도메인). Apache-2.0 라이선스.
 Sans-serif	산세리프
 Satellite Embedding Change	위성 임베딩 변화
@@ -4761,7 +4761,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	버그 보고서에 필요한 진단 정보를 확인한 다음 복사하거나 GitHub에서 버그 보고서를 엽니다.
 See the map as people with colour vision deficiencies do.	색각 이상이 있는 사람이 보는 방식으로 지도를 봅니다.
 See the tools you've run.	실행한 도구를 확인합니다.
-See whether a newer RustGIS has been released.	새 RustGIS가 출시되었는지 확인합니다.
+See whether a newer MappaGIS has been released.	새 MappaGIS가 출시되었는지 확인합니다.
 SELECT	SELECT
 Select	선택
 Select (click)	선택(클릭)
@@ -4873,7 +4873,7 @@ Set the pixels inside a polygon	폴리곤 내부 픽셀 설정
 Set the pixels inside a polygon.	폴리곤 내부의 픽셀 값을 설정합니다.
 Set Up the Assistant	어시스턴트 설정
 Settings	설정
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	설정이 사용 중입니다. 전체 읽기 메모리 상한이 이번 실행에서만 변경되었습니다. RustGIS가 저장을 다시 시도합니다.
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	설정이 사용 중입니다. 전체 읽기 메모리 상한이 이번 실행에서만 변경되었습니다. MappaGIS가 저장을 다시 시도합니다.
 Settings › Customize	설정 › 사용자 지정
 Settings › Customize › Keyboard Shortcuts	설정 › 사용자 지정 › 키보드 단축키
 Settings › Datum Grids	설정 › 데이텀 격자
@@ -5044,8 +5044,8 @@ signed in	로그인됨
 Signed in as {name}.	{name}(으)로 로그인했습니다.
 Signed in to {portal}	{portal}에 로그인됨
 Signed in to {portal} as {user}	{portal}에 {user}(으)로 로그인됨
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	이 컴퓨터에서 로그아웃했지만 OpenAI가 확인하지 않았습니다. ChatGPT 설정에서 RustGIS 연결을 해제할 수 있습니다.
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	이 컴퓨터에서 로그아웃했지만 시스템 키체인을 읽을 수 없어 OpenAI에 세션 종료를 요청하지 않았습니다. ChatGPT 설정에서 RustGIS 연결을 해제할 수 있습니다.
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	이 컴퓨터에서 로그아웃했지만 OpenAI가 확인하지 않았습니다. ChatGPT 설정에서 MappaGIS 연결을 해제할 수 있습니다.
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	이 컴퓨터에서 로그아웃했지만 시스템 키체인을 읽을 수 없어 OpenAI에 세션 종료를 요청하지 않았습니다. ChatGPT 설정에서 MappaGIS 연결을 해제할 수 있습니다.
 Significance level	유의 수준
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	ChatGPT 로그인은 데스크톱 인터페이스에서 설정합니다: 더 보기 › 데스크톱 인터페이스 사용.
 Signing in with ChatGPT works in the desktop app.	ChatGPT 로그인은 데스크톱 앱에서 작동합니다.
@@ -5106,7 +5106,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	일부 콘텐츠가 아직 불러오는 중이었습니다. 미리 보기를 눌러 다시 그리세요.
 Some images aren't shown: the notebook's images use all the memory set aside for them.	일부 이미지가 표시되지 않습니다. 노트북 이미지가 할당된 메모리를 모두 사용하고 있습니다.
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	프로젝트의 일부 S3 소스가 이를 읽을 저장된 연결을 선택하기를 기다리고 있습니다
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	RustGIS가 닫힐 때 이 세션에서 변경된 일부 설정이 저장되지 않았습니다: {why}.
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	MappaGIS가 닫힐 때 이 세션에서 변경된 일부 설정이 저장되지 않았습니다: {why}.
 something assumed	무언가 가정됨
 Sort	정렬
 Sort by	정렬 기준
@@ -5423,10 +5423,10 @@ The agent exited. Send a message to start a new session.	에이전트가 종료�
 The agent session closed after being idle. Send a message to start a new session.	유휴 상태가 지속되어 에이전트 세션이 닫혔습니다. 새 세션을 시작하려면 메시지를 보내세요.
 The agent session closed.	에이전트 세션이 닫혔습니다.
 The agent stopped before it could start.	에이전트가 시작하기 전에 중지되었습니다.
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	에이전트 자체의 셸, 파일, 웹 액세스는 해당 에이전트의 권한을 따릅니다. RustGIS는 RustGIS를 통해 하는 작업만 제어합니다.
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	에이전트 자체의 셸, 파일, 웹 액세스는 해당 에이전트의 권한을 따릅니다. MappaGIS는 MappaGIS를 통해 하는 작업만 제어합니다.
 The agent's requests that offer a one-time approval are allowed automatically.	일회성 승인을 제안하는 에이전트의 요청은 자동으로 허용됩니다.
 The AI Assistant is off. Pictures not attached: {n}.	AI 어시스턴트가 꺼져 있습니다. 첨부되지 않은 그림: {n}개.
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	AI 어시스턴트의 대화는 RustGIS를 닫을 때까지 유지됩니다. 확장 기능을 다시 켜면 볼 수 있습니다.
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	AI 어시스턴트의 대화는 MappaGIS를 닫을 때까지 유지됩니다. 확장 기능을 다시 켜면 볼 수 있습니다.
 The AI Assistant's full access ended.	AI 어시스턴트의 전체 액세스가 종료되었습니다.
 The AI Assistant's running request was stopped; what it had already done stays.	AI 어시스턴트의 실행 중인 요청을 중지했습니다. 이미 수행한 작업은 그대로 남습니다.
 The angles run counterclockwise, as in mathematics	각도는 수학에서처럼 시계 반대 방향으로 증가합니다
@@ -5442,7 +5442,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	입력한 영역이 ±180°를 넘어 그 지점에서 잘립니다.
 The arrangement picked is no longer saved: pick the placement again.	선택한 배치가 더 이상 저장되어 있지 않습니다. 배치를 다시 선택하세요.
 The arrangement that moves the surrounds least off their corners and covers the map least.	주변 요소를 모서리에서 가장 적게 옮기고 지도를 가장 적게 가리는 배치입니다.
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	어시스턴트가 묻지 않고 파일, 인터넷, 스크립트, 설치된 플러그인을 사용할 수 있습니다. 보호되었거나 식별할 수 없는 파일 경로, SQL 쿼리, 플러그인 설치, 연결, 로그인, 저장된 자격 증명, 앱 설정, 프로젝트 교체는 계속 확인을 요청합니다. RustGIS를 닫을 때까지 유지됩니다.
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	어시스턴트가 묻지 않고 파일, 인터넷, 스크립트, 설치된 플러그인을 사용할 수 있습니다. 보호되었거나 식별할 수 없는 파일 경로, SQL 쿼리, 플러그인 설치, 연결, 로그인, 저장된 자격 증명, 앱 설정, 프로젝트 교체는 계속 확인을 요청합니다. MappaGIS를 닫을 때까지 유지됩니다.
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	어시스턴트는 스킬을 사용할 때 그 지침을 따릅니다. 지침 내용과 관계없이 승인이 필요한 명령은 계속 확인을 요청합니다.
 The assistant is busy; stop it or wait for it to finish.	어시스턴트가 작업 중입니다. 중지하거나 완료될 때까지 기다리세요.
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	어시스턴트가 묻지 않고 파일, 인터넷, 스크립트, 플러그인을 실행합니다. 클릭하면 “묻기”로 돌아갑니다
@@ -5463,7 +5463,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	브라우저가 타이머를 예약할 수 없습니다
 the browser could not schedule the next part of the read	브라우저가 읽기의 다음 부분을 예약할 수 없습니다
 the browser couldn't process the authenticated request	브라우저가 인증된 요청을 처리할 수 없습니다
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	브라우저가 RustGIS에 클립보드를 제공하지 않았습니다({why}). {keys}(으)로 붙여넣으세요.
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	브라우저가 MappaGIS에 클립보드를 제공하지 않았습니다({why}). {keys}(으)로 붙여넣으세요.
 the browser kept neither a copy of it nor where to download it	브라우저에 사본도, 다운로드할 위치도 보관되어 있지 않습니다
 the browser refused the read	브라우저가 읽기를 거부했습니다
 the browser refused the removal	브라우저가 제거를 거부했습니다
@@ -5495,17 +5495,17 @@ The cross is off the map: move the map under it.	십자선이 지도 밖에 있�
 the CSV being imported	가져오는 중인 CSV
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	입력을 편집하는 동안에는 현재 고도가 그대로 적용됩니다. 값과 단위를 적용하려면 고도 적용을 클릭하세요.
 The cursor's line and column, and how many characters are selected	커서의 줄과 열, 그리고 선택된 문자 수
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	데이터 원본이 아직 저장되지 않았습니다: 다른 RustGIS 인스턴스가 기본 설정을 사용 중입니다. 다시 시도합니다.
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	데이터 원본이 저장되지 않았습니다: 최신 RustGIS가 이 버전에서 읽을 수 없는 형식으로 저장했으므로 그대로 유지됩니다.
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	RustGIS가 닫힐 때 이 세션에서 변경된 데이터 원본이 저장되지 않았습니다: {why}.
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	데이터 원본이 아직 저장되지 않았습니다: 다른 MappaGIS 인스턴스가 기본 설정을 사용 중입니다. 다시 시도합니다.
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	데이터 원본이 저장되지 않았습니다: 최신 MappaGIS가 이 버전에서 읽을 수 없는 형식으로 저장했으므로 그대로 유지됩니다.
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	MappaGIS가 닫힐 때 이 세션에서 변경된 데이터 원본이 저장되지 않았습니다: {why}.
 The database's table names for completion couldn't be read: {reason}	완성용 데이터베이스 테이블 이름을 읽을 수 없습니다: {reason}
-The dataset has nothing RustGIS can add	이 데이터 세트에는 RustGIS가 추가할 수 있는 것이 없습니다
+The dataset has nothing MappaGIS can add	이 데이터 세트에는 MappaGIS가 추가할 수 있는 것이 없습니다
 The default: projection and datum, filled in on the sheet	기본값: 투영법과 데이텀, 시트에 채워짐
 The default: projection, datum and graticule, filled in on the sheet	기본값: 투영법, 데이텀, 경위선망, 시트에 채워짐
 the deletion	삭제
 The desktop app adds data cubes	데이터 큐브는 데스크톱 앱에서 추가합니다
 The desktop interface is on. View › Touch Interface brings this one back.	데스크톱 인터페이스가 켜졌습니다. 보기 › 터치 인터페이스로 이 인터페이스를 다시 사용할 수 있습니다.
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	기기의 메모리가 부족합니다: RustGIS가 더 빠르게 그리기 위해 보관하던 지도 타일과 그림을 삭제했습니다. 필요할 때 다시 만들거나 다운로드합니다.
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	기기의 메모리가 부족합니다: MappaGIS가 더 빠르게 그리기 위해 보관하던 지도 타일과 그림을 삭제했습니다. 필요할 때 다시 만들거나 다운로드합니다.
 The distance between lines, as a multiple of the usual	줄 사이 간격(보통 간격의 배수)
 The distance between two marks along the line	라인을 따른 두 마크 사이의 거리
 The distance to widen by is a number, 0 or more	넓힐 거리는 0 이상의 숫자입니다
@@ -5565,13 +5565,13 @@ The image context changed. Select the image again before drawing.	이미지 컨�
 the images' projected system, else degrees	영상의 투영 좌표계, 그렇지 않으면 도
 The index was started, but the formula was not remembered: {why}	지수가 시작되었지만 수식은 기억되지 않았습니다: {why}
 The installed GeoLibre runner lists no tools.	설치된 GeoLibre 실행기에 도구가 없습니다.
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	설치 프로그램을 다운로드하고 확인했습니다. RustGIS가 닫히고 업데이트를 설치한 후 다시 열립니다.
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	설치 프로그램을 다운로드하고 확인했습니다. MappaGIS가 닫히고 업데이트를 설치한 후 다시 열립니다.
 The instance after the backslash is empty: name it, or take the backslash out	백슬래시 뒤의 인스턴스가 비어 있습니다. 이름을 입력하거나 백슬래시를 지우세요
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	인터페이스 색상, 간격, 글자 크기: 기본 제공 테마 또는 themes 폴더의 파일.
 The interface thread was held {held}, over {limit}: {steps}	인터페이스 스레드가 {held} 동안 멈췄습니다(제한 {limit}): {steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	인터넷, 내보낸 파일 다운로드, 스크립트, 설치된 플러그인은 묻지 않고 실행됩니다. 플러그인 설치, 연결 변경, 로그인, 저장된 자격 증명, 앱 설정 변경, 프로젝트 교체는 계속 확인을 요청합니다. 이 페이지를 닫거나 새로 고칠 때까지 유지됩니다.
 the item's id or collection is too long to check against its document	항목의 id 또는 컬렉션이 너무 길어 문서와 대조할 수 없습니다
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	항목 자체 문서를 읽지 못했습니다: {e}. 대신 RustGIS가 읽은 내용입니다: 처음 100개의 일반 속성이며, 긴 텍스트는 잘렸습니다.
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	항목 자체 문서를 읽지 못했습니다: {e}. 대신 MappaGIS가 읽은 내용입니다: 처음 100개의 일반 속성이며, 긴 텍스트는 잘렸습니다.
 The job covers the map view	작업 범위는 지도 뷰입니다
 The kept tool translations can't be read: {error}	보관된 도구 번역을 읽을 수 없습니다: {error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	키는 이 주소로 보내는 각 요청에 이 매개변수로 추가됩니다. 연결이나 프로젝트에 저장되지 않습니다.
@@ -5602,7 +5602,7 @@ the layout export	레이아웃 내보내기
 The legend couldn't be loaded.	범례를 불러올 수 없습니다.
 The level every feature's outline draws at, over that level's fills	모든 피처의 외곽선을 그리는 레벨이며, 해당 레벨의 채우기 위에 그립니다
 The link doesn't say its STAC API: Find Items searches {api}	링크에 STAC API가 지정되지 않았습니다: 항목 찾기는 {api}을(를) 검색합니다
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	둘러볼 플러그인 목록입니다. 비워 두면 RustGIS 플러그인 레지스트리를 사용합니다.
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	둘러볼 플러그인 목록입니다. 비워 두면 MappaGIS 플러그인 레지스트리를 사용합니다.
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	로케이터와 범례는 이 스타일의 열에 있습니다. 방위표와 축척 막대만 이 모서리를 차지합니다.
 The log cut it short or took its secrets out: it would run only in part	로그에서 잘렸거나 비밀 정보가 제거되었습니다: 일부만 실행됩니다
 The login is available for this session but was not remembered on this computer.	로그인은 이 세션에서 사용할 수 있지만 이 컴퓨터에 기억되지 않았습니다.
@@ -5622,7 +5622,7 @@ The map has no raster with a colour scale.	지도에 색상 척도가 있는 래
 The map has no tile archive read from a file.	지도에 파일에서 읽은 타일 아카이브가 없습니다.
 The map is drawn in this system already	지도가 이미 이 좌표계로 그려져 있습니다
 The map is tilted. Circle and box editing requires zero pitch.	지도가 기울어져 있습니다. 원과 상자를 편집하려면 기울기가 0이어야 합니다.
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	RustGIS에서 지도가 화면에 표시되지 않아(레이아웃 또는 카탈로그가 표시됨) 화면 밖에서 그렸습니다
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	MappaGIS에서 지도가 화면에 표시되지 않아(레이아웃 또는 카탈로그가 표시됨) 화면 밖에서 그렸습니다
 the map it was asked for isn't open	요청한 지도가 열려 있지 않습니다
 The map view as it is now	현재 상태의 지도 뷰
 The map was switched or renamed since the bookmark was picked: pick it again.	북마크를 선택한 뒤 지도가 전환되었거나 이름이 바뀌었습니다. 다시 선택하세요.
@@ -5752,11 +5752,11 @@ The same size on the screen at every zoom.	모든 줌에서 화면상 같은 크
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	샘플 타일이 연결의 출처(origin)를 바꿉니다. 저장된 로그인으로 테스트하려면 구체적인 호스트 이름을 사용하세요.
 The saved area coordinates are invalid	저장된 영역 좌표가 올바르지 않습니다
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	출판용 레이아웃의 저장된 배열을 읽을 수 없습니다. 그대로 두며, 지금 저장한 배열은 앱을 닫을 때까지만 유지됩니다.
-The saved changes were modified while RustGIS was restoring them.	RustGIS가 복원하는 동안 저장된 변경 사항이 수정되었습니다.
+The saved changes were modified while MappaGIS was restoring them.	MappaGIS가 복원하는 동안 저장된 변경 사항이 수정되었습니다.
 The saved coordinate format isn't known to this version, so map coordinates are shown.	저장된 좌표 형식을 이 버전에서 알 수 없어 지도 좌표로 표시합니다.
 The saved copy of your changes is damaged.	저장된 변경 사항 사본이 손상되었습니다.
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	저장된 출판용 레이아웃의 즐겨찾는 배열을 사용할 수 없어({why}) "classic"을 사용합니다.
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	저장된 수식을 읽을 수 없어(손상되었거나 더 새로운 RustGIS의 것) 그대로 둡니다
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	저장된 수식을 읽을 수 없어(손상되었거나 더 새로운 MappaGIS의 것) 그대로 둡니다
 The saved login could not be forgotten. The connection was not changed.	저장된 로그인을 지울 수 없습니다. 연결은 변경되지 않았습니다.
 The saved login could not be used. Enter it again.	저장된 로그인을 사용할 수 없습니다. 다시 입력하세요.
 The saved login is unavailable. Enter it for this session.	저장된 로그인을 사용할 수 없습니다. 이 세션용으로 입력하세요.
@@ -5769,7 +5769,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	앱을 시작할 때 저장된 음영기복 프리셋을 읽을 수 없어 이 변경은 환경설정에 저장되지 않으며 앱을 닫을 때까지만 유지됩니다.
 The saved S3 connection no longer matches this source.	저장된 S3 연결이 더 이상 이 소스와 일치하지 않습니다.
 The saved sign-in changed. Select your account again.	저장된 로그인 정보가 변경되었습니다. 계정을 다시 선택하세요.
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	저장된 스레드 설정 “{value}”은(는) 1에서 1024 사이의 숫자가 아니므로 RustGIS는 기본값을 사용합니다.
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	저장된 스레드 설정 “{value}”은(는) 1에서 1024 사이의 숫자가 아니므로 MappaGIS는 기본값을 사용합니다.
 The saved whole-read memory cap couldn't be read. Using Automatic.	저장된 전체 읽기 메모리 상한을 읽을 수 없습니다. 자동을 사용합니다.
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	저장된 전체 읽기 메모리 상한은 이 버전에서 지원되지 않습니다. 자동을 사용합니다.
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	저장된 월드뷰 '{code}'은(는) 이 버전에서 알 수 없으므로 새로 선택할 때까지 무시됩니다
@@ -5825,7 +5825,7 @@ The slider's span, step and playback are on View › Time.	슬라이더의 범�
 The smallest size the label shrinks to.	라벨이 줄어드는 최소 크기.
 The source changed. Preview the conversion again.	소스가 바뀌었습니다. 변환을 다시 미리 보세요.
 The start-up project {path} didn't open: {error}	시작 프로젝트 {path}을(를) 열지 못했습니다: {error}
-The start-up project {path} isn't a RustGIS project file.	시작 프로젝트 {path}은(는) RustGIS 프로젝트 파일이 아닙니다.
+The start-up project {path} isn't a MappaGIS project file.	시작 프로젝트 {path}은(는) MappaGIS 프로젝트 파일이 아닙니다.
 the start-up projection	시작 시 투영법
 The statistic wasn't added: each field takes at most {limit} characters.	통계가 추가되지 않았습니다: 각 필드는 최대 {limit}자까지 입력할 수 있습니다.
 The step's layer {name} isn't in the map.	단계의 레이어 {name}이(가) 지도에 없습니다.
@@ -5839,7 +5839,7 @@ The summary failed unexpectedly	요약이 예기치 않게 실패했습니다
 The summary finished after another project was opened, so it wasn't added	다른 프로젝트를 연 뒤에 요약이 완료되어 추가되지 않았습니다
 The system keychain could not complete the request.	시스템 키체인이 요청을 완료할 수 없습니다.
 The system keychain is locked or access was refused.	시스템 키체인이 잠겨 있거나 액세스가 거부되었습니다.
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	시스템 키체인을 사용할 수 없어 이 로그인은 기억되지 않으며 RustGIS를 닫을 때까지만 유지됩니다.
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	시스템 키체인을 사용할 수 없어 이 로그인은 기억되지 않으며 MappaGIS를 닫을 때까지만 유지됩니다.
 The system keychain is unavailable.	시스템 키체인을 사용할 수 없습니다.
 The system refused a thread to do this on ({error}); try again	시스템이 이 작업을 위한 스레드를 거부했습니다({error}). 다시 시도하세요
 the system refused a thread to read them on ({error})	시스템이 그것을 읽을 스레드를 거부했습니다({error})
@@ -5921,8 +5921,8 @@ There is nothing to frame there: pick another map extent.	그곳에는 프레임
 Thermal	열화상
 These changes can't be restored because {file} can't be opened.	{file}을(를) 열 수 없어 이 변경 내용을 복원할 수 없습니다.
 These changes can't be restored because {file} was changed since.	{file}이(가) 이후 변경되어 이 변경 내용을 복원할 수 없습니다.
-These changes need a newer version of RustGIS.	이 변경 내용에는 더 새로운 버전의 RustGIS가 필요합니다.
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	이 진단 정보는 무엇이 잘못되었는지 찾는 데 도움이 됩니다: 이 RustGIS와 컴퓨터, 발생한 버그, 다시 실행할 수 있는 스크립트 형태의 최근 명령, 메시지. RustGIS가 인식한 로그인 정보와 비밀 값은 제거되지만 모든 비밀번호를 다른 텍스트와 구별할 수는 없으며, 파일 경로와 레이어 이름은 남습니다. 먼저 읽어 보고 공유하고 싶지 않은 내용은 삭제하세요. 복사와 GitHub에 보고는 남겨 둔 그대로의 텍스트를 사용합니다.
+These changes need a newer version of MappaGIS.	이 변경 내용에는 더 새로운 버전의 MappaGIS가 필요합니다.
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	이 진단 정보는 무엇이 잘못되었는지 찾는 데 도움이 됩니다: 이 MappaGIS와 컴퓨터, 발생한 버그, 다시 실행할 수 있는 스크립트 형태의 최근 명령, 메시지. MappaGIS가 인식한 로그인 정보와 비밀 값은 제거되지만 모든 비밀번호를 다른 텍스트와 구별할 수는 없으며, 파일 경로와 레이어 이름은 남습니다. 먼저 읽어 보고 공유하고 싶지 않은 내용은 삭제하세요. 복사와 GitHub에 보고는 남겨 둔 그대로의 텍스트를 사용합니다.
 These layers share no numeric field.	이 레이어들에는 공통 숫자 필드가 없습니다.
 Thesis figure, full page (160 × 225 mm)	학위 논문 그림, 전체 페이지(160 × 225 mm)
 Thesis figure, half page (160 × 110 mm)	학위 논문 그림, 반 페이지(160 × 110 mm)
@@ -5963,22 +5963,22 @@ This font isn't installed here, so the text is drawn in the serif	이 글꼴이 
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	이 이미지는 마커가 될 수 없습니다. 픽셀이 {side} × {side}보다 많습니다. 더 작게 만드세요
 This image can't be a marker: it is an SVG that isn't UTF-8 text	이 이미지는 마커로 사용할 수 없습니다: UTF-8 텍스트가 아닌 SVG입니다
 This image can't be a marker: it is an SVG too small to draw	이 이미지는 마커로 사용할 수 없습니다: 그리기에 너무 작은 SVG입니다
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	이 이미지는 마커로 사용할 수 없습니다: 스타일 시트, 요소 속성, 네임스페이스 또는 엔터티를 읽는 데 RustGIS가 허용하는 것보다 많은 처리가 필요한 SVG입니다
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	이 이미지는 마커로 사용할 수 없습니다: RustGIS가 크기를 알 수 없는 반지름(em 또는 ex 단위, em 또는 ex 단위 크기의 %, 또는 100%를 넘는 중첩 크기의 %)이 있는 SVG입니다
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	이 이미지는 마커로 사용할 수 없습니다: 필터, 텍스트, 이미지, 애니메이션 또는 다른 파일로의 링크가 있는 SVG이며, RustGIS는 마커 이미지에서 이를 그리지 않습니다
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	이 이미지는 마커로 사용할 수 없습니다: 스타일 시트, 요소 속성, 네임스페이스 또는 엔터티를 읽는 데 MappaGIS가 허용하는 것보다 많은 처리가 필요한 SVG입니다
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	이 이미지는 마커로 사용할 수 없습니다: MappaGIS가 크기를 알 수 없는 반지름(em 또는 ex 단위, em 또는 ex 단위 크기의 %, 또는 100%를 넘는 중첩 크기의 %)이 있는 SVG입니다
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	이 이미지는 마커로 사용할 수 없습니다: 필터, 텍스트, 이미지, 애니메이션 또는 다른 파일로의 링크가 있는 SVG이며, MappaGIS는 마커 이미지에서 이를 그리지 않습니다
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	이 이미지는 마커로 사용할 수 없습니다: XML 노드가 40,000개를 넘거나 64단계보다 깊게 중첩된 SVG입니다
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	이 이미지는 마커로 사용할 수 없습니다: {side} × {side} 이미지보다 그릴 내용이 많은 SVG입니다
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	이 이미지는 마커로 사용할 수 없습니다: base64로 {mib} MiB보다 깁니다. 더 작게 만드세요
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	이 이미지는 마커로 사용할 수 없습니다: 읽을 수 있는 PNG, JPEG 또는 SVG가 아닙니다
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	이 이미지는 마커가 될 수 없습니다. RustGIS가 다시 시작하기 전까지 디코딩할 수 있는 마커 이미지 수에 도달했습니다. 다른 이미지를 사용하려면 다시 시작하세요
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	이 이미지는 마커가 될 수 없습니다. MappaGIS가 다시 시작하기 전까지 디코딩할 수 있는 마커 이미지 수에 도달했습니다. 다른 이미지를 사용하려면 다시 시작하세요
 This image is too large for a marker: at most about 1.5 MiB	이 이미지는 마커로 쓰기에 너무 큽니다: 최대 약 1.5 MiB
 This image is unavailable. Choose another image or No image.	이 이미지를 사용할 수 없습니다. 다른 이미지나 이미지 없음을 선택하세요.
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	풀 리퀘스트 미리 보기입니다. 미리 보기들은 브라우저 저장소를 서로 공유하므로 이 미리 보기는 거기에 아무것도 저장하지 않습니다. 설정, AI 제공자 키와 주소, 플러그인 설정은 페이지를 닫을 때까지 유지됩니다.
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	일반 폴리곤입니다. 정확한 도형으로 편집하려면 마우스 오른쪽 버튼으로 클릭하고 “도형으로 변환…”을 선택하세요. 그렇지 않으면 “버텍스 편집”을 사용하세요.
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	이 항목에는 읽을 자체 주소가 없으므로 RustGIS가 읽은 내용입니다: 처음 100개의 일반 속성이며, 긴 텍스트는 잘렸습니다.
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	이 항목에는 읽을 자체 주소가 없으므로 MappaGIS가 읽은 내용입니다: 처음 100개의 일반 속성이며, 긴 텍스트는 잘렸습니다.
 This item has no band {names}	이 항목에는 밴드 {names}이(가) 없습니다
 This item is from a local or private network, whose files Bands and Index don't read yet	이 항목은 로컬 또는 사설 네트워크에 있으며, 밴드와 지수는 아직 그 파일을 읽지 못합니다
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	이 항목의 자체 주소가 너무 길어(2,000자 초과) 읽을 수 없으므로 RustGIS가 읽은 내용입니다: 처음 100개의 일반 속성이며, 긴 텍스트는 잘렸습니다.
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	이 항목의 자체 주소가 너무 길어(2,000자 초과) 읽을 수 없으므로 MappaGIS가 읽은 내용입니다: 처음 100개의 일반 속성이며, 긴 텍스트는 잘렸습니다.
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	이 레이어에는 파일에 아직 없는 편집 내용이 있습니다. 원본에 게시가 이를 파일에 씁니다.
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	이 레이어에는 파일에 없는 편집 내용이 있고, 파일을 읽은 뒤 디스크에서 파일이 변경되었습니다. 원본에 게시는 그 변경을 덮어쓰지 않도록 거부합니다. 피처 내보내기는 편집 내용을 새 파일에 보관합니다.
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	이 레이어에는 파일에 없는 편집 내용이 있습니다. 파일이 읽었을 때 상태로 돌아오기 전까지 원본에 게시는 이를 쓸 수 없습니다. 피처 내보내기는 새 파일에 보관합니다.
@@ -5997,7 +5997,7 @@ This map's thumbnail, from an image.	이미지로 만든 이 지도의 썸네일
 This map's thumbnail, from the view.	뷰로 만든 이 지도의 썸네일.
 This platform does not report the system theme	이 플랫폼은 시스템 테마를 알려 주지 않습니다
 This plugin can:	이 플러그인이 할 수 있는 작업:
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	이 플러그인은 RustGIS 샌드박스 밖에서 컴퓨터의 프로그램으로 실행됩니다. 파일 읽기 및 변경, 네트워크 사용, 다른 프로그램 실행 등 사용자가 할 수 있는 모든 작업을 할 수 있습니다. 작성자를 신뢰하는 경우에만 설치하세요.
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	이 플러그인은 MappaGIS 샌드박스 밖에서 컴퓨터의 프로그램으로 실행됩니다. 파일 읽기 및 변경, 네트워크 사용, 다른 프로그램 실행 등 사용자가 할 수 있는 모든 작업을 할 수 있습니다. 작성자를 신뢰하는 경우에만 설치하세요.
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	이 폴리곤은 편집에서 시작되었습니다. 활성 클래스를 적용하려면 선택한 주석에 할당을 선택하세요.
 This project	이 프로젝트
 This project uses a connection for {origin} that is not saved on this computer.	이 프로젝트는 이 컴퓨터에 저장되지 않은 {origin} 연결을 사용합니다.
@@ -6016,8 +6016,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	이 단계
 This step names no tool to show.	이 단계에는 표시할 도구가 지정되어 있지 않습니다.
 This value cannot be shown as a list. Edit its JSON below.	이 값은 목록으로 표시할 수 없습니다. 아래에서 JSON을 편집하세요.
-This version of RustGIS can't check {file} to restore these changes.	이 버전의 RustGIS에서는 {file}을(를) 확인할 수 없어 이 변경 내용을 복원할 수 없습니다.
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	이 버전의 RustGIS에서는 {file}을(를) 확인할 수 없어 마지막 자동 저장까지의 변경 내용을 별도의 사본으로 엽니다.
+This version of MappaGIS can't check {file} to restore these changes.	이 버전의 MappaGIS에서는 {file}을(를) 확인할 수 없어 이 변경 내용을 복원할 수 없습니다.
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	이 버전의 MappaGIS에서는 {file}을(를) 확인할 수 없어 마지막 자동 저장까지의 변경 내용을 별도의 사본으로 엽니다.
 Threads	스레드
 Thumbnail	썸네일
 Tick length	눈금 길이
@@ -6157,7 +6157,7 @@ Turn Labels Off	라벨 끄기
 Turn labels on or off.	라벨을 켜거나 끕니다.
 Turn Off	끄기
 Turn off for collections without eo:cloud_cover	eo:cloud_cover가 없는 컬렉션에서는 끄세요
-Turn on or off the optional parts of RustGIS, such as Imagery.	영상 같은 RustGIS의 선택적 부분을 켜거나 끕니다.
+Turn on or off the optional parts of MappaGIS, such as Imagery.	영상 같은 MappaGIS의 선택적 부분을 켜거나 끕니다.
 Turn on the Basemaps plugin	배경지도 플러그인 켜기
 Turn the mark by the layer's rotation field, its offset with it	마크를 레이어의 회전 필드만큼 돌리고 오프셋도 함께 돌리기
 Turn the time slider off: every feature shows again.	시간 슬라이더 끄기: 모든 피처가 다시 표시됩니다.
@@ -6232,7 +6232,7 @@ Unknown shortcut binding field.	알 수 없는 단축키 할당 필드입니다.
 Unknown shortcut command.	알 수 없는 단축키 명령입니다.
 unknown tab: give general, source, display, query or time	알 수 없는 탭: general, source, display, query 또는 time을 지정하세요
 UNKNOWN TOOL	알 수 없는 도구
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	GeoLibre 도구를 언로드하고 RustGIS 시작 시 더 이상 불러오지 않습니다.
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	GeoLibre 도구를 언로드하고 MappaGIS 시작 시 더 이상 불러오지 않습니다.
 Unsaved changes	저장하지 않은 변경 내용
 Unsplit Line	라인 분할 취소
 Unsplit Lines	라인 분할 해제
@@ -6438,7 +6438,7 @@ Weekly usage	주간 사용량
 Weight	가중치
 Weight Statistics	가중 통계
 Weights	가중치
-Welcome to RustGIS	RustGIS에 오신 것을 환영합니다
+Welcome to MappaGIS	MappaGIS에 오신 것을 환영합니다
 West	서
 West must be less than East, and South less than North.	서쪽은 동쪽보다 작아야 하고, 남쪽은 북쪽보다 작아야 합니다.
 West {west}, South {south}, East {east}, North {north}	서 {west}, 남 {south}, 동 {east}, 북 {north}
@@ -6449,8 +6449,8 @@ WGS 84 / Web Mercator	WGS 84 / Web Mercator
 What each slice or bar says beside it: its value, its share in percent, or both	각 조각이나 막대 옆에 표시할 내용: 값, 백분율 또는 둘 다
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	행이 상자에 맞지 않을 때 양보할 항목: 텍스트 크기, 열, 또는 없음(마지막 행 제외)
 What happened	발생한 일
-What RustGIS opens with: the World Atlas sample or a blank map.	RustGIS가 시작할 때 여는 것: World Atlas 예제 또는 빈 지도.
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	RustGIS가 시작할 때 여는 것: World Atlas 예제, 빈 지도, 선택한 프로젝트 또는 마지막으로 열거나 저장한 프로젝트.
+What MappaGIS opens with: the World Atlas sample or a blank map.	MappaGIS가 시작할 때 여는 것: World Atlas 예제 또는 빈 지도.
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	MappaGIS가 시작할 때 여는 것: World Atlas 예제, 빈 지도, 선택한 프로젝트 또는 마지막으로 열거나 저장한 프로젝트.
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	경위선망이 그리는 것: 위도와 경도, 측정 격자, UTM 존 또는 MGRS 격자.
 What the map view shows.	지도 보기에 표시되는 내용입니다.
 What the walls stand on: the ground, a field or the constant Base (m).	벽이 서는 곳: 지면, 필드 또는 상수 밑면(m).
@@ -6465,8 +6465,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	입력한 내용이 보관되지 않았습니다: 입력하는 동안 메시지가 전송되었습니다.
 What's near a point	지점 주변에 있는 것
 What's new	새로운 기능
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	좌표계의 가장 정확한 데이텀 변환에 RustGIS에 없는 격자가 필요하면 PROJ의 격자 서버(cdn.proj.org)에서 다운로드합니다. 끄더라도 이미 다운로드한 격자는 이 세션 동안 계속 사용됩니다.
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	좌표계의 가장 정확한 데이텀 변환에 RustGIS에 없는 격자가 필요하면 PROJ의 격자 서버(cdn.proj.org)에서 다운로드합니다. 끄더라도 이미 다운로드한 격자는 계속 사용됩니다. 사용을 중지하려면 RustGIS 앱 데이터의 datum-grids 폴더를 삭제하고 RustGIS를 다시 시작하세요(PROJ용으로 설치된 격자는 계속 사용됨).
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	좌표계의 가장 정확한 데이텀 변환에 MappaGIS에 없는 격자가 필요하면 PROJ의 격자 서버(cdn.proj.org)에서 다운로드합니다. 끄더라도 이미 다운로드한 격자는 이 세션 동안 계속 사용됩니다.
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	좌표계의 가장 정확한 데이텀 변환에 MappaGIS에 없는 격자가 필요하면 PROJ의 격자 서버(cdn.proj.org)에서 다운로드합니다. 끄더라도 이미 다운로드한 격자는 계속 사용됩니다. 사용을 중지하려면 MappaGIS 앱 데이터의 datum-grids 폴더를 삭제하고 MappaGIS를 다시 시작하세요(PROJ용으로 설치된 격자는 계속 사용됨).
 When a file holds several layers, choose the ones to add instead of adding them all.	파일에 레이어가 여러 개 있으면 모두 추가하는 대신 추가할 레이어를 선택합니다.
 When its place is taken, the label tries the other places round the point, corners first.	자리가 차 있으면 라벨은 포인트 주변의 다른 위치를 모서리부터 시도합니다.
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	라벨이 원래 크기로 어디에도 맞지 않으면, 최대 세 단계 작은 크기로 이 크기까지 모든 위치를 다시 시도합니다. 직접 옮긴 라벨, 모든 라벨을 표시하는 클래스, 선에 직각인 라벨, 가이드가 있을 때 가이드를 따르는 라벨에는 적용되지 않습니다.

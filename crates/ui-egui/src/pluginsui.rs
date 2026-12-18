@@ -40,7 +40,7 @@ struct Saved {
     data: Option<String>,
     #[serde(default = "yes")]
     enabled: bool,
-    /// Fields a newer RustGIS added, written back as they were.
+    /// Fields a newer MappaGIS added, written back as they were.
     #[serde(flatten)]
     other: serde_json::Map<String, Value>,
 }
@@ -293,7 +293,7 @@ fn keeps_prefs() -> bool {
 }
 
 /// The installed plugins the web app keeps (`plugins_web`): those it can read, and the entries it
-/// can't (from a newer RustGIS, or damaged), kept to be written back as they were. `None` when
+/// can't (from a newer MappaGIS, or damaged), kept to be written back as they were. `None` when
 /// the preference isn't a JSON list: it is then never written over. None kept is an empty list.
 fn read_saved(text: Option<&str>) -> Option<(Vec<Saved>, Vec<Value>)> {
     let Some(text) = text.filter(|t| !t.trim().is_empty()) else { return Some((Vec::new(), Vec::new())) };
@@ -374,7 +374,7 @@ pub fn restore(app: &mut RustGisApp) {
     };
     if !kept.is_empty() {
         app.session.warn(crate::i18n::fmt(
-            "{n} installed plugins couldn't be read (from a newer RustGIS, or damaged): they aren't loaded, and are kept as they were.",
+            "{n} installed plugins couldn't be read (from a newer MappaGIS, or damaged): they aren't loaded, and are kept as they were.",
             &[("n", &kept.len().to_string())],
         ));
     }
@@ -680,7 +680,7 @@ pub fn install_from_file(app: &mut RustGisApp, path: Option<&str>) {
     }
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(path) =
-        crate::filedialog::FileDialog::new().set_title(tl!("Install a plugin")).add_filter(tl!("RustGIS plugin"), &["rgplugin"]).pick_file()
+        crate::filedialog::FileDialog::new().set_title(tl!("Install a plugin")).add_filter(tl!("MappaGIS plugin"), &["rgplugin"]).pick_file()
     {
         match std::fs::read(&path) {
             Ok(bytes) => received(app, bytes, None),
@@ -702,7 +702,7 @@ pub fn poll(app: &mut RustGisApp, ctx: &egui::Context) {
                 None => waiting.push(Job::Registry { url, slot }),
                 Some(r) => {
                     let read = r.and_then(|b| rp::registry::parse_with_notice(&String::from_utf8_lossy(&b), &url));
-                    // A platform's package the registry listed and RustGIS skipped is said.
+                    // A platform's package the registry listed and MappaGIS skipped is said.
                     if let Ok((_, Some(skipped))) = &read {
                         app.session.notify(skipped.clone(), false);
                     }
@@ -786,12 +786,12 @@ fn here() -> String {
     }
 }
 
-/// Why `e` (shown as `name`) can't be installed here: it needs a newer RustGIS, or its packages
+/// Why `e` (shown as `name`) can't be installed here: it needs a newer MappaGIS, or its packages
 /// are for other platforms.
 fn why_not_here(e: &Entry, name: &str) -> String {
     if let Some(min) = e.needs_rustgis() {
         return crate::i18n::fmt(
-            "{name} {version} needs RustGIS {min} or newer; this is {this}.",
+            "{name} {version} needs MappaGIS {min} or newer; this is {this}.",
             &[("name", name), ("version", &e.version), ("min", min), ("this", rp::manifest::RUSTGIS_VERSION)],
         );
     }
@@ -1067,7 +1067,7 @@ fn browse_row(ui: &mut egui::Ui, t: &Tokens, e: &Entry, web: bool) -> bool {
                 ));
             } else if let Some(min) = e.needs_rustgis() {
                 // Listed for the same reason, and not downloaded only to be refused.
-                ui.label(egui::RichText::new(crate::i18n::fmt("Needs RustGIS {min}", &[("min", min)])).color(t.text_dim))
+                ui.label(egui::RichText::new(crate::i18n::fmt("Needs MappaGIS {min}", &[("min", min)])).color(t.text_dim))
                     .on_hover_text(why_not_here(e, e.translate(lang, &e.name)));
             } else if !e.available() {
                 // Listed for the same reason: its packages are for other platforms.
@@ -1113,7 +1113,7 @@ fn browse_row(ui: &mut egui::Ui, t: &Tokens, e: &Entry, web: bool) -> bool {
         // installing it downloads.
         if e.runtime == rp::Runtime::Process {
             chip(ui, t, tl!("Not sandboxed"), t.red).on_hover_text(tl!(
-                "This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author."
+                "This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author."
             ));
             if let Some(v) = &e.python {
                 chip(ui, t, &format!("Python {v}"), t.text_dim).on_hover_text(crate::i18n::fmt(
@@ -1134,7 +1134,7 @@ fn browse_row(ui: &mut egui::Ui, t: &Tokens, e: &Entry, web: bool) -> bool {
 /// language.
 fn not_installed_here() -> &'static str {
     tl!(
-        "Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser."
+        "Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser."
     )
 }
 
@@ -1192,7 +1192,7 @@ fn registry_card(app: &mut RustGisApp, ui: &mut egui::Ui, t: &Tokens) {
     card(ui, t, |ui| {
         ui.label(egui::RichText::new(tl!("Plugin registry")).font(semibold(13.0)));
         ui.label(
-            egui::RichText::new(tl!("The list of plugins to browse. Leave it empty for the RustGIS plugin registry."))
+            egui::RichText::new(tl!("The list of plugins to browse. Leave it empty for the MappaGIS plugin registry."))
                 .size(11.5)
                 .color(t.text_dim),
         );
@@ -1211,7 +1211,7 @@ fn registry_card(app: &mut RustGisApp, ui: &mut egui::Ui, t: &Tokens) {
         ui.label(egui::RichText::new(tl!("About plugins")).font(semibold(13.0)));
         ui.label(
             egui::RichText::new(tl!(
-                "Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept."
+                "Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept."
             ))
             .size(11.5),
         );
@@ -1266,7 +1266,7 @@ fn confirm(app: &mut RustGisApp, ctx: &egui::Context, t: &Tokens) {
                     ui.set_width(ui.available_width());
                     ui.label(egui::RichText::new(tl!("Not sandboxed")).font(semibold(12.5)).color(t.red));
                     ui.label(tl!(
-                        "This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author."
+                        "This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author."
                     ));
                     if let Some(py) = &m.python {
                         ui.label(crate::i18n::fmt(
@@ -1296,7 +1296,7 @@ fn confirm(app: &mut RustGisApp, ctx: &egui::Context, t: &Tokens) {
         if skills_only {
             ui.label(egui::RichText::new(tl!("It has no code: nothing in it runs.")).size(11.5).color(t.text_dim));
         } else {
-            ui.label(egui::RichText::new(if native { tl!("In RustGIS, it can:") } else { tl!("This plugin can:") }).font(semibold(12.5)));
+            ui.label(egui::RichText::new(if native { tl!("In MappaGIS, it can:") } else { tl!("This plugin can:") }).font(semibold(12.5)));
             ui.label(format!("• {}", tl!("Read the map's layers and features")));
             for p in &m.permissions {
                 ui.label(format!("• {}", tl!(p.describe())));
@@ -1428,7 +1428,7 @@ mod tests {
         app.session.notices_since(mark).iter().map(|n| (n.text.clone(), n.error)).collect()
     }
 
-    /// What a newer RustGIS wrote to `plugins_web` survives a change here: entries this version
+    /// What a newer MappaGIS wrote to `plugins_web` survives a change here: entries this version
     /// can't read and fields it doesn't know are written back as they were; a preference that
     /// isn't a list isn't read at all.
     #[test]

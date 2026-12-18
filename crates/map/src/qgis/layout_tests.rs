@@ -1,4 +1,4 @@
-//! QGIS print layouts as RustGIS layouts (piece 12a of #882): the generated map sheets of the
+//! QGIS print layouts as MappaGIS layouts (piece 12a of #882): the generated map sheets of the
 //! corpus, and items written by hand in the shapes QGIS writes them.
 
 use super::*;
@@ -117,7 +117,7 @@ fn qgis_map_sheets_come_in_as_layouts() {
     assert!(!said(&report, "print layouts (") && !said(&report, "label expressions"), "{:?}", report.notes);
 }
 
-/// The corpus's layout of every item: what a RustGIS layout has no place for is noted, kind by
+/// The corpus's layout of every item: what a MappaGIS layout has no place for is noted, kind by
 /// kind.
 #[test]
 fn qgis_layout_items_without_a_place_are_noted() {
@@ -133,17 +133,17 @@ fn qgis_layout_items_without_a_place_are_noted() {
     assert!(l.elements.iter().any(|e| matches!(e.kind, ElementKind::NorthArrow { frame: f, .. } if f == frame)));
     assert!(l.elements.iter().any(|e| matches!(e.kind, ElementKind::Legend { frame: f, .. } if f == frame)));
     // Its attribute table too, listing its points' columns (the engine leaves out `fid`, which
-    // RustGIS doesn't read as a field).
+    // MappaGIS doesn't read as a field).
     let table = l.elements.iter().find_map(|e| match &e.kind {
         ElementKind::Table { frame: f, layer, fields, .. } if *f == frame => Some((layer.as_str(), fields.clone())),
         _ => None,
     });
     assert_eq!(table, Some(("points", ["fid", "id", "name", "kind", "value", "angle", "day"].map(String::from).to_vec())));
-    // Its grid lines (QGIS's default) are drawn as RustGIS's banded rows, said; nothing else of it.
+    // Its grid lines (QGIS's default) are drawn as MappaGIS's banded rows, said; nothing else of it.
     let tables: Vec<&str> = report.notes.iter().map(|n| n.text.as_str()).filter(|t| t.contains("attribute tables")).collect();
-    assert_eq!(tables, ["its print layouts' attribute tables' grid lines, drawn as RustGIS's banded rows (1)"]);
+    assert_eq!(tables, ["its print layouts' attribute tables' grid lines, drawn as MappaGIS's banded rows (1)"]);
     for part in [
-        "north arrows (pictures turned with a map), drawn as RustGIS's arrow (1)",
+        "north arrows (pictures turned with a map), drawn as MappaGIS's arrow (1)",
         "HTML frames (1)",
         "marker items (1)",
         "labels showing the project's title",
@@ -173,7 +173,7 @@ const PLAIN: &str = r#"<qgis version="4.4.0"><title>T</title>
     </LayoutItem>
   </Layout></Layouts></qgis>"#;
 
-/// A layout QGIS draws as RustGIS does says nothing; one with items RustGIS can't carry over says
+/// A layout QGIS draws as MappaGIS does says nothing; one with items MappaGIS can't carry over says
 /// what (never silent, both ways).
 #[test]
 fn a_plain_layout_comes_in_without_a_note() {
@@ -188,10 +188,10 @@ fn a_plain_layout_comes_in_without_a_note() {
     let mut report = Report::default();
     read(&lossy, &mut report);
     assert!(said(&report, "blending modes, drawn normally (1)"), "{:?}", report.notes);
-    assert!(said(&report, "label expressions with no RustGIS counterpart, kept as written (1)"), "{:?}", report.notes);
+    assert!(said(&report, "label expressions with no MappaGIS counterpart, kept as written (1)"), "{:?}", report.notes);
 }
 
-/// Expressions printing what a RustGIS token prints become that token; others are kept.
+/// Expressions printing what a MappaGIS token prints become that token; others are kept.
 #[test]
 fn label_expressions_become_tokens() {
     let mut tally = layout::Tally::default();
@@ -205,14 +205,14 @@ fn label_expressions_become_tokens() {
         layout::tokens("[% @layout_page %] of [% @layout_numpages %] of [% @layout_name %]", &mut tally, (1, 3), "Plan"),
         "2 of 3 of Plan"
     );
-    // What prints in RustGIS's format (a date and time, a scale) is said; the page tokens print
+    // What prints in MappaGIS's format (a date and time, a scale) is said; the page tokens print
     // the same, unsaid.
     let mut report = Report::default();
     tally.say(&mut report);
     assert!(
         said(
             &report,
-            "the map's scale or the map's coordinate system (its name, nothing on a page without a map), in RustGIS's format (2)"
+            "the map's scale or the map's coordinate system (its name, nothing on a page without a map), in MappaGIS's format (2)"
         ),
         "{:?}",
         report.notes
@@ -439,7 +439,7 @@ fn a_full_layout_counts_what_it_leaves_out() {
     let mut report = Report::default();
     read(&format!(r#"<qgis><title>T</title><Layouts><Layout name="F">{items}</Layout></Layouts></qgis>"#), &mut report);
     assert!(said(&report, "elements past the 500 a layout keeps (1)"), "{:?}", report.notes);
-    for part in ["labels longer than", "larger than 5 m", "project's title", "RustGIS's format", "braces"] {
+    for part in ["labels longer than", "larger than 5 m", "project's title", "MappaGIS's format", "braces"] {
         assert!(!said(&report, part), "{part}: {:?}", report.notes);
     }
 }
@@ -472,7 +472,7 @@ fn symbol_notes_keep_their_count() {
     assert!(!notes.is_empty() && notes.iter().all(|n| n.count == 2), "{:?}", report.notes);
 }
 
-/// A date in a format of its own is RustGIS's date, said; a date joined to more is kept.
+/// A date in a format of its own is MappaGIS's date, said; a date joined to more is kept.
 #[test]
 fn only_a_whole_date_expression_becomes_the_date() {
     let mut tally = layout::Tally::default();
@@ -903,7 +903,7 @@ fn written_out_names_stay_within_a_text() {
     assert!(out.len() <= 4 * crate::layout::MAX_TEXT_CHARS + 200, "{}", out.len());
 }
 
-/// An older label's underline and strikeout, which RustGIS's text lacks, are said.
+/// An older label's underline and strikeout, which MappaGIS's text lacks, are said.
 #[test]
 fn an_older_labels_underline_is_said() {
     let page = r#"<PageCollection><LayoutItem type="65638" position="0,0,mm" size="210,297,mm"/></PageCollection>"#;
@@ -936,7 +936,7 @@ fn a_label_size_past_a_texts_is_said() {
 }
 
 /// A layout name or title written into a label keeps its words, its braces as parentheses (a
-/// brace starts a RustGIS token), said.
+/// brace starts a MappaGIS token), said.
 #[test]
 fn braces_written_into_a_label_are_parentheses() {
     let page = r#"<PageCollection><LayoutItem type="65638" position="0,0,mm" size="210,297,mm"/></PageCollection>"#;
@@ -947,11 +947,11 @@ fn braces_written_into_a_label_are_parentheses() {
     let mut report = Report::default();
     let p = read(&qgs, &mut report);
     text_of(&p.layouts[0], "Plan (date) / Sheet (scale)");
-    assert!(said(&report, "with braces, written as parentheses (a brace starts a RustGIS token) (2)"), "{:?}", report.notes);
+    assert!(said(&report, "with braces, written as parentheses (a brace starts a MappaGIS token) (2)"), "{:?}", report.notes);
 }
 
 /// A label's own words keep their braces as parentheses, around its expressions, in an unclosed
-/// one and in one kept as written: only the tokens put in are read as RustGIS's. The map's
+/// one and in one kept as written: only the tokens put in are read as MappaGIS's. The map's
 /// coordinate system prints by its name, where QGIS prints the project's code, said.
 #[test]
 fn a_labels_own_braces_are_parentheses() {
@@ -960,8 +960,8 @@ fn a_labels_own_braces_are_parentheses() {
     assert_eq!(t, "Scale (scale) {scale} [% '(x)' %] {crs} (date [% (y)");
     let mut report = Report::default();
     tally.say(&mut report);
-    assert!(said(&report, "with braces, written as parentheses (a brace starts a RustGIS token) (4)"), "{:?}", report.notes);
-    assert!(said(&report, "without a map), in RustGIS's format (2)"), "{:?}", report.notes);
+    assert!(said(&report, "with braces, written as parentheses (a brace starts a MappaGIS token) (4)"), "{:?}", report.notes);
+    assert!(said(&report, "without a map), in MappaGIS's format (2)"), "{:?}", report.notes);
     // Words without braces are unchanged and unsaid.
     let mut tally = layout::Tally::default();
     assert_eq!(layout::tokens("Plan (A) [% @layout_page %]", &mut tally, (0, 1), "Plan"), "Plan (A) {page}");

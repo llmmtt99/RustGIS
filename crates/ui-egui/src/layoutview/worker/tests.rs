@@ -268,7 +268,7 @@ fn a_bug_that_happens_again_is_the_same_failure_whatever_its_incident() {
 fn a_bug_drawing_the_page_is_said_in_the_interface_language() {
     let payload: Box<dyn std::any::Any + Send> = Box::new("a bug in drawing");
     let said = crate::bug_raw(crate::tl_raw!("Layout view"), payload.as_ref());
-    assert!(said.starts_with("Layout view failed unexpectedly, a bug in RustGIS (incident "), "{said}");
+    assert!(said.starts_with("Layout view failed unexpectedly, a bug in MappaGIS (incident "), "{said}");
     // The page's thread says it in the language the interface had when the drawing started.
     let fr = crate::i18n::Lang::from_code("fr").unwrap();
     crate::i18n::set_current(fr);

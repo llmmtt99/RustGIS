@@ -16,11 +16,11 @@ pub struct FileSync {
     pub files: Vec<(String, Option<FileStamp>)>,
     /// Whether the record of a Shapefile was made looking for each part in every spelling
     /// (#1958); set on a Shapefile's record only, so another's is saved as before. A record
-    /// without it, from an older RustGIS, looked for a `.shx` and `.prj` in lower case alone, so
+    /// without it, from an older MappaGIS, looked for a `.shx` and `.prj` in lower case alone, so
     /// one it recorded missing may have been there in another case: that alone isn't a change.
     /// It is saved as one more entry of `files`, [`EVERY_SPELLING`] recorded missing, which an
-    /// older RustGIS keeps as it is and skips: no part has that name, and a part recorded missing
-    /// that isn't there is no change. So a project an older RustGIS saves again keeps it.
+    /// older MappaGIS keeps as it is and skips: no part has that name, and a part recorded missing
+    /// that isn't there is no change. So a project an older MappaGIS saves again keeps it.
     pub every_spelling: bool,
 }
 
@@ -330,7 +330,7 @@ mod native {
         (pairs, theirs)
     }
 
-    /// Whether the record's `name`, recorded missing, is a name an older RustGIS looked a part up
+    /// Whether the record's `name`, recorded missing, is a name an older MappaGIS looked a part up
     /// by alone: before #1958 a Shapefile's `.shx` and `.prj` were looked for in lower case only
     /// (`ROADS.shx`, `ROADS.prj`), so one there in another case (`ROADS.SHX`) was recorded
     /// missing. Such an entry says nothing of the file there now under another spelling. A
@@ -515,7 +515,7 @@ mod native {
             })
         }
 
-        /// The names of the parts there now that a record from an older RustGIS couldn't speak
+        /// The names of the parts there now that a record from an older MappaGIS couldn't speak
         /// for ([`missed_by_an_older_lookup`]), so [`FileSync::changed`] doesn't count them: the
         /// caller about to write over the file checks them otherwise.
         pub(crate) fn unverified_among(&self, now: &[(String, PathBuf)]) -> Vec<String> {
@@ -870,7 +870,7 @@ mod tests {
         let text = serde_json::to_string(&sync).unwrap();
         assert_eq!(text, r#"{"files":[["a.shp",{"len":2,"sha256":"ab"}],["a.prj",null],["./every spelling",null]]}"#);
         assert_eq!(serde_json::from_str::<FileSync>(&text).unwrap(), sync);
-        // A record from an older RustGIS has no mark: it reads, and is saved again, without one.
+        // A record from an older MappaGIS has no mark: it reads, and is saved again, without one.
         let old = r#"{"files":[["a.shp",{"len":2,"sha256":"ab"}],["a.prj",null]]}"#;
         let read = serde_json::from_str::<FileSync>(old).unwrap();
         assert!(!read.every_spelling);

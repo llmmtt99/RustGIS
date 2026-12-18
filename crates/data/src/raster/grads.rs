@@ -12,7 +12,7 @@
 //! - Samples are 4-byte floats, unless a variable's units field gives integers: `-1,40,1` 1-byte
 //!   unsigned, `-1,40,2` 2-byte unsigned, `-1,40,2,-1` 2-byte signed, `-1,40,4` 4-byte signed.
 //! - The byte order is the writing machine's unless `big_endian`, `little_endian` or
-//!   `byteswapped` says otherwise. RustGIS runs on little-endian machines (x86, ARM,
+//!   `byteswapped` says otherwise. MappaGIS runs on little-endian machines (x86, ARM,
 //!   WebAssembly), so a file that says nothing is read little-endian, and one whose options
 //!   include `big_endian` or `byteswapped` big-endian, as GrADS reads it there (`little_endian`
 //!   doesn't undo them).
@@ -286,7 +286,7 @@ impl Descriptor {
     pub fn check_size(&self, max: usize) -> Result<()> {
         let (w, h) = (self.x.count, self.y.count);
         if w.checked_mul(h).is_none_or(|n| n > max) {
-            return Err(bad(format!("the grid is {w} × {h} cells, more than the {max} RustGIS holds in one raster")));
+            return Err(bad(format!("the grid is {w} × {h} cells, more than the {max} MappaGIS holds in one raster")));
         }
         // A longitude/latitude grid on the globe: centers within ±90°, and at most a turn around it.
         let (south, north_center) = (self.y.start, self.y.start + self.y.step * (h - 1) as f64);
@@ -801,7 +801,7 @@ mod tests {
     #[test]
     fn headers_trailers_byte_orders_and_rounding() {
         // A 3-byte file header; 4-byte time and grid headers and trailers; signed 2-byte integers,
-        // byte-swapped (big-endian on the little-endian machines RustGIS runs on).
+        // byte-swapped (big-endian on the little-endian machines MappaGIS runs on).
         let ctl = "DSET ^d.bin\n# a comment\nUNDEF -1\nOPTIONS byteswapped\nFILEHEADER 3\nTHEADER 4\nTRAILERBYTES 4\n\
             XYHEADER 4\nXYTRAILER 4\nXDEF 2 LINEAR 175 10\nYDEF 1 LINEAR 5 1\nZDEF 1 LINEAR 1 1\nTDEF 1 LINEAR 1jan2000 1dy\n\
             VARS 1\nv 0 -1,40,2,-1 x\nENDVARS\n";
@@ -985,7 +985,7 @@ mod tests {
     fn the_grid_is_checked_before_the_data_file_is_asked_for() {
         let big = Descriptor::parse(&RAIN.replace("XDEF 4 LINEAR  278.00  0.5", "XDEF 1048576 LINEAR 0 0.0001")).unwrap();
         let e = big.check_size(1 << 20).unwrap_err().to_string();
-        assert!(e.ends_with("the grid is 1048576 × 3 cells, more than the 1048576 RustGIS holds in one raster"), "{e}");
+        assert!(e.ends_with("the grid is 1048576 × 3 cells, more than the 1048576 MappaGIS holds in one raster"), "{e}");
         assert!(Descriptor::parse(RAIN).unwrap().check_size(1 << 20).is_ok());
         assert!(Descriptor::parse(RAIN).unwrap().check_size(11).is_err());
         // The data file's least size (its header and one time) is known from the descriptor too,

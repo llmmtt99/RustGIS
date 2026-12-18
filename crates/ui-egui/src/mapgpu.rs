@@ -2351,7 +2351,7 @@ mod tests {
         let protected = protected.canonicalize().unwrap();
         let path = ordinary.join("red.mbtiles");
         red_mbtiles(&path);
-        let guard = Guard::new(vec![protected.clone()], std::slice::from_ref(&path), "run it yourself in RustGIS");
+        let guard = Guard::new(vec![protected.clone()], std::slice::from_ref(&path), "run it yourself in MappaGIS");
         let mut m = Map::new("Map");
         m.graticule = false;
         m.tiles.push(with_guard(Some(guard), || TileLayer::new("Red", TileKind::MbTiles, path.display().to_string())));
@@ -2400,7 +2400,7 @@ mod tests {
         unlink(&journal);
         rustgis_engine::data::mbtiles::close(&path);
         let _ = std::fs::remove_dir_all(&dir);
-        let refused = format!("{} is in, or links into, RustGIS's own settings, data or plugin folders", journal.display());
+        let refused = format!("{} is in, or links into, MappaGIS's own settings, data or plugin folders", journal.display());
         assert!(errors.iter().any(|e| e.contains(&refused)), "{errors:?}");
     }
 

@@ -4,8 +4,13 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-default-run = "rustgis"
+default-run = "mappagis"
 description = "RustGIS desktop app"
+
+# Branding: the binary carries the brand's name, not the upstream package's.
+[[bin]]
+name = "mappagis"
+path = "src/main.rs"
 
 # #1706: only macos_documents may implement native callbacks. Cargo cannot override an
 # inherited `forbid`, so keep the desktop target's other workspace lints in step here.

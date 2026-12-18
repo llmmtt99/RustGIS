@@ -1,5 +1,5 @@
 //! QGIS paint effects (`<effect>` under a renderer or a symbol layer) as a layer's drop shadow and
-//! outer glow (#882 piece 9a): what RustGIS draws of them (#3734). QGIS draws the effects of a
+//! outer glow (#882 piece 9a): what MappaGIS draws of them (#3734). QGIS draws the effects of a
 //! stack in its order, each over the last; the source (the symbols themselves) only where the
 //! stack has a `drawSource`.
 
@@ -34,7 +34,7 @@ impl Effects {
     }
 }
 
-/// The effects of `node` (a renderer or a symbol layer) switched on, read as RustGIS's shadow and
+/// The effects of `node` (a renderer or a symbol layer) switched on, read as MappaGIS's shadow and
 /// glow, with what doesn't read that way noted on `layer`. `None` when it has none on, or only
 /// the plain drawing QGIS's stack starts with.
 pub(super) fn read(node: Node, reference: Option<f64>, layer: &str, report: &mut Report) -> Option<Effects> {
@@ -88,7 +88,7 @@ pub(super) fn read(node: Node, reference: Option<f64>, layer: &str, report: &mut
     unread.sort_unstable();
     unread.dedup();
     if !unread.is_empty() {
-        dropped(report, layer, format!("draw effects RustGIS hasn't: {}", unread.join(", ")));
+        dropped(report, layer, format!("draw effects MappaGIS hasn't: {}", unread.join(", ")));
     }
     if second {
         dropped(report, layer, "a second drop shadow or outer glow in one effect stack");
@@ -102,14 +102,14 @@ pub(super) fn read(node: Node, reference: Option<f64>, layer: &str, report: &mut
     (!out.is_empty()).then_some(out)
 }
 
-/// What QGIS's blur radius is multiplied by to give RustGIS's: RustGIS blurs a radius with three
+/// What QGIS's blur radius is multiplied by to give MappaGIS's: MappaGIS blurs a radius with three
 /// box passes, each a third of it to either side, which reaches less far than QGIS's blur of the
 /// same radius. Measured across the edges of QGIS 4.4.0's drop shadow and outer glow against
-/// RustGIS's.
+/// MappaGIS's.
 const BLUR_SCALE: f64 = 1.5;
 
-/// The share of QGIS's glow spread RustGIS widens solidly by: QGIS fades a glow out across its
-/// spread, RustGIS widens the shapes by it whole and then blurs them, so half of it draws closest
+/// The share of QGIS's glow spread MappaGIS widens solidly by: QGIS fades a glow out across its
+/// spread, MappaGIS widens the shapes by it whole and then blurs them, so half of it draws closest
 /// (measured as [`BLUR_SCALE`] is).
 const SPREAD_SCALE: f64 = 0.5;
 
@@ -172,12 +172,12 @@ fn opacity(p: &[(String, String)], layer: &str, report: &mut Report) -> f64 {
     o.clamp(0.0, 1.0)
 }
 
-/// Notes a blending mode other than normal (0), the one RustGIS draws shadows and glows with
+/// Notes a blending mode other than normal (0), the one MappaGIS draws shadows and glows with
 /// (beneath the layer). `own`: the effect's mode where it saves none (QGIS's multiply, 13, for a
 /// shadow, so one without a mode is noted too; normal, 0, for a glow).
 fn blending(p: &[(String, String)], own: &str, what: &str, layer: &str, report: &mut Report) {
     if prop(p, "blend_mode").map_or(own, str::trim) != "0" {
-        approximated(report, layer, format!("{what} blending modes, drawn as RustGIS blends them"));
+        approximated(report, layer, format!("{what} blending modes, drawn as MappaGIS blends them"));
     }
 }
 
@@ -220,13 +220,13 @@ fn glow(p: &[(String, String)], reference: Option<f64>, layer: &str, report: &mu
     glow.drawn()
 }
 
-/// Notes an offset, a spread or a blur outside what RustGIS draws, drawn at its nearest.
+/// Notes an offset, a spread or a blur outside what MappaGIS draws, drawn at its nearest.
 fn held(past: bool, layer: &str, report: &mut Report) {
     if past {
         approximated(
             report,
             layer,
-            "shadows and glows outside what RustGIS draws (offsets up to 100 points either way, spreads and blurs from 0 to 50), drawn at its nearest",
+            "shadows and glows outside what MappaGIS draws (offsets up to 100 points either way, spreads and blurs from 0 to 50), drawn at its nearest",
         );
     }
 }

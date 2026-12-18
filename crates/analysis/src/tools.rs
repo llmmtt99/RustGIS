@@ -1955,7 +1955,7 @@ const BUFFER_STORAGE_ERROR: &str = "Buffer output or distance selectors exceed t
 /// Buffer's retained-storage budget on this computer: on the desktop a quarter of its memory, from
 /// [`MAX_BUFFER_BYTES`] (a phone: [`BROWSER_BUFFER_BYTES`]) up to [`BUFFER_BYTES_CEILING`]
 /// (#1291 step 2); fixed in the browser.
-/// Less once RustGIS holds more than half the memory, never below the floor ([`rustgis_data::memory::planned`], #2431).
+/// Less once MappaGIS holds more than half the memory, never below the floor ([`rustgis_data::memory::planned`], #2431).
 pub fn max_buffer_bytes() -> usize {
     let floor = if rustgis_data::memory::on_phone() { BROWSER_BUFFER_BYTES } else { MAX_BUFFER_BYTES };
     rustgis_data::memory::planned(floor, BUFFER_BYTES_CEILING, 1)

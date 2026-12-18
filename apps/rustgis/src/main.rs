@@ -1,4 +1,4 @@
-//! RustGIS desktop app.
+//! MappaGIS desktop app.
 //!
 //! `rustgis [project.rgis | data.geojson|csv|shp …] [--sample] [--backend dx12|vulkan|gl|metal]`
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
@@ -41,7 +41,7 @@ struct Menus {}
 
 /// Preferences in `prefs.json` beside the platform's other app settings. Settings that can't be
 /// read or saved are said in the window, not only logged: a setting that looks saved but isn't
-/// would be lost silently when RustGIS closes.
+/// would be lost silently when MappaGIS closes.
 mod prefs {
     use std::path::PathBuf;
     use std::sync::Mutex;
@@ -65,7 +65,7 @@ mod prefs {
         NotSaved(String),
         /// The whole-read cap is queued for the next preference retry.
         ReadBudgetPending,
-        /// Settings were saved without the lock other copies of RustGIS share, and why.
+        /// Settings were saved without the lock other copies of MappaGIS share, and why.
         Unlocked(String),
         /// Changes of this many settings, left to save, were dropped in one retry: another copy
         /// saved them since (the engine logs which).
@@ -129,7 +129,7 @@ mod prefs {
         }
     }
 
-    /// Writes again the settings left to save while another copy of RustGIS saved its own,
+    /// Writes again the settings left to save while another copy of MappaGIS saved its own,
     /// waiting up to `wait` for it (none on the UI thread); what they came to is kept as
     /// [`saved`] keeps it. Whether any is still left.
     pub fn retry_saves(wait: std::time::Duration) -> Option<rustgis_ui_egui::PrefsLeft> {
@@ -172,23 +172,23 @@ mod prefs {
         use rustgis_ui_egui::i18n::fmt;
         match notice {
             Notice::Unreadable(error) => {
-                fmt("Your settings couldn't be read ({error}), so RustGIS is using its defaults.", &[("error", error)])
+                fmt("Your settings couldn't be read ({error}), so MappaGIS is using its defaults.", &[("error", error)])
             }
             Notice::SetAside(path) => fmt(
-                "Your settings couldn't be read, so RustGIS started new ones. The old settings file was kept as {path}.",
+                "Your settings couldn't be read, so MappaGIS started new ones. The old settings file was kept as {path}.",
                 &[("path", &path.display().to_string())],
             ),
             Notice::NotSaved(error) => fmt("Settings could not be saved reliably ({error}).", &[("error", error)]),
             Notice::ReadBudgetPending => rustgis_ui_egui::read_budget_save_pending(),
             Notice::Overtaken(1) => {
-                fmt("1 setting changed here wasn't saved: another copy of RustGIS saved it since, so that copy's value is kept.", &[])
+                fmt("1 setting changed here wasn't saved: another copy of MappaGIS saved it since, so that copy's value is kept.", &[])
             }
             Notice::Overtaken(count) => fmt(
-                "{count} settings changed here weren't saved: another copy of RustGIS saved them since, so that copy's values are kept.",
+                "{count} settings changed here weren't saved: another copy of MappaGIS saved them since, so that copy's values are kept.",
                 &[("count", &count.to_string())],
             ),
             Notice::Unlocked(why) => fmt(
-                "Settings are saved without a lock ({why}), so two copies of RustGIS open at once can overwrite each other's saved settings, data sources included.",
+                "Settings are saved without a lock ({why}), so two copies of MappaGIS open at once can overwrite each other's saved settings, data sources included.",
                 &[("why", why)],
             ),
         }
@@ -206,7 +206,7 @@ mod prefs {
             load_pref: Some(Box::new(|key: &str| {
                 rustgis_engine::prefs::pending(key).or_else(|| read().get(key).and_then(Value::as_str).map(str::to_string))
             })),
-            // While another copy of RustGIS saves its preferences, a value is kept to save and
+            // While another copy of MappaGIS saves its preferences, a value is kept to save and
             // `retry_prefs` writes it on a later frame (and `on_exit` at the end).
             save_pref: Some(Box::new(|key: &str, value: &str| match rustgis_engine::prefs::write(key, value) {
                 Ok(rustgis_engine::prefs::Updated::Saved(set_aside)) => saved(Ok(set_aside)),
@@ -265,7 +265,7 @@ mod prefs {
 /// caught one writes too) and, when it didn't close (`unclean`), the command it was running then,
 /// said apart, as the error may have been an earlier command's. Without a crash log, a run that
 /// didn't close was stopped from outside (most often by running out of memory) or by a crash
-/// RustGIS can't catch, such as a stack overflow.
+/// MappaGIS can't catch, such as a stack overflow.
 fn last_run_notice(app: &RustGisApp, crash_log: Option<&std::path::Path>, unclean: bool, last: Option<&running::Breadcrumb>) -> String {
     use rustgis_ui_egui::i18n::{fmt, t};
     let what = last.map(|b| {
@@ -278,17 +278,17 @@ fn last_run_notice(app: &RustGisApp, crash_log: Option<&std::path::Path>, unclea
     });
     let report = |log: &std::path::Path| {
         fmt(
-            "RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.",
+            "MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.",
             &[("path", &log.display().to_string())],
         )
     };
     let closed = match (unclean, &what, crash_log) {
         (false, _, _) => None,
-        (true, Some(what), _) => Some(fmt("RustGIS didn't close normally last time, while running {what}.", &[("what", what)])),
-        (true, None, _) => Some(t("RustGIS didn't close normally last time, between commands.").to_string()),
+        (true, Some(what), _) => Some(fmt("MappaGIS didn't close normally last time, while running {what}.", &[("what", what)])),
+        (true, None, _) => Some(t("MappaGIS didn't close normally last time, between commands.").to_string()),
     };
     let cause = (unclean && crash_log.is_none()).then(|| {
-        let mut cause = t("With no crash report, it was most likely stopped from outside (the computer running out of memory, a forced quit or a power cut) or by a crash RustGIS can't catch, such as a stack overflow.").to_string();
+        let mut cause = t("With no crash report, it was most likely stopped from outside (the computer running out of memory, a forced quit or a power cut) or by a crash MappaGIS can't catch, such as a stack overflow.").to_string();
         if what.is_some() {
             cause.push(' ');
             cause.push_str(t("If it happens again with the same data, try a smaller part of it, such as by filtering or clipping it first."));
@@ -324,7 +324,7 @@ mod crash {
         let used = std::fs::metadata(&path).map_or(0, |m| m.len());
         let thread = std::thread::current();
         let entry = format!(
-            "--- RustGIS {} on {} {}, {} UTC, thread {}{}\n{info}\n{}\n\n",
+            "--- MappaGIS {} on {} {}, {} UTC, thread {}{}\n{info}\n{}\n\n",
             env!("CARGO_PKG_VERSION"),
             std::env::consts::OS,
             std::env::consts::ARCH,
@@ -442,7 +442,7 @@ mod running {
     /// command it was running then, when its marker says.
     pub fn start(dir: Option<&Path>) -> (Result<Marker, NoMarker>, bool, Option<Breadcrumb>) {
         let none = |why: String| Err(NoMarker { why, other_copy: false });
-        let Some(dir) = dir else { return (none("this computer has no settings folder for RustGIS".into()), false, None) };
+        let Some(dir) = dir else { return (none("this computer has no settings folder for MappaGIS".into()), false, None) };
         // Readable by this user only: it names the command running and what it worked on.
         let file = std::fs::create_dir_all(dir).and_then(|_| {
             let mut options = OpenOptions::new();
@@ -468,8 +468,8 @@ mod running {
         let locked = match file.try_lock() {
             Ok(()) => true,
             Err(std::fs::TryLockError::WouldBlock) => {
-                log::info!("the run marker is held: another copy of RustGIS is running");
-                let why = "another copy of RustGIS is running, and only the first keeps a recovery copy".into();
+                log::info!("the run marker is held: another copy of MappaGIS is running");
+                let why = "another copy of MappaGIS is running, and only the first keeps a recovery copy".into();
                 return (Err(NoMarker { why, other_copy: true }), false, None);
             }
             // The folder can't lock files (some network or FUSE folders): keep the marker unlocked,
@@ -736,13 +736,13 @@ impl eframe::App for App {
     fn on_exit(&mut self) {
         self.0.end_exports();
         self.0.end_autosave();
-        // Settings left to save while another copy of RustGIS saved its own: tried once more,
+        // Settings left to save while another copy of MappaGIS saved its own: tried once more,
         // waiting a little for it within one deadline (closing isn't the path that must answer at
         // once); what still isn't saved is logged with why and said in the session.
         self.0.save_prefs_at_exit(std::time::Duration::from_millis(1500));
         // Session plugins' programs end with the app, with what they started.
         rustgis_engine::plugins::session::stop_all();
-        // The installer starts before the marker goes, so a RustGIS started meanwhile finds this
+        // The installer starts before the marker goes, so a MappaGIS started meanwhile finds this
         // one still running.
         #[cfg(windows)]
         run_installer(&self.0);
@@ -813,7 +813,7 @@ fn choose_startup_language(app: &mut RustGisApp, saved: Option<String>) {
 /// This run's recovery folder, `recovery` in the app-data folder `data` (see
 /// `docs/installation.md`), or why there is none: the app then starts without autosave and says so.
 fn recovery_store(data: Option<std::path::PathBuf>) -> Result<Box<dyn rustgis_ui_egui::RecoveryStore>, String> {
-    let dir = data.ok_or("this computer has no folder for RustGIS's app data")?.join("recovery");
+    let dir = data.ok_or("this computer has no folder for MappaGIS's app data")?.join("recovery");
     let store = rustgis_ui_egui::FolderStore::open_desktop(&dir)?;
     Ok(Box::new(store))
 }
@@ -861,10 +861,10 @@ fn backends(flag: Option<&str>, env: Option<&str>, windows: bool) -> wgpu::Backe
 }
 
 /// Help › Check for Updates › Install and Restart: the downloaded, checked installer runs as
-/// RustGIS closes, silently, and opens RustGIS again when done (#1290). It waits for this
+/// MappaGIS closes, silently, and opens MappaGIS again when done (#1290). It waits for this
 /// process to end before replacing its files (`packaging/windows/rustgis.nsi`).
 ///
-/// Nothing can be shown here, as RustGIS closes: the next start says whether the update arrived
+/// Nothing can be shown here, as MappaGIS closes: the next start says whether the update arrived
 /// (`UpdateState::last_install_notice`), a failure to run the installer included.
 #[cfg(windows)]
 fn run_installer(app: &RustGisApp) {
@@ -872,8 +872,8 @@ fn run_installer(app: &RustGisApp) {
     let Some(i) = app.update.installer_at_exit() else { return };
     // NSIS reads `/D=` last and unquoted, spaces and all: raw, not quoted as an argument.
     match std::process::Command::new(&i.installer).args(&i.args).raw_arg(&i.folder).spawn() {
-        Ok(_) => log::info!("running {} to update RustGIS", i.installer.display()),
-        Err(e) => log::warn!("could not run the installer {} ({e}): RustGIS stays as it is", i.installer.display()),
+        Ok(_) => log::info!("running {} to update MappaGIS", i.installer.display()),
+        Err(e) => log::warn!("could not run the installer {} ({e}): MappaGIS stays as it is", i.installer.display()),
     }
 }
 
@@ -881,10 +881,10 @@ fn run_installer(app: &RustGisApp) {
 fn main() -> eframe::Result {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--version" || a == "-V") {
-        println!("rustgis {}", env!("CARGO_PKG_VERSION"));
+        println!("{} {}", crate::brand::BRAND_SHORT_NAME, env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
-    // Datum grids: RustGIS's own folder, then those PROJ uses on this computer (#2032 A4).
+    // Datum grids: MappaGIS's own folder, then those PROJ uses on this computer (#2032 A4).
     rustgis_engine::data::raster::crs::use_grid_folders();
     // What an earlier session left, before this one can write a new log.
     let crashed = crash::take_previous(prefs::dir());
@@ -935,7 +935,7 @@ fn main() -> eframe::Result {
             }
             Err(e) => Some(e),
         },
-        Ok(_) => Some("the settings folder can't lock files, so a second copy of RustGIS couldn't be told apart".into()),
+        Ok(_) => Some("the settings folder can't lock files, so a second copy of MappaGIS couldn't be told apart".into()),
         Err(no) => Some(no.why.clone()),
     };
     // The macOS menu's keys, before stored shortcuts load: consumed keys stay out of the keymap;
@@ -1006,8 +1006,8 @@ fn main() -> eframe::Result {
     app.session.mark_saved();
     app.start_recovery_journal();
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title("RustGIS")
-        .with_app_id("org.rustgis.RustGIS")
+        .with_title(crate::brand::BRAND_DISPLAY_NAME)
+        .with_app_id(crate::brand::BRAND_APP_ID)
         .with_inner_size([1480.0, 920.0])
         .with_min_inner_size([900.0, 560.0])
         .with_drag_and_drop(true);
@@ -1045,7 +1045,7 @@ fn main() -> eframe::Result {
     let held = marker.clone();
     let menus = Menus::default();
     let result = eframe::run_native(
-        "RustGIS",
+        "MappaGIS",
         options,
         Box::new(move |cc| {
             app.enable_native_font_downloads(&cc.egui_ctx);
@@ -1412,7 +1412,7 @@ mod tests {
                 save(rustgis_engine::READ_BUDGET_KEY, "v1:512");
                 assert_eq!(std::fs::read_to_string(&file).unwrap(), newer);
                 let said = prefs::take_notices();
-                assert!(matches!(&said[..], [prefs::Notice::NotSaved(error)] if error.contains("newer RustGIS")), "{said:?}");
+                assert!(matches!(&said[..], [prefs::Notice::NotSaved(error)] if error.contains("newer MappaGIS")), "{said:?}");
             };
             refuse();
             let already_saved = r#"{"whole_read_budget": "v1:512"}"#;
@@ -1517,3 +1517,6 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
+
+#[allow(dead_code)]
+mod brand;

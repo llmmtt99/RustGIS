@@ -147,7 +147,7 @@ pub fn geolibre_status() -> Value {
 }
 
 /// Why a GeoLibre runner found or chosen isn't used, its version being outside the range this
-/// RustGIS works with (what, and how to fix it), also while another runner is in use: `gp.geolibre`
+/// MappaGIS works with (what, and how to fix it), also while another runner is in use: `gp.geolibre`
 /// reports it as `passedOver`. Kept out of [`geolibre_status`], which a run's approval compares,
 /// so a refused Locate… doesn't change it. `None` in the browser and builds without the suite.
 pub fn geolibre_passed_over() -> Option<String> {
@@ -159,7 +159,7 @@ pub fn geolibre_passed_over() -> Option<String> {
     None
 }
 
-/// That the GeoLibre runner in use is older than the release this RustGIS was built for, and how
+/// That the GeoLibre runner in use is older than the release this MappaGIS was built for, and how
 /// to update it (#4076): `gp.geolibre` reports it as `outdated`, the Tools pane shows it with an
 /// Update button, and the first run of that runner says it. Kept out of [`geolibre_status`] as
 /// [`geolibre_passed_over`] is. `None` in the browser, whose runner is the pinned release, and in
@@ -1613,7 +1613,7 @@ fn staged_by_suite<'a>(spec: &rustgis_analysis::ToolSpec, params: &'a Value) -> 
 
 /// Refuses what a plugin's files to write (`saves`) must not be: a file the session reads
 /// ([`refuse_own_source`]), one named twice (the second would replace the first), or one of `reads`,
-/// the files the same run reads. The plugin writes its own file, so what RustGIS's writers refuse
+/// the files the same run reads. The plugin writes its own file, so what MappaGIS's writers refuse
 /// is refused before it gets the path.
 #[cfg(not(target_arch = "wasm32"))]
 pub(in crate::cmd) fn refuse_bad_saves<'p>(
@@ -1659,7 +1659,7 @@ fn map_inputs<'a>(
     params: &Value,
     tiled: Tiled,
 ) -> Result<MapInputs<'a>, String> {
-    // A plugin writes its own file, so what RustGIS's writers refuse is refused before it gets
+    // A plugin writes its own file, so what MappaGIS's writers refuse is refused before it gets
     // the path.
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(spec) = spec {

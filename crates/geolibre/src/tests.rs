@@ -144,7 +144,7 @@ fn manifests_become_tool_forms() {
     assert_eq!(serde_json::from_str::<Value>(units.default).unwrap(), json!("degrees"));
     // The built-in Buffer still wins by name.
     assert_eq!(rustgis_analysis::tool("Buffer").map(|t| t.id), Some("buffer"));
-    // GeoLibre's choices aren't enforced by RustGIS (#406 covers the built-in tools): some take
+    // GeoLibre's choices aren't enforced by MappaGIS (#406 covers the built-in tools): some take
     // a comma-separated list of options, which its runner checks.
     let glcm = tools.iter().find(|t| t.id == "geolibre:glcm_texture").unwrap();
     let list = json!({"input": "dem", "features": "contrast,energy"});
@@ -378,7 +378,7 @@ fn misread_parameters_get_their_types() {
     assert_eq!(flag(json!(" true ")), ["--maintain_dimensions=true"]);
     // False is the default and null is none: the runner's own default, as for other checkboxes.
     assert!(flag(json!(false)).is_empty() && flag(json!("false")).is_empty() && flag(Value::Null).is_empty());
-    // Not a boolean: RustGIS passes it as given, as it does every GeoLibre option's value (#406).
+    // Not a boolean: MappaGIS passes it as given, as it does every GeoLibre option's value (#406).
     assert_eq!(flag(json!("yes")), ["--maintain_dimensions=yes"]);
 
     // A runner that declares a type other than the guess is read as it says.
@@ -1444,7 +1444,7 @@ fn reprojected(job: &Job, bytes: &[u8]) -> (Dataset, Vec<String>, Vec<LossMessag
 }
 
 /// Reproject Vector's output is held in the system it was asked for (#4164): the runner reprojects
-/// to it, but writes the GeoJSON RustGIS asks for in longitude/latitude, so it came back as a WGS 84
+/// to it, but writes the GeoJSON MappaGIS asks for in longitude/latitude, so it came back as a WGS 84
 /// layer that exported as EPSG:4326, without a word.
 #[test]
 fn a_reprojected_vector_output_is_held_in_the_system_asked_for() {
@@ -1496,12 +1496,12 @@ fn a_reprojected_vector_output_with_an_unplaceable_feature_is_a_coded_loss() {
     assert!(losses.iter().all(|l| l.code != LossCode::DroppedGeometry), "{losses:?} {messages:?}");
 }
 
-/// Where Reproject Vector's output can't be held in the system asked for (a code RustGIS doesn't
+/// Where Reproject Vector's output can't be held in the system asked for (a code MappaGIS doesn't
 /// know, a place Web Mercator can't hold), it stays in longitude/latitude, and that is a loss with
 /// its code, so `--strict` stops on it (#4164).
 #[test]
 fn a_reprojected_vector_output_that_cant_be_held_as_asked_is_a_loss() {
-    // A code no catalog RustGIS reads has: kept as read, and said.
+    // A code no catalog MappaGIS reads has: kept as read, and said.
     let (ds, _, losses) = reprojected(&reproject_job(json!(999_999)), REPROJECTED);
     assert_eq!((ds.coord_crs(), ds.crs), (Crs::LonLat, None));
     assert_eq!(ds.features[0].geometry, Some(Geometry::Point(Coord::new(-0.3, 53.7))));
@@ -1509,7 +1509,7 @@ fn a_reprojected_vector_output_that_cant_be_held_as_asked_is_a_loss() {
     assert_eq!(losses[0].code, LossCode::DroppedCrsName);
     assert_eq!(
         losses[0].text,
-        "points_3035: kept in WGS 84 longitude/latitude, not EPSG:999999 as asked: the runner writes its output in longitude/latitude, and RustGIS doesn't know that system; `share.exportLayer` with \"crs\" writes it in another system"
+        "points_3035: kept in WGS 84 longitude/latitude, not EPSG:999999 as asked: the runner writes its output in longitude/latitude, and MappaGIS doesn't know that system; `share.exportLayer` with \"crs\" writes it in another system"
     );
 
     // A place the system can't hold (Web Mercator past 85.05°): kept as read, and said.
@@ -1795,7 +1795,7 @@ fn a_rewrite_of_non_finite_values_stops_for_cancel() {
     assert!(said.first().is_some_and(|m| !m.is_empty()) && said.last().is_some_and(Vec::is_empty), "{said:?}");
 }
 
-/// Assign Projection Vector is refused (#4193): RustGIS stages a vector layer in a working system
+/// Assign Projection Vector is refused (#4193): MappaGIS stages a vector layer in a working system
 /// (here the UTM zone around the points), so the tool would label those numbers, not the layer's
 /// own, and move it. The error points to Define Projection. A file named by its path is passed
 /// as it is, so the tool labels its own numbers, and isn't refused. Its raster twin isn't either:
@@ -1818,7 +1818,7 @@ fn assign_projection_vector_is_refused_for_define_projection() {
     let error = prepare_with(&spec, &meta, &f, &params).unwrap_err();
     assert_eq!(
         error,
-        "Assign Projection Vector: RustGIS stages the layer in a working system, not in its own coordinates, so this tool would label the wrong numbers and move the layer; use Define Projection (`layer.defineProjection` with \"layer\" and \"crs\"), which keeps the layer's own numbers and gives them the system"
+        "Assign Projection Vector: MappaGIS stages the layer in a working system, not in its own coordinates, so this tool would label the wrong numbers and move the layer; use Define Projection (`layer.defineProjection` with \"layer\" and \"crs\"), which keeps the layer's own numbers and gives them the system"
     );
     // A file by its path: passed as it is.
     let dir = std::env::temp_dir().join(format!("rustgis-4193-{}", std::process::id()));
@@ -2023,7 +2023,7 @@ fn a_run_says_the_system_its_vector_inputs_were_staged_in() {
 }
 
 /// Mosaic's summary from runner 1.8.3 says it blends where its inputs overlap, but it keeps one
-/// input's cells there (#4239): RustGIS gives its own while the runner's says so.
+/// input's cells there (#4239): MappaGIS gives its own while the runner's says so.
 #[test]
 fn mosaic_says_it_keeps_one_inputs_cells_where_they_overlap() {
     let said = |id: &str, summary: &str| {
@@ -2042,6 +2042,6 @@ fn mosaic_says_it_keeps_one_inputs_cells_where_they_overlap() {
     let fixed = "Mosaics two or more rasters; use Mosaic With Feathering to blend the seam.";
     assert_eq!(said("mosaic", fixed), fixed);
     assert_eq!(said("mosaic_with_feathering", runner), runner);
-    // A language pack's text for the runner's summary isn't given for RustGIS's own.
+    // A language pack's text for the runner's summary isn't given for MappaGIS's own.
     assert!(is_own_summary(own) && !is_own_summary(runner));
 }

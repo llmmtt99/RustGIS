@@ -132,12 +132,12 @@ A mosaic takes at least one panel.	Een mozaïek heeft minstens één paneel nodi
 A mosaic takes at most {max} panels.	Een mozaïek heeft hoogstens {max} panelen.
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	Een naam of EPSG-code, WKT of een PROJ-string; leeg: dat van de kaart als die geprojecteerd is, anders de UTM-zone in het midden van de weergave
 a name, or owner/name such as giswqs/geospatial	een naam, of eigenaar/naam zoals giswqs/geospatial
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	Een benoemd eindpunt dat je opnieuw kunt gebruiken. Sleutels worden bewaard tot RustGIS sluit, tenzij je ze op deze computer laat onthouden; de verbinding zelf bewaart ze nooit.
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	Een benoemd eindpunt dat je opnieuw kunt gebruiken. Sleutels worden bewaard tot MappaGIS sluit, tenzij je ze op deze computer laat onthouden; de verbinding zelf bewaart ze nooit.
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	Een benoemd eindpunt dat je kunt hergebruiken. Wachtwoorden en sleutels gelden voor deze sessie, tenzij je kiest om ze op deze computer te onthouden; de verbinding zelf bewaart ze nooit.
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	Een benoemd eindpunt dat je opnieuw kunt gebruiken. Wachtwoorden gelden voor deze sessie, tenzij je ze in de wachtwoordopslag van deze computer laat onthouden.
 A new GeoPackage	Een nieuw GeoPackage
 A new table in a GeoPackage	Een nieuwe tabel in een GeoPackage
-a newer RustGIS saved them in a form this version can't read	een nieuwere RustGIS heeft ze opgeslagen in een vorm die deze versie niet kan lezen
+a newer MappaGIS saved them in a form this version can't read	een nieuwere MappaGIS heeft ze opgeslagen in een vorm die deze versie niet kan lezen
 A node cannot connect to itself.	Een knooppunt kan niet met zichzelf verbonden worden.
 A notebook of text and command cells.	Een notebook met tekst- en opdrachtcellen.
 a number	een getal
@@ -203,8 +203,8 @@ A zone is a polygon layer's name or id.	Een zone is de naam of id van een polygo
 A5 Grid	A5-raster
 About	Over
 About plugins	Over plugins
-About RustGIS	Over RustGIS
-About RustGIS.	Over RustGIS.
+About MappaGIS	Over MappaGIS
+About MappaGIS.	Over MappaGIS.
 Above	Boven
 Above Left	Linksboven
 Above Right	Rechtsboven
@@ -434,8 +434,8 @@ Agent threads	Agent-threads
 Agent threads stopped: {n}.	Gestopte agent-threads: {n}.
 Agent work	Agent work
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	Agents hebben volledige toegang: ze mogen scripts, taken, modellen en plug-ins uitvoeren. Klik om de MCP-relay te stoppen
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	Agents op deze computer kunnen RustGIS nog steeds besturen: dat hoort niet bij de extensie. Klik op de status in de statusbalk om het te stoppen.
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	Agents op deze computer die verbinden (Claude Code, Codex, Cursor en andere) werken met de tools van RustGIS aan de kaart die hier openstaat: ze kunnen bestanden openen en opslaan en het web gebruiken. Scripts en pluginbeheer blijven uit.
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	Agents op deze computer kunnen MappaGIS nog steeds besturen: dat hoort niet bij de extensie. Klik op de status in de statusbalk om het te stoppen.
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	Agents op deze computer die verbinden (Claude Code, Codex, Cursor en andere) werken met de tools van MappaGIS aan de kaart die hier openstaat: ze kunnen bestanden openen en opslaan en het web gebruiken. Scripts en pluginbeheer blijven uit.
 Agents then run commands, change files and use the web on this computer without asking you.	Agents voeren dan zonder te vragen opdrachten uit, wijzigen bestanden en gebruiken het web op deze computer.
 Agents without MCP can write a script (one command per line) to:	Agents zonder MCP kunnen een script schrijven (één opdracht per regel) naar:
 Aggregate Points to A5	Punten aggregeren naar A5
@@ -467,12 +467,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	Objectselectie toestaan
 Allow only certain combinations of values across fields.	Alleen bepaalde combinaties van waarden over velden toestaan.
 Allow this action?	Deze actie toestaan?
-Allow this agent's RustGIS action?	De RustGIS-actie van deze agent toestaan?
+Allow this agent's MappaGIS action?	De MappaGIS-actie van deze agent toestaan?
 Along lines	Langs lijnen
 Along Selected Line	Langs geselecteerde lijn
 Alpine	Alpien
 Also opens supported files and creates new exports in the saved project's folder.	Opent ook ondersteunde bestanden en maakt nieuwe exports in de map van het opgeslagen project.
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	Gebruikt ook bestanden, het internet, scripts en geïnstalleerde plugins tot RustGIS sluit. Voor beschermde bestanden, SQL en wijzigingen aan app-instellingen wordt nog steeds gevraagd.
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	Gebruikt ook bestanden, het internet, scripts en geïnstalleerde plugins tot MappaGIS sluit. Voor beschermde bestanden, SQL en wijzigingen aan app-instellingen wordt nog steeds gevraagd.
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -485,11 +485,11 @@ Always	Altijd
 Always allow	Altijd toestaan
 Always on a box	Altijd op een kader
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3, of een S3-compatibele dienst (MinIO, Cloudflare R2, Wasabi…) via het eindpunt. Sleutels worden bewaard tot RustGIS sluit; een opgeslagen verbinding behoudt naam, eindpunt en regio, nooit de geheime sleutel.
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3, of een S3-compatibele dienst (MinIO, Cloudflare R2, Wasabi…) via het eindpunt. Sleutels worden bewaard tot MappaGIS sluit; een opgeslagen verbinding behoudt naam, eindpunt en regio, nooit de geheime sleutel.
 Ambient	Omgevingslicht
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	Een actie wacht op je goedkeuring.
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	Een agent maakt verbinding wanneer hij start, zodra RustGIS eraan is toegevoegd. Een agent die HTTP gebruikt, blijft niet verbonden: alleen zijn aanroepen verschijnen hier.
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	Een agent maakt verbinding wanneer hij start, zodra MappaGIS eraan is toegevoegd. Een agent die HTTP gebruikt, blijft niet verbonden: alleen zijn aanroepen verschijnen hier.
 An agent on this computer asks to:	Een agent op deze computer vraagt om:
 An agent's own shell, files and web access follow that agent's permissions.	De eigen shell, bestanden en webtoegang van een agent volgen de machtigingen van die agent.
 An API key in the URL path is saved as typed, not in the credential store.	Een API-sleutel in het URL-pad wordt opgeslagen zoals getypt, niet in de opslag voor aanmeldgegevens.
@@ -522,7 +522,7 @@ Annotate	Annoteren
 Annotation export uses GeoJSON.	Annotaties worden geëxporteerd als GeoJSON.
 Annotations	Annotaties
 Another AI…	Een andere AI…
-another copy of RustGIS kept its preferences busy	een andere kopie van RustGIS hield de voorkeuren bezet
+another copy of MappaGIS kept its preferences busy	een andere kopie van MappaGIS hield de voorkeuren bezet
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	Een ander neergezet bestand is niet geopend: zet het opnieuw neer zodra u de vraag over de niet-opgeslagen wijzigingen hebt beantwoord.
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	Een ander bestand is niet geopend: open het opnieuw zodra je hebt geantwoord over de niet-opgeslagen wijzigingen.
 Another layer has a listed layer's name: rename one of them	Een andere laag heeft de naam van een vermelde laag: hernoem een van beide
@@ -593,9 +593,9 @@ As listed	Zoals opgegeven
 As percentages	Als percentages
 As the provider counts them, under the last reply. Some servers don't say.	Zoals de aanbieder ze telt, onder het laatste antwoord. Sommige servers vermelden dit niet.
 Ask	Vragen
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	Stel een vraag over je gegevens, of beschrijf wat er met de kaart moet gebeuren. De assistent voert RustGIS-opdrachten voor je uit. Wijzigingen aan het project kunnen ongedaan worden gemaakt; bestanden die hij schrijft niet.
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	Stel een vraag over je gegevens, of beschrijf wat er met de kaart moet gebeuren. De assistent voert MappaGIS-opdrachten voor je uit. Wijzigingen aan het project kunnen ongedaan worden gemaakt; bestanden die hij schrijft niet.
 Ask about the map, or tell it what to do…	Stel een vraag over de kaart, of zeg wat er moet gebeuren…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	Stel een vraag over de kaart, of vertel de Assistent wat ermee moet gebeuren. Hij voert de opdrachten van RustGIS voor je uit. Wijzigingen aan het project kunnen ongedaan worden gemaakt; bestanden die hij schrijft niet.
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	Stel een vraag over de kaart, of vertel de Assistent wat ermee moet gebeuren. Hij voert de opdrachten van MappaGIS voor je uit. Wijzigingen aan het project kunnen ongedaan worden gemaakt; bestanden die hij schrijft niet.
 Ask about your data, or tell the assistant what to do with the map.	Stel een vraag over je gegevens, of vertel de assistent wat er met de kaart moet gebeuren.
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	OpenRouter vragen endpoints uit te sluiten die aanvraaggegevens verzamelen. Als dit uit staat, zijn meer endpoints toegestaan, afhankelijk van de instellingen van je OpenRouter-account.
 Ask Which Layers to Add	Vragen welke lagen toe te voegen
@@ -1145,7 +1145,7 @@ Colormap	Kleurenkaart
 Colors from the raster's own color table.	Kleuren uit de eigen kleurentabel van het raster.
 Colour	Kleur
 Colour ramps	Kleurverlopen
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	Kleurverlopen (RustGIS, QGIS, GDAL, GMT)
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	Kleurverlopen (MappaGIS, QGIS, GDAL, GMT)
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	Kleur tot een zelfgekozen dichtheid, zodat kaarten van verschillende plaatsen vergelijkbaar zijn. Uit: tot de dichtste plek in het beeld.
 Coloured light	Gekleurd licht
 Colours	Kleuren
@@ -1192,7 +1192,7 @@ Connect to S3	Verbinden met S3
 Connect, or pick a layer	Verbind, of kies een laag
 Connected agent access	Toegang voor verbonden agents
 Connected agent approval	Goedkeuring voor verbonden agents
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	Verbonden agents en scripts die via de bestandsbrug worden verzonden, kunnen aan de geopende kaart werken. De keuze wordt onthouden tussen starts; Volledige toegang geldt tot RustGIS sluit.
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	Verbonden agents en scripts die via de bestandsbrug worden verzonden, kunnen aan de geopende kaart werken. De keuze wordt onthouden tussen starts; Volledige toegang geldt tot MappaGIS sluit.
 Connected agents: {n}	Verbonden agents: {n}
 Connected agents: {n} ({names})	Verbonden agents: {n} ({names})
 Connected for editing: {db}	Verbonden voor bewerken: {db}
@@ -1520,7 +1520,7 @@ Delete Task	Taak verwijderen
 Delete Task Step	Taakstap verwijderen
 Delete the certificate option from Options and tick Trust the server's certificate instead	Verwijder de certificaatoptie uit Opties en vink in plaats daarvan ‘Het certificaat van de server vertrouwen’ aan
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	Verwijder de certificaatoptie uit Opties: ‘Het certificaat van de server vertrouwen’ niet aanvinken doet hetzelfde
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	De GeoLibre-runner verwijderen die RustGIS heeft geïnstalleerd. Je kunt hem altijd opnieuw installeren.
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	De GeoLibre-runner verwijderen die MappaGIS heeft geïnstalleerd. Je kunt hem altijd opnieuw installeren.
 Delete the layout {name}?	Lay-out {name} verwijderen?
 Delete the map {name}?	Kaart {name} verwijderen?
 Delete the selected features.	De geselecteerde objecten verwijderen.
@@ -1844,7 +1844,7 @@ Elevation model	Hoogtemodel
 Elevation profile	Hoogteprofiel
 Elevation profiles along lines, cross sections and more.	Hoogteprofielen langs lijnen, dwarsdoorsneden en meer.
 Elevation Raster	Hoogteraster
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	Geschikte verzoeken in RustGIS gebruiken je ChatGPT-abonnement. Je kunt het gebruik beheren in de instellingen van ChatGPT.
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	Geschikte verzoeken in MappaGIS gebruiken je ChatGPT-abonnement. Je kunt het gebruik beheren in de instellingen van ChatGPT.
 Ellipse	Ellips
 Embedded sessions open peer project JSON only	Ingesloten sessies openen alleen project-JSON van peers
 Embedded sessions receive projects from the host page	Ingesloten sessies ontvangen projecten van de hostpagina
@@ -1997,7 +1997,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	Exporteert
 Export…	Exporteren…
 Expression	Expressie
 Extensions	Extensies
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	Extensies zijn optionele onderdelen van RustGIS: er hoeft niets te worden gedownload. Schakel er een uit om de knoppen en opdrachten ervan te verbergen.
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	Extensies zijn optionele onderdelen van MappaGIS: er hoeft niets te worden gedownload. Schakel er een uit om de knoppen en opdrachten ervan te verbergen.
 Extensions…	Extensies…
 Extent	Extent
 Extent in	Extent in
@@ -2120,7 +2120,7 @@ Find any command by name (Ctrl+K).	Elke opdracht op naam zoeken (Ctrl+K).
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	Zoek het bestand van elke tegel van elk jaar; Jaren toevoegen toont ze als één laag die de tijdschuifregelaar volgt
 Find Items	Items zoeken
 Find Place	Plaats zoeken
-Find plugins in the RustGIS plugin registry.	Plugins zoeken in het RustGIS-pluginregister.
+Find plugins in the MappaGIS plugin registry.	Plugins zoeken in het MappaGIS-pluginregister.
 Find Similar	Vergelijkbare zoeken
 Find Tools	Gereedschappen zoeken
 Finding routes…	Routes zoeken…
@@ -2177,7 +2177,7 @@ Font	Lettertype
 font URL has no file name	lettertype-URL heeft geen bestandsnaam
 Footprint	Footprint
 for a store that doesn't say	voor een opslag die het niet aangeeft
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	Voor ArcGIS Online is de client-ID de eigen app van RustGIS. Registreer voor een ArcGIS Enterprise-portal daarop een OAuth-app (Content › New item › Developer credentials) met de omleidings-URL {redirect} en geef de client-ID ervan op.
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	Voor ArcGIS Online is de client-ID de eigen app van MappaGIS. Registreer voor een ArcGIS Enterprise-portal daarop een OAuth-app (Content › New item › Developer credentials) met de omleidings-URL {redirect} en geef de client-ID ervan op.
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	Voor img1.tiff img1.geojson voorstellen. Kies de locatie in het opslagvenster.
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	Voor de assistent in dit venster. Verbonden agents en agentvensters houden hun eigen instellingen.
 for the layers that change with time, as they list their times (2024-06-01, 1995)	voor de lagen die met de tijd veranderen, zoals ze hun tijden vermelden (2024-06-01, 1995)
@@ -2197,8 +2197,8 @@ format is pdf, png or svg	format is pdf, png of svg
 Formatted	Opgemaakt
 Formula	Formule
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	Gevonden op deze computer: {names}. Je kunt er een verbinden om met zijn eigen aanmelding aan deze kaart te werken, naast de assistent hier.
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	Gevonden: {names}. Het werk van agents wordt bewaard in Documenten › RustGIS › Agent work.
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	Gevonden: {names}. Een agent werkt aan deze kaart met de tools van RustGIS en met zijn eigen (web, scripts, bestanden), in een eigen map die bewaard wordt in Documenten › RustGIS › Agent work. Hij vraagt je vóór elke actie.
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	Gevonden: {names}. Het werk van agents wordt bewaard in Documenten › MappaGIS › Agent work.
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	Gevonden: {names}. Een agent werkt aan deze kaart met de tools van MappaGIS en met zijn eigen (web, scripts, bestanden), in een eigen map die bewaard wordt in Documenten › MappaGIS › Agent work. Hij vraagt je vóór elke actie.
 Fr	Vr
 fraction dropped	breuk weggelaten
 Frame	Kader
@@ -2475,7 +2475,7 @@ How near on the page a point must lie to be drawn apart.	Hoe dicht op de pagina 
 How near on the page a point must lie to join a cluster.	Hoe dicht op de pagina een punt moet liggen om bij een cluster te horen.
 How near points are drawn apart, and how.	Hoe dicht punten bij elkaar liggen om apart getekend te worden, en hoe.
 How near points join, and the clusters' symbol.	Hoe dicht punten bij elkaar liggen om samen te voegen, en het symbool van de clusters.
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	Hoe vaak RustGIS een kopie van niet-opgeslagen werk bewaart, om die na een crash terug te bieden.
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	Hoe vaak MappaGIS een kopie van niet-opgeslagen werk bewaart, om die na een crash terug te bieden.
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	Hoe zacht de randen van de geworpen schaduwen zijn: de helft van de schijnbare grootte van de zon, van 0.5° (scherp) tot 15°
 How tall the line and polygon patches are, in points at the default text size	Hoe hoog de lijn- en polygoonvlakjes zijn, in punten bij de standaardtekstgrootte
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	Hoe de grond tussen de waarnemer en een cel wordt gelezen: de cel waarin elk punt valt, of tussen de middelpunten van de cellen. Tussen cellen is ook een schatting, maar nauwkeuriger op bol terrein, zoals een heuvel gezien vanaf de top, waar de dichtstbijzijnde cel cellen net binnen de horizon kan verbergen.
@@ -2572,7 +2572,7 @@ In place, holding a {w} × {h} overview	Ter plaatse, met een overzicht van {w} �
 In Progress	Bezig
 in progress	bezig
 In project	In project
-In RustGIS, it can:	In RustGIS kan hij:
+In MappaGIS, it can:	In MappaGIS kan hij:
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	Selecteer in de browser de .shp en .dbf samen, met eventuele bijbehorende bestanden, of selecteer een ZIP. De overschrijving geldt voor elk Shapefile in de ZIP.
 In the coordinate system's units, or degrees without one	In de eenheden van het coördinatenstelsel, of in graden zonder stelsel
 In the coordinate system's units: metres for UTM.	In de eenheden van het coördinatensysteem: meters voor UTM.
@@ -2705,7 +2705,7 @@ its default	de standaardwaarde
 Its default: {default}. Its times: {times}	Standaard: {default}. Tijden: {times}
 its drawing thread ended unexpectedly	de tekenthread ervan is onverwacht beëindigd
 Its file isn't open.	Het bestand ervan is niet geopend.
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	De firewall ({firewall}) heeft RustGIS geblokkeerd. De dienst staat misschien alleen bepaalde toepassingen toe: neem contact op met de beheerder en stuur de onderstaande details.
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	De firewall ({firewall}) heeft MappaGIS geblokkeerd. De dienst staat misschien alleen bepaalde toepassingen toe: neem contact op met de beheerder en stuur de onderstaande details.
 its layer was removed	de laag is verwijderd
 Its own colour for its text and lines; off, the default dark grey	Een eigen kleur voor de tekst en lijnen; uit: het standaard donkergrijs
 Its place is not shown in the frame	De plaats ervan wordt niet in het kader getoond
@@ -2755,12 +2755,12 @@ Keep Them	Behouden
 Keep this endpoint under Data Sources › Connections, without its password or keys	Dit eindpunt bewaren onder Gegevensbronnen › Verbindingen, zonder wachtwoord of sleutels
 Keep this result	Dit resultaat bewaren
 Keep Tool	Gereedschap vasthouden
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	Blijf Claude Code, Codex, Cursor of een andere agent gebruiken in zijn eigen terminal of app, met zijn eigen aanmelding. Hij werkt met de gereedschappen van RustGIS aan de kaart die hier geopend is.
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	Blijf Claude Code, Codex, Cursor of een andere agent gebruiken in zijn eigen terminal of app, met zijn eigen aanmelding. Hij werkt met de gereedschappen van MappaGIS aan de kaart die hier geopend is.
 Keep value	Waarde bewaren
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	Bewaart de toegangssleutel-ID en de geheime toegangssleutel in de referentieopslag van deze computer, nooit in de verbinding of het project.
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	Behoudt de delen van twee polygoonlagen die slechts een van beide bedekt, met de attributen van die laag.
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	Bewaart het token in de referentieopslag van het systeem, zodat het er is wanneer RustGIS opnieuw start. Niet aangevinkt wordt een eerder onthouden token verwijderd wanneer u een ander opslaat.
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	Bewaart de gebruikersnaam en het wachtwoord in de opslag voor aanmeldgegevens van het systeem, zodat RustGIS zichzelf aanmeldt bij de volgende start. Niet voor een account met tweestapsverificatie. Uitgevinkt wordt een eerder onthouden aanmelding verwijderd wanneer u zich aanmeldt.
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	Bewaart het token in de referentieopslag van het systeem, zodat het er is wanneer MappaGIS opnieuw start. Niet aangevinkt wordt een eerder onthouden token verwijderd wanneer u een ander opslaat.
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	Bewaart de gebruikersnaam en het wachtwoord in de opslag voor aanmeldgegevens van het systeem, zodat MappaGIS zichzelf aanmeldt bij de volgende start. Niet voor een account met tweestapsverificatie. Uitgevinkt wordt een eerder onthouden aanmelding verwijderd wanneer u zich aanmeldt.
 Kept in the order you give them, with ▲ and ▼	In de volgorde die je opgeeft, met ▲ en ▼
 Kernel Density	Kerndichtheid
 Kernel Type	Kerntype
@@ -2906,7 +2906,7 @@ Length {length} · gain {gain} · loss {loss}	Lengte {length} · stijging {gain}
 Less	Minder
 Let the assistant hand tasks to agents on this computer	Laat de assistent taken overdragen aan agents op deze computer
 Let the legend share its rows out among its columns again	De legenda haar rijen weer over haar kolommen laten verdelen
-Let your Agents Control RustGIS	Laat je agents RustGIS besturen
+Let your Agents Control MappaGIS	Laat je agents MappaGIS besturen
 Letter spacing	Letterafstand
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	Dijken, terrassen en ondiepe geulen op terrein vlakker dan 4°, belicht volgens hun hoogte boven het omringende terrein, van 0 (geen) tot 1
 Level	Niveau
@@ -2983,7 +2983,7 @@ List this class in the legend	Deze klasse in de legenda vermelden
 List this layer in the legend	Deze laag in de legenda opnemen
 List what it holds	Inhoud weergeven
 List {class} of {name}	{class} van {name} vermelden
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	Vermeld voor ontdekking: RustGIS leest deze dataset nog niet. De gegevens en het artikel zijn hierboven gelinkt.
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	Vermeld voor ontdekking: MappaGIS leest deze dataset nog niet. De gegevens en het artikel zijn hierboven gelinkt.
 Listing datasets…	Datasets weergeven…
 Listing…	Lijst ophalen…
 Lit	Belicht
@@ -3058,8 +3058,8 @@ Low Percentile	Laag percentiel
 Lower Priority	Lagere prioriteit
 Lowest Elevation	Laagste hoogte
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	Gemaakt in RustGIS: voorbeelden, tekeningen en uitvoer van gereedschappen
-Made with RustGIS · {date}	Gemaakt met RustGIS · {date}
+Made in MappaGIS: samples, drawings and tool outputs	Gemaakt in MappaGIS: voorbeelden, tekeningen en uitvoer van gereedschappen
+Made with MappaGIS · {date}	Gemaakt met MappaGIS · {date}
 Magnifier	Vergrootglas
 Major Lakes	Grote meren
 Major Rivers	Grote rivieren
@@ -3169,7 +3169,7 @@ Measurement units must be metric or imperial	Meeteenheden moeten metrisch of imp
 Measurements so far.	Metingen tot nu toe.
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	Meet het 10-85-segment en, met de stroomgebieden, het zwaartepuntsegment van elk langste stroompad: lengte, hoogten stroomopwaarts en stroomafwaarts en gemiddeld verhang, afgelezen uit een hoogtemodel.
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	Meet de kosten en lengte van de goedkoopste weg langs een lijnennetwerk van elke herkomst naar elke bestemming.
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	Geheugenlimiet voor het lezen van alle objecten uit een bron die in delen gelezen kan worden, tot driekwart van het geheugen min wat RustGIS vasthoudt.
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	Geheugenlimiet voor het lezen van alle objecten uit een bron die in delen gelezen kan worden, tot driekwart van het geheugen min wat MappaGIS vasthoudt.
 Mensuration	Mensuratie
 Mensuration Tools	Mensuratiegereedschappen
 Merge	Samenvoegen
@@ -3260,7 +3260,7 @@ More room between the middle and the ring, or between a grid's places.	Meer ruim
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	Meer dan één opgeslagen verbinding kan deze buckets lezen. Kies voor elke bucket de verbinding die hem leest; de bronnen van het project die hem lezen, blijven gesloten tot je dat doet.
 more than {bound}	meer dan {bound}
 more than {n}	meer dan {n}
-More unsaved changes will be offered next time RustGIS starts.	Meer niet-opgeslagen wijzigingen worden aangeboden bij de volgende start van RustGIS.
+More unsaved changes will be offered next time MappaGIS starts.	Meer niet-opgeslagen wijzigingen worden aangeboden bij de volgende start van MappaGIS.
 Morocco	Marokko
 Mosaic	Mozaïek
 Mosaic images into an orthomosaic	Beelden tot een orthomozaïek samenvoegen
@@ -3347,7 +3347,7 @@ Nearest cell	Dichtstbijzijnde cel
 Nearest Neighbor	Dichtstbijzijnde buur
 Neatline	Kaderlijn
 Needed to make a token from a password	Nodig om een token te maken van een wachtwoord
-Needs RustGIS {min}	Vereist RustGIS {min}
+Needs MappaGIS {min}	Vereist MappaGIS {min}
 Needs three or more bands.	Vereist drie of meer banden.
 Needs two or more numeric fields.	Vereist twee of meer numerieke velden.
 Needs {what}, which isn't given: {place}.	Heeft {what} nodig, dat niet is opgegeven: {place}.
@@ -3442,7 +3442,7 @@ no data	geen gegevens
 No data at the points picked.	Geen gegevens op de gekozen punten.
 No data cube matches	Geen datakubussen gevonden
 No datasets match.	Geen datasets gevonden.
-No datasets with data RustGIS can add	Geen datasets met gegevens die RustGIS kan toevoegen
+No datasets with data MappaGIS can add	Geen datasets met gegevens die MappaGIS kan toevoegen
 no date in the name	geen datum in de naam
 No diagnostic entries match this filter.	Geen diagnostiekitems komen overeen met dit filter.
 no document	geen document
@@ -3561,9 +3561,9 @@ Not a GeoLibre project	Geen GeoLibre-project
 not a number	geen getal
 Not a number: {fields}	Geen getal: {fields}
 not a picture	geen afbeelding
-not a RustGIS layout	geen RustGIS-lay-out
-Not a RustGIS project	Geen RustGIS-project
-not a RustGIS project	geen RustGIS-project
+not a MappaGIS layout	geen MappaGIS-lay-out
+Not a MappaGIS project	Geen MappaGIS-project
+not a MappaGIS project	geen MappaGIS-project
 not a UTM or MGRS grid reference	geen UTM- of MGRS-rasterreferentie
 not a valid request address	geen geldig aanvraagadres
 not a value the field holds	geen waarde die het veld bevat
@@ -3587,7 +3587,7 @@ not needed	niet nodig
 Not Now	Niet nu
 Not now	Niet nu
 Not numbers	Geen getallen
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	Niet op een telefoon: deze gereedschappen draaien als een eigen programma, dat een telefoon niet kan uitvoeren. Gebruik ze in RustGIS op een computer.
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	Niet op een telefoon: deze gereedschappen draaien als een eigen programma, dat een telefoon niet kan uitvoeren. Gebruik ze in MappaGIS op een computer.
 Not opened: answer about the unsaved changes first, then open it again.	Niet geopend: antwoord eerst over de niet-opgeslagen wijzigingen en open het dan opnieuw.
 Not run, because another project opened: {commands}.	Niet uitgevoerd, omdat een ander project is geopend: {commands}.
 Not sandboxed	Niet in sandbox
@@ -3681,9 +3681,9 @@ One per line: code=name	Eén per regel: code=naam
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	Eén afbeelding van het beeld: symbolen en labels worden niet afgesneden aan tegelranden, en de dienst wordt één keer per beeld bevraagd. In tegels getekend op de wereldbol, op een gekantelde kaart of in een projectie die de dienst niet aanbiedt.
 One row	Eén rij
 One set of unsaved changes is damaged.	Eén set niet-opgeslagen wijzigingen is beschadigd.
-One set of unsaved changes needs a newer version of RustGIS.	Eén set niet-opgeslagen wijzigingen vereist een nieuwere versie van RustGIS.
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	Eén set niet-opgeslagen wijzigingen vereist een nieuwere versie van RustGIS. Eén set niet-opgeslagen wijzigingen is beschadigd.
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	Eén set niet-opgeslagen wijzigingen vereist een nieuwere versie van RustGIS. {damaged} sets niet-opgeslagen wijzigingen zijn beschadigd.
+One set of unsaved changes needs a newer version of MappaGIS.	Eén set niet-opgeslagen wijzigingen vereist een nieuwere versie van MappaGIS.
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	Eén set niet-opgeslagen wijzigingen vereist een nieuwere versie van MappaGIS. Eén set niet-opgeslagen wijzigingen is beschadigd.
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	Eén set niet-opgeslagen wijzigingen vereist een nieuwere versie van MappaGIS. {damaged} sets niet-opgeslagen wijzigingen zijn beschadigd.
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	Eén streek, uit het symbool. Voeg streken toe voor omlijningen, parallelle lijnen en verschuivingen.
 One-time code	Eenmalige code
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	Alleen een uit een bestand gelezen tegelarchief (PMTiles of MBTiles) kan worden gerepareerd.
@@ -3712,7 +3712,7 @@ open a layout first	open eerst een lay-out
 Open a layout first.	Open eerst een lay-out.
 Open a model file (*.model.json)	Een modelbestand openen (*.model.json)
 Open a model of this project	Een model van dit project openen
-Open a RustGIS or Jupyter notebook.	Een RustGIS- of Jupyter-notebook openen.
+Open a MappaGIS or Jupyter notebook.	Een MappaGIS- of Jupyter-notebook openen.
 open a standalone table first	open eerst een zelfstandige tabel
 Open an attribute table first.	Open eerst een attributentabel.
 Open an offline area to edit.	Een offline gebied openen om te bewerken.
@@ -3743,7 +3743,7 @@ Open the layer's attribute table.	De attributentabel van de laag openen.
 Open the layer's table.	De tabel van de laag openen.
 Open the plugin's panel.	Het paneel van de plugin openen.
 Open the Release Page	Releasepagina openen
-Open the RustGIS user guide.	De RustGIS-gebruikershandleiding openen.
+Open the MappaGIS user guide.	De MappaGIS-gebruikershandleiding openen.
 Open the selected layer's table.	De tabel van de geselecteerde laag openen.
 Open the Symbology pane.	Het symbologievenster openen.
 Open the task's steps	De stappen van de taak openen
@@ -4001,9 +4001,9 @@ Plugin Panel State	Status van pluginpaneel
 Plugin registry	Pluginregister
 Plugins	Plugins
 Plugins are .rgplugin files. Install only plugins from people you trust.	Plugins zijn .rgplugin-bestanden. Installeer alleen plugins van mensen die je vertrouwt.
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	Plugins kunnen niet op iOS worden geïnstalleerd: Apple staat niet toe dat een app code downloadt die toevoegt aan wat ze doet. Gebruik ze in RustGIS op een computer of in de browser.
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	Plugins kunnen niet op iOS worden geïnstalleerd: Apple staat niet toe dat een app code downloadt die toevoegt aan wat ze doet. Gebruik ze in MappaGIS op een computer of in de browser.
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	Plugins met het label 'Niet in sandbox' draaien in plaats daarvan als programma's op je computer en kunnen alles wat jij kunt.
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	Plugins draaien in een sandbox: ze kunnen niet bij je bestanden of het netwerk, en ze wijzigen het project alleen via de eigen opdrachten van RustGIS, binnen de rechten die je accepteert.
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	Plugins draaien in een sandbox: ze kunnen niet bij je bestanden of het netwerk, en ze wijzigen het project alleen via de eigen opdrachten van MappaGIS, binnen de rechten die je accepteert.
 Plugins › Extensions	Plugins › Extensies
 PMTiles archive	PMTiles-archief
 PNG	PNG
@@ -4116,7 +4116,7 @@ projected system (EPSG:32616), or degrees	geprojecteerd stelsel (EPSG:32616), of
 Projected, on a map projection	Geprojecteerd, op een kaartprojectie
 Projection	Projectie
 Projections	Projecties
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	Projecten en JSON-gegevens (RustGIS, QGIS, GeoLibre)
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	Projecten en JSON-gegevens (MappaGIS, QGIS, GeoLibre)
 Properties	Eigenschappen
 Properties…	Eigenschappen…
 Property	Eigenschap
@@ -4214,7 +4214,7 @@ Read the picture from a PNG or JPEG file, and remember the file	De afbeelding ui
 Read the points in the view, coloured by their principal components	De punten in de weergave lezen, gekleurd op hun hoofdcomponenten
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	Lees de lokale bron van de geselecteerde laag opnieuw. Mappen worden alleen opnieuw geladen als u Gegevens opnieuw laden kiest; ze worden niet bewaakt. Ongedaan maken herstelt gegevens in het geheugen en de configuratie, niet overschreven bestanden of eerder gestreamde inhoud.
 Read the user guide	De gebruikershandleiding gelezen
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	Voor het lezen van de bestanden van een granule is een Earthdata Login-token nodig, dat voor elk NASA-DAAC werkt. Het wordt bewaard tot RustGIS sluit, tenzij u Onthouden aanvinkt, nooit in het project, en alleen naar de Earthdata-gegevensservers van NASA gestuurd.
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	Voor het lezen van de bestanden van een granule is een Earthdata Login-token nodig, dat voor elk NASA-DAAC werkt. Het wordt bewaard tot MappaGIS sluit, tenzij u Onthouden aanvinkt, nooit in het project, en alleen naar de Earthdata-gegevensservers van NASA gestuurd.
 Reading dates…	Datums lezen…
 Reading for {command}…	Lezen voor {command}…
 Reading full-resolution pixel…	Pixel op volledige resolutie lezen…
@@ -4507,44 +4507,44 @@ Running…	Bezig…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	Runs met deze aanbieder pauzeren niet meer na hun stappen. In de instellingen zet je dit weer aan.
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	Voert {agent} uit op deze computer. Zijn eigen aanmelding, limieten en kosten gelden. Zijn shell-, bestands- en webtoegang volgen zijn machtigingen.
 Russia	Rusland
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	RustGIS-acties: {access} De eigen shell-, bestands- en webtoegang van de agent volgen zijn machtigingen.
-RustGIS bookmarks	RustGIS-bladwijzers
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	RustGIS kon niet bevestigen dat een eerder opgeslagen sleutel uit de systeemsleutelhanger is verwijderd.
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS kon de GeoLibre-gereedschapslijst niet bewaren; bij het volgende bezoek wordt ze opnieuw opgehaald
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS kon {file} niet openen, dus je wijzigingen tot het laatste automatisch opslaan worden als aparte kopie geopend.
-RustGIS couldn't reach the server.	RustGIS kon de server niet bereiken.
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS kon sommige wijzigingen niet vastleggen en bewaart daarom een nieuwe herstelkopie.
-RustGIS couldn't record which changes are missing. {error}	RustGIS kon niet vastleggen welke wijzigingen ontbreken. {error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS kon het oorspronkelijke overzicht van je wijzigingen niet apart zetten.
-RustGIS deep learning package	RustGIS-deep learning-pakket
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	RustGIS is de vorige keer niet goed afgesloten en is daarom met World Atlas gestart in plaats van met je startproject. Open het project via het menu Project wanneer je zover bent.
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS heeft dit gereedschap niet. Installeer de gereedschappen waar het bij hoort, of verwijder het knooppunt.
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS liep achter met het vastleggen van wijzigingen en bewaart daarom een nieuwe herstelkopie.
-RustGIS field package	RustGIS-veldpakket
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS is een vrij en opensource GIS in puur Rust. Het draait op de desktop en in de browser, en elke actie is een opdracht die u ook vanaf de opdrachtregel kunt uitvoeren.
-RustGIS is closing	RustGIS wordt afgesloten
-RustGIS items	RustGIS-items
-RustGIS layer file	RustGIS-laagbestand
-RustGIS layers, maps and projects	RustGIS-lagen, -kaarten en -projecten
-RustGIS layout	RustGIS-lay-out
-RustGIS maps and projects	RustGIS-kaarten en -projecten
-RustGIS model	RustGIS-model
-RustGIS or Jupyter notebook	RustGIS- of Jupyter-notebook
-RustGIS plugin	RustGIS-plugin
-RustGIS presentation	RustGIS-presentatie
-RustGIS project	RustGIS-project
-RustGIS project template	RustGIS-projectsjabloon
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	RustGIS liep de vorige keer tegen een interne fout aan. De details staan in {path}; voeg ze toe aan een foutmelding.
-RustGIS report or report template	RustGIS-rapport of -rapportsjabloon
-RustGIS runs it and writes the outcome to:	RustGIS voert het uit en schrijft het resultaat naar:
-RustGIS styles	RustGIS-stijlen
-RustGIS task	RustGIS-taak
-RustGIS was updated to {version}.	RustGIS is bijgewerkt naar {version}.
-RustGIS {latest} is available.	RustGIS {latest} is beschikbaar.
-RustGIS {version} installs when RustGIS closes.	RustGIS {version} wordt geïnstalleerd wanneer RustGIS sluit.
-RustGIS {version} is the latest version.	RustGIS {version} is de nieuwste versie.
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version} is niet geïnstalleerd: probeer het opnieuw via Help › Naar updates zoeken, of installeer het vanaf de releasepagina.
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	MappaGIS-acties: {access} De eigen shell-, bestands- en webtoegang van de agent volgen zijn machtigingen.
+MappaGIS bookmarks	MappaGIS-bladwijzers
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	MappaGIS kon niet bevestigen dat een eerder opgeslagen sleutel uit de systeemsleutelhanger is verwijderd.
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS kon de GeoLibre-gereedschapslijst niet bewaren; bij het volgende bezoek wordt ze opnieuw opgehaald
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS kon {file} niet openen, dus je wijzigingen tot het laatste automatisch opslaan worden als aparte kopie geopend.
+MappaGIS couldn't reach the server.	MappaGIS kon de server niet bereiken.
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS kon sommige wijzigingen niet vastleggen en bewaart daarom een nieuwe herstelkopie.
+MappaGIS couldn't record which changes are missing. {error}	MappaGIS kon niet vastleggen welke wijzigingen ontbreken. {error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS kon het oorspronkelijke overzicht van je wijzigingen niet apart zetten.
+MappaGIS deep learning package	MappaGIS-deep learning-pakket
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	MappaGIS is de vorige keer niet goed afgesloten en is daarom met World Atlas gestart in plaats van met je startproject. Open het project via het menu Project wanneer je zover bent.
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS heeft dit gereedschap niet. Installeer de gereedschappen waar het bij hoort, of verwijder het knooppunt.
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS liep achter met het vastleggen van wijzigingen en bewaart daarom een nieuwe herstelkopie.
+MappaGIS field package	MappaGIS-veldpakket
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS is een vrij en opensource GIS in puur Rust. Het draait op de desktop en in de browser, en elke actie is een opdracht die u ook vanaf de opdrachtregel kunt uitvoeren.
+MappaGIS is closing	MappaGIS wordt afgesloten
+MappaGIS items	MappaGIS-items
+MappaGIS layer file	MappaGIS-laagbestand
+MappaGIS layers, maps and projects	MappaGIS-lagen, -kaarten en -projecten
+MappaGIS layout	MappaGIS-lay-out
+MappaGIS maps and projects	MappaGIS-kaarten en -projecten
+MappaGIS model	MappaGIS-model
+MappaGIS or Jupyter notebook	MappaGIS- of Jupyter-notebook
+MappaGIS plugin	MappaGIS-plugin
+MappaGIS presentation	MappaGIS-presentatie
+MappaGIS project	MappaGIS-project
+MappaGIS project template	MappaGIS-projectsjabloon
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	MappaGIS liep de vorige keer tegen een interne fout aan. De details staan in {path}; voeg ze toe aan een foutmelding.
+MappaGIS report or report template	MappaGIS-rapport of -rapportsjabloon
+MappaGIS runs it and writes the outcome to:	MappaGIS voert het uit en schrijft het resultaat naar:
+MappaGIS styles	MappaGIS-stijlen
+MappaGIS task	MappaGIS-taak
+MappaGIS was updated to {version}.	MappaGIS is bijgewerkt naar {version}.
+MappaGIS {latest} is available.	MappaGIS {latest} is beschikbaar.
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS {version} wordt geïnstalleerd wanneer MappaGIS sluit.
+MappaGIS {version} is the latest version.	MappaGIS {version} is de nieuwste versie.
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version} is niet geïnstalleerd: probeer het opnieuw via Help › Naar updates zoeken, of installeer het vanaf de releasepagina.
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4560,7 +4560,7 @@ S3…	S3…
 Sa	Za
 Same	Hetzelfde
 Sample data (Natural Earth)	Voorbeeldgegevens (Natural Earth)
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	Voorbeeldgegevens © Natural Earth (publiek domein). RustGIS valt onder de Apache-2.0-licentie.
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	Voorbeeldgegevens © Natural Earth (publiek domein). MappaGIS valt onder de Apache-2.0-licentie.
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	Voorbeeldgegevens: Natural Earth (publiek domein). Licentie Apache-2.0.
 Sans-serif	Schreefloos
 Satellite Embedding Change	Verandering in satellietembeddings
@@ -4761,7 +4761,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	De diagnostiek bekijken die een foutmelding nodig heeft en die dan kopiëren of een foutmelding openen op GitHub.
 See the map as people with colour vision deficiencies do.	De kaart zien zoals mensen met een kleurenzichtstoornis.
 See the tools you've run.	De uitgevoerde gereedschappen bekijken.
-See whether a newer RustGIS has been released.	Controleren of er een nieuwere RustGIS is uitgebracht.
+See whether a newer MappaGIS has been released.	Controleren of er een nieuwere MappaGIS is uitgebracht.
 SELECT	SELECT
 Select	Selecteren
 Select (click)	Selecteren (klik)
@@ -4873,7 +4873,7 @@ Set the pixels inside a polygon	De pixels binnen een polygoon instellen
 Set the pixels inside a polygon.	De pixels binnen een polygoon instellen.
 Set Up the Assistant	De Assistent instellen
 Settings	Instellingen
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	De instellingen zijn bezig. De geheugenlimiet voor volledig lezen is voor deze sessie gewijzigd. RustGIS probeert hem opnieuw op te slaan.
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	De instellingen zijn bezig. De geheugenlimiet voor volledig lezen is voor deze sessie gewijzigd. MappaGIS probeert hem opnieuw op te slaan.
 Settings › Customize	Instellingen › Aanpassen
 Settings › Customize › Keyboard Shortcuts	Instellingen › Aanpassen › Sneltoetsen
 Settings › Datum Grids	Instellingen › Datumrasters
@@ -5044,8 +5044,8 @@ signed in	aangemeld
 Signed in as {name}.	Aangemeld als {name}.
 Signed in to {portal}	Aangemeld bij {portal}
 Signed in to {portal} as {user}	Aangemeld bij {portal} als {user}
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	Afgemeld op deze computer, maar OpenAI heeft het niet bevestigd. Je kunt RustGIS ontkoppelen in de instellingen van ChatGPT.
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	Afgemeld op deze computer, maar de sleutelhanger van het systeem kon niet worden gelezen, dus OpenAI is niet gevraagd de sessie te beëindigen. Je kunt RustGIS ontkoppelen in de instellingen van ChatGPT.
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	Afgemeld op deze computer, maar OpenAI heeft het niet bevestigd. Je kunt MappaGIS ontkoppelen in de instellingen van ChatGPT.
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	Afgemeld op deze computer, maar de sleutelhanger van het systeem kon niet worden gelezen, dus OpenAI is niet gevraagd de sessie te beëindigen. Je kunt MappaGIS ontkoppelen in de instellingen van ChatGPT.
 Significance level	Significantieniveau
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	Aanmelden met ChatGPT wordt ingesteld in de desktopinterface: Meer › Desktopinterface gebruiken.
 Signing in with ChatGPT works in the desktop app.	Aanmelden met ChatGPT werkt in de desktop-app.
@@ -5106,7 +5106,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	Sommige inhoud werd nog geladen: druk op Voorbeeld om het opnieuw te tekenen.
 Some images aren't shown: the notebook's images use all the memory set aside for them.	Sommige afbeeldingen worden niet getoond: de afbeeldingen van het notebook gebruiken al het geheugen dat ervoor is gereserveerd.
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	Sommige S3-bronnen van het project wachten tot je de opgeslagen verbinding kiest die ze leest
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	Sommige instellingen die in deze sessie zijn gewijzigd, zijn niet opgeslagen toen RustGIS sloot: {why}.
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	Sommige instellingen die in deze sessie zijn gewijzigd, zijn niet opgeslagen toen MappaGIS sloot: {why}.
 something assumed	iets aangenomen
 Sort	Sorteren
 Sort by	Sorteren op
@@ -5423,10 +5423,10 @@ The agent exited. Send a message to start a new session.	De agent is afgesloten.
 The agent session closed after being idle. Send a message to start a new session.	De agentsessie is gesloten na inactiviteit. Verstuur een bericht om een nieuwe sessie te starten.
 The agent session closed.	De agentsessie is gesloten.
 The agent stopped before it could start.	De agent stopte voordat hij kon starten.
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	De eigen shell-, bestands- en webtoegang van de agent volgen de machtigingen van die agent. RustGIS bepaalt alleen wat hij via RustGIS doet.
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	De eigen shell-, bestands- en webtoegang van de agent volgen de machtigingen van die agent. MappaGIS bepaalt alleen wat hij via MappaGIS doet.
 The agent's requests that offer a one-time approval are allowed automatically.	Verzoeken van de agent die een eenmalige goedkeuring aanbieden, worden automatisch toegestaan.
 The AI Assistant is off. Pictures not attached: {n}.	De AI-assistent staat uit. Niet bijgevoegde afbeeldingen: {n}.
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	Het gesprek van de AI-assistent blijft bewaard tot RustGIS sluit: schakel de extensie weer in om het te zien.
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	Het gesprek van de AI-assistent blijft bewaard tot MappaGIS sluit: schakel de extensie weer in om het te zien.
 The AI Assistant's full access ended.	De volledige toegang van de AI-assistent is beëindigd.
 The AI Assistant's running request was stopped; what it had already done stays.	Het lopende verzoek van de AI-assistent is gestopt; wat hij al had gedaan, blijft.
 The angles run counterclockwise, as in mathematics	De hoeken lopen linksom, zoals in de wiskunde
@@ -5442,7 +5442,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	Het getypte gebied kruist ±180°: het wordt daar afgesneden.
 The arrangement picked is no longer saved: pick the placement again.	De gekozen indeling is niet meer opgeslagen: kies de plaatsing opnieuw.
 The arrangement that moves the surrounds least off their corners and covers the map least.	De indeling die de omringende elementen het minst uit hun hoeken verplaatst en de kaart het minst bedekt.
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	De assistent kan bestanden, het internet, scripts en geïnstalleerde plugins gebruiken zonder te vragen. Hij vraagt nog steeds bij beschermde of onbekende bestandspaden, SQL-query’s, installaties van plugins, verbindingen, aanmeldingen, opgeslagen aanmeldgegevens, app-instellingen en het vervangen van het project. Dit duurt tot RustGIS sluit.
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	De assistent kan bestanden, het internet, scripts en geïnstalleerde plugins gebruiken zonder te vragen. Hij vraagt nog steeds bij beschermde of onbekende bestandspaden, SQL-query’s, installaties van plugins, verbindingen, aanmeldingen, opgeslagen aanmeldgegevens, app-instellingen en het vervangen van het project. Dit duurt tot MappaGIS sluit.
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	De assistent volgt de instructies van een skill wanneer hij die gebruikt. Wat ze ook zeggen, opdrachten die jouw toestemming nodig hebben, blijven erom vragen.
 The assistant is busy; stop it or wait for it to finish.	De assistent is bezig; stop hem of wacht tot hij klaar is.
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	De assistent gebruikt bestanden, het internet, scripts en plugins zonder te vragen. Klik om terug te gaan naar ‘Vragen’
@@ -5463,7 +5463,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	de browser kon geen timer plannen
 the browser could not schedule the next part of the read	de browser kon het volgende deel van het lezen niet plannen
 the browser couldn't process the authenticated request	de browser kon de geverifieerde aanvraag niet verwerken
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	De browser heeft RustGIS het klembord niet gegeven ({why}): plak met {keys}.
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	De browser heeft MappaGIS het klembord niet gegeven ({why}): plak met {keys}.
 the browser kept neither a copy of it nor where to download it	de browser heeft geen kopie bewaard en ook niet waar het te downloaden is
 the browser refused the read	de browser weigerde het lezen
 the browser refused the removal	de browser weigerde het verwijderen
@@ -5495,17 +5495,17 @@ The cross is off the map: move the map under it.	Het kruis staat buiten de kaart
 the CSV being imported	de CSV die wordt geïmporteerd
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	De huidige hoogte blijft van kracht terwijl u de invoer bewerkt. Klik op ‘Hoogte toepassen’ om de waarde en eenheden toe te passen.
 The cursor's line and column, and how many characters are selected	Regel en kolom van de cursor, en hoeveel tekens zijn geselecteerd
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	De gegevensbronnen zijn nog niet opgeslagen: een andere kopie van RustGIS houdt de voorkeuren bezet. Opnieuw proberen.
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	De gegevensbronnen worden niet opgeslagen: een nieuwere RustGIS heeft ze opgeslagen in een vorm die deze versie niet kan lezen, dus ze blijven zoals ze zijn.
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	De gegevensbronnen die in deze sessie zijn gewijzigd, zijn niet opgeslagen toen RustGIS sloot: {why}.
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	De gegevensbronnen zijn nog niet opgeslagen: een andere kopie van MappaGIS houdt de voorkeuren bezet. Opnieuw proberen.
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	De gegevensbronnen worden niet opgeslagen: een nieuwere MappaGIS heeft ze opgeslagen in een vorm die deze versie niet kan lezen, dus ze blijven zoals ze zijn.
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	De gegevensbronnen die in deze sessie zijn gewijzigd, zijn niet opgeslagen toen MappaGIS sloot: {why}.
 The database's table names for completion couldn't be read: {reason}	De tabelnamen van de database voor aanvulling konden niet worden gelezen: {reason}
-The dataset has nothing RustGIS can add	De dataset bevat niets wat RustGIS kan toevoegen
+The dataset has nothing MappaGIS can add	De dataset bevat niets wat MappaGIS kan toevoegen
 The default: projection and datum, filled in on the sheet	De standaard: projectie en datum, ingevuld op het blad
 The default: projection, datum and graticule, filled in on the sheet	De standaard: projectie, datum en gradennet, ingevuld op het blad
 the deletion	de verwijdering
 The desktop app adds data cubes	De desktop-app voegt datakubussen toe
 The desktop interface is on. View › Touch Interface brings this one back.	De desktopinterface staat aan. Beeld › Aanraakinterface brengt deze terug.
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	Het apparaat heeft weinig geheugen: RustGIS heeft de kaarttegels en tekeningen verworpen die het bewaarde om sneller te tekenen. Ze worden opnieuw gemaakt of gedownload wanneer nodig.
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	Het apparaat heeft weinig geheugen: MappaGIS heeft de kaarttegels en tekeningen verworpen die het bewaarde om sneller te tekenen. Ze worden opnieuw gemaakt of gedownload wanneer nodig.
 The distance between lines, as a multiple of the usual	De afstand tussen regels, als veelvoud van de gebruikelijke
 The distance between two marks along the line	De afstand tussen twee merktekens langs de lijn
 The distance to widen by is a number, 0 or more	De afstand om te verbreden is een getal, 0 of meer
@@ -5565,13 +5565,13 @@ The image context changed. Select the image again before drawing.	De afbeeldings
 the images' projected system, else degrees	het geprojecteerde stelsel van de beelden, anders graden
 The index was started, but the formula was not remembered: {why}	De index is gestart, maar de formule is niet onthouden: {why}
 The installed GeoLibre runner lists no tools.	De geïnstalleerde GeoLibre-runner vermeldt geen gereedschappen.
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	Het installatieprogramma is gedownload en gecontroleerd. RustGIS sluit, installeert de update en start opnieuw.
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	Het installatieprogramma is gedownload en gecontroleerd. MappaGIS sluit, installeert de update en start opnieuw.
 The instance after the backslash is empty: name it, or take the backslash out	De instantie na de backslash is leeg: geef haar een naam of haal de backslash weg
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	De kleuren, afstanden en tekstgroottes van de interface: een ingebouwd thema of een bestand uit de themamap.
 The interface thread was held {held}, over {limit}: {steps}	De interfacethread was {held} vastgehouden, boven {limit}: {steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	Het internet, downloads van geëxporteerde bestanden, scripts en geïnstalleerde plugins werken zonder te vragen. Er wordt nog steeds gevraagd voordat plugins worden geïnstalleerd, verbindingen, aanmeldingen, opgeslagen aanmeldgegevens of app-instellingen worden gewijzigd en het project wordt vervangen. Dit duurt tot je deze pagina sluit of opnieuw laadt.
 the item's id or collection is too long to check against its document	de id of collectie van het item is te lang om met het document te vergelijken
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	Het eigen document van het item is niet gelezen: {e}. Dit is wat RustGIS er in plaats daarvan van las: de eerste 100 eenvoudige eigenschappen, lange tekst ingekort.
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	Het eigen document van het item is niet gelezen: {e}. Dit is wat MappaGIS er in plaats daarvan van las: de eerste 100 eenvoudige eigenschappen, lange tekst ingekort.
 The job covers the map view	De job beslaat de kaartweergave
 The kept tool translations can't be read: {error}	De bewaarde gereedschapsvertalingen kunnen niet worden gelezen: {error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	De sleutel wordt aan elk verzoek naar dit adres toegevoegd als deze parameter. Hij wordt nooit in de verbinding of het project opgeslagen.
@@ -5602,7 +5602,7 @@ the layout export	de lay-outexport
 The legend couldn't be loaded.	De legenda kon niet worden geladen.
 The level every feature's outline draws at, over that level's fills	Het niveau waarop de omtrek van elk object wordt getekend, boven de vullingen van dat niveau
 The link doesn't say its STAC API: Find Items searches {api}	De link noemt geen STAC-API: Items zoeken doorzoekt {api}
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	De lijst met plugins om door te bladeren. Laat leeg voor het RustGIS-pluginregister.
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	De lijst met plugins om door te bladeren. Laat leeg voor het MappaGIS-pluginregister.
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	De locator en legenda staan in de kolom van deze stijl: alleen de noordpijl en schaalbalk nemen deze hoeken in.
 The log cut it short or took its secrets out: it would run only in part	Het logboek heeft het ingekort of de geheimen eruit gehaald: het zou slechts gedeeltelijk worden uitgevoerd
 The login is available for this session but was not remembered on this computer.	De aanmelding is beschikbaar voor deze sessie, maar is niet op deze computer onthouden.
@@ -5622,7 +5622,7 @@ The map has no raster with a colour scale.	De kaart heeft geen raster met een kl
 The map has no tile archive read from a file.	De kaart heeft geen uit een bestand gelezen tegelarchief.
 The map is drawn in this system already	De kaart wordt al in dit stelsel getekend
 The map is tilted. Circle and box editing requires zero pitch.	De kaart is gekanteld. Cirkels en rechthoeken bewerken vereist een kanteling van nul.
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	de kaart staat in RustGIS niet op het scherm (er wordt een lay-out of de catalogus weergegeven), dus is ze buiten beeld getekend
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	de kaart staat in MappaGIS niet op het scherm (er wordt een lay-out of de catalogus weergegeven), dus is ze buiten beeld getekend
 the map it was asked for isn't open	de gevraagde kaart is niet geopend
 The map view as it is now	De kaartweergave zoals ze nu is
 The map was switched or renamed since the bookmark was picked: pick it again.	De kaart is gewisseld of hernoemd sinds de bladwijzer werd gekozen: kies hem opnieuw.
@@ -5752,11 +5752,11 @@ The same size on the screen at every zoom.	Dezelfde grootte op het scherm op elk
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	De voorbeeldtegel wijzigt de oorsprong van de verbinding. Gebruik een concrete hostnaam om te testen met een opgeslagen aanmelding.
 The saved area coordinates are invalid	De opgeslagen coördinaten van het gebied zijn ongeldig
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	De opgeslagen indelingen van publicatielay-outs kunnen niet worden gelezen: ze blijven zoals ze zijn, en indelingen die nu worden opgeslagen gelden alleen tot de app wordt gesloten.
-The saved changes were modified while RustGIS was restoring them.	De opgeslagen wijzigingen zijn aangepast terwijl RustGIS ze herstelde.
+The saved changes were modified while MappaGIS was restoring them.	De opgeslagen wijzigingen zijn aangepast terwijl MappaGIS ze herstelde.
 The saved coordinate format isn't known to this version, so map coordinates are shown.	De opgeslagen coördinatennotatie is onbekend voor deze versie, dus kaartcoördinaten worden getoond.
 The saved copy of your changes is damaged.	De opgeslagen kopie van je wijzigingen is beschadigd.
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	De opgeslagen favoriete indeling van publicatielay-outs kan niet worden gebruikt ({why}), dus wordt ‘classic’ gebruikt.
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	De opgeslagen formules kunnen niet worden gelezen (beschadigd, of van een nieuwere RustGIS), dus ze blijven zoals ze zijn
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	De opgeslagen formules kunnen niet worden gelezen (beschadigd, of van een nieuwere MappaGIS), dus ze blijven zoals ze zijn
 The saved login could not be forgotten. The connection was not changed.	De opgeslagen aanmelding kon niet worden vergeten. De verbinding is niet gewijzigd.
 The saved login could not be used. Enter it again.	De opgeslagen aanmelding kon niet worden gebruikt. Voer haar opnieuw in.
 The saved login is unavailable. Enter it for this session.	De opgeslagen aanmelding is niet beschikbaar. Voer haar in voor deze sessie.
@@ -5769,7 +5769,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	De opgeslagen reliëfvoorinstellingen konden bij het starten van de app niet worden gelezen, dus deze wijziging wordt niet bij de voorkeuren bewaard: ze geldt tot de app sluit.
 The saved S3 connection no longer matches this source.	De opgeslagen S3-verbinding komt niet meer overeen met deze bron.
 The saved sign-in changed. Select your account again.	De opgeslagen aanmelding is gewijzigd. Selecteer je account opnieuw.
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	De opgeslagen threadinstelling ‘{value}’ is geen getal van 1 tot 1024; RustGIS gebruikt de standaardwaarde.
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	De opgeslagen threadinstelling ‘{value}’ is geen getal van 1 tot 1024; MappaGIS gebruikt de standaardwaarde.
 The saved whole-read memory cap couldn't be read. Using Automatic.	De opgeslagen geheugenlimiet voor volledig lezen kon niet worden gelezen. Automatisch wordt gebruikt.
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	De opgeslagen geheugenlimiet voor volledig lezen wordt door deze versie niet ondersteund. Automatisch wordt gebruikt.
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	De opgeslagen weergave ‘{code}’ is niet bekend in deze versie en wordt genegeerd totdat u er een kiest
@@ -5825,7 +5825,7 @@ The slider's span, step and playback are on View › Time.	De spanne, stap en we
 The smallest size the label shrinks to.	De kleinste grootte waartoe het label krimpt.
 The source changed. Preview the conversion again.	De bron is gewijzigd. Bekijk het voorbeeld van de conversie opnieuw.
 The start-up project {path} didn't open: {error}	Het startproject {path} kon niet worden geopend: {error}
-The start-up project {path} isn't a RustGIS project file.	Het startproject {path} is geen RustGIS-projectbestand.
+The start-up project {path} isn't a MappaGIS project file.	Het startproject {path} is geen MappaGIS-projectbestand.
 the start-up projection	de opstartprojectie
 The statistic wasn't added: each field takes at most {limit} characters.	De statistiek is niet toegevoegd: elk veld bevat hoogstens {limit} tekens.
 The step's layer {name} isn't in the map.	De laag {name} van de stap staat niet in de kaart.
@@ -5839,7 +5839,7 @@ The summary failed unexpectedly	De samenvatting is onverwacht mislukt
 The summary finished after another project was opened, so it wasn't added	De samenvatting was klaar nadat een ander project was geopend, dus ze is niet toegevoegd
 The system keychain could not complete the request.	De systeemsleutelhanger kon het verzoek niet voltooien.
 The system keychain is locked or access was refused.	De systeemsleutelhanger is vergrendeld of de toegang is geweigerd.
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	De sleutelhanger van het systeem is niet beschikbaar, dus deze aanmelding wordt niet onthouden: ze geldt tot RustGIS sluit.
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	De sleutelhanger van het systeem is niet beschikbaar, dus deze aanmelding wordt niet onthouden: ze geldt tot MappaGIS sluit.
 The system keychain is unavailable.	De systeemsleutelhanger is niet beschikbaar.
 The system refused a thread to do this on ({error}); try again	Het systeem weigerde een thread om dit op uit te voeren ({error}); probeer het opnieuw
 the system refused a thread to read them on ({error})	het systeem weigerde een thread om ze op te lezen ({error})
@@ -5921,8 +5921,8 @@ There is nothing to frame there: pick another map extent.	Daar is niets om te ka
 Thermal	Thermisch
 These changes can't be restored because {file} can't be opened.	Deze wijzigingen kunnen niet worden hersteld omdat {file} niet kan worden geopend.
 These changes can't be restored because {file} was changed since.	Deze wijzigingen kunnen niet worden hersteld omdat {file} sindsdien is gewijzigd.
-These changes need a newer version of RustGIS.	Deze wijzigingen vereisen een nieuwere versie van RustGIS.
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	Deze diagnostiek helpt iemand te vinden wat er misging: deze RustGIS en computer, de opgetreden fouten, de laatste opdrachten als script dat ze opnieuw uitvoert, en Berichten. Aanmeldgegevens en geheimen die RustGIS herkent, worden verwijderd, maar niet elk wachtwoord is van andere tekst te onderscheiden, en bestandspaden en laagnamen blijven staan. Lees ze eerst en verwijder alles wat je niet wilt delen: Kopiëren en Melden op GitHub gebruiken de tekst zoals je hem laat.
+These changes need a newer version of MappaGIS.	Deze wijzigingen vereisen een nieuwere versie van MappaGIS.
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	Deze diagnostiek helpt iemand te vinden wat er misging: deze MappaGIS en computer, de opgetreden fouten, de laatste opdrachten als script dat ze opnieuw uitvoert, en Berichten. Aanmeldgegevens en geheimen die MappaGIS herkent, worden verwijderd, maar niet elk wachtwoord is van andere tekst te onderscheiden, en bestandspaden en laagnamen blijven staan. Lees ze eerst en verwijder alles wat je niet wilt delen: Kopiëren en Melden op GitHub gebruiken de tekst zoals je hem laat.
 These layers share no numeric field.	Deze lagen hebben geen gemeenschappelijk numeriek veld.
 Thesis figure, full page (160 × 225 mm)	Scriptiefiguur, hele pagina (160 × 225 mm)
 Thesis figure, half page (160 × 110 mm)	Scriptiefiguur, halve pagina (160 × 110 mm)
@@ -5963,22 +5963,22 @@ This font isn't installed here, so the text is drawn in the serif	Dit lettertype
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	Deze afbeelding kan geen markering zijn: ze heeft meer pixels dan {side} × {side}; maak haar kleiner
 This image can't be a marker: it is an SVG that isn't UTF-8 text	Deze afbeelding kan geen markering zijn: het is een SVG die geen UTF-8-tekst is
 This image can't be a marker: it is an SVG too small to draw	Deze afbeelding kan geen markering zijn: het is een SVG die te klein is om te tekenen
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	Deze afbeelding kan geen markering zijn: het is een SVG waarvan de stylesheets, elementattributen, naamruimten of entiteiten meer vergen om te lezen dan RustGIS toestaat
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	Deze afbeelding kan geen markering zijn: het is een SVG met een straal waarvan RustGIS de grootte niet kan weten (in em of ex, of in % van een grootte in em of ex, of van een geneste grootte in % boven 100%)
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	Deze afbeelding kan geen markering zijn: het is een SVG met filters, tekst, afbeeldingen, animatie of koppelingen naar andere bestanden, die RustGIS niet tekent in markeringsafbeeldingen
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	Deze afbeelding kan geen markering zijn: het is een SVG waarvan de stylesheets, elementattributen, naamruimten of entiteiten meer vergen om te lezen dan MappaGIS toestaat
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	Deze afbeelding kan geen markering zijn: het is een SVG met een straal waarvan MappaGIS de grootte niet kan weten (in em of ex, of in % van een grootte in em of ex, of van een geneste grootte in % boven 100%)
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	Deze afbeelding kan geen markering zijn: het is een SVG met filters, tekst, afbeeldingen, animatie of koppelingen naar andere bestanden, die MappaGIS niet tekent in markeringsafbeeldingen
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	Deze afbeelding kan geen markering zijn: het is een SVG met meer dan 40.000 XML-knooppunten of dieper genest dan 64 niveaus
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	Deze afbeelding kan geen markering zijn: het is een SVG met meer te tekenen dan een afbeelding van {side} × {side}
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	Deze afbeelding kan geen markering zijn: het is als base64 langer dan {mib} MiB; maak het kleiner
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	Deze afbeelding kan geen markering zijn: het is geen leesbare PNG, JPEG of SVG
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	Deze afbeelding kan geen markering zijn: RustGIS heeft al zoveel markeringsafbeeldingen gedecodeerd als het tot een herstart doet; herstart het om een andere te gebruiken
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	Deze afbeelding kan geen markering zijn: MappaGIS heeft al zoveel markeringsafbeeldingen gedecodeerd als het tot een herstart doet; herstart het om een andere te gebruiken
 This image is too large for a marker: at most about 1.5 MiB	Deze afbeelding is te groot voor een markering: hoogstens ongeveer 1,5 MiB
 This image is unavailable. Choose another image or No image.	Deze afbeelding is niet beschikbaar. Kies een andere afbeelding of Geen afbeelding.
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	Dit is een voorbeeld van een pull request. Voorbeelden delen de browseropslag met elkaar, dus dit voorbeeld slaat daar niets op: instellingen, sleutels en adressen van AI-aanbieders en plugininstellingen gelden tot de pagina sluit.
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	Dit is een gewone polygoon. Om hem als exacte vorm te bewerken, klik je er met de rechtermuisknop op en kies je ‘Converteren naar vorm…’; gebruik anders ‘Hoekpunten bewerken’.
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	Dit item heeft geen eigen adres om te lezen, dus dit is wat RustGIS ervan las: de eerste 100 eenvoudige eigenschappen, lange tekst ingekort.
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	Dit item heeft geen eigen adres om te lezen, dus dit is wat MappaGIS ervan las: de eerste 100 eenvoudige eigenschappen, lange tekst ingekort.
 This item has no band {names}	Dit item heeft geen band {names}
 This item is from a local or private network, whose files Bands and Index don't read yet	Dit item komt van een lokaal of privénetwerk, waarvan Banden en Index de bestanden nog niet lezen
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	Het eigen adres van dit item is te lang om te lezen (meer dan 2.000 tekens), dus dit is wat RustGIS ervan las: de eerste 100 eenvoudige eigenschappen, lange tekst ingekort.
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	Het eigen adres van dit item is te lang om te lezen (meer dan 2.000 tekens), dus dit is wat MappaGIS ervan las: de eerste 100 eenvoudige eigenschappen, lange tekst ingekort.
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	Deze laag heeft bewerkingen die het bestand nog niet heeft. Publiceren naar bron schrijft ze naar het bestand.
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	Deze laag heeft bewerkingen die het bestand niet heeft, en het bestand is op schijf gewijzigd sinds het is gelezen. Publiceren naar bron weigert in plaats van die wijziging te overschrijven; Objecten exporteren bewaart de bewerkingen in een nieuw bestand.
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	Deze laag heeft bewerkingen die het bestand niet heeft. Publiceren naar bron kan ze pas schrijven als het bestand weer is zoals het werd gelezen; Objecten exporteren bewaart ze in een nieuw bestand.
@@ -5997,7 +5997,7 @@ This map's thumbnail, from an image.	De miniatuur van deze kaart, uit een afbeel
 This map's thumbnail, from the view.	De miniatuur van deze kaart, uit de weergave.
 This platform does not report the system theme	Dit platform geeft het systeemthema niet door
 This plugin can:	Deze plugin kan:
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	Deze plugin draait als programma op je computer, buiten de sandbox van RustGIS. Hij kan alles wat jij kunt: je bestanden lezen en wijzigen, het netwerk gebruiken en andere programma's starten. Installeer hem alleen als je de maker vertrouwt.
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	Deze plugin draait als programma op je computer, buiten de sandbox van MappaGIS. Hij kan alles wat jij kunt: je bestanden lezen en wijzigen, het netwerk gebruiken en andere programma's starten. Installeer hem alleen als je de maker vertrouwt.
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	Deze polygoon is begonnen in Bewerken. Kies Aan geselecteerde annotatie toewijzen om de actieve klasse toe te passen.
 This project	Dit project
 This project uses a connection for {origin} that is not saved on this computer.	Dit project gebruikt een verbinding voor {origin} die niet op deze computer is opgeslagen.
@@ -6016,8 +6016,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	Deze stap
 This step names no tool to show.	Deze stap noemt geen gereedschap om te tonen.
 This value cannot be shown as a list. Edit its JSON below.	Deze waarde kan niet als lijst worden getoond. Bewerk de JSON hieronder.
-This version of RustGIS can't check {file} to restore these changes.	Deze versie van RustGIS kan {file} niet controleren om deze wijzigingen te herstellen.
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	Deze versie van RustGIS kan {file} niet controleren, dus je wijzigingen tot het laatste automatisch opslaan worden als aparte kopie geopend.
+This version of MappaGIS can't check {file} to restore these changes.	Deze versie van MappaGIS kan {file} niet controleren om deze wijzigingen te herstellen.
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	Deze versie van MappaGIS kan {file} niet controleren, dus je wijzigingen tot het laatste automatisch opslaan worden als aparte kopie geopend.
 Threads	Threads
 Thumbnail	Miniatuur
 Tick length	Lengte van maatstreepjes
@@ -6157,7 +6157,7 @@ Turn Labels Off	Labels uitschakelen
 Turn labels on or off.	Labels in- of uitschakelen.
 Turn Off	Uitschakelen
 Turn off for collections without eo:cloud_cover	Uitzetten voor collecties zonder eo:cloud_cover
-Turn on or off the optional parts of RustGIS, such as Imagery.	Schakel de optionele onderdelen van RustGIS in of uit, zoals Beelden.
+Turn on or off the optional parts of MappaGIS, such as Imagery.	Schakel de optionele onderdelen van MappaGIS in of uit, zoals Beelden.
 Turn on the Basemaps plugin	De plugin Basiskaarten inschakelen
 Turn the mark by the layer's rotation field, its offset with it	Het merkteken draaien met het rotatieveld van de laag, de verschuiving mee
 Turn the time slider off: every feature shows again.	De tijdschuifregelaar uitzetten: elk object wordt weer getoond.
@@ -6232,7 +6232,7 @@ Unknown shortcut binding field.	Onbekend veld in de sneltoetstoewijzing.
 Unknown shortcut command.	Onbekende sneltoetsopdracht.
 unknown tab: give general, source, display, query or time	onbekend tabblad: geef general, source, display, query of time op
 UNKNOWN TOOL	ONBEKEND GEREEDSCHAP
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	De GeoLibre-gereedschappen ontladen en ze niet meer laden bij het starten van RustGIS.
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	De GeoLibre-gereedschappen ontladen en ze niet meer laden bij het starten van MappaGIS.
 Unsaved changes	Niet-opgeslagen wijzigingen
 Unsplit Line	Lijn samenvoegen
 Unsplit Lines	Lijnen weer samenvoegen
@@ -6438,7 +6438,7 @@ Weekly usage	Wekelijks gebruik
 Weight	Gewicht
 Weight Statistics	Statistieken wegen
 Weights	Gewichten
-Welcome to RustGIS	Welkom bij RustGIS
+Welcome to MappaGIS	Welkom bij MappaGIS
 West	West
 West must be less than East, and South less than North.	West moet kleiner zijn dan Oost, en Zuid kleiner dan Noord.
 West {west}, South {south}, East {east}, North {north}	West {west}, Zuid {south}, Oost {east}, Noord {north}
@@ -6449,8 +6449,8 @@ WGS 84 / Web Mercator	WGS 84 / Web Mercator
 What each slice or bar says beside it: its value, its share in percent, or both	Wat er naast elk segment of elke staaf staat: de waarde, het aandeel in procent of beide
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	Wat wijkt wanneer de rijen niet in het kader passen: de tekstgrootte, de kolommen, of niets, waarbij de laatste rijen worden weggelaten
 What happened	Wat er gebeurde
-What RustGIS opens with: the World Atlas sample or a blank map.	Waarmee RustGIS opent: het voorbeeld World Atlas of een lege kaart.
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	Waarmee RustGIS opent: het voorbeeld World Atlas, een lege kaart, een project dat je kiest of het laatst geopende of opgeslagen project.
+What MappaGIS opens with: the World Atlas sample or a blank map.	Waarmee MappaGIS opent: het voorbeeld World Atlas of een lege kaart.
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	Waarmee MappaGIS opent: het voorbeeld World Atlas, een lege kaart, een project dat je kiest of het laatst geopende of opgeslagen project.
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	Wat de graticule tekent: breedte- en lengtegraden, een metrisch raster, de UTM-zones of het MGRS-raster.
 What the map view shows.	Wat de kaartweergave toont.
 What the walls stand on: the ground, a field or the constant Base (m).	Waar de wanden op staan: de grond, een veld of de constante Basis (m).
@@ -6465,8 +6465,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	Wat getypt is, is niet bewaard: het bericht werd verzonden terwijl het werd getypt.
 What's near a point	Wat er bij een punt in de buurt is
 What's new	Wat is er nieuw
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	Wanneer de nauwkeurigste datumtransformatie van een coördinatenstelsel een raster nodig heeft dat RustGIS niet heeft, wordt het gedownload van de rasterserver van PROJ (cdn.proj.org). Al gedownloade rasters blijven deze sessie in gebruik als dit uit staat.
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	Wanneer de nauwkeurigste datumtransformatie van een coördinatenstelsel een raster nodig heeft dat RustGIS niet heeft, wordt het gedownload van de rasterserver van PROJ (cdn.proj.org). Al gedownloade rasters blijven in gebruik als dit uit staat: verwijder om ze niet meer te gebruiken de map datum-grids in de app-gegevens van RustGIS en start RustGIS opnieuw (rasters die voor PROJ zijn geïnstalleerd worden nog steeds gebruikt).
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	Wanneer de nauwkeurigste datumtransformatie van een coördinatenstelsel een raster nodig heeft dat MappaGIS niet heeft, wordt het gedownload van de rasterserver van PROJ (cdn.proj.org). Al gedownloade rasters blijven deze sessie in gebruik als dit uit staat.
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	Wanneer de nauwkeurigste datumtransformatie van een coördinatenstelsel een raster nodig heeft dat MappaGIS niet heeft, wordt het gedownload van de rasterserver van PROJ (cdn.proj.org). Al gedownloade rasters blijven in gebruik als dit uit staat: verwijder om ze niet meer te gebruiken de map datum-grids in de app-gegevens van MappaGIS en start MappaGIS opnieuw (rasters die voor PROJ zijn geïnstalleerd worden nog steeds gebruikt).
 When a file holds several layers, choose the ones to add instead of adding them all.	Wanneer een bestand meerdere lagen bevat, de toe te voegen lagen kiezen in plaats van alle toe te voegen.
 When its place is taken, the label tries the other places round the point, corners first.	Als zijn positie bezet is, probeert het label de andere posities rond het punt, hoeken eerst.
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	Als het label op zijn grootte nergens past, probeert het alle plaatsen opnieuw met maximaal drie kleinere groottes, tot deze. Niet voor een met de hand verplaatst label of een klasse die alle labels toont; ook niet voor een label haaks op een lijn of langs een gids waar het er een vindt.

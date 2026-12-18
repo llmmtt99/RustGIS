@@ -740,11 +740,11 @@ mod tests {
         let src = ParquetSource::open_bytes(file(0, "en"), "t").unwrap();
         let names: Vec<&str> = src.info().fields.iter().map(|f| f.name.as_str()).collect();
         assert_eq!(names, ["id"]);
-        let left = "7 columns of types RustGIS has no field for were left out: names (struct), levels (list), tags (list), nums (list), vals (list), counts (list), blob (list)";
+        let left = "7 columns of types MappaGIS has no field for were left out: names (struct), levels (list), tags (list), nums (list), vals (list), counts (list), blob (list)";
         assert_eq!(src.info().notes.iter().map(|n| n.text.as_str()).collect::<Vec<_>>(), [left]);
         // A column read whole leaves the notice; a struct's field alone doesn't.
         let src = src.with_columns(&["levels", "names.primary"]);
-        let left = "6 columns of types RustGIS has no field for were left out: names (struct), tags (list), nums (list), vals (list), counts (list), blob (list)";
+        let left = "6 columns of types MappaGIS has no field for were left out: names (struct), tags (list), nums (list), vals (list), counts (list), blob (list)";
         assert_eq!(src.info().notes.iter().map(|n| n.text.as_str()).collect::<Vec<_>>(), [left]);
     }
 
@@ -780,7 +780,7 @@ mod tests {
             "3 columns asked for were left out: blob ({blob} holds binary values), {inner} (inside the list levels: ask for the list), \
              bbox.xmin (the geometry's bounding box, not an attribute)"
         );
-        let left = "5 columns of types RustGIS has no field for were left out: names (struct), tags (list), nums (list), vals (list), counts (list)";
+        let left = "5 columns of types MappaGIS has no field for were left out: names (struct), tags (list), nums (list), vals (list), counts (list)";
         // Nothing for the geometry, its box said as not an attribute, and `blob` said once, with why.
         assert_eq!(notes, [refused.as_str(), "1 column asked for isn't in the file: nope", left]);
         // Past the first 64; a path asked for before (`c0`) or read already (`id`, the geometry) isn't left out.

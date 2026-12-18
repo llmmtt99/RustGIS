@@ -1,6 +1,6 @@
 //! A QGIS map item's grids (the last part of piece 12b of #882): the first one shown becomes its
 //! frame's grid, a graticule when its coordinate system is in degrees, else a measured grid in
-//! it. What RustGIS's grid draws differently, and the grids past the first, are said.
+//! it. What MappaGIS's grid draws differently, and the grids past the first, are said.
 
 use super::surround::{HAIRLINE_PT, symbol_color, symbol_not_plain, symbol_number, symbol_prop};
 use super::*;
@@ -62,14 +62,14 @@ impl Counts {
             (self.outside, "map grids' annotations outside their map on some edges and inside it on others, all drawn inside"),
             (
                 self.directions,
-                "map grids' annotations upright along the top or bottom, over, on or under their ticks, descending, or turned differently left and right, as RustGIS turns them",
+                "map grids' annotations upright along the top or bottom, over, on or under their ticks, descending, or turned differently left and right, as MappaGIS turns them",
             ),
             (
                 self.formats,
-                "map grids' annotations by an expression, in plain decimals or in degrees and minutes (and seconds), which QGIS writes otherwise, or in degrees on a measured grid, in RustGIS's nearest format",
+                "map grids' annotations by an expression, in plain decimals or in degrees and minutes (and seconds), which QGIS writes otherwise, or in degrees on a measured grid, in MappaGIS's nearest format",
             ),
             (self.decimals, "map grids' annotations' decimals, as many as the step needs"),
-            (self.fonts, "map grids' annotations in a font, colour or style of their own, in RustGIS's grid labels' font and colour"),
+            (self.fonts, "map grids' annotations in a font, colour or style of their own, in MappaGIS's grid labels' font and colour"),
             (self.sizes, "map grids' annotation sizes outside 4 to 100 pt, drawn at the nearest"),
             (self.steps, "map grids with different steps across and up, or lines one way only, drawn at one step both ways"),
             (
@@ -79,20 +79,20 @@ impl Counts {
             (self.offsets, "map grids' offsets, their lines drawn from zero"),
             (
                 self.fitted,
-                "map grids fitted to the page, or spaced on it in a coordinate system other than their map's, given a step of RustGIS's to fit",
+                "map grids fitted to the page, or spaced on it in a coordinate system other than their map's, given a step of MappaGIS's to fit",
             ),
             (self.symbols, "map grids' lines dashed, of several layers or of another kind, drawn plain"),
             (
                 self.clamped,
-                "map grids' steps, line widths or tick lengths brought within RustGIS's (1 m to 10,000 km or up to 90°, 10 pt, 20 mm)",
+                "map grids' steps, line widths or tick lengths brought within MappaGIS's (1 m to 10,000 km or up to 90°, 10 pt, 20 mm)",
             ),
             (self.blended, "map grids' blending modes, drawn normally"),
-            (self.turned, "map grids' annotations or ticks set to turn with a turned map, drawn as RustGIS draws them"),
+            (self.turned, "map grids' annotations or ticks set to turn with a turned map, drawn as MappaGIS draws them"),
             (self.datum, "map grids of latitudes and longitudes in a system other than WGS 84, drawn as WGS 84's"),
             (self.unread_crs, "map grids in a coordinate system that doesn't read, drawn in their map's or by their extent"),
             (
                 self.fine,
-                "map grids finer than RustGIS draws (more than 100 lines across a measured grid, 200 latitudes or longitudes, or less than 0.001° apart), drawn wider or cut there",
+                "map grids finer than MappaGIS draws (more than 100 lines across a measured grid, 200 latitudes or longitudes, or less than 0.001° apart), drawn wider or cut there",
             ),
             (self.unchecked, "map grids whose map's extent doesn't convert to their coordinate system, how fine they draw unchecked"),
             (self.kinds, "map grids' annotations on a turned map's sides set to latitudes or longitudes only, showing both"),
@@ -100,7 +100,7 @@ impl Counts {
                 self.askew,
                 "map grids' annotations on sides set to latitudes or longitudes only, on a map their lines cross askew, labelled as if straight: a side kept shows both kinds, one left off neither",
             ),
-            (self.odd, "map grids' settings that don't read, drawn as RustGIS's"),
+            (self.odd, "map grids' settings that don't read, drawn as MappaGIS's"),
         ];
         for (n, what) in approximated {
             if n > 0 {
@@ -196,7 +196,7 @@ fn read_grid(g: Node, map_crs: Option<&str>, extent: [f64; 4], per_mm: Option<f6
     };
 
     // Its step: in its system's units (0), or in millimetres (1) or centimetres (2) on the page,
-    // converted when its system is its map's; fitted to the page (3), RustGIS's own.
+    // converted when its system is its map's; fitted to the page (3), MappaGIS's own.
     let (ix, iy) = (num(g, "intervalX").unwrap_or(0.0), num(g, "intervalY").unwrap_or(0.0));
     let unit = int(g, "unit").unwrap_or(0);
     let page_mm = match unit {
@@ -211,7 +211,7 @@ fn read_grid(g: Node, map_crs: Option<&str>, extent: [f64; 4], per_mm: Option<f6
         (0, ..) if given > 0.0 => given,
         (_, Some(mm), Some(per_mm)) if given > 0.0 && same_system => {
             // QGIS draws it from the map's lower left corner on the page, labelled with the
-            // page's distance from there: RustGIS's lines are at round map coordinates.
+            // page's distance from there: MappaGIS's lines are at round map coordinates.
             counts.paper += 1;
             given * mm * per_mm
         }
@@ -230,7 +230,7 @@ fn read_grid(g: Node, map_crs: Option<&str>, extent: [f64; 4], per_mm: Option<f6
     };
     let mut clamped = kept != step;
     let step = kept;
-    // Finer than RustGIS draws, over its map's extent in its own system: a measured grid widened
+    // Finer than MappaGIS draws, over its map's extent in its own system: a measured grid widened
     // past 100 lines across, a graticule drawn from 0.001° apart and cut at 200 longitudes, 400
     // lines in all.
     // (Neither system reading, the grid is drawn by its extent as it is.)
@@ -251,7 +251,7 @@ fn read_grid(g: Node, map_crs: Option<&str>, extent: [f64; 4], per_mm: Option<f6
     // Its map's extent not converting to its system, how fine it draws can't be told: said.
     counts.unchecked += usize::from(step > 0.0 && !fine && span.is_none());
 
-    // Its frame: ticks inside (2), outside (3) or across (4) the map's edge, which RustGIS draws
+    // Its frame: ticks inside (2), outside (3) or across (4) the map's edge, which MappaGIS draws
     // inside; a zebra, a line border or nautical (1, 5 to 7), left out.
     let frame = int(g, "gridFrameStyle").unwrap_or(0);
     let ticks = matches!(frame, 2..=4);
@@ -340,7 +340,7 @@ fn read_grid(g: Node, map_crs: Option<&str>, extent: [f64; 4], per_mm: Option<f6
 
 /// A grid's annotations: the sides showing them, their direction, format and size.
 fn annotations(g: Node, grid: &mut Grid, turn: f64, askew: bool, counts: &mut Counts) {
-    // Each side's display: all (0), latitudes only (1), longitudes only (2) or none (3). RustGIS
+    // Each side's display: all (0), latitudes only (1), longitudes only (2) or none (3). MappaGIS
     // labels the lines crossing each side of the frame: longitudes (eastings) the top and bottom,
     // latitudes (northings) the left and right on a map facing north or south, the other way
     // round on one turned a quarter. On a map turned otherwise both cross every side, so a side of
@@ -367,7 +367,7 @@ fn annotations(g: Node, grid: &mut Grid, turn: f64, askew: bool, counts: &mut Co
         .into_iter()
         .filter_map(|(s, on)| on.then_some(s))
         .collect();
-    // Inside the map (0) or outside it (1, QGIS's default). RustGIS writes a grid's labels all
+    // Inside the map (0) or outside it (1, QGIS's default). MappaGIS writes a grid's labels all
     // inside or all outside (#3847): outside when every edge shown has them there, else inside.
     let outside = shown.iter().filter(|s| side(s, "Position").unwrap_or(1) == 1).count();
     if outside == shown.len() && !shown.is_empty() {
@@ -376,7 +376,7 @@ fn annotations(g: Node, grid: &mut Grid, turn: f64, askew: bool, counts: &mut Co
         counts.outside += usize::from(outside > 0);
     }
     // Their direction: across (0), up (1), down (2), along their side (3), or over, on or under
-    // their ticks (4 to 6). RustGIS writes the top and bottom's across, and the left and right's
+    // their ticks (4 to 6). MappaGIS writes the top and bottom's across, and the left and right's
     // across or up, both alike.
     let mut odd = false;
     let mut sides = Vec::new();
@@ -408,7 +408,7 @@ fn annotations(g: Node, grid: &mut Grid, turn: f64, askew: bool, counts: &mut Co
                 _ => (CoordFormat::Decimal, false),
             };
             // QGIS writes plain decimals without a degree sign, and minutes and seconds unpadded
-            // and always, which RustGIS pads and leaves out where the step doesn't need them:
+            // and always, which MappaGIS pads and leaves out where the step doesn't need them:
             // only decimals with a suffix are written alike.
             counts.formats += usize::from(format != 3);
             // Decimal degrees show as many decimals as the step needs, seconds none.
@@ -428,7 +428,7 @@ fn annotations(g: Node, grid: &mut Grid, turn: f64, askew: bool, counts: &mut Co
         }
     }
 
-    // Their text: its size, and a font, colour or style other than RustGIS's grid labels'.
+    // Their text: its size, and a font, colour or style other than MappaGIS's grid labels'.
     let Some(s) = child(g, "text-style") else {
         older_font(g, grid, counts);
         return;
@@ -452,7 +452,7 @@ fn annotations(g: Node, grid: &mut Grid, turn: f64, askew: bool, counts: &mut Co
     counts.fonts += usize::from(!dark || font || styled);
 }
 
-/// The decimals a graticule's decimal labels show on lines `step` degrees apart, as RustGIS
+/// The decimals a graticule's decimal labels show on lines `step` degrees apart, as MappaGIS
 /// writes them: the fewest (0 to 3) that write a multiple of it exactly, else 4.
 fn decimals(step: f64) -> i64 {
     (0..4i64)

@@ -58,7 +58,7 @@ const FLOOR: u64 = 256 << 20;
 ///
 /// Automatic plans as other limits do ([`memory::planned`]): a quarter of the memory, from 256 MiB
 /// up to [`super::MAX_READ_BYTES`], or that ceiling when the memory isn't known. A cap the user set
-/// is honored up to [`memory::room`]: three-quarters of the memory less what RustGIS holds, and no
+/// is honored up to [`memory::room`]: three-quarters of the memory less what MappaGIS holds, and no
 /// more than what is free less a margin, as an edit's copy is (#2431). The quarter left over is
 /// for drawing and the window. [`lowered`] says when that is less than the cap. With the memory
 /// unknown, the cap holds up to [`super::MAX_READ_BYTES`], the most Automatic gives there. Either
@@ -128,9 +128,9 @@ pub fn lowered_note() -> Option<String> {
 
 fn note(cap: u64, budget: u64, known: bool) -> String {
     let why = if known {
-        "three-quarters of its memory less what RustGIS holds, and no more than is free"
+        "three-quarters of its memory less what MappaGIS holds, and no more than is free"
     } else {
-        "the most RustGIS plans for when it can't tell how much memory the computer has"
+        "the most MappaGIS plans for when it can't tell how much memory the computer has"
     };
     format!(
         "The whole-read memory cap of {} MiB is more than this computer can give now, so whole reads get {} MiB: {why}.",

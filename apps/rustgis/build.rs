@@ -15,20 +15,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 #[cfg(windows)]
-#[expect(dead_code, reason = "the build script uses only the icon")]
-#[path = "../../crates/render/src/logo.rs"]
-mod logo;
+#[path = "src/brand.rs"]
+#[allow(dead_code)]
+mod brand;
+
+/// The brand's Windows icon, embedded whole: the build no longer draws an upstream logo.
+#[cfg(windows)]
+const BRAND_ICO: &[u8] = include_bytes!("../../brand-assets/mappagis.ico");
 
 #[cfg(windows)]
 mod windows {
     use std::path::PathBuf;
+
+    use super::brand::{BRAND_COMPANY, BRAND_CONTACT, BRAND_COPYRIGHT, BRAND_DISPLAY_NAME, BRAND_EXE_NAME, BRAND_SHORT_NAME};
 
     /// Writes an `.ico` of the logo (PNG entries, 16 to 256 px) and a resource script that
     /// references it, then compiles and links the script.
     pub fn embed_icon() -> Result<(), Box<dyn std::error::Error>> {
         let out = PathBuf::from(std::env::var("OUT_DIR")?);
         let ico = out.join("rustgis.ico");
-        std::fs::write(&ico, super::logo::ico().ok_or("could not draw the icon")?)?;
+        std::fs::write(&ico, super::BRAND_ICO)?;
         let version = std::env::var("CARGO_PKG_VERSION")?;
         // VERSIONINFO wants four numbers: drop a pre-release suffix (0.2.0-rc.1 -> 0,2,0,0).
         let nums: Vec<&str> = version.split('-').next().unwrap_or("0.0.0").split('.').collect();
@@ -47,13 +53,14 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "The RustGIS contributors"
-      VALUE "FileDescription", "RustGIS"
+      VALUE "CompanyName", "{BRAND_COMPANY}"
+      VALUE "Comments", "{BRAND_CONTACT}"
+      VALUE "FileDescription", "{BRAND_DISPLAY_NAME}"
       VALUE "FileVersion", "{version}"
-      VALUE "InternalName", "rustgis"
-      VALUE "LegalCopyright", "Copyright the RustGIS contributors. Apache-2.0."
-      VALUE "OriginalFilename", "rustgis.exe"
-      VALUE "ProductName", "RustGIS"
+      VALUE "InternalName", "{BRAND_SHORT_NAME}"
+      VALUE "LegalCopyright", "{BRAND_COPYRIGHT} Apache-2.0."
+      VALUE "OriginalFilename", "{BRAND_EXE_NAME}.exe"
+      VALUE "ProductName", "{BRAND_DISPLAY_NAME}"
       VALUE "ProductVersion", "{version}"
     END
   END

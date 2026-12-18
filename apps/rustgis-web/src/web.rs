@@ -256,7 +256,7 @@ pub fn start() {
                 Ok(()) => el.remove(),
                 Err(e) => {
                     el.set_text_content(None);
-                    for line in [format!("RustGIS failed to start: {e:?}"), "A browser with WebGPU or WebGL2 is required.".into()] {
+                    for line in [format!("MappaGIS failed to start: {e:?}"), "A browser with WebGPU or WebGL2 is required.".into()] {
                         if let Ok(p) = document.create_element("p") {
                             p.set_text_content(Some(&line));
                             let _ = el.append_child(&p);
@@ -1460,7 +1460,7 @@ fn services(
         })),
         load_pref: Some(load_pref),
         save_pref: Some(save_pref),
-        // One copy of RustGIS a page keeps its preferences: nothing stored to merge with.
+        // One copy of MappaGIS a page keeps its preferences: nothing stored to merge with.
         update_pref: None,
         retry_prefs: None,
         // Nothing is left to save, so nothing is dropped.
@@ -1526,11 +1526,11 @@ fn services(
                 rfd::AsyncFileDialog::new().add_filter(rustgis_ui_egui::tl!("Shapefile"), crate::picker::SHAPEFILE_EXTS)
             } else if let Some(exts) = crate::picker::filter_extensions(purpose) {
                 let label = if purpose == "project" {
-                    rustgis_ui_egui::tl!("Projects and JSON data (RustGIS, QGIS, GeoLibre)")
+                    rustgis_ui_egui::tl!("Projects and JSON data (MappaGIS, QGIS, GeoLibre)")
                 } else if purpose == "geolibre" {
                     rustgis_ui_egui::tl!("GeoLibre project")
                 } else {
-                    rustgis_ui_egui::tl!("RustGIS items")
+                    rustgis_ui_egui::tl!("MappaGIS items")
                 };
                 rfd::AsyncFileDialog::new().add_filter(label, exts)
             } else if purpose == "qgisProject" {
@@ -1538,9 +1538,9 @@ fn services(
             } else if purpose == "ramp" {
                 rfd::AsyncFileDialog::new().add_filter(rustgis_ui_egui::tl!("Colour ramps"), crate::picker::RAMP_EXTS)
             } else if purpose == "layout" {
-                rfd::AsyncFileDialog::new().add_filter(rustgis_ui_egui::tl!("RustGIS layout"), crate::picker::LAYOUT_EXTS)
+                rfd::AsyncFileDialog::new().add_filter(rustgis_ui_egui::tl!("MappaGIS layout"), crate::picker::LAYOUT_EXTS)
             } else if purpose == "plugin" {
-                rfd::AsyncFileDialog::new().add_filter(rustgis_ui_egui::tl!("RustGIS plugin"), crate::picker::PLUGIN_EXTS)
+                rfd::AsyncFileDialog::new().add_filter(rustgis_ui_egui::tl!("MappaGIS plugin"), crate::picker::PLUGIN_EXTS)
             } else if delimited.is_some() {
                 rfd::AsyncFileDialog::new()
                     .add_filter(rustgis_ui_egui::tl!("Delimited text and spreadsheets"), crate::picker::DELIMITED_EXTS)

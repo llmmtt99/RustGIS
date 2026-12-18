@@ -253,7 +253,7 @@ pub(super) fn overviews(item: Node, page: usize, element: u32, tally: &mut Tally
         let (fill, outline, width, dash) = fill_of(o, &|c| c, &mut counts.notes);
         // An outline of no width is QGIS's hairline, drawn a pixel wide.
         let drawn_outline = outline.a() > 0;
-        // Neither fill nor outline: QGIS draws nothing of it, nor does RustGIS.
+        // Neither fill nor outline: QGIS draws nothing of it, nor does MappaGIS.
         if !drawn_outline && fill.a() == 0 {
             continue;
         }
@@ -299,7 +299,7 @@ pub(super) fn north_arrow(
         tally.over += 1;
         return;
     }
-    // QGIS's arrow is a picture (an SVG); RustGIS draws its own, in ink faded as the item is.
+    // QGIS's arrow is a picture (an SVG); MappaGIS draws its own, in ink faded as the item is.
     let mut counts = Counts { north_arrows: 1, ..Counts::default() };
     // Grid north 0 is the map's; true north 1 and an offset turn it from there.
     counts.true_north +=
@@ -324,7 +324,7 @@ pub(super) fn bar_on_page(item: Node, place: &Placed, tally: &mut Tally) -> bool
 }
 
 /// A scale bar, linked to its map's frame; a numeric one (`1:25,000`) as a text printing the
-/// scale. Its look as RustGIS's nearest, said where it differs.
+/// scale. Its look as MappaGIS's nearest, said where it differs.
 pub(super) fn scale_bar_item(
     item: Node,
     place: &Placed,
@@ -358,7 +358,7 @@ pub(super) fn scale_bar_item(
         if let Some(e) = target.layout.element_mut(element) {
             e.background = backdrop(item, true, place.dpi, &fade);
         }
-        // QGIS's number format (`1:25'000.5`) as RustGIS's (`1:25,000`), said.
+        // QGIS's number format (`1:25'000.5`) as MappaGIS's (`1:25,000`), said.
         counts.numeric_formats += 1;
         tally.linked.push(Linked { page: place.page, element, map, link: Link::Numeric, counts });
         return;
@@ -368,7 +368,7 @@ pub(super) fn scale_bar_item(
         "Line Ticks Up" => (ScaleBarStyle::Line, true),
         "stepped" => (ScaleBarStyle::Stepped, true),
         "Line Ticks Middle" | "Line Ticks Down" => (ScaleBarStyle::Line, false),
-        // A double box, a hollow bar and a style of a plugin: RustGIS's alternating bar.
+        // A double box, a hollow bar and a style of a plugin: MappaGIS's alternating bar.
         _ => (ScaleBarStyle::Alternating, false),
     };
     counts.bar_styles += usize::from(!exact);
@@ -378,10 +378,10 @@ pub(super) fn scale_bar_item(
     let dark = symbol_color(item, "fillSymbol1").or_else(|| child(item, "fillColor").and_then(rgba_of)).unwrap_or(Rgba::rgb(0, 0, 0));
     let light =
         symbol_color(item, "fillSymbol2").or_else(|| child(item, "fillColor2").and_then(rgba_of)).unwrap_or(Rgba::rgb(255, 255, 255));
-    // RustGIS draws a bar's lines, dark divisions and labels in one colour: its dark divisions'
+    // MappaGIS draws a bar's lines, dark divisions and labels in one colour: its dark divisions'
     // (a line's lines'); another in QGIS's is drawn in it, said.
     let drawn = if line { stroke } else { dark };
-    // Switched off (transparent), RustGIS would draw the bar's labels so too: its text's colour,
+    // Switched off (transparent), MappaGIS would draw the bar's labels so too: its text's colour,
     // said with the colours below.
     let color = if drawn.a() == 0 { text_color } else { drawn };
     // Its ticks' (a line's divisions' and subdivisions') colours too.
@@ -399,13 +399,13 @@ pub(super) fn scale_bar_item(
         "km" | "kilometers" => (ScaleUnits::Kilometers, Some("km")),
         "feet" | "ft" => (ScaleUnits::Feet, Some("ft")),
         "mi" | "miles" => (ScaleUnits::Miles, Some("mi")),
-        // Map units, degrees, yards, nautical miles, centimetres, millimetres: RustGIS's choice
+        // Map units, degrees, yards, nautical miles, centimetres, millimetres: MappaGIS's choice
         // (millimetres to kilometres), said.
         _ => (ScaleUnits::Auto, None),
     };
     counts.bar_units += usize::from(abbr.is_none());
-    // The label QGIS prints for its units: none where it is RustGIS's abbreviation, and none in
-    // RustGIS's choice of units (its own abbreviation, for what it counts in).
+    // The label QGIS prints for its units: none where it is MappaGIS's abbreviation, and none in
+    // MappaGIS's choice of units (its own abbreviation, for what it counts in).
     // No label written (QGIS before it had one): the abbreviation, as QGIS prints then. One
     // written empty prints none, in both.
     let label = item.attribute("unitLabelString").unwrap_or(abbr.unwrap_or_default());
@@ -421,22 +421,22 @@ pub(super) fn scale_bar_item(
     let (divisions, more) = count("numSegments", MAX_SCALE_DIVISIONS, 1);
     let (before, more_before) = count("numSegmentsLeft", MAX_SCALE_BEFORE_ZERO, 0);
     counts.bar_divisions += usize::from(more || more_before);
-    // QGIS splits one division into those before zero; RustGIS draws each whole, so the bar
+    // QGIS splits one division into those before zero; MappaGIS draws each whole, so the bar
     // reaches further left than QGIS's, said.
     counts.bar_left_split += usize::from(before > 1);
     // Subdivisions of its divisions: QGIS draws them on its line styles only (a box bar's are
     // drawn as none, as QGIS 4.4 does); left out, said.
     counts.bar_subdivisions += usize::from(line && num(item, "numSubdivisions").is_some_and(|n| n > 1.0));
     // Its division values: QGIS's fixed (`segmentSizeMode` 0, its default) kept as the bar's
-    // division length (#3741), in its units, or in metres where RustGIS chooses the units; one
-    // fitted between its bar's least and most widths (1), in units RustGIS can't measure in metres
+    // division length (#3741), in its units, or in metres where MappaGIS chooses the units; one
+    // fitted between its bar's least and most widths (1), in units MappaGIS can't measure in metres
     // (degrees, map units, inches and others it doesn't convert) or out of the lengths a bar
-    // takes: RustGIS picks its own to fill the bar's box, said.
+    // takes: MappaGIS picks its own to fill the bar's box, said.
     let division_value = fixed_division(item, units, &unit_type);
     counts.bar_values += usize::from(division_value.is_none());
     // Its labels over the middle of their division (1), its bar in the middle or right of its box,
-    // its height, its lines' width and its spacing other than RustGIS's (3 mm, 0.3 mm): drawn as
-    // RustGIS draws a bar.
+    // its height, its lines' width and its spacing other than MappaGIS's (3 mm, 0.3 mm): drawn as
+    // MappaGIS draws a bar.
     // A width in millimetres, points, pixels (at 96 dpi) or inches; in map units it can't be
     // compared, and is said.
     let width = match symbol_number(item, "lineSymbol", "line_width") {
@@ -499,8 +499,8 @@ pub(super) fn scale_bar_item(
 }
 
 /// A QGIS scale bar's fixed division length (`segmentSizeMode` 0 or none, a positive
-/// `numUnitsPerSegment` in its `unitType`) as RustGIS keeps it: in `units`, or in metres where
-/// RustGIS chooses the units (`Auto`) and the unit is a length it converts. `None` for a fitted
+/// `numUnitsPerSegment` in its `unitType`) as MappaGIS keeps it: in `units`, or in metres where
+/// MappaGIS chooses the units (`Auto`) and the unit is a length it converts. `None` for a fitted
 /// bar, a length in degrees, map units or any other unit not converted below (such as inches), or
 /// one outside the lengths a bar takes.
 fn fixed_division(item: Node, units: ScaleUnits, unit_type: &str) -> Option<f64> {

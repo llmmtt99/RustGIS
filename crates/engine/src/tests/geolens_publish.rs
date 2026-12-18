@@ -435,7 +435,7 @@ fn geolens_publish_refuses_another_contract_another_project_and_a_layer_from_the
     let server = GeoLens::new();
     let d = dir("refusals");
     let (mut s, c) = session(&server, &d);
-    for (contract, said) in [(1, "too old"), (3, "newer than this RustGIS")] {
+    for (contract, said) in [(1, "too old"), (3, "newer than this MappaGIS")] {
         server.behaviour.lock().unwrap().contract = contract;
         server.forget();
         let error = s.run("share.analyzeGeoLens", &json!({"connection": c})).unwrap_err();

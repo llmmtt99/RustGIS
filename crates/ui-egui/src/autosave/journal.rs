@@ -135,7 +135,7 @@ impl Writer {
     }
 
     pub(super) fn resume(&mut self, dir: &Path, offset: u64) -> Result<(), String> {
-        let changed = || tl!("The saved changes were modified while RustGIS was restoring them.").to_string();
+        let changed = || tl!("The saved changes were modified while MappaGIS was restoring them.").to_string();
         let file = self.file.as_mut().ok_or_else(changed)?;
         if file.seek(io::SeekFrom::End(0)).map_err(|e| e.to_string())? != self.bytes {
             return Err(changed());

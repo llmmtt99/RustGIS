@@ -168,7 +168,7 @@ fn a_project_reads_into_layers_in_tree_order_with_their_styles() {
     assert_eq!(field, "class");
     assert_eq!(classes.iter().map(|c| c.0.as_str()).collect::<Vec<_>>(), ["motorway", "track"]);
     assert_eq!(classes[1].1.stroke.a(), 0, "not rendered: hidden");
-    assert_eq!(other.stroke.a(), 0, "a marker line only: nothing RustGIS draws");
+    assert_eq!(other.stroke.a(), 0, "a marker line only: nothing MappaGIS draws");
     let motorway = &class_strokes["motorway"];
     assert_eq!(motorway.len(), 2);
     assert_eq!((motorway[0].cap, motorway[0].level, motorway[1].level), (LineCap::Butt, Some(0), Some(3)));
@@ -557,7 +557,7 @@ fn a_labels_buffer_and_letter_spacing_carry_over_in_their_units() {
     assert!((c.halo_width.unwrap() - 72.0 / 25.4).abs() < 1e-4);
     let (c, _) = read(r#"<text-style fieldName="name" fontLetterSpacing="junk"><text-buffer bufferDraw="0" bufferSize="3"/></text-style>"#);
     assert_eq!((c.halo, c.halo_color, c.halo_width, c.spacing), (false, None, None, 0.0));
-    // Crafted sizes stay within RustGIS's ranges.
+    // Crafted sizes stay within MappaGIS's ranges.
     let (c, _) =
         read(r#"<text-style fieldName="name" fontLetterSpacing="1e30"><text-buffer bufferDraw="1" bufferSize="1e30"/></text-style>"#);
     assert_eq!((c.halo_width, c.spacing), (Some(10.0), 50.0));
@@ -630,7 +630,7 @@ fn a_labels_background_and_offset_carry_over_in_their_units() {
     );
     assert_eq!(c.background.and_then(|b| b.fill), Some(Rgba::rgb(1, 2, 3)));
     assert!(report.notes.iter().any(|n| n.text.contains("patterns or gradients")), "{:?}", report.notes);
-    // Crafted sizes stay within RustGIS's ranges.
+    // Crafted sizes stay within MappaGIS's ranges.
     let (c, _) = read(
         r#"<text-style fieldName="nr"><background shapeDraw="1" shapeSizeX="1e30" shapeSizeY="-5" shapeBorderWidth="1e30" shapeRadiiX="1e30" shapeRadiiY="1e30"/></text-style>"#,
     );
@@ -697,7 +697,7 @@ fn a_labels_wrapping_and_repeat_carry_over() {
     assert_eq!((follow("3"), follow("5"), follow("4")), (TextAlign::Right, TextAlign::Left, TextAlign::Center));
     // Without a `<text-format>` too, as QGIS defaults to following the placement.
     assert_eq!(read(r#"<placement placement="1" quadOffset="3"/>"#).0.line_align, TextAlign::Right);
-    // A shortest line length, and justified lines: as near as RustGIS draws them, and noted.
+    // A shortest line length, and justified lines: as near as MappaGIS draws them, and noted.
     let (c, report) = read(r#"<text-format autoWrapLength="1e9" useMaxLineLengthForAutoWrap="0" multilineAlign="4"/>"#);
     assert_eq!((c.wrap_length, c.line_align), (crate::symbology::MAX_WRAP_LENGTH, TextAlign::Center));
     for part in ["shortest line length", "justified"] {
@@ -709,7 +709,7 @@ fn a_labels_wrapping_and_repeat_carry_over() {
     let (c, report) = read(r#"<placement placement="1" repeatDistance="30"/>"#);
     assert_eq!(c.repeat, None);
     assert!(report.notes.is_empty(), "QGIS repeats no label off a line: {:?}", report.notes);
-    // Within RustGIS's range; one of no number is none.
+    // Within MappaGIS's range; one of no number is none.
     let (c, _) = read(r#"<placement placement="2" repeatDistance="0.001" repeatDistanceUnits="Point"/>"#);
     assert_eq!(c.repeat, Some(10.0));
     let (c, _) = read(r#"<placement placement="2" repeatDistance="lots"/>"#);
@@ -724,7 +724,7 @@ fn a_labels_wrapping_and_repeat_carry_over() {
     assert!(c.overrun.is_some_and(|o| (o - 5.0 * 72.0 / 25.4).abs() < 1e-3), "{:?}", c.overrun);
     assert_eq!(read(r#"<placement placement="2" overrunDistance="0"/>"#).0.overrun, None);
     // Lines labelled otherwise use it in QGIS, not here, and that is said; horizontal ones use
-    // none. Past RustGIS's range it is held, and said.
+    // none. Past MappaGIS's range it is held, and said.
     let (c, report) = read(r#"<placement placement="1" overrunDistance="5"/>"#);
     assert_eq!(c.overrun, None);
     assert!(report.notes.iter().any(|n| n.text.contains("overrun distances off parallel and curved")), "{:?}", report.notes);
@@ -746,7 +746,7 @@ fn a_labels_wrapping_and_repeat_carry_over() {
     assert!(report.notes.iter().any(|n| n.text.contains("overrun distances past 200 points")), "{:?}", report.notes);
     let (_, report) = read(r#"<placement placement="2" overrunDistance="5" overrunDistanceUnit="MM"/>"#);
     assert!(report.notes.is_empty(), "{:?}", report.notes);
-    // Round polygons RustGIS labels once, and says so.
+    // Round polygons MappaGIS labels once, and says so.
     let (c, report) = read(r#"<placement placement="7" repeatDistance="30"/>"#);
     assert_eq!(c.repeat, None);
     assert!(report.notes.iter().any(|n| n.text.contains("repeated round polygons")), "{:?}", report.notes);
@@ -912,7 +912,7 @@ fn corpus_style(file: &str) -> (Style, Report) {
 /// QGIS's drop shadow and outer glow carry over as the layer's shadow and glow (#882 piece 9a):
 /// the renderer's as they are, a symbol layer's under the whole layer, noted; sizes in
 /// millimetres as points, QGIS's angle clockwise from up, its blur and glow spread scaled to draw
-/// as QGIS 4.4.0 draws them. The effects RustGIS hasn't are noted,
+/// as QGIS 4.4.0 draws them. The effects MappaGIS hasn't are noted,
 /// and a style without any takes the layer's off.
 #[test]
 fn drop_shadows_and_outer_glows_carry_over_as_the_layers() {
@@ -942,7 +942,7 @@ fn drop_shadows_and_outer_glows_carry_over_as_the_layers() {
     let (s, report) = corpus_style("effect-renderer-dropShadow-source.qml");
     let sh = s.shadow.flatten().expect("a shadow");
     assert!(near(sh.dx, 1.5 * 96.0 / 25.4) && near(sh.dy, 0.0) && near(sh.opacity, 0.6), "{sh:?}");
-    assert_eq!(texts(&report), ["drop shadows' blending modes, drawn as RustGIS blends them"]);
+    assert_eq!(texts(&report), ["drop shadows' blending modes, drawn as MappaGIS blends them"]);
     let (s, report) = corpus_style("effect-outerGlow-source.qml");
     let g = s.glow.flatten().expect("a glow");
     assert!(near(g.spread, 0.5 * 96.0 / 25.4) && g.color == Rgba::rgb(0, 0, 255), "{g:?}");
@@ -952,7 +952,7 @@ fn drop_shadows_and_outer_glows_carry_over_as_the_layers() {
     // An inner glow is noted, and leaves the layer neither shadow nor glow.
     let (s, report) = corpus_style("effect-innerGlow.qml");
     assert_eq!((s.shadow, s.glow), (Some(None), Some(None)));
-    assert!(texts(&report).iter().any(|t| t == "draw effects RustGIS hasn't: inner glows"), "{:?}", texts(&report));
+    assert!(texts(&report).iter().any(|t| t == "draw effects MappaGIS hasn't: inner glows"), "{:?}", texts(&report));
 
     // The renderer's own, drawn with its source as QGIS's dialog makes it, is the layer's as it
     // is; a symbol layer's glow, which the renderer hasn't, is the layer's glow.
@@ -993,7 +993,7 @@ fn drop_shadows_and_outer_glows_carry_over_as_the_layers() {
     assert!(l.shadow.is_some() && l.glow.is_none());
     corpus_style("effect-drawSource.qml").0.apply(&mut l);
     assert_eq!((l.shadow, l.glow), (None, None));
-    // A heat map style, which sets no renderer of RustGIS's, takes them off too.
+    // A heat map style, which sets no renderer of MappaGIS's, takes them off too.
     let mut p = points_in(rustgis_data::raster::Crs::Epsg(2056));
     p.shadow = Some(crate::effects::DropShadow::default());
     let (heat, _) = corpus_style("renderer-heatmapRenderer.qml");
@@ -1024,7 +1024,7 @@ fn a_shadow_and_a_glow_are_each_taken_where_qgis_gives_one() {
     let s = read_style(&qml, "points", &mut report).unwrap();
     assert!(s.shadow.flatten().is_some() && s.glow.flatten().is_some(), "{:?} {:?}", s.shadow, s.glow);
     assert!(!texts(&report).iter().any(|t| t.contains("left out") && t.contains("glow")), "{:?}", texts(&report));
-    // The cluster's own symbol (RustGIS draws its own circle): its shadow is said, coded; one without
+    // The cluster's own symbol (MappaGIS draws its own circle): its shadow is said, coded; one without
     // effects says nothing.
     for (fx, said) in [(shadow.as_str(), true), ("", false)] {
         let centre = format!(
@@ -1114,7 +1114,7 @@ fn a_shadow_and_a_glow_are_each_taken_where_qgis_gives_one() {
     assert!(matches!(s.renderer, Some(Renderer::Single(_))), "{:?} {:?}", s.renderer, texts(&report));
     assert_eq!((s.shadow, s.glow), (Some(None), Some(None)));
 
-    // An SVG fill's own symbol, read for its colour only: a blur, which RustGIS has none of, is
+    // An SVG fill's own symbol, read for its colour only: a blur, which MappaGIS has none of, is
     // said.
     let blur = stack(&format!(r#"<effect type="blur">{on}</effect>"#));
     let svg = format!(
@@ -1123,7 +1123,7 @@ fn a_shadow_and_a_glow_are_each_taken_where_qgis_gives_one() {
     );
     let mut report = Report::default();
     read_style(&svg, "polygons", &mut report).unwrap();
-    assert!(texts(&report).iter().any(|t| t.contains("draw effects RustGIS hasn't: blurs")), "{:?}", texts(&report));
+    assert!(texts(&report).iter().any(|t| t.contains("draw effects MappaGIS hasn't: blurs")), "{:?}", texts(&report));
     // Its shadow is said too, a plain one says nothing.
     for (fx, said) in [(shadow.as_str(), true), ("", false)] {
         let svg = format!(
@@ -1160,7 +1160,7 @@ fn a_shadow_and_a_glow_are_each_taken_where_qgis_gives_one() {
         report.notes
     );
 
-    // A shadow's own Multiply is said (RustGIS draws it normally, beneath the layer), Normal isn't;
+    // A shadow's own Multiply is said (MappaGIS draws it normally, beneath the layer), Normal isn't;
     // an offset in map units is said with the effects' code.
     for (mode, said) in
         [(r#"<Option name="blend_mode" value="13"/>"#, true), ("", true), (r#"<Option name="blend_mode" value="0"/>"#, false)]
@@ -1183,7 +1183,7 @@ fn a_shadow_and_a_glow_are_each_taken_where_qgis_gives_one() {
         );
     }
     // A setting that is there but doesn't read is said, drawn at QGIS's default; a switched-off
-    // stack inside the stack is passed over, not said as one RustGIS hasn't.
+    // stack inside the stack is passed over, not said as one MappaGIS hasn't.
     for (bad, said) in
         [(r#"<Option name="offset_distance" value="x"/>"#, true), (r#"<Option name="color" value="nope"/>"#, true), ("", false)]
     {
@@ -1461,9 +1461,9 @@ fn raster_renderers_read_as_rustgis_raster_styles() {
     }
 }
 
-/// `singlebandcolordata` (web tiles and pre-coloured RGBA rasters) leaves the layer in RustGIS's
+/// `singlebandcolordata` (web tiles and pre-coloured RGBA rasters) leaves the layer in MappaGIS's
 /// default look with no note, while still reading opacity and noting pipe/renderer adjustments
-/// RustGIS doesn't apply there; unknown renderers stay noted as skipped.
+/// MappaGIS doesn't apply there; unknown renderers stay noted as skipped.
 #[test]
 fn singlebandcolordata_is_not_a_loss_and_notes_unapplied_pipe_settings() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/qgis/generated/qgs");
@@ -1519,7 +1519,7 @@ fn singlebandcolordata_is_not_a_loss_and_notes_unapplied_pipe_settings() {
     assert_eq!(l.style.transparency, Some(25.0));
     assert!(report.notes.is_empty(), "{:?}", report.notes);
 
-    // Pipe and renderer adjustments RustGIS doesn't draw on `singlebandcolordata` are still noted.
+    // Pipe and renderer adjustments MappaGIS doesn't draw on `singlebandcolordata` are still noted.
     for (renderer, pipe, extra, expected) in [
         (
             r#"<rasterrenderer type="singlebandcolordata" opacity="1" alphaBand="-1" band="1"/>"#,
@@ -1602,7 +1602,7 @@ fn singlebandcolordata_is_not_a_loss_and_notes_unapplied_pipe_settings() {
     );
 }
 
-/// QGIS's annotation items come in as graphics, in z order, with their look; what RustGIS draws
+/// QGIS's annotation items come in as graphics, in z order, with their look; what MappaGIS draws
 /// differently or not at all is noted.
 #[test]
 fn annotations_carry_over_as_graphics() {
@@ -2075,7 +2075,7 @@ fn marker_symbols_of_several_layers_carry_over_as_marks_turned_by_their_field() 
     assert!(report.notes.iter().any(|n| n.text.contains("data-defined")), "{:?}", report.notes);
 }
 
-const SVG_LIBRARY: &str = "SVG markers whose file isn't beside the project or style (or is one of QGIS's own SVG library, which RustGIS doesn't include), drawn as circles";
+const SVG_LIBRARY: &str = "SVG markers whose file isn't beside the project or style (or is one of QGIS's own SVG library, which MappaGIS doesn't include), drawn as circles";
 
 /// An SVG marker layer showing `file`, 4 mm wide, with `extra` settings.
 fn svg_marker(file: &str, extra: &str) -> String {
@@ -2139,7 +2139,7 @@ fn svg_markers_draw_their_file_read_once_from_the_style_folder() {
             <Option value="3" type="int" name="type"/></Option></Option></Option></data_defined_properties></layer>"#,
         )
     };
-    let expression = "SVG markers whose image comes from a field or an expression, which RustGIS doesn't evaluate, drawn as circles";
+    let expression = "SVG markers whose image comes from a field or an expression, which MappaGIS doesn't evaluate, drawn as circles";
     for qml in [marker_qml("1", &by_expression("")), line(&by_expression(""))] {
         let mut report = Report::default();
         super::read_style(&qml, "Pins", "", &mut svg_reader(""), &mut report).unwrap();
@@ -2185,13 +2185,13 @@ fn svg_markers_rustgis_cant_draw_are_circles_in_their_colour_and_say_why() {
         (
             "https://example.invalid/a.svg",
             "/styles",
-            "SVG markers whose image is at a web address, which RustGIS doesn't fetch, drawn as circles",
+            "SVG markers whose image is at a web address, which MappaGIS doesn't fetch, drawn as circles",
         ),
-        ("//host/share/a.svg", "/styles", "SVG markers whose image is on a network share, which RustGIS doesn't open, drawn as circles"),
+        ("//host/share/a.svg", "/styles", "SVG markers whose image is on a network share, which MappaGIS doesn't open, drawn as circles"),
         (
             "attachment:///a.svg",
             "/styles",
-            "SVG markers whose image is kept inside the .qgz project, which RustGIS doesn't read it from, drawn as circles",
+            "SVG markers whose image is kept inside the .qgz project, which MappaGIS doesn't read it from, drawn as circles",
         ),
         (
             "C:a.svg",
@@ -2506,7 +2506,7 @@ fn raster_image_markers_read_a_file_address_as_the_file_it_names() {
     assert!(asked.borrow().is_empty(), "{:?}", asked.borrow());
     assert_eq!(
         report.notes.iter().map(|n| n.text.as_str()).collect::<Vec<_>>(),
-        ["raster image markers whose image is a relative file name with `://` in it, which RustGIS doesn't read, drawn as circles"]
+        ["raster image markers whose image is a relative file name with `://` in it, which MappaGIS doesn't read, drawn as circles"]
     );
     // A relative name that starts with a separator isn't joined to a project at a drive's root into a share
     // (`.//host/share` from `/` is `//host/share`), though a project that is itself on a share reads its own.
@@ -2526,7 +2526,7 @@ fn raster_image_markers_read_a_file_address_as_the_file_it_names() {
             assert!(asked.borrow().is_empty(), "{file} from {dir}: {:?}", asked.borrow());
             assert_eq!(
                 report.notes.iter().map(|n| n.text.as_str()).collect::<Vec<_>>(),
-                ["raster image markers whose image is on a network share, which RustGIS doesn't open, drawn as circles"],
+                ["raster image markers whose image is on a network share, which MappaGIS doesn't open, drawn as circles"],
                 "{file} from {dir}"
             );
         } else {
@@ -2582,7 +2582,7 @@ fn a_raster_image_from_an_expression_is_noted_as_one_not_as_no_image() {
         <Option name="type" value="3" type="int"/></Option></Option></Option></data_defined_properties></layer>"#
         )
     };
-    let from = "raster image markers whose image comes from a field or an expression, which RustGIS doesn't evaluate, drawn as circles";
+    let from = "raster image markers whose image comes from a field or an expression, which MappaGIS doesn't evaluate, drawn as circles";
     let generic = "data-defined symbol settings (from fields or expressions)";
     let mut read = |_: &str, _: Option<&SvgColours>| Ok(("QUJD".to_string(), 1.0, false));
     let mut report = Report::default();
@@ -2628,7 +2628,7 @@ fn raster_image_markers_that_cant_be_drawn_are_circles_saying_why() {
         ("", "raster image markers with no image, drawn as circles"),
         (
             "https://example.invalid/pin.png",
-            "raster image markers whose image is at a web address, which RustGIS doesn't fetch, drawn as circles",
+            "raster image markers whose image is at a web address, which MappaGIS doesn't fetch, drawn as circles",
         ),
         ("pins/a.png", "raster image markers whose image file is relative to a folder the import wasn't given, drawn as circles"),
         (
@@ -2637,28 +2637,28 @@ fn raster_image_markers_that_cant_be_drawn_are_circles_saying_why() {
         ),
         (
             "attachment:///abc_a.png",
-            "raster image markers whose image is kept inside the .qgz project, which RustGIS doesn't read it from, drawn as circles",
+            "raster image markers whose image is kept inside the .qgz project, which MappaGIS doesn't read it from, drawn as circles",
         ),
-        ("\\\\host\\share\\a.png", "raster image markers whose image is on a network share, which RustGIS doesn't open, drawn as circles"),
-        ("//host/share/a.png", "raster image markers whose image is on a network share, which RustGIS doesn't open, drawn as circles"),
+        ("\\\\host\\share\\a.png", "raster image markers whose image is on a network share, which MappaGIS doesn't open, drawn as circles"),
+        ("//host/share/a.png", "raster image markers whose image is on a network share, which MappaGIS doesn't open, drawn as circles"),
         // A web address written after `file:` is still one, whatever else its form looks like.
         (
             "file://https://example.invalid/a.png",
-            "raster image markers whose image is at a web address, which RustGIS doesn't fetch, drawn as circles",
+            "raster image markers whose image is at a web address, which MappaGIS doesn't fetch, drawn as circles",
         ),
         (
             "file:https://example.invalid/a.png",
-            "raster image markers whose image is at a web address, which RustGIS doesn't fetch, drawn as circles",
+            "raster image markers whose image is at a web address, which MappaGIS doesn't fetch, drawn as circles",
         ),
-        ("file://host/share/a.png", "raster image markers whose image is on a network share, which RustGIS doesn't open, drawn as circles"),
+        ("file://host/share/a.png", "raster image markers whose image is on a network share, which MappaGIS doesn't open, drawn as circles"),
         // A share written so that decoding leaves a space before it, which `absolute` would trim.
         (
             "file:%20%2F%2Fhost/share/a.png",
-            "raster image markers whose image is on a network share, which RustGIS doesn't open, drawn as circles",
+            "raster image markers whose image is on a network share, which MappaGIS doesn't open, drawn as circles",
         ),
         (
             "file:%09%5C%5Chost%5Cshare%5Ca.png",
-            "raster image markers whose image is on a network share, which RustGIS doesn't open, drawn as circles",
+            "raster image markers whose image is on a network share, which MappaGIS doesn't open, drawn as circles",
         ),
         ("/data/gone.png", "raster image markers whose image file doesn't open, drawn as circles"),
     ];
@@ -2815,7 +2815,7 @@ fn label_expressions_and_data_defined_label_settings_carry_over() {
         (Some(r#""value" / 5 + 6"#), Some(r#""kind""#), Some(r#""angle""#))
     );
     assert!(!report.notes.iter().any(|n| n.text.contains("data-defined")), "{:?}", report.notes);
-    // A size in millimetres, QGIS 2's counterclockwise rotation, and one RustGIS has no place for.
+    // A size in millimetres, QGIS 2's counterclockwise rotation, and one MappaGIS has no place for.
     let qml = |unit: &str, props: &str| {
         format!(
             r#"<qgis version="3.40.0"><labeling type="simple"><settings><text-style fieldName="name" fontSize="3" fontSizeUnit="{unit}"/>
@@ -2911,7 +2911,7 @@ fn data_defined_symbol_settings_carry_over_as_expressions() {
     let mut report = Report::default();
     let s = read_style(&line, "roads", &mut report).unwrap();
     let by = s.symbol_by.unwrap();
-    // QGIS's map scale read as RustGIS's.
+    // QGIS's map scale read as MappaGIS's.
     let k = QGIS_SCALE;
     assert_eq!(by.stroke_width.as_deref(), Some(format!("(if((@map_scale / {k}) < 4656581, 1.0, 0)) * 1.333333").as_str()), "{by:?}");
     assert_eq!(by.stroke.as_deref(), Some("color_rgb(255, 0, 0)"));
@@ -3047,7 +3047,7 @@ fn a_rule_based_renderer_classes_each_feature_by_the_first_rule_it_meets() {
     assert_eq!(at(None), named(&[Some("a"), Some("big"), Some("fn"), Some("inner"), None]));
 }
 
-/// A categorized renderer by an expression is Unique Values by that expression (as RustGIS reads
+/// A categorized renderer by an expression is Unique Values by that expression (as MappaGIS reads
 /// it), each category a class; graduated ranges by an expression are still left out, noted.
 #[test]
 fn a_categorized_renderer_by_an_expression_classes_by_it() {
@@ -3065,7 +3065,7 @@ fn a_categorized_renderer_by_an_expression_classes_by_it() {
     let named = |v: &[Option<&str>]| v.iter().map(|k| k.map(str::to_string)).collect::<Vec<_>>();
     assert_eq!(rule_classes(&l, None), named(&[Some("A"), None, Some("A")]));
 
-    // The map's scale reads as RustGIS's; a field alone (quoted or not) is still a field.
+    // The map's scale reads as MappaGIS's; a field alone (quoted or not) is still a field.
     let by = |attr: &str| {
         let qml = format!(
             r#"<qgis version="3.40.0"><renderer-v2 type="categorizedSymbol" attr="{attr}"><categories><category value="1" symbol="0" label="One"/></categories>
@@ -3536,7 +3536,7 @@ fn diagrams_carry_over_as_pie_diagrams() {
     let mut layer = crate::Layer::new(1, ds);
     s.apply(&mut layer);
     assert_eq!(layer.diagram, Some(d));
-    // A style with no diagram RustGIS draws (here a text diagram) leaves the layer's own.
+    // A style with no diagram MappaGIS draws (here a text diagram) leaves the layer's own.
     read("text").0.apply(&mut layer);
     assert!(layer.diagram.is_some());
 
@@ -3549,10 +3549,10 @@ fn diagrams_carry_over_as_pie_diagrams() {
     let (s, report) = read("pie-scaled");
     let DiagramSize::Scaled { min_size, max_size, min, max } = s.diagram.unwrap().size else { panic!("not scaled") };
     assert!(min_size == crate::diagram::MIN_SIZE && (max_size - mm(10.0)).abs() < 1e-3 && min == 0.0 && max == 400.0);
-    assert!(said(&report, "smaller than RustGIS draws them"), "{:?}", report.notes);
+    assert!(said(&report, "smaller than MappaGIS draws them"), "{:?}", report.notes);
     assert!(!said(&report, "not by"), "{:?}", report.notes);
 
-    // Histograms and stacked bars are left out, noted: RustGIS's bars draw shares, not values.
+    // Histograms and stacked bars are left out, noted: MappaGIS's bars draw shares, not values.
     for (name, part) in [
         ("histogram", "its histogram diagrams"),
         ("histogram-scaled", "its histogram diagrams"),
@@ -3570,7 +3570,7 @@ fn diagrams_carry_over_as_pie_diagrams() {
     let mut report = Report::default();
     assert!(read_style(&text, "polygons", &mut report).unwrap().diagram.is_some());
     assert!(said(&report, "sized by the sum of their categories, not by `value`"), "{:?}", report.notes);
-    // A text diagram has no RustGIS counterpart.
+    // A text diagram has no MappaGIS counterpart.
     let (s, report) = read("text");
     assert!(s.diagram.is_none());
     assert!(said(&report, "its diagrams (of the kind Text)"), "{:?}", report.notes);
@@ -3619,19 +3619,19 @@ fn diagrams_carry_over_as_pie_diagrams() {
         style(&qml(r##"<DiagramCategory enabled="1"><attribute field="&quot;a&quot; * 2" color="#ff0000"/></DiagramCategory>"##, ""));
     assert!(d.is_none());
     assert!(said(&report, "no category from a field"), "{:?}", report.notes);
-    // Too large, or too wide an outline: drawn at RustGIS's largest, noted.
+    // Too large, or too wide an outline: drawn at MappaGIS's largest, noted.
     let (d, report) = style(&qml(
         r##"<DiagramCategory enabled="1" width="150" penWidth="5"><attribute field="a" color="#ff0000"/></DiagramCategory>"##,
         "",
     ));
     assert!(matches!(d.unwrap().size, DiagramSize::Fixed(r) if r == crate::diagram::MAX_SIZE));
-    assert!(said(&report, "larger than RustGIS draws them") && said(&report, "outline, wider"), "{:?}", report.notes);
+    assert!(said(&report, "larger than MappaGIS draws them") && said(&report, "outline, wider"), "{:?}", report.notes);
     for (width, floored) in [("0", true), ("0.1", true), ("2", false)] {
         let (_, report) = style(&qml(
             &format!(r##"<DiagramCategory enabled="1" width="{width}"><attribute field="a" color="#ff0000"/></DiagramCategory>"##),
             "",
         ));
-        assert_eq!(said(&report, "smaller than RustGIS draws them"), floored, "{width}: {:?}", report.notes);
+        assert_eq!(said(&report, "smaller than MappaGIS draws them"), floored, "{width}: {:?}", report.notes);
     }
     // Between two values: the zero minimum radius is noted independently of the value range.
     let scaled = |lower: &str| {
@@ -3642,7 +3642,7 @@ fn diagrams_carry_over_as_pie_diagrams() {
     let (_, report) = style(&scaled("100"));
     assert!(said(&report, "from a lower value other than 0"), "{:?}", report.notes);
     let (_, report) = style(&scaled("0"));
-    assert!(said(&report, "smaller than RustGIS draws them"), "{:?}", report.notes);
+    assert!(said(&report, "smaller than MappaGIS draws them"), "{:?}", report.notes);
     assert!(!said(&report, "from a lower value other than 0"), "{:?}", report.notes);
     // Several diagrams of a kind left out: only that is said.
     let two = r##"<DiagramCategory enabled="1"><attribute field="a" color="#ff0000"/></DiagramCategory><DiagramCategory enabled="1"><attribute field="b" color="#ff0000"/></DiagramCategory>"##;
@@ -3679,7 +3679,7 @@ fn diagrams_carry_over_as_pie_diagrams() {
     assert!(
         said(
             &report,
-            r#"1 diagram category with a label of its own, which RustGIS's legend shows by its field (the first: a as "Apples")"#
+            r#"1 diagram category with a label of its own, which MappaGIS's legend shows by its field (the first: a as "Apples")"#
         ),
         "{:?}",
         report.notes
@@ -3689,7 +3689,7 @@ fn diagrams_carry_over_as_pie_diagrams() {
         "",
     ));
     assert!(
-        said(&report, "2 diagram categories with a label of their own, which RustGIS's legend shows by their fields"),
+        said(&report, "2 diagram categories with a label of their own, which MappaGIS's legend shows by their fields"),
         "{:?}",
         report.notes
     );
@@ -3832,7 +3832,7 @@ fn groups_past_the_limits_put_their_layers_in_the_group_holding_them() {
     let p = read_project(&qgs, "", &mut report).unwrap();
     assert_eq!(p.groups.len(), crate::MAX_GROUP_DEPTH);
     assert_eq!((p.layers[0].group, p.layers[0].checked, p.layers[0].visible), (Some(crate::MAX_GROUP_DEPTH - 1), false, false));
-    assert!(report.notes.iter().any(|n| n.text.contains("groups past RustGIS's 8 levels") && n.text.contains("(2)")), "{:?}", report.notes);
+    assert!(report.notes.iter().any(|n| n.text.contains("groups past MappaGIS's 8 levels") && n.text.contains("(2)")), "{:?}", report.notes);
 
     // The ninth group drawn as one: its group layer isn't a layer, and its opacity is noted as
     // left out (its layer went in the eighth group).
@@ -3844,7 +3844,7 @@ fn groups_past_the_limits_put_their_layers_in_the_group_holding_them() {
     let p = read_project(&drawn, "", &mut report).unwrap();
     assert_eq!(p.layers.iter().map(|l| l.name.as_str()).collect::<Vec<_>>(), ["a"]);
     assert!(
-        report.notes.iter().any(|n| n.text.contains("drawn as one past RustGIS's group limits give their layers (1: L9 (opacity))")),
+        report.notes.iter().any(|n| n.text.contains("drawn as one past MappaGIS's group limits give their layers (1: L9 (opacity))")),
         "{:?}",
         report.notes
     );
@@ -3891,7 +3891,7 @@ fn groups_past_the_limits_put_their_layers_in_the_group_holding_them() {
 #[test]
 fn blending_modes_read_by_the_numbers_qgis_saves() {
     // QGIS saves its own numbers (measured, QGIS 4.2): 6 is Multiply; Qt's 13 is not one of
-    // RustGIS's modes in them (it is QGIS's "Source"), so it is drawn as Normal with a note.
+    // MappaGIS's modes in them (it is QGIS's "Source"), so it is drawn as Normal with a note.
     for (number, blend, noted) in [
         (0, Blend::Normal, false),
         (1, Blend::Lighten, false),
@@ -3957,7 +3957,7 @@ fn temporal(mode: &str, set: &[(&str, &str)]) -> String {
 }
 
 /// Bookmarks, relations, the map's rotation and time settings, in the shapes QGIS 4.2 saves
-/// them (measured): each read, and what RustGIS has no place for noted.
+/// them (measured): each read, and what MappaGIS has no place for noted.
 #[test]
 fn bookmarks_relations_and_time_read_as_qgis_saves_them() {
     let layer = |id: &str, t: &str| {
@@ -4166,7 +4166,7 @@ fn the_corpus_bookmarks_relations_and_time_settings_read_as_qgis_wrote_them() {
     }
 }
 
-/// Each provider's project in the corpus reads into the source RustGIS opens it from, as QGIS 4.2.3
+/// Each provider's project in the corpus reads into the source MappaGIS opens it from, as QGIS 4.2.3
 /// wrote it (the files needn't be there).
 #[test]
 fn the_corpus_sources_read_as_qgis_wrote_them() {
@@ -4227,7 +4227,7 @@ fn the_corpus_sources_read_as_qgis_wrote_them() {
     assert_eq!(sources, [filtered, (file(gpkg, Some("points"), None), None)]);
     let Source::Virtual { query, from: None, filter: None } = one("virtual-grouped") else { panic!() };
     assert_eq!(query, "SELECT kind, count(*) AS n FROM pts GROUP BY kind");
-    // Web services: each as the service and the layer RustGIS's service commands name (#882 10b).
+    // Web services: each as the service and the layer MappaGIS's service commands name (#882 10b).
     let none = super::WebOptions::default();
     let wfs = |layer: &str, ogc_api: bool, url: &str, filter: Option<Result<String, String>>| Source::Wfs {
         url: url.into(),
@@ -4297,7 +4297,7 @@ fn a_virtual_layer_on_another_layer_takes_its_filter_too() {
     let p2 = read_project(&qgs, "/d", &mut report).unwrap();
     let Source::File { subset, .. } = &p2.layers.iter().find(|l| l.id == "top").unwrap().source else { panic!() };
     assert_eq!(subset.as_deref(), Some("(value > 2) AND (n < 9)"));
-    // A filter past any RustGIS reads isn't kept, noted.
+    // A filter past any MappaGIS reads isn't kept, noted.
     let long = format!("value > {}", "9".repeat(rustgis_data::query::MAX_LEN));
     let qgs = format!(
         "<qgis><projectlayers>{}{}</projectlayers></qgis>",
@@ -4325,7 +4325,7 @@ fn a_virtual_layer_on_another_layer_takes_its_filter_too() {
     let p5 = read_project(&qgs, "/d", &mut report).unwrap();
     let Source::File { subset, .. } = &p5.layers.iter().find(|l| l.id == "v").unwrap().source else { panic!() };
     assert_eq!(subset.as_deref(), Some(format!("kind = '{wide}'").as_str()));
-    // A base layer's filter past any RustGIS reads is left behind, not copied: the virtual
+    // A base layer's filter past any MappaGIS reads is left behind, not copied: the virtual
     // layer's own filter is kept, and each layer that selects from it says so.
     let base_long = format!("./a.gpkg|layername=a|subset=value &gt; {}", "9".repeat(rustgis_data::query::MAX_LEN));
     let qgs = format!(
@@ -4694,7 +4694,7 @@ fn polygons_in(crs: rustgis_data::raster::Crs) -> crate::Layer {
     crate::Layer::new(1, ds)
 }
 
-/// QGIS's 2.5D renderer is RustGIS's extrusion: the roofs' colour as the fill, its height
+/// QGIS's 2.5D renderer is MappaGIS's extrusion: the roofs' colour as the fill, its height
 /// variable as a number, a field or a field times a number (metres from the layer's units), wall
 /// shading as lighting and its shadow as a cast shadow; what differs is noted, and what can't be
 /// raised lies flat, noted.
@@ -4764,7 +4764,7 @@ fn a_two_and_a_half_d_renderer_is_an_extrusion() {
     s.check_extrusion(&mut l, "polygons", &mut report);
     assert!(l.extrusion.is_none());
     s.left_flat("polygons", true, &mut report);
-    // Lying flat, QGIS's farthest-first order is said (raised, RustGIS paints by depth itself).
+    // Lying flat, QGIS's farthest-first order is said (raised, MappaGIS paints by depth itself).
     assert_eq!(
         texts(&report),
         [
@@ -4805,7 +4805,7 @@ fn a_two_and_a_half_d_renderer_is_an_extrusion() {
     s.apply(&mut l);
     assert!(l.extrusion.is_none());
 
-    // An expression RustGIS's extrusion can't take, and no height at all, lie flat.
+    // An expression MappaGIS's extrusion can't take, and no height at all, lie flat.
     let (s, report) = read("renderer-25dRenderer-height-expression-shadow.qml");
     assert_eq!(s.extrusion, Some(None), "flat, taking off an extrusion the layer had");
     let mut raised = polygons_in(Crs::Epsg(2056));
@@ -4907,7 +4907,7 @@ fn points_in(crs: rustgis_data::raster::Crs) -> crate::Layer {
     crate::Layer::new(1, ds)
 }
 
-/// QGIS's heat map renderer is RustGIS's heat map (#882 piece 8b): its radius in its unit (map
+/// QGIS's heat map renderer is MappaGIS's heat map (#882 piece 8b): its radius in its unit (map
 /// units as the project's, or the layer's for a style on its own, made metres), its weight counted
 /// as QGIS counts it, maximum and colour ramp (checked against QGIS 4.4.0); what differs is noted,
 /// and a weight that doesn't read on the layer counts each point 1, noted.
@@ -4941,7 +4941,7 @@ fn a_heat_map_renderer_is_a_heat_map() {
     s.apply(&mut l);
     let mut report = Report::default();
     s.check_heat(&mut l, "points", &mut report);
-    // A field of numbers as it is: QGIS counts an empty one 0, as RustGIS does.
+    // A field of numbers as it is: QGIS counts an empty one 0, as MappaGIS does.
     assert_eq!(heat(&l).weight.as_deref(), Some("value"));
     assert!(report.notes.is_empty(), "{:?}", report.notes);
     let a = l.aggregation.as_ref().unwrap();
@@ -5029,8 +5029,8 @@ fn a_heat_map_renderer_is_a_heat_map() {
         assert!(t.iter().any(|t| t.contains("taken in the layer's units (QGIS takes them in its project's)")), "{t:?}");
         if let Some(says) = says {
             assert!(t.iter().any(|t| t.contains(says)), "{t:?}");
-            // 200 degrees is 22,264 km: held to RustGIS's most.
-            assert!(t.iter().any(|t| t.contains("radius of 22264000 m, held to RustGIS's 0.01 to 1000000 m")), "{t:?}");
+            // 200 degrees is 22,264 km: held to MappaGIS's most.
+            assert!(t.iter().any(|t| t.contains("radius of 22264000 m, held to MappaGIS's 0.01 to 1000000 m")), "{t:?}");
         }
     }
     // In a project, the radius is in the project's units, as QGIS draws it: 200 m on a layer in
@@ -5113,7 +5113,7 @@ fn a_heat_map_renderer_is_a_heat_map() {
     huge.check_heat(&mut l, "points", &mut report);
     assert_eq!(heat(&l).radius, crate::effects::HEAT_RADIUS_METRES.1);
     assert!(
-        texts(&report).iter().any(|t| t.contains("its heat map radius, too large to hold, held to RustGIS's 0.01 to 1000000 m")),
+        texts(&report).iter().any(|t| t.contains("its heat map radius, too large to hold, held to MappaGIS's 0.01 to 1000000 m")),
         "{:?}",
         report.notes
     );
@@ -5203,7 +5203,7 @@ fn a_heat_map_renderer_is_a_heat_map() {
     let mut report = Report::default();
     s.check_heat(&mut l, "p", &mut report);
     assert_eq!((heat(&l).radius, heat(&l).weight.as_deref()), (1.0, None));
-    assert!(texts(&report).iter().any(|t| t.contains("radius of 0.38 points, held to RustGIS's 1 to 200 points")), "{:?}", report.notes);
+    assert!(texts(&report).iter().any(|t| t.contains("radius of 0.38 points, held to MappaGIS's 1 to 200 points")), "{:?}", report.notes);
     assert!(
         texts(&report).iter().any(|t| t.contains("its heat map weight `$area`, which measures geometry: each point counts 1")),
         "{:?}",
@@ -5269,9 +5269,9 @@ fn two_places_says_a_huge_number() {
     assert_eq!(super::two_places(1e307), "1e307");
 }
 
-/// QGIS's point cluster and displacement renderers are RustGIS's clusters and displacement (#882
+/// QGIS's point cluster and displacement renderers are MappaGIS's clusters and displacement (#882
 /// piece 8c): their distance on the page, a cluster's circle and number, a displacement's
-/// placement, ring and centre symbol, in QGIS's millimetres as RustGIS's points (1/96 inch); the
+/// placement, ring and centre symbol, in QGIS's millimetres as MappaGIS's points (1/96 inch); the
 /// renderer inside as the layer's. What differs is noted, and both go only on a point layer.
 #[test]
 fn point_cluster_and_displacement_renderers_are_read() {
@@ -5293,7 +5293,7 @@ fn point_cluster_and_displacement_renderers_are_read() {
     assert_eq!((c.fill, c.outline, c.count), (Some(Rgba::rgb(245, 75, 80)), Rgba::rgb(35, 35, 35), Some(Rgba::rgb(255, 255, 255))));
     assert!(s.grouping_notes.is_empty() && s.renderer.is_some() && s.displacement.is_none(), "{:?}", texts(&report));
     assert!(!texts(&report).iter().any(|t| t.contains("cluster")), "{:?}", texts(&report));
-    // A symbol with no simple marker: drawn as RustGIS's circle (noted), QGIS's 3.2 mm number
+    // A symbol with no simple marker: drawn as MappaGIS's circle (noted), QGIS's 3.2 mm number
     // being four fifths of the 4 mm circle drawn (not noted).
     let text = std::fs::read_to_string(dir.join("renderer-pointCluster.qml")).unwrap();
     let (head, centre) = text.split_once("name=\"centerSymbol\"").unwrap();
@@ -5522,7 +5522,7 @@ fn grouping_symbols_set_by_expressions_are_noted() {
 
 /// Symbol levels on a point layer: each marker layer's pass is its mark's level; a lone marker
 /// at a pass above 0 stays a mark, so its level is kept; a polygon layer's stacked fills, which
-/// RustGIS draws feature by feature still, are noted.
+/// MappaGIS draws feature by feature still, are noted.
 #[test]
 fn symbol_levels_carry_over_to_marks_and_fills_are_noted() {
     let marker = |pass: u8, colour: &str, size: f32| {

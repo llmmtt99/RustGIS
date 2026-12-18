@@ -34,7 +34,7 @@ pub enum LinkedFiles {
     GeoPackage,
 }
 
-/// Where RustGIS offers a vector writer.
+/// Where MappaGIS offers a vector writer.
 #[derive(Clone, Copy)]
 pub struct Write {
     /// Position in the Export Features menu, under the first extension.
@@ -80,7 +80,7 @@ pub(crate) enum ReadBackend {
     DuckDb,
 }
 
-/// A vector format RustGIS reads.
+/// A vector format MappaGIS reads.
 pub struct Format {
     pub name: &'static str,
     pub extensions: &'static [&'static str],
@@ -100,7 +100,7 @@ pub struct Format {
 }
 
 impl Format {
-    /// Whether RustGIS reads the format without an external program.
+    /// Whether MappaGIS reads the format without an external program.
     pub const fn reads_natively(&self) -> bool {
         matches!(self.read, Some(ReadBackend::Native(_)))
     }
@@ -334,7 +334,7 @@ pub fn by_extension(ext: &str) -> Option<&'static Format> {
     FORMATS.iter().find(|format| format.extensions.contains(&ext))
 }
 
-/// Esri's packages, archives of data with the project, map or layer that uses it, which RustGIS
+/// Esri's packages, archives of data with the project, map or layer that uses it, which MappaGIS
 /// recognises but doesn't read yet (#4159): each extension with what it names. ArcGIS Pro's are
 /// 7z archives; ArcMap's are 7z or ZIP, so only what opens them is said.
 const ESRI_PACKAGES: &[(&str, &str)] = &[

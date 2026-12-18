@@ -1,6 +1,6 @@
-//! Extensions: optional sets of RustGIS's own commands that the user turns on or off (#1752).
+//! Extensions: optional sets of MappaGIS's own commands that the user turns on or off (#1752).
 //!
-//! A plugin is a package the user installs; an extension ships with RustGIS and needs nothing
+//! A plugin is a package the user installs; an extension ships with MappaGIS and needs nothing
 //! downloaded. While an extension is off, the commands it owns are refused with a message that
 //! says so (from the ribbon, command search, the command line, scripts, models, Python and the
 //! AI Assistant alike), and the front end hides its tab and buttons.
@@ -9,7 +9,7 @@
 //! `extensions` setting ([`State::from_setting`], [`State::to_setting`]) and start each extension
 //! the setting says nothing about at its default ([`Extension::default_on`]). A session of its
 //! own (the command line, Python, a test) starts with every extension on, so scripts keep
-//! working; `extension.disable` turns one off there too. A setting from a newer RustGIS may name
+//! working; `extension.disable` turns one off there too. A setting from a newer MappaGIS may name
 //! extensions this version doesn't know: they are kept as they were and written back unchanged.
 
 use std::collections::BTreeMap;
@@ -28,7 +28,7 @@ pub struct Extension {
     /// The caption of its own ribbon tab (`extension:<id>`), or `None` for one without a tab:
     /// its buttons are at `place`, or in a group on the Plugins tab.
     pub tab: Option<&'static str>,
-    /// Where its buttons are, for one that adds them to RustGIS's own tabs (`Tab › Group`).
+    /// Where its buttons are, for one that adds them to MappaGIS's own tabs (`Tab › Group`).
     pub place: Option<&'static str>,
     /// Whether the desktop and web apps start with it on until the user says otherwise.
     pub default_on: bool,
@@ -108,7 +108,7 @@ pub fn tab_id(id: &str) -> String {
 }
 
 /// What the user turned on or off, by extension id. Ids this version doesn't know (from a newer
-/// RustGIS) are kept, so saving writes them back as they were. The default state (a session of
+/// MappaGIS) are kept, so saving writes them back as they were. The default state (a session of
 /// its own) has every extension on; one read from the setting starts each at its default.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct State {

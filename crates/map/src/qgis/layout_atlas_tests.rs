@@ -119,7 +119,7 @@ fn an_atlas_left_out_is_said() {
     // Its label prints the atlas's page as written: kept, said as expressions.
     assert_eq!(texts(&p.layouts[0].layout), ["[% @atlas_pagename %], page [% @atlas_featurenumber %] of [% @atlas_totalfeatures %]"]);
     assert!(
-        report.notes.iter().any(|n| n.text.contains("label expressions with no RustGIS counterpart, kept as written (3)")),
+        report.notes.iter().any(|n| n.text.contains("label expressions with no MappaGIS counterpart, kept as written (3)")),
         "{:?}",
         report.notes
     );

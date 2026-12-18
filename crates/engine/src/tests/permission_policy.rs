@@ -2798,11 +2798,11 @@ fn permission_policy_full_access_adds_and_changes_layout_elements() {
     std::fs::copy(data.join("picture.png"), protected.join("picture.png")).unwrap();
     let swap = json!({"element":picture["element"],"path":protected.join("picture.png")});
     let error = s.run_scoped(full.clone(), &Call::command("layout.update", swap)).unwrap_err();
-    assert!(error.contains("picture.png is in, or links into, RustGIS's own settings"), "{error}");
+    assert!(error.contains("picture.png is in, or links into, MappaGIS's own settings"), "{error}");
     let error = s
         .run_scoped(full.clone(), &Call::command("layout.addElement", json!({"kind":"picture","path":protected.join("picture.png")})))
         .unwrap_err();
-    assert!(error.contains("picture.png is in, or links into, RustGIS's own settings"), "{error}");
+    assert!(error.contains("picture.png is in, or links into, MappaGIS's own settings"), "{error}");
     std::fs::remove_dir_all(protected).unwrap();
 
     let path = grid_fgb("layout-policy", 4);
@@ -2813,7 +2813,7 @@ fn permission_policy_full_access_adds_and_changes_layout_elements() {
     std::fs::remove_file(path).unwrap();
 }
 
-/// A north arrow's SVG file is bound as a picture's file is (#4308): one in RustGIS's own settings
+/// A north arrow's SVG file is bound as a picture's file is (#4308): one in MappaGIS's own settings
 /// is refused at Full access, on add and on update.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
@@ -2842,7 +2842,7 @@ fn permission_policy_full_access_refuses_a_north_arrow_svg_in_the_settings() {
         r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>"#,
     )
     .unwrap();
-    let said = "n.svg is in, or links into, RustGIS's own settings";
+    let said = "n.svg is in, or links into, MappaGIS's own settings";
     let error = s
         .run_scoped(full.clone(), &Call::command("layout.addElement", json!({"kind":"northArrow","path":protected.join("n.svg")})))
         .unwrap_err();
@@ -2919,14 +2919,14 @@ fn permission_policy_full_access_reviews_and_runs_local_rasters_and_saves_alike(
         let script = Call::script(&format!("layer.addData {}", json!({"path": gpkg})));
         let error = s.run_scoped(scope.clone(), &script).unwrap_err();
         assert!(error.starts_with("line 1: 'layer.addData' was not run: a QGIS style"), "{error}");
-        // A format whose files RustGIS can't list asks with or without a style: the refusal
+        // A format whose files MappaGIS can't list asks with or without a style: the refusal
         // doesn't suggest "qgisStyle": false, which wouldn't let it run.
         let shp = dir.join("roads.shp");
         std::fs::write(&shp, b"").unwrap();
         for params in [json!({"path": shp}), json!({"path": shp, "qgisStyle": false})] {
             let error = s.run_scoped(scope.clone(), &Call::command("layer.addData", params)).unwrap_err();
             assert!(
-                error.contains("RustGIS can't list every file it would read or write before it runs") && !error.contains("qgisStyle"),
+                error.contains("MappaGIS can't list every file it would read or write before it runs") && !error.contains("qgisStyle"),
                 "{error}"
             );
         }
@@ -2940,7 +2940,7 @@ fn permission_policy_full_access_reviews_and_runs_local_rasters_and_saves_alike(
             let call = Call::command("project.saveAs", json!({"path": unclear}));
             assert!(matches!(s.review(&scope, &call), Outcome::NeedsApproval(_)));
         }
-        // A save whose file can't be resolved isn't said to be in RustGIS's own folders.
+        // A save whose file can't be resolved isn't said to be in MappaGIS's own folders.
         #[cfg(unix)]
         let unresolved = dir.join("new.rgis").join("inner.rgis");
         #[cfg(windows)]
@@ -2948,7 +2948,7 @@ fn permission_policy_full_access_reviews_and_runs_local_rasters_and_saves_alike(
         #[cfg(any(unix, windows))]
         {
             let error = s.run_scoped(scope.clone(), &Call::command("project.saveAs", json!({"path": unresolved}))).unwrap_err();
-            assert!(error.contains("RustGIS couldn't resolve ") && !error.contains("is in, or links into"), "{error}");
+            assert!(error.contains("MappaGIS couldn't resolve ") && !error.contains("is in, or links into"), "{error}");
         }
     }
     let _ = std::fs::remove_dir_all(&dir);
@@ -2969,8 +2969,8 @@ fn permission_policy_full_access_save_over_another_file_asks() {
     let standalone = Scope::agent(AgentAccess::Level(AssistantAccess::Full), false, "stdio", None, Arc::new(Live(AtomicBool::new(true))));
     let over = Call::command("project.saveAs", json!({"path": other}));
     for (scope, way_out) in [
-        (&standalone, "save to a new file, or run it in the RustGIS app or with rustgis-cli run. This call can't ask for your approval"),
-        (&assistant, "save to a new file, or run it yourself in RustGIS. This call can't ask for your approval"),
+        (&standalone, "save to a new file, or run it in the MappaGIS app or with rustgis-cli run. This call can't ask for your approval"),
+        (&assistant, "save to a new file, or run it yourself in MappaGIS. This call can't ask for your approval"),
     ] {
         assert!(matches!(s.review(scope, &over), Outcome::NeedsApproval(_)));
         let error = s.run_scoped(scope.clone(), &over).unwrap_err();
@@ -2992,7 +2992,7 @@ fn permission_policy_full_access_save_over_another_file_asks() {
     assert!(!error.contains("--access full"), "{error}");
     // A name a project can't be saved under is refused as such, at every level, whether or not a
     // file is there: no higher level runs it (#4044).
-    let below_full = "it reads or writes files on this computer, and this caller's access level asks you first; run it in the RustGIS app or with rustgis-cli run, or see whether --access full runs it";
+    let below_full = "it reads or writes files on this computer, and this caller's access level asks you first; run it in the MappaGIS app or with rustgis-cli run, or see whether --access full runs it";
     let shp = dir.join("atlas.shp");
     std::fs::write(&shp, "").unwrap();
     let (save_shp, missing_shp) =
@@ -3039,7 +3039,7 @@ fn permission_policy_full_access_save_over_another_file_asks() {
     let error =
         s.run_scoped(standalone_ask.clone(), &Call::command("layer.addData", json!({"path": shp, "qgisStyle": false}))).unwrap_err();
     assert!(
-        error.contains("asks you first; run it in the RustGIS app or with rustgis-cli run, or see whether --access full runs it")
+        error.contains("asks you first; run it in the MappaGIS app or with rustgis-cli run, or see whether --access full runs it")
             && !error.contains("runs it at --access full"),
         "{error}"
     );
@@ -3050,7 +3050,7 @@ fn permission_policy_full_access_save_over_another_file_asks() {
     assert!(error.contains("saved connections, sign-ins or keys") && !error.contains("reserved"), "{error}");
     // A command whose reserved part Full access runs is held by its files, and says so.
     let error = s.run_scoped(assistant.clone(), &Call::command("plugin.registry", json!({}))).unwrap_err();
-    assert!(error.contains("RustGIS can't list every file it would read or write") && !error.contains("reserved"), "{error}");
+    assert!(error.contains("MappaGIS can't list every file it would read or write") && !error.contains("reserved"), "{error}");
     // A stored project file that can't be checked against the open project's isn't called unsaved.
     #[cfg(unix)]
     {
@@ -3072,7 +3072,7 @@ fn permission_policy_full_access_save_over_another_file_asks() {
     // A refusal for something other than files names the way out too.
     let error = s.run_scoped(assistant.clone(), &Call::command("plugin.install", json!({"path": dir.join("plugin.zip")}))).unwrap_err();
     assert!(
-        error.contains("it is reserved to you") && error.ends_with("run it yourself in RustGIS. This call can't ask for your approval"),
+        error.contains("it is reserved to you") && error.ends_with("run it yourself in MappaGIS. This call can't ask for your approval"),
         "{error}"
     );
     // Below Full access, the way out is the caller's own setting.
@@ -3080,7 +3080,7 @@ fn permission_policy_full_access_save_over_another_file_asks() {
     let new = Call::command("project.saveAs", json!({"path": mine}));
     let error = s.run_scoped(ask, &new).unwrap_err();
     assert!(
-        error.contains("asks you first; run it yourself in RustGIS, or see whether the assistant's Full access runs it")
+        error.contains("asks you first; run it yourself in MappaGIS, or see whether the assistant's Full access runs it")
             && !error.contains("rustgis-cli"),
         "{error}"
     );
@@ -3106,7 +3106,7 @@ fn permission_policy_save_to_a_non_utf8_project_path_does_not_panic() {
     assert!(matches!(s.review(&standalone, &Call::command("project.save", json!({}))), Outcome::Allowed));
 }
 
-/// A save into RustGIS's own plugin folder still asks at Full access, and the refusal names it.
+/// A save into MappaGIS's own plugin folder still asks at Full access, and the refusal names it.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn permission_policy_full_access_refusal_names_a_protected_file() {
@@ -3121,14 +3121,14 @@ fn permission_policy_full_access_refusal_names_a_protected_file() {
     assert!(!path.exists());
     assert!(
         error.starts_with("'project.saveAs' was not run: ")
-            && error.contains("project.rgis is in, or links into, RustGIS's own settings, data or plugin folders"),
+            && error.contains("project.rgis is in, or links into, MappaGIS's own settings, data or plugin folders"),
         "{error}"
     );
     // A file already there gets the same refusal: Full access learns nothing of what is in them.
     let there = protected.join("there.rgis");
     std::fs::write(&there, "{}").unwrap();
     let error = s.run_scoped(outside_agent(AssistantAccess::Full), &Call::command("project.saveAs", json!({"path": there}))).unwrap_err();
-    assert!(error.contains("there.rgis is in, or links into, RustGIS's own settings") && !error.contains("exists"), "{error}");
+    assert!(error.contains("there.rgis is in, or links into, MappaGIS's own settings") && !error.contains("exists"), "{error}");
     // A name a project can't take is refused as such there too, as anywhere else (#4044).
     let error = s
         .run_scoped(outside_agent(AssistantAccess::Full), &Call::command("project.saveAs", json!({"path": protected.join("atlas.shp")})))
@@ -3139,7 +3139,7 @@ fn permission_policy_full_access_refusal_names_a_protected_file() {
     let dem = protected.join("dem.tif");
     std::fs::copy(data.join("dem.tif"), &dem).unwrap();
     let error = s.run_scoped(outside_agent(AssistantAccess::Full), &Call::command("layer.addData", json!({"path": dem}))).unwrap_err();
-    assert!(error.contains("dem.tif is in, or links into, RustGIS's own settings") && !error.contains("qgisStyle"), "{error}");
+    assert!(error.contains("dem.tif is in, or links into, MappaGIS's own settings") && !error.contains("qgisStyle"), "{error}");
     // Adding a file there is refused alike whether or not it is there.
     std::fs::write(protected.join("there.geojson"), r#"{"type":"FeatureCollection","features":[]}"#).unwrap();
     let add = |s: &mut Session, name: &str| {
@@ -3148,7 +3148,7 @@ fn permission_policy_full_access_refusal_names_a_protected_file() {
     };
     let (found, missing) = (add(&mut s, "there.geojson"), add(&mut s, "absent.geojson"));
     assert_eq!(found.replace("there", "absent"), missing);
-    assert!(found.contains("there.geojson is in, or links into, RustGIS's own settings"), "{found}");
+    assert!(found.contains("there.geojson is in, or links into, MappaGIS's own settings"), "{found}");
     assert_eq!(std::fs::read_to_string(&there).unwrap(), "{}");
 }
 
@@ -3180,7 +3180,7 @@ fn permission_policy_assistant_full_access_checks_protected_path_ancestors() {
 }
 
 /// The upload destination is the data store, not the caller's source path. Full access must still
-/// ask before a copy can put a file in the directory RustGIS loads plugins from.
+/// ask before a copy can put a file in the directory MappaGIS loads plugins from.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn permission_policy_assistant_full_access_protects_plugin_files() {
@@ -3593,7 +3593,7 @@ fn permission_policy_relative_paths_are_checked_beside_the_project() {
     std::fs::remove_dir_all(root).unwrap();
 }
 
-/// A relative path from a project saved in RustGIS's own plugin folder, or a `~` path leading
+/// A relative path from a project saved in MappaGIS's own plugin folder, or a `~` path leading
 /// there, is checked as the file it names: Full access still asks, and nothing is written (#3390).
 #[cfg(not(target_arch = "wasm32"))]
 #[test]

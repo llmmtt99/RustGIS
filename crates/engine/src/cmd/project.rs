@@ -12,8 +12,8 @@ pub fn commands() -> Vec<C> {
     vec![
         // Replacing or saving the project isn't an undoable edit: these are `.view()` commands
         // that manage `dirty` and the history themselves.
-        C::new("project.new", "New Project", "Project", new).roles(&[]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Replaces)).key("Mod+N").view().params(r#"{"name"?: string}"#),
-        C::new("project.sample", "World Atlas Sample", "Project", sample).roles(&[]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Replaces)).view(),
+        C::new("project.new", "New Project", "Project", new).roles(&[]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Replaces)).key("Mod+N").view().params(r#"{"name"?: string, "template"?: bool (use the loaded built-in plugin's project template when available; omitted or false creates an upstream empty project), "blank"?: bool (force the upstream empty project)}"#),
+        C::new("project.sample", "Built-in Sample", "Project", sample).roles(&[]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Replaces)).view(),
         C::new("project.open", "Open Project", "Project", open).roles(&[]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Replaces).with(crate::policy::Effect::Files)).key("Mod+O").view().params(r#"{"path": string}"#),
         C::new("project.openText", "Open Project (from text)", "Project", open_text).roles(&[crate::ParamRole { key: "text", role: crate::Role::Document(crate::Document::Project) }]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Replaces).with(crate::policy::Effect::Network)).view().params(r#"{"text": project JSON, "fileName"?: string, "package"?: "true for package contents: never restore saved layer secrets"}"#),
         C::new("project.save", "Save Project", "Project", save).inputs(save_inputs).roles(&[]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Files)).key("Mod+S").view().params(r#"{"path"?: string}"#),
@@ -664,7 +664,7 @@ fn repair_terrain_water(s: &mut Session) {
     }
     // The water's level field (#1915) and the block's water depth field (#2317) are numeric fields
     // of the water layer, as `map.terrain` checks them: one the layer lost, or holds as text, since
-    // the project was saved (its data replaced outside RustGIS) is cleared and said, as
+    // the project was saved (its data replaced outside MappaGIS) is cleared and said, as
     // `edit.deleteField` does. A field matching but for case is kept; a water layer that isn't
     // there is left alone (the water keeps its name for a layer of that name).
     let (mut levels, mut depths) = (Vec::new(), Vec::new());
@@ -841,7 +841,29 @@ pub(crate) fn database_needs_open(layer: &rustgis_map::Layer) -> bool {
 }
 
 fn new(s: &mut Session, p: &Value) -> CmdResult {
-    let mut project = Project::new(super::ps(p, "name").unwrap_or("Untitled"));
+    let name = super::ps(p, "name").unwrap_or("Untitled");
+    let blank = super::b(p, "blank").unwrap_or(false);
+    let want_template = super::b(p, "template").unwrap_or(false);
+    if want_template && !blank {
+        match crate::builtin_templates::from_template(s, name, p) {
+            Ok(Some((project, named))) => {
+                let mut project = project;
+                if let Some(basemap) = s.new_map_basemap {
+                    project.map_mut().basemap = basemap;
+                }
+                reset(s, project)?;
+                named.say(s, "the project template");
+                s.path = None;
+                return Ok(Value::Null);
+            }
+            Ok(None) => {}
+            Err(e) => {
+                log::warn!("built-in project template unavailable: {e}");
+                s.warn(format!("built-in project template unavailable, starting an empty project: {e}"));
+            }
+        }
+    }
+    let mut project = Project::new(name);
     if let Some(basemap) = s.new_map_basemap {
         project.map_mut().basemap = basemap;
     }
@@ -850,7 +872,21 @@ fn new(s: &mut Session, p: &Value) -> CmdResult {
     Ok(Value::Null)
 }
 
-fn sample(s: &mut Session, _: &Value) -> CmdResult {
+fn sample(s: &mut Session, p: &Value) -> CmdResult {
+    match crate::builtin_templates::sample(s, "TL-DEMO", p) {
+        Ok(Some((project, named))) => {
+            reset(s, project)?;
+            named.say(s, "the sample project");
+            s.active_layer = s.map().layer_by_name("TL_TOWER").map(|l| l.id);
+            s.path = None;
+            return Ok(Value::Null);
+        }
+        Ok(None) => {}
+        Err(e) => {
+            log::warn!("built-in sample unavailable: {e}");
+            s.warn(format!("built-in sample unavailable, opening the World Atlas sample instead: {e}"));
+        }
+    }
     reset(s, crate::sample::world_project())?;
     s.active_layer = s.map().layer_by_name("Countries").map(|l| l.id);
     s.path = None;
@@ -868,7 +904,7 @@ const MAX_PACKAGE: u64 = 1 << 30;
 /// no Cancel between them.
 fn open(s: &mut Session, p: &Value) -> CmdResult {
     let path = PathBuf::from(super::ps(p, "path").ok_or("path is required")?);
-    // An Esri package isn't a project RustGIS opens: said by name, with how to get at its data (#4159).
+    // An Esri package isn't a project MappaGIS opens: said by name, with how to get at its data (#4159).
     if let Some(refused) = rustgis_data::formats::package_refusal(&path) {
         return Err(format!("{}: {refused}", path.display()));
     }

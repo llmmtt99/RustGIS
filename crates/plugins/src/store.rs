@@ -1,4 +1,4 @@
-//! Installed plugins on disk (desktop and command line): packages in RustGIS's data folder,
+//! Installed plugins on disk (desktop and command line): packages in MappaGIS's data folder,
 //! loaded at startup, plus plugin folders added for development.
 //!
 //! ```text
@@ -52,7 +52,7 @@ struct State {
     disabled: Vec<String>,
     #[serde(default)]
     folders: Vec<String>,
-    /// Keys a newer RustGIS added, written back as they were.
+    /// Keys a newer MappaGIS added, written back as they were.
     #[serde(flatten)]
     other: serde_json::Map<String, serde_json::Value>,
     /// Why `state.json` couldn't be read, when it couldn't: it is then never written over.
@@ -65,7 +65,7 @@ fn state_path() -> Option<PathBuf> {
 }
 
 /// `state.json`: none, or an empty one, is no plugin disabled or added from a folder. One that can't
-/// be read (or that a newer RustGIS wrote in a shape this one doesn't know) is said by
+/// be read (or that a newer MappaGIS wrote in a shape this one doesn't know) is said by
 /// [`load_installed`], which then loads no plugin, and kept as it is: [`write_state`] refuses to
 /// write over it.
 fn read_state() -> State {
@@ -143,6 +143,28 @@ pub fn startup_paths() -> Option<Vec<PathBuf>> {
     Some(paths)
 }
 
+/// Built-in plugin folders beside the running executable: `<exe dir>/plugins/<name>/` with a
+/// `plugin.json` manifest. A brand build installs bundled plugins there; they load by default.
+fn builtin_plugin_paths() -> Vec<PathBuf> {
+    let Some(root) = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(Path::to_path_buf))
+        .map(|dir| dir.join("plugins"))
+    else {
+        return Vec::new();
+    };
+    let mut paths: Vec<PathBuf> = std::fs::read_dir(&root)
+        .map(|rd| {
+            rd.flatten()
+                .map(|e| e.path())
+                .filter(|p| p.is_dir() && p.join("plugin.json").is_file())
+                .collect()
+        })
+        .unwrap_or_default();
+    paths.sort();
+    paths
+}
+
 /// Loads every installed package and plugin folder (and the cached blocklist); returns what
 /// couldn't be loaded.
 pub fn load_installed() -> Vec<String> {
@@ -175,11 +197,15 @@ pub fn load_installed() -> Vec<String> {
         ));
         return errors;
     }
-    let mut paths: Vec<PathBuf> =
+    // Built-in plugins beside the executable load first; app data packages and development
+    // folders follow, so an installed copy or folder of the same id overrides the built-in one.
+    let mut paths = builtin_plugin_paths();
+    let mut app_paths: Vec<PathBuf> =
         std::fs::read_dir(&dir).map(|rd| rd.flatten().map(|e| e.path()).filter(|p| package_path(p)).collect()).unwrap_or_default();
-    paths.sort();
+    app_paths.sort();
     // Folders after packages: a development copy wins over an installed one.
-    paths.extend(st.folders.iter().map(PathBuf::from));
+    app_paths.extend(st.folders.iter().map(PathBuf::from));
+    paths.extend(app_paths);
     for path in paths {
         match read_package(&path).and_then(|pkg| crate::load(pkg, &path.display().to_string())) {
             Ok(p) => {

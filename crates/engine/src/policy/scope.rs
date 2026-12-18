@@ -52,7 +52,7 @@ pub enum AgentAccess {
     /// Apply the same levels as the built-in assistant, with agent undo ownership.
     Level(AssistantAccess),
 }
-/// How much an assistant or connected agent does through RustGIS without asking.
+/// How much an assistant or connected agent does through MappaGIS without asking.
 /// Never saved with a project; a new [`Scope::assistant`] asks.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum AssistantAccess {
@@ -249,7 +249,7 @@ impl Pending {
     }
     /// [`Self::covered_by`], and when it is covered, runs the remembered plan in place of this
     /// review's: the same plan, with the guards its first review fixed on its files. So a file
-    /// swapped into RustGIS's own folders since that approval is refused as it is opened, where this
+    /// swapped into MappaGIS's own folders since that approval is refused as it is opened, where this
     /// review, seeing it there now, would fix none (#4128).
     pub fn adopt_remembered(&mut self, remembered: &Remembered) -> bool {
         let covered = self.covered_by(remembered);

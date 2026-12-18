@@ -87,7 +87,7 @@ define_class!(
     // SAFETY: NSObject has no subclassing requirements, and this class doesn't implement Drop.
     #[unsafe(super(NSObject))]
     #[thread_kind = MainThreadOnly]
-    #[name = "RustGISTextEntry"]
+    #[name = "MappaGISTextEntry"]
     #[ivars = EntryIvars]
     pub(super) struct Entry;
 

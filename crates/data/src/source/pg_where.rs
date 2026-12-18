@@ -3,7 +3,7 @@
 //!
 //! Exact means the condition is true, false or unknown (null) for every row just as the
 //! expression is ([`crate::query::matches`]), including null and NaN values. What isn't exact is
-//! left out: dates, yes/no fields, arithmetic, functions, variables, text ordering (RustGIS orders
+//! left out: dates, yes/no fields, arithmetic, functions, variables, text ordering (MappaGIS orders
 //! text by its own case folding, a server by its collation) and text compared with text that isn't
 //! ASCII. Text compares ignoring case as the expression does: the column's ASCII letters, and the
 //! three other letters Unicode lowers to ASCII ([`fold_case`](crate::value::fold_case): the Kelvin
@@ -23,7 +23,7 @@
 //! lowered by nested `REPLACE`s compared in a binary collation, which don't depend on the
 //! server's collation either, and compared byte for byte: as `BINARY` on MySQL, whose `=` would
 //! otherwise ignore trailing spaces, and with a character after it on SQL Server, whose `=` ignores
-//! them even so. MySQL's values are written into the statement (numbers RustGIS writes, text as
+//! them even so. MySQL's values are written into the statement (numbers MappaGIS writes, text as
 //! hexadecimal), as its reads go by the text protocol; SQL Server binds text and writes numbers.
 //! SQL Server isn't sent a `LIKE`: its `_` counts a character past U+FFFF as two.
 
@@ -490,7 +490,7 @@ impl Dialect {
             (Dialect::Postgres, Param::Int(_)) => format!("${n}::int8"),
             (Dialect::Postgres, Param::Float(_)) => format!("${n}::float8"),
             (Dialect::Postgres, Param::Text(_)) => format!("${n}::text"),
-            // Numbers RustGIS writes; a float with an exponent, so MySQL and SQL Server read it as
+            // Numbers MappaGIS writes; a float with an exponent, so MySQL and SQL Server read it as
             // a float (`1.5e0`), in as many digits as give it back exactly.
             (_, Param::Int(i)) => i.to_string(),
             (_, Param::Float(x)) => format!("{x:e}"),

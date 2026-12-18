@@ -7087,7 +7087,7 @@ fn render_frame_attempt(
             (true, true, Some(pic)) => Canvas::recording_on(pic),
             (true, false, Some(pic)) => Canvas::padded(pic, pad),
             (true, true, None) => pm.sub(w, h)?,
-            (true, false, None) => Canvas::new(w, h)?,
+            (true, false, None) => offscreen_pool::canvas(w, h)?,
             (false, ..) => Canvas::new(1, 1)?,
         };
         if let Some(s) = drop_shadow.filter(|_| records) {
@@ -7938,6 +7938,7 @@ fn render_frame_attempt(
                         if gpu_own && !layer_drew {
                             // Nothing drawn: nothing to place.
                             cpu_dirty = dirty_before;
+                            offscreen_pool::recycle(&mut target);
                         } else if gpu_own && let Some(empty) = Canvas::new(1, 1) {
                             let picture = std::sync::Arc::new(std::mem::replace(&mut target, empty).into_pixmap());
                             cpu_dirty = dirty_before;
@@ -7963,6 +7964,7 @@ fn render_frame_attempt(
                                 }
                             } else {
                                 composite(&mut pm, target.pixmap());
+                                offscreen_pool::recycle(&mut target);
                             }
                         }
                     }
@@ -9838,7 +9840,7 @@ fn render_frame_attempt(
             if !direct {
                 shadow_left_out |= !cast_shadow(&mut target, drop_shadow, &layer.name, ctx.ppp);
                 // The pad its shadow was cast from cut off.
-                let target = target.into_map()?;
+                let mut target = target.into_map()?;
                 if target.is_recording() {
                     pm.place(target, Transform::identity(), opacity, layer_blend, None);
                 } else if gpu_own {
@@ -9847,9 +9849,12 @@ fn render_frame_attempt(
                     if layer_drew {
                         place_alone(pm.pixels(), &mut cmds, &mut cpu_dirty, &mut runs, std::sync::Arc::new(target.into_pixmap()), opacity)?;
                         gpu_alone += 1;
+                    } else {
+                        offscreen_pool::recycle(&mut target);
                     }
                 } else {
                     composite(&mut pm, target.pixmap());
+                    offscreen_pool::recycle(&mut target);
                 }
             }
         }
@@ -22974,3 +22979,5 @@ mod to_come_tests {
         assert!(said(true, true).to_come_text().unwrap_or_default().contains("texture or light adapted to the landforms"));
     }
 }
+
+mod offscreen_pool;

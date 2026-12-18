@@ -1,5 +1,5 @@
 //! The MCP `snapshot`'s `save_path`, written after its deferred completion resumes: checked again
-//! against RustGIS's own folders as it is written, under the admission's guard (#4005).
+//! against MappaGIS's own folders as it is written, under the admission's guard (#4005).
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -30,7 +30,7 @@ fn isolated(name: &str) -> bool {
     true
 }
 
-/// A folder `out` to save the snapshot in, and RustGIS's plugin folder (which this sets), both in
+/// A folder `out` to save the snapshot in, and MappaGIS's plugin folder (which this sets), both in
 /// a fresh folder for test `test`. With `files`, the map also draws a PMTiles archive on this
 /// computer, so the render reads files it can't all list.
 struct Saving {
@@ -77,9 +77,9 @@ impl Saving {
     }
 }
 
-/// The words a write gives for `path`, in or linking into RustGIS's own folders.
+/// The words a write gives for `path`, in or linking into MappaGIS's own folders.
 fn protected_words(path: &Path) -> String {
-    format!("{} is in, or links into, RustGIS's own settings, data or plugin folders", path.display())
+    format!("{} is in, or links into, MappaGIS's own settings, data or plugin folders", path.display())
 }
 
 /// Saves the snapshot `args` asks for, deferred and admitted for `scope` (approved first with

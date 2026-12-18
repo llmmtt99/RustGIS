@@ -99,7 +99,7 @@ fn decode(bytes: &[u8]) -> (Cow<'_, str>, Option<crate::loss::Note>) {
     let Some(encoding) = page.as_deref().and_then(encoding_of) else {
         let said = match page.as_deref() {
             Some(p) => format!(
-                "the drawing's text isn't UTF-8 and its code page '{p}' isn't one RustGIS knows: it is read as Latin-1, so non-ASCII text (such as layer names) may be wrong"
+                "the drawing's text isn't UTF-8 and its code page '{p}' isn't one MappaGIS knows: it is read as Latin-1, so non-ASCII text (such as layer names) may be wrong"
             ),
             None => "the drawing's text isn't UTF-8 and it names no code page ($DWGCODEPAGE): it is read as Latin-1, so non-ASCII text (such as layer names) may be wrong".to_string(),
         };
@@ -1285,7 +1285,7 @@ struct Drawing {
 }
 
 /// Entities that can't be drawn, counted by layer (as written; compared ignoring case), paper
-/// space, and kind: one RustGIS doesn't draw (its name), or one it can't read (`None`).
+/// space, and kind: one MappaGIS doesn't draw (its name), or one it can't read (`None`).
 type LostCounts = BTreeMap<(String, bool, Option<String>), usize>;
 
 /// The magnitude of an ACI color index (negative means its layer is off). The one signed
@@ -1483,7 +1483,7 @@ struct Out {
     vertex_capped: bool,
     /// The copies the arrays above make together on the current nesting path.
     copies: usize,
-    /// Entities placed that RustGIS doesn't draw, by kind, and that couldn't be read.
+    /// Entities placed that MappaGIS doesn't draw, by kind, and that couldn't be read.
     unread: BTreeMap<String, usize>,
     bad: usize,
     /// INSERTs on the current path placed with a fallback extrusion direction, not yet charged:
@@ -1934,7 +1934,7 @@ pub fn read(file_name: &str, bytes: &[u8], opts: &Options) -> Result<Vec<(Datase
         let kinds: Vec<String> = out.unread.iter().map(|(k, n)| format!("{n} {k}")).collect();
         report.messages.push(crate::loss::Note::loss(
             crate::loss::LossCode::DroppedFeature,
-            format!("entities RustGIS doesn't draw were left out: {}", kinds.join(", ")),
+            format!("entities MappaGIS doesn't draw were left out: {}", kinds.join(", ")),
         ));
     }
     let skipped = out.bad + out.cut;
@@ -2085,7 +2085,7 @@ pub fn read(file_name: &str, bytes: &[u8], opts: &Options) -> Result<Vec<(Datase
             None if out.blocked > 0 => format!(
                 "{file_name}: everything it draws is in its inserted blocks (图块), which were left out; add it with \"blocks\": true to draw them"
             ),
-            None => format!("{file_name}: nothing RustGIS draws"),
+            None => format!("{file_name}: nothing MappaGIS draws"),
         }));
     }
     // DXF diagnostics count each cause in their own units. Keep those counts together when
@@ -2149,7 +2149,7 @@ pub fn layers(file_name: &str, bytes: &[u8]) -> Result<Vec<String>> {
 mod tests {
     use super::*;
 
-    /// An entity RustGIS doesn't draw, or can't read, is counted where it would have been drawn:
+    /// An entity MappaGIS doesn't draw, or can't read, is counted where it would have been drawn:
     /// not at all in a block the drawing never places, and once for each placement of one it does.
     #[test]
     fn lost_entities_are_counted_where_they_would_be_drawn() {
@@ -2177,7 +2177,7 @@ mod tests {
         assert!(said(&redefined).is_empty(), "{:?}", said(&redefined));
         assert_eq!(
             said(&drawing("0 INSERT 2 B 10 5 20 5 0 INSERT 2 B 10 9 20 9")),
-            [("entities RustGIS doesn't draw were left out: 2 IMAGE".to_string(), Some(crate::loss::LossCode::DroppedFeature))]
+            [("entities MappaGIS doesn't draw were left out: 2 IMAGE".to_string(), Some(crate::loss::LossCode::DroppedFeature))]
         );
         // Blocks left out, or a layer not asked for: their contents aren't drawn, so nothing of
         // them is lost.
@@ -3899,7 +3899,7 @@ mod tests {
         assert!(!l[0].1.messages.iter().any(|m| m.contains("code page") || m.contains("Latin-1")), "{:?}", l[0].1.messages);
     }
 
-    /// A code page RustGIS doesn't know falls back to Latin-1, and says so: a reader never guesses
+    /// A code page MappaGIS doesn't know falls back to Latin-1, and says so: a reader never guesses
     /// silently.
     #[test]
     fn an_unknown_code_page_is_said() {

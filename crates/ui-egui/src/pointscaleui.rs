@@ -109,7 +109,7 @@ mod tests {
         assert_eq!(parse(&value(None)), Saved::Read(None));
     }
 
-    /// Another copy of RustGIS saved the setting meanwhile: the window reads it back.
+    /// Another copy of MappaGIS saved the setting meanwhile: the window reads it back.
     #[test]
     fn an_overtaken_setting_is_read_again() {
         use std::sync::{Arc, Mutex};

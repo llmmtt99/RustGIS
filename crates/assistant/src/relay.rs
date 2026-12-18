@@ -128,7 +128,7 @@ struct Request {
     state: Arc<AtomicU8>,
 }
 
-/// A RustGIS-side approval, scoped to one exact MCP message and one run's grant.
+/// A MappaGIS-side approval, scoped to one exact MCP message and one run's grant.
 #[derive(Clone)]
 pub struct Approval {
     pub id: u64,
@@ -620,7 +620,7 @@ impl Relay {
         }
         let listener = TcpListener::bind(addr).map_err(|e| {
             if e.kind() == std::io::ErrorKind::AddrInUse {
-                format!("{addr}: the port is in use (another RustGIS, or another program); set {PORT_ENV} to another port")
+                format!("{addr}: the port is in use (another MappaGIS, or another program); set {PORT_ENV} to another port")
             } else {
                 format!("{addr}: {e}")
             }
@@ -811,7 +811,7 @@ impl Relay {
         self.complete_archive_read(s, result, None);
     }
 
-    /// Ends the admitted archive command for good because RustGIS is closing: `why` answers it
+    /// Ends the admitted archive command for good because MappaGIS is closing: `why` answers it
     /// and every remaining request of its message, none of which runs, and the slot is cleared.
     pub fn abandon_archive_read(&self, s: &mut Session, why: String) {
         self.complete_archive_read(s, Err(why.clone()), Some(&why));
@@ -941,7 +941,7 @@ impl Relay {
     }
 
     /// With automatic approval off, gated MCP messages attached with this grant wait for
-    /// RustGIS-side approval. Neither --yes nor the global relay checkbox widens the grant.
+    /// MappaGIS-side approval. Neither --yes nor the global relay checkbox widens the grant.
     pub fn grant_reviewed(&self, auto: bool) -> Result<Grant, String> {
         self.grant_with_policy(if auto { AgentAccess::Allow } else { AgentAccess::Review })
     }
@@ -1527,7 +1527,7 @@ fn connection(stream: TcpStream, slot: &mut Slot) {
             && app_busy(&shared, asked_at)
             && state.compare_exchange(PENDING, CANCELLED, SeqCst, SeqCst).is_ok()
         {
-            let busy = "RustGIS isn't drawing (a dialog is open, a long task is running, or its window is hidden); the request was not run, try again when it is back";
+            let busy = "MappaGIS isn't drawing (a dialog is open, a long task is running, or its window is hidden); the request was not run, try again when it is back";
             if !send_line(&mut output, &error_reply(&id, BUSY_CODE, busy)) {
                 return;
             }

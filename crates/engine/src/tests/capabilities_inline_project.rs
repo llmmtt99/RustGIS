@@ -110,7 +110,7 @@ fn model_file(params: Value) -> String {
 
 /// A web tool holding its steps.
 fn web_tool_file(params: Value) -> String {
-    json!({"format": "RustGIS web tool", "version": 1, "name": "Slope", "steps": [{"tool": "raster.function", "params": params}]})
+    json!({"format": "MappaGIS web tool", "version": 1, "name": "Slope", "steps": [{"tool": "raster.function", "params": params}]})
         .to_string()
 }
 

@@ -132,12 +132,12 @@ A mosaic takes at least one panel.	Mozaika ən azı bir panel tələb edir.
 A mosaic takes at most {max} panels.	Mozaika ən çox {max} panel qəbul edir.
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	Ad və ya EPSG kodu, WKT və ya PROJ sətri; boş olduqda: proyeksiyalıdırsa xəritənin öz sistemi, əks halda görünüşün mərkəzindəki UTM zonası
 a name, or owner/name such as giswqs/geospatial	ad və ya sahib/ad, məsələn giswqs/geospatial
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	Təkrar istifadə edə biləcəyiniz adlı son nöqtə. Açarlar, onları bu kompüterdə yadda saxlamağı seçməsəniz, RustGIS bağlanana qədər saxlanılır; bağlantının özü onları heç vaxt saxlamır.
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	Təkrar istifadə edə biləcəyiniz adlı son nöqtə. Açarlar, onları bu kompüterdə yadda saxlamağı seçməsəniz, MappaGIS bağlanana qədər saxlanılır; bağlantının özü onları heç vaxt saxlamır.
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	Təkrar istifadə edə biləcəyiniz adlı son nöqtə. Parollar və açarlar bu kompüterdə yadda saxlamağı seçməsəniz, bu sessiya boyunca qüvvədədir; bağlantının özü onları heç vaxt saxlamır.
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	Təkrar istifadə edə biləcəyiniz adlı son nöqtə. Parollar, onları bu kompüterin parol anbarında yadda saxlamağı seçməsəniz, bu sessiya boyu qüvvədədir.
 A new GeoPackage	Yeni GeoPackage
 A new table in a GeoPackage	GeoPackage-də yeni cədvəl
-a newer RustGIS saved them in a form this version can't read	daha yeni RustGIS onları bu versiyanın oxuya bilmədiyi formada saxlayıb
+a newer MappaGIS saved them in a form this version can't read	daha yeni MappaGIS onları bu versiyanın oxuya bilmədiyi formada saxlayıb
 A node cannot connect to itself.	Düyün özünə qoşula bilməz.
 A notebook of text and command cells.	Mətn və əmr xanalarından ibarət bloknot.
 a number	ədəd
@@ -203,8 +203,8 @@ A zone is a polygon layer's name or id.	Zona poliqon layının adı və ya ident
 A5 Grid	A5 toru
 About	Haqqında
 About plugins	Plaginlər haqqında
-About RustGIS	RustGIS haqqında
-About RustGIS.	RustGIS haqqında.
+About MappaGIS	MappaGIS haqqında
+About MappaGIS.	MappaGIS haqqında.
 Above	Yuxarı
 Above Left	Yuxarı sol
 Above Right	Yuxarı sağ
@@ -434,8 +434,8 @@ Agent threads	Agent axınları
 Agent threads stopped: {n}.	Dayandırılan agent axınları: {n}.
 Agent work	Agent work
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	Agentlərin tam girişi var: skriptləri, tapşırıqları, modelləri və plaginləri işə sala bilərlər. MCP relyni dayandırmaq üçün klikləyin
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	Bu kompüterdəki agentlər hələ də RustGIS-i idarə edə bilər: bu, genişlənmənin hissəsi deyil. Dayandırmaq üçün status panelindəki vəziyyətinə klikləyin.
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	Qoşulan bu kompüterdəki agentlər (Claude Code, Codex, Cursor və digərləri) RustGIS-in alətləri ilə burada açıq olan xəritə üzərində işləyir: faylları aça, saxlaya və vebdən istifadə edə bilərlər. Skriptlər və plagin idarəsi söndürülü qalır.
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	Bu kompüterdəki agentlər hələ də MappaGIS-i idarə edə bilər: bu, genişlənmənin hissəsi deyil. Dayandırmaq üçün status panelindəki vəziyyətinə klikləyin.
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	Qoşulan bu kompüterdəki agentlər (Claude Code, Codex, Cursor və digərləri) MappaGIS-in alətləri ilə burada açıq olan xəritə üzərində işləyir: faylları aça, saxlaya və vebdən istifadə edə bilərlər. Skriptlər və plagin idarəsi söndürülü qalır.
 Agents then run commands, change files and use the web on this computer without asking you.	Agentlər bu kompüterdə sizdən soruşmadan əmrlər işlədəcək, faylları dəyişəcək və vebdən istifadə edəcək.
 Agents without MCP can write a script (one command per line) to:	MCP olmayan agentlər skript yaza bilər (hər sətirdə bir əmr):
 Aggregate Points to A5	Nöqtələri A5 üzrə aqreqasiya et
@@ -467,12 +467,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	Obyekt seçiminə icazə ver
 Allow only certain combinations of values across fields.	Sahələr arasında yalnız müəyyən qiymət kombinasiyalarına icazə verin.
 Allow this action?	Bu əməliyyata icazə verilsin?
-Allow this agent's RustGIS action?	Bu agentin RustGIS əməliyyatına icazə verilsin?
+Allow this agent's MappaGIS action?	Bu agentin MappaGIS əməliyyatına icazə verilsin?
 Along lines	Xətlər boyunca
 Along Selected Line	Seçilmiş xətt boyunca
 Alpine	Alp
 Also opens supported files and creates new exports in the saved project's folder.	Həmçinin saxlanmış layihənin qovluğunda dəstəklənən faylları açır və yeni ixraclar yaradır.
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	RustGIS bağlanana qədər faylları, interneti, skriptləri və quraşdırılmış plaginləri də istifadə edir. Qorunan fayllar, SQL və tətbiq parametrlərində dəyişikliklər üçün yenə soruşulur.
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	MappaGIS bağlanana qədər faylları, interneti, skriptləri və quraşdırılmış plaginləri də istifadə edir. Qorunan fayllar, SQL və tətbiq parametrlərində dəyişikliklər üçün yenə soruşulur.
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -485,11 +485,11 @@ Always	Həmişə
 Always allow	Həmişə icazə ver
 Always on a box	Həmişə qutu üzərində
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3 və ya S3 ilə uyğun xidmət (MinIO, Cloudflare R2, Wasabi…) son nöqtəsi ilə. Açarlar RustGIS bağlanana qədər saxlanılır; saxlanmış bağlantı adını, son nöqtəsini və regionunu saxlayır, gizli açarını isə heç vaxt.
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3 və ya S3 ilə uyğun xidmət (MinIO, Cloudflare R2, Wasabi…) son nöqtəsi ilə. Açarlar MappaGIS bağlanana qədər saxlanılır; saxlanmış bağlantı adını, son nöqtəsini və regionunu saxlayır, gizli açarını isə heç vaxt.
 Ambient	Ətraf işıq
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	Bir əməliyyat təsdiqinizi gözləyir.
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	Agent RustGIS ona əlavə edildikdən sonra işə düşəndə qoşulur. HTTP istifadə edən agent qoşulu qalmır: burada yalnız onun çağırışları görünür.
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	Agent MappaGIS ona əlavə edildikdən sonra işə düşəndə qoşulur. HTTP istifadə edən agent qoşulu qalmır: burada yalnız onun çağırışları görünür.
 An agent on this computer asks to:	Bu kompüterdəki agent bunu etmək istəyir:
 An agent's own shell, files and web access follow that agent's permissions.	Agentin öz qabığı, faylları və veb girişi həmin agentin icazələrinə tabedir.
 An API key in the URL path is saved as typed, not in the credential store.	URL yolundakı API açarı etimadnamə anbarında deyil, yazıldığı kimi saxlanılır.
@@ -522,7 +522,7 @@ Annotate	Annotasiya
 Annotation export uses GeoJSON.	Annotasiya ixracı GeoJSON istifadə edir.
 Annotations	Annotasiyalar
 Another AI…	Başqa süni intellekt…
-another copy of RustGIS kept its preferences busy	RustGIS-in başqa nüsxəsi öz parametrlərini məşğul saxlayırdı
+another copy of MappaGIS kept its preferences busy	MappaGIS-in başqa nüsxəsi öz parametrlərini məşğul saxlayırdı
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	Atılan digər fayl açılmadı: saxlanmamış dəyişikliklərə cavab verdikdən sonra onu yenidən atın.
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	Başqa fayl açılmadı: saxlanmamış dəyişikliklər barədə cavab verdikdən sonra onu yenidən açın.
 Another layer has a listed layer's name: rename one of them	Başqa bir lay siyahıdakı layın adını daşıyır: onlardan birinin adını dəyişin
@@ -593,9 +593,9 @@ As listed	Siyahıdakı kimi
 As percentages	Faizlərlə
 As the provider counts them, under the last reply. Some servers don't say.	Provayderin saydığı kimi, son cavabın altında. Bəzi serverlər bildirmir.
 Ask	Soruş
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	Məlumatlarınız haqqında sual verin və ya xəritə ilə nə edilməli olduğunu təsvir edin. Köməkçi sizin üçün RustGIS əmrlərini icra edir. Layihədəki dəyişikliklər geri alına bilər; onun yazdığı fayllar isə yox.
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	Məlumatlarınız haqqında sual verin və ya xəritə ilə nə edilməli olduğunu təsvir edin. Köməkçi sizin üçün MappaGIS əmrlərini icra edir. Layihədəki dəyişikliklər geri alına bilər; onun yazdığı fayllar isə yox.
 Ask about the map, or tell it what to do…	Xəritə haqqında soruşun və ya nə edəcəyini deyin…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	Xəritə haqqında soruşun və ya Köməkçiyə onunla nə edəcəyini deyin. O, sizin üçün RustGIS əmrlərini icra edir. Layihədəki dəyişikliklər geri alına bilər; onun yazdığı fayllar isə yox.
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	Xəritə haqqında soruşun və ya Köməkçiyə onunla nə edəcəyini deyin. O, sizin üçün MappaGIS əmrlərini icra edir. Layihədəki dəyişikliklər geri alına bilər; onun yazdığı fayllar isə yox.
 Ask about your data, or tell the assistant what to do with the map.	Məlumatlarınız haqqında soruşun və ya köməkçiyə xəritə ilə nə edəcəyini deyin.
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	OpenRouter-dən sorğu məlumatlarını toplayan son nöqtələri istisna etməsini istə. Bunu söndürmək OpenRouter hesab parametrlərinizdən asılı olaraq daha çox son nöqtəyə icazə verir.
 Ask Which Layers to Add	Hansı layların əlavə ediləcəyini soruş
@@ -1145,7 +1145,7 @@ Colormap	Rəng xəritəsi
 Colors from the raster's own color table.	Rastrın öz rəng cədvəlindən rənglər.
 Colour	Rəng
 Colour ramps	Rəng şkalaları
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	Rəng şkalaları (RustGIS, QGIS, GDAL, GMT)
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	Rəng şkalaları (MappaGIS, QGIS, GDAL, GMT)
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	Rəngləri öz seçdiyiniz sıxlığa qədər verin ki, bir neçə yerin xəritələri müqayisə olunsun. Söndürülüb: görünüşdəki ən sıx yerə qədər.
 Coloured light	Rəngli işıq
 Colours	Rənglər
@@ -1192,7 +1192,7 @@ Connect to S3	S3-ə qoşul
 Connect, or pick a layer	Qoşulun və ya lay seçin
 Connected agent access	Qoşulmuş agentin girişi
 Connected agent approval	Qoşulmuş agentin təsdiqi
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	Qoşulmuş agentlər və fayl körpüsü ilə göndərilən skriptlər açıq xəritə üzərində işləyə bilər. Seçim yenidən işə salınmalar arasında yadda saxlanılır; Tam giriş RustGIS bağlanana qədər qüvvədədir.
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	Qoşulmuş agentlər və fayl körpüsü ilə göndərilən skriptlər açıq xəritə üzərində işləyə bilər. Seçim yenidən işə salınmalar arasında yadda saxlanılır; Tam giriş MappaGIS bağlanana qədər qüvvədədir.
 Connected agents: {n}	Qoşulmuş agentlər: {n}
 Connected agents: {n} ({names})	Qoşulmuş agentlər: {n} ({names})
 Connected for editing: {db}	Redaktə üçün qoşuldu: {db}
@@ -1520,7 +1520,7 @@ Delete Task	Tapşırığı sil
 Delete Task Step	Tapşırıq addımını sil
 Delete the certificate option from Options and tick Trust the server's certificate instead	Sertifikat seçimini Seçimlərdən silin və əvəzində «Serverin sertifikatına etibar et» işarələyin
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	Sertifikat seçimini Seçimlərdən silin: «Serverin sertifikatına etibar et» işarəsiz qalsa, eyni nəticə olur
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	RustGIS-in quraşdırdığı GeoLibre işlədicisini silin. İstənilən vaxt yenidən quraşdıra bilərsiniz.
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	MappaGIS-in quraşdırdığı GeoLibre işlədicisini silin. İstənilən vaxt yenidən quraşdıra bilərsiniz.
 Delete the layout {name}?	{name} tərtibatı silinsin?
 Delete the map {name}?	{name} xəritəsi silinsin?
 Delete the selected features.	Seçilmiş obyektləri silin.
@@ -1844,7 +1844,7 @@ Elevation model	Hündürlük modeli
 Elevation profile	Hündürlük profili
 Elevation profiles along lines, cross sections and more.	Xətlər boyunca hündürlük profilləri, en kəsiklər və s.
 Elevation Raster	Hündürlük rastrı
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	RustGIS-dəki uyğun sorğular ChatGPT planınızdan istifadə edir. İstifadəni ChatGPT ayarlarında idarə edə bilərsiniz.
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	MappaGIS-dəki uyğun sorğular ChatGPT planınızdan istifadə edir. İstifadəni ChatGPT ayarlarında idarə edə bilərsiniz.
 Ellipse	Ellips
 Embedded sessions open peer project JSON only	Daxil edilmiş sessiyalar yalnız həmyaşıd layihə JSON-unu açır
 Embedded sessions receive projects from the host page	Daxil edilmiş sessiyalar layihələri əsas səhifədən alır
@@ -1997,7 +1997,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	Vektor lay
 Export…	İxrac et…
 Expression	İfadə
 Extensions	Genişlənmələr
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	Genişlənmələr RustGIS-in könüllü hissələridir: endirmək lazım deyil. Düymələrini və əmrlərini gizlətmək üçün birini söndürün.
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	Genişlənmələr MappaGIS-in könüllü hissələridir: endirmək lazım deyil. Düymələrini və əmrlərini gizlətmək üçün birini söndürün.
 Extensions…	Genişlənmələr…
 Extent	Əhatə
 Extent in	Əhatənin vahidi
@@ -2120,7 +2120,7 @@ Find any command by name (Ctrl+K).	İstənilən əmri adına görə tapın (Ctrl
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	Hər ilin hər kafelinin faylını tapır; «İllər əlavə et» onları zaman sürgüsünü izləyən vahid lay kimi göstərir
 Find Items	Elementləri tap
 Find Place	Yer tap
-Find plugins in the RustGIS plugin registry.	RustGIS plagin reyestrində plagin tapın.
+Find plugins in the MappaGIS plugin registry.	MappaGIS plagin reyestrində plagin tapın.
 Find Similar	Oxşarları tap
 Find Tools	Alət axtar
 Finding routes…	Marşrutlar axtarılır…
@@ -2177,7 +2177,7 @@ Font	Şrift
 font URL has no file name	şrift URL-ində fayl adı yoxdur
 Footprint	Kontur
 for a store that doesn't say	bunu göstərməyən anbar üçün
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ArcGIS Online üçün client ID RustGIS-in öz tətbiqidir. ArcGIS Enterprise portalı üçün orada yönləndirmə URL-i {redirect} olan OAuth tətbiqi qeydiyyatdan keçirin (Content › New item › Developer credentials) və onun client ID-sini verin.
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ArcGIS Online üçün client ID MappaGIS-in öz tətbiqidir. ArcGIS Enterprise portalı üçün orada yönləndirmə URL-i {redirect} olan OAuth tətbiqi qeydiyyatdan keçirin (Content › New item › Developer credentials) və onun client ID-sini verin.
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	img1.tiff üçün img1.geojson təklif olunur. Yeri saxlama dialoqunda seçin.
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	Bu paneldəki köməkçi üçün. Qoşulmuş agentlər və agent pəncərələri öz parametrlərini saxlayır.
 for the layers that change with time, as they list their times (2024-06-01, 1995)	zamanla dəyişən laylar üçün, öz vaxtlarını sadaladıqları kimi (2024-06-01, 1995)
@@ -2197,8 +2197,8 @@ format is pdf, png or svg	format pdf, png və ya svg olur
 Formatted	Formatlanmış
 Formula	Düstur
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	Bu kompüterdə tapıldı: {names}. Onlardan birini öz girişi ilə, buradakı köməkçi ilə yanaşı bu xəritə üzərində işləmək üçün qoşa bilərsiniz.
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	Tapıldı: {names}. Agent işləri Sənədlər › RustGIS › Agent work qovluğunda saxlanılır.
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	Tapıldı: {names}. Agent bu xəritə üzərində RustGIS-in alətləri və öz alətləri (veb, skriptlər, fayllar) ilə, Sənədlər › RustGIS › Agent work-də saxlanan öz qovluğunda işləyir. Hər əməliyyatdan əvvəl sizdən soruşur.
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	Tapıldı: {names}. Agent işləri Sənədlər › MappaGIS › Agent work qovluğunda saxlanılır.
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	Tapıldı: {names}. Agent bu xəritə üzərində MappaGIS-in alətləri və öz alətləri (veb, skriptlər, fayllar) ilə, Sənədlər › MappaGIS › Agent work-də saxlanan öz qovluğunda işləyir. Hər əməliyyatdan əvvəl sizdən soruşur.
 Fr	Cü
 fraction dropped	kəsr atıldı
 Frame	Çərçivə
@@ -2475,7 +2475,7 @@ How near on the page a point must lie to be drawn apart.	Nöqtənin ayrı çəki
 How near on the page a point must lie to join a cluster.	Nöqtənin klastora qoşulması üçün səhifədə nə qədər yaxın olmalı olduğu.
 How near points are drawn apart, and how.	Nöqtələrin nə qədər yaxın olduqda ayrı çəkiləcəyi və necə çəkiləcəyi.
 How near points join, and the clusters' symbol.	Nöqtələrin nə qədər yaxın olduqda birləşəcəyi və klasterlərin simvolu.
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	RustGIS-in saxlanmamış işin surətini nə qədər tez-tez saxlaması; qəzadan sonra geri təklif etmək üçün.
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	MappaGIS-in saxlanmamış işin surətini nə qədər tez-tez saxlaması; qəzadan sonra geri təklif etmək üçün.
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	Salınan kölgələrin kənarlarının nə qədər yumşaq olduğu: günəşin görünən ölçüsünün yarısı, 0.5° (kəskin) ilə 15° arasında
 How tall the line and polygon patches are, in points at the default text size	Standart mətn ölçüsündə punktlarla xətt və poliqon nümunələrinin hündürlüyü
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	Müşahidəçi ilə xana arasındakı yer səthinin necə oxunduğu: hər nöqtənin düşdüyü xana və ya xanaların mərkəzləri arası. Xanalar arası da təxmindir, lakin qabarıq yer səthində daha dəqiqdir, məsələn zirvəsindən baxılan təpədə, burada ən yaxın xana üfüqün az içindəki xanaları gizlədə bilər.
@@ -2572,7 +2572,7 @@ In place, holding a {w} × {h} overview	Yerində, {w} × {h} icmal ilə
 In Progress	İcra olunur
 in progress	icra olunur
 In project	Layihədə
-In RustGIS, it can:	RustGIS-də bunları edə bilər:
+In MappaGIS, it can:	MappaGIS-də bunları edə bilər:
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	Brauzerdə .shp və .dbf fayllarını bütün köməkçi fayllarla birlikdə seçin və ya ZIP seçin. Əvəzetmə ZIP-dəki hər Shapefile-a tətbiq olunur.
 In the coordinate system's units, or degrees without one	Koordinat sisteminin vahidlərində və ya sistem yoxdursa dərəcələrlə
 In the coordinate system's units: metres for UTM.	Koordinat sisteminin vahidləri ilə: UTM üçün metr.
@@ -2705,7 +2705,7 @@ its default	onun standart dəyəri
 Its default: {default}. Its times: {times}	Standart dəyəri: {default}. Vaxtları: {times}
 its drawing thread ended unexpectedly	onun çəkiliş axını gözlənilmədən bitdi
 Its file isn't open.	Onun faylı açıq deyil.
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	Onun firewall-u ({firewall}) RustGIS-i blokladı. Xidmət yalnız bəzi tətbiqlərə icazə verə bilər: onun administratoru ilə əlaqə saxlayın və aşağıdakı təfərrüatları göndərin.
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	Onun firewall-u ({firewall}) MappaGIS-i blokladı. Xidmət yalnız bəzi tətbiqlərə icazə verə bilər: onun administratoru ilə əlaqə saxlayın və aşağıdakı təfərrüatları göndərin.
 its layer was removed	onun layı silindi
 Its own colour for its text and lines; off, the default dark grey	Mətni və xətləri üçün öz rəngi; söndürüldükdə standart tünd boz
 Its place is not shown in the frame	Onun yeri çərçivədə göstərilmir
@@ -2755,12 +2755,12 @@ Keep Them	Onları saxla
 Keep this endpoint under Data Sources › Connections, without its password or keys	Bu son nöqtəni parolu və ya açarları olmadan Məlumat mənbələri › Bağlantılar altında saxla
 Keep this result	Bu nəticəni saxla
 Keep Tool	Aləti saxla
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	Claude Code, Codex, Cursor və ya başqa agentdən öz terminalında və ya tətbiqində, öz girişi ilə istifadəyə davam edin. O, burada açıq olan xəritə üzərində RustGIS alətləri ilə işləyir.
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	Claude Code, Codex, Cursor və ya başqa agentdən öz terminalında və ya tətbiqində, öz girişi ilə istifadəyə davam edin. O, burada açıq olan xəritə üzərində MappaGIS alətləri ilə işləyir.
 Keep value	Dəyəri saxla
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	Giriş açarı ID-sini və gizli giriş açarını bağlantıda və ya layihədə deyil, bu kompüterin etimadnamə anbarında saxlayır.
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	İki poliqon layının yalnız birinin örtdüyü hissələri həmin layın atributları ilə saxlayır.
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	Tokeni sistemin etimadnamə anbarında saxlayır ki, RustGIS yenidən başlayanda orada olsun. İşarə qoyulmayıbsa, başqasını saxladıqda əvvəl yadda saxlanmış token silinir.
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	İstifadəçi adını və parolu sistemin etimadnamə anbarında saxlayır ki, RustGIS yenidən başlayanda özü daxil olsun. İki faktorlu autentifikasiyası olan hesab üçün deyil. İşarə qoyulmayıbsa, əvvəl yadda saxlanmış giriş daxil olduğunuz zaman silinir.
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	Tokeni sistemin etimadnamə anbarında saxlayır ki, MappaGIS yenidən başlayanda orada olsun. İşarə qoyulmayıbsa, başqasını saxladıqda əvvəl yadda saxlanmış token silinir.
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	İstifadəçi adını və parolu sistemin etimadnamə anbarında saxlayır ki, MappaGIS yenidən başlayanda özü daxil olsun. İki faktorlu autentifikasiyası olan hesab üçün deyil. İşarə qoyulmayıbsa, əvvəl yadda saxlanmış giriş daxil olduğunuz zaman silinir.
 Kept in the order you give them, with ▲ and ▼	Verdiyiniz sırada saxlanılır, ▲ və ▼ ilə
 Kernel Density	Kernel sıxlığı
 Kernel Type	Kernel növü
@@ -2906,7 +2906,7 @@ Length {length} · gain {gain} · loss {loss}	Uzunluq {length} · qalxma {gain} 
 Less	Daha az
 Let the assistant hand tasks to agents on this computer	Köməkçiyə tapşırıqları bu kompüterdəki agentlərə ötürməyə icazə ver
 Let the legend share its rows out among its columns again	Legendanın sətirlərini yenidən sütunları arasında bölüşdür
-Let your Agents Control RustGIS	Agentlərinizə RustGIS-i idarə etməyə icazə verin
+Let your Agents Control MappaGIS	Agentlərinizə MappaGIS-i idarə etməyə icazə verin
 Letter spacing	Hərflərarası məsafə
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	4°-dən düz səthdəki bəndlər, terraslar və dayaz kanallar ətraf səthdən hündürlüklərinə görə işıqlandırılır, 0 (yoxdur) ilə 1 arasında
 Level	Səviyyə
@@ -2983,7 +2983,7 @@ List this class in the legend	Bu sinfi legendada sadala
 List this layer in the legend	Bu layı legendada göstər
 List what it holds	Tərkibini göstər
 List {class} of {name}	{name} layının {class} sinfini sadala
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	Tanışlıq üçün göstərilib: RustGIS bu məlumat dəstini hələ oxumur. Onun məlumatlarına və məqaləsinə keçidlər yuxarıdadır.
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	Tanışlıq üçün göstərilib: MappaGIS bu məlumat dəstini hələ oxumur. Onun məlumatlarına və məqaləsinə keçidlər yuxarıdadır.
 Listing datasets…	Məlumat dəstləri sadalanır…
 Listing…	Siyahı alınır…
 Lit	İşıqlı
@@ -3058,8 +3058,8 @@ Low Percentile	Aşağı persentil
 Lower Priority	Prioriteti azalt
 Lowest Elevation	Ən aşağı hündürlük
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	RustGIS-də yaradılanlar: nümunələr, çertyojlar və alət nəticələri
-Made with RustGIS · {date}	RustGIS ilə hazırlanıb · {date}
+Made in MappaGIS: samples, drawings and tool outputs	MappaGIS-də yaradılanlar: nümunələr, çertyojlar və alət nəticələri
+Made with MappaGIS · {date}	MappaGIS ilə hazırlanıb · {date}
 Magnifier	Böyüdücü
 Major Lakes	Əsas göllər
 Major Rivers	Əsas çaylar
@@ -3169,7 +3169,7 @@ Measurement units must be metric or imperial	Ölçü vahidləri metrik və ya İ
 Measurements so far.	İndiyədək ölçmələr.
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	Hər ən uzun axın yolunun 10-85 hissəsini və hövzələrlə birlikdə mərkəzi (sentroid) hissəsini ölçür: uzunluq, yuxarı və aşağı axın hündürlükləri və orta maillik; hündürlük modelindən oxunur.
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	Xətt şəbəkəsi boyunca hər başlanğıc nöqtəsindən hər təyinat nöqtəsinə ən ucuz yolun xərcini və uzunluğunu ölçür.
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	Hissə-hissə oxuna bilən mənbədən bütün obyektləri oxumaq üçün yaddaş həddi; RustGIS-in tutduğu yaddaş çıxıldıqdan sonra yaddaşın dörddə üçünə qədər verilir.
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	Hissə-hissə oxuna bilən mənbədən bütün obyektləri oxumaq üçün yaddaş həddi; MappaGIS-in tutduğu yaddaş çıxıldıqdan sonra yaddaşın dörddə üçünə qədər verilir.
 Mensuration	Ölçmə
 Mensuration Tools	Ölçmə alətləri
 Merge	Birləşdir
@@ -3260,7 +3260,7 @@ More room between the middle and the ring, or between a grid's places.	Orta ilə
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	Bu bucket-ləri birdən çox saxlanmış bağlantı oxuya bilər. Hər birini hansının oxuyacağını seçin; layihənin onu oxuyan mənbələri siz seçənə qədər bağlı qalır.
 more than {bound}	{bound} dəyərindən çox
 more than {n}	{n}-dən çox
-More unsaved changes will be offered next time RustGIS starts.	Daha çox saxlanmamış dəyişiklik RustGIS növbəti dəfə başlayanda təklif olunacaq.
+More unsaved changes will be offered next time MappaGIS starts.	Daha çox saxlanmamış dəyişiklik MappaGIS növbəti dəfə başlayanda təklif olunacaq.
 Morocco	Mərakeş
 Mosaic	Mozaika
 Mosaic images into an orthomosaic	Təsvirləri ortomozaikaya birləşdir
@@ -3347,7 +3347,7 @@ Nearest cell	Ən yaxın xana
 Nearest Neighbor	Ən yaxın qonşu
 Neatline	Haşiyə xətti
 Needed to make a token from a password	Paroldan token yaratmaq üçün lazımdır
-Needs RustGIS {min}	RustGIS {min} tələb olunur
+Needs MappaGIS {min}	MappaGIS {min} tələb olunur
 Needs three or more bands.	Üç və ya daha çox kanal tələb olunur.
 Needs two or more numeric fields.	İki və ya daha çox ədədi sahə lazımdır.
 Needs {what}, which isn't given: {place}.	Verilməmiş {what} tələb olunur: {place}.
@@ -3442,7 +3442,7 @@ no data	məlumat yoxdur
 No data at the points picked.	Seçilmiş nöqtələrdə məlumat yoxdur.
 No data cube matches	Uyğun məlumat kubu yoxdur
 No datasets match.	Uyğun məlumat dəsti yoxdur.
-No datasets with data RustGIS can add	RustGIS-in əlavə edə biləcəyi məlumat dəsti yoxdur
+No datasets with data MappaGIS can add	MappaGIS-in əlavə edə biləcəyi məlumat dəsti yoxdur
 no date in the name	adda tarix yoxdur
 No diagnostic entries match this filter.	Bu filtrə uyğun diaqnostika qeydi yoxdur.
 no document	sənəd yoxdur
@@ -3561,9 +3561,9 @@ Not a GeoLibre project	GeoLibre layihəsi deyil
 not a number	ədəd deyil
 Not a number: {fields}	Ədəd deyil: {fields}
 not a picture	şəkil deyil
-not a RustGIS layout	RustGIS tərtibatı deyil
-Not a RustGIS project	RustGIS layihəsi deyil
-not a RustGIS project	RustGIS layihəsi deyil
+not a MappaGIS layout	MappaGIS tərtibatı deyil
+Not a MappaGIS project	MappaGIS layihəsi deyil
+not a MappaGIS project	MappaGIS layihəsi deyil
 not a UTM or MGRS grid reference	UTM və ya MGRS şəbəkə istinadı deyil
 not a valid request address	düzgün sorğu ünvanı deyil
 not a value the field holds	sahənin saxladığı dəyər deyil
@@ -3587,7 +3587,7 @@ not needed	lazım deyil
 Not Now	İndi yox
 Not now	İndi yox
 Not numbers	Ədəd deyil
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	Telefonda deyil: bu alətlər ayrıca proqram kimi işləyir, telefon isə onu işlədə bilmir. Onlardan kompüterdəki RustGIS-də istifadə edin.
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	Telefonda deyil: bu alətlər ayrıca proqram kimi işləyir, telefon isə onu işlədə bilmir. Onlardan kompüterdəki MappaGIS-də istifadə edin.
 Not opened: answer about the unsaved changes first, then open it again.	Açılmadı: əvvəlcə saxlanmamış dəyişikliklər barədə cavab verin, sonra onu yenidən açın.
 Not run, because another project opened: {commands}.	İcra olunmadı, çünki başqa layihə açıldı: {commands}.
 Not sandboxed	Qum qutusundan kənar
@@ -3681,9 +3681,9 @@ One per line: code=name	Hər sətirdə bir: kod=ad
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	Görünüşün bir şəkli: simvollar və etiketlər kafel kənarlarında kəsilmir, xidmətdən görünüş başına bir dəfə soruşulur. Qlobusda, əyilmiş xəritədə və ya xidmətin təklif etmədiyi proyeksiyada kafellərlə çəkilir.
 One row	Bir sətir
 One set of unsaved changes is damaged.	Saxlanmamış dəyişikliklərin bir dəsti zədələnib.
-One set of unsaved changes needs a newer version of RustGIS.	Saxlanmamış dəyişikliklərin bir dəsti RustGIS-in daha yeni versiyasını tələb edir.
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	Saxlanmamış dəyişikliklərin bir dəsti RustGIS-in daha yeni versiyasını tələb edir. Saxlanmamış dəyişikliklərin bir dəsti zədələnib.
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	Saxlanmamış dəyişikliklərin bir dəsti RustGIS-in daha yeni versiyasını tələb edir. {damaged} saxlanmamış dəyişiklik dəsti zədələnib.
+One set of unsaved changes needs a newer version of MappaGIS.	Saxlanmamış dəyişikliklərin bir dəsti MappaGIS-in daha yeni versiyasını tələb edir.
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	Saxlanmamış dəyişikliklərin bir dəsti MappaGIS-in daha yeni versiyasını tələb edir. Saxlanmamış dəyişikliklərin bir dəsti zədələnib.
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	Saxlanmamış dəyişikliklərin bir dəsti MappaGIS-in daha yeni versiyasını tələb edir. {damaged} saxlanmamış dəyişiklik dəsti zədələnib.
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	Simvoldan bir cizgi. Haşiyələr, paralel xətlər və sürüşmələr üçün cizgilər əlavə edin.
 One-time code	Birdəfəlik kod
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	Yalnız fayldan oxunan kafel arxivi (PMTiles və ya MBTiles) düzəldilə bilər.
@@ -3712,7 +3712,7 @@ open a layout first	əvvəlcə tərtibat açın
 Open a layout first.	Əvvəlcə tərtibat açın.
 Open a model file (*.model.json)	Model faylını aç (*.model.json)
 Open a model of this project	Bu layihənin modelini aç
-Open a RustGIS or Jupyter notebook.	RustGIS və ya Jupyter bloknotunu açın.
+Open a MappaGIS or Jupyter notebook.	MappaGIS və ya Jupyter bloknotunu açın.
 open a standalone table first	əvvəlcə müstəqil cədvəl açın
 Open an attribute table first.	Əvvəlcə atribut cədvəli açın.
 Open an offline area to edit.	Redaktə üçün oflayn ərazi açın.
@@ -3743,7 +3743,7 @@ Open the layer's attribute table.	Layın atribut cədvəlini açın.
 Open the layer's table.	Layın cədvəlini açın.
 Open the plugin's panel.	Plaginin panelini açın.
 Open the Release Page	Buraxılış səhifəsini aç
-Open the RustGIS user guide.	RustGIS istifadəçi təlimatını açın.
+Open the MappaGIS user guide.	MappaGIS istifadəçi təlimatını açın.
 Open the selected layer's table.	Seçilmiş layın cədvəlini açın.
 Open the Symbology pane.	Simvolika panelini açın.
 Open the task's steps	Tapşırığın addımlarını aç
@@ -4001,9 +4001,9 @@ Plugin Panel State	Plagin panelinin vəziyyəti
 Plugin registry	Plagin reyestri
 Plugins	Plaginlər
 Plugins are .rgplugin files. Install only plugins from people you trust.	Plaginlər .rgplugin fayllarıdır. Yalnız etibar etdiyiniz şəxslərin plaginlərini quraşdırın.
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	Plaginlər iOS-da quraşdırıla bilməz: Apple tətbiqə öz imkanlarını genişləndirən kod yükləməyə icazə vermir. Onlardan kompüterdə və ya brauzerdə RustGIS-də istifadə edin.
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	Plaginlər iOS-da quraşdırıla bilməz: Apple tətbiqə öz imkanlarını genişləndirən kod yükləməyə icazə vermir. Onlardan kompüterdə və ya brauzerdə MappaGIS-də istifadə edin.
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	"Qum qutusundan kənar" kimi işarələnmiş plaginlər isə kompüterinizdə proqram kimi işləyir və sizin edə bildiyiniz hər şeyi edə bilər.
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	Plaginlər qum qutusunda işləyir: onlar fayllarınıza və ya şəbəkəyə çata bilməz və layihəni yalnız RustGIS-in öz əmrləri ilə, qəbul etdiyiniz icazələr daxilində dəyişirlər.
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	Plaginlər qum qutusunda işləyir: onlar fayllarınıza və ya şəbəkəyə çata bilməz və layihəni yalnız MappaGIS-in öz əmrləri ilə, qəbul etdiyiniz icazələr daxilində dəyişirlər.
 Plugins › Extensions	Plaginlər › Genişlənmələr
 PMTiles archive	PMTiles arxivi
 PNG	PNG
@@ -4116,7 +4116,7 @@ projected system (EPSG:32616), or degrees	proyeksiyalı sistem (EPSG:32616) və 
 Projected, on a map projection	Proyeksiyalı, xəritə proyeksiyasında
 Projection	Proyeksiya
 Projections	Proyeksiyalar
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	Layihələr və JSON məlumatları (RustGIS, QGIS, GeoLibre)
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	Layihələr və JSON məlumatları (MappaGIS, QGIS, GeoLibre)
 Properties	Xüsusiyyətlər
 Properties…	Xüsusiyyətlər…
 Property	Xüsusiyyət
@@ -4214,7 +4214,7 @@ Read the picture from a PNG or JPEG file, and remember the file	Şəkli PNG və 
 Read the points in the view, coloured by their principal components	Görünüşdəki nöqtələri baş komponentlərinə görə rənglənmiş halda oxu
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	Seçilmiş layın yerli mənbəyini yenidən oxuyur. Qovluqlar yalnız «Məlumatı yenidən yüklə» seçdikdə yenidən yüklənir; onlar izlənmir. Geri al yaddaşdakı məlumat və konfiqurasiyanı bərpa edir, üzərinə yazılmış faylları və ya tarixi axın məzmununu yox.
 Read the user guide	İstifadəçi təlimatını oxudu
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	Qranulun fayllarını oxumaq üçün bütün NASA DAAC-larında işləyən Earthdata Login tokeni lazımdır. O, Yadda saxla işarələnməyibsə RustGIS bağlanana qədər saxlanılır, heç vaxt layihədə saxlanmır və yalnız NASA-nın Earthdata məlumat serverlərinə göndərilir.
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	Qranulun fayllarını oxumaq üçün bütün NASA DAAC-larında işləyən Earthdata Login tokeni lazımdır. O, Yadda saxla işarələnməyibsə MappaGIS bağlanana qədər saxlanılır, heç vaxt layihədə saxlanmır və yalnız NASA-nın Earthdata məlumat serverlərinə göndərilir.
 Reading dates…	Tarixlər oxunur…
 Reading for {command}…	{command} üçün oxunur…
 Reading full-resolution pixel…	Tam ayırdetməli piksel oxunur…
@@ -4507,44 +4507,44 @@ Running…	İşləyir…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	Bu provayderlə işlər artıq addımlarına görə fasilə vermir. Parametrlərdə yenidən yandırmaq olar.
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	{agent} bu kompüterdə işləyir. Onun öz girişi, limitləri və xərcləri tətbiq olunur. Onun shell, fayl və veb girişi onun icazələrinə tabedir.
 Russia	Rusiya
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	RustGIS əməliyyatları: {access} Agentin öz shell, fayl və veb girişi onun icazələrinə tabedir.
-RustGIS bookmarks	RustGIS əlfəcinləri
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	RustGIS əvvəl saxlanmış açarın sistem açar dəstindən silindiyini təsdiqləyə bilmədi.
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS GeoLibre alətlər siyahısını saxlaya bilmədi; növbəti ziyarətdə yenidən sadalanacaq
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS {file} faylını aça bilmədi, ona görə son avtomatik saxlamaya qədərki dəyişikliklər ayrıca surət kimi açılacaq.
-RustGIS couldn't reach the server.	RustGIS serverə qoşula bilmədi.
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS bəzi dəyişiklikləri qeyd edə bilmədi, ona görə yeni bərpa nüsxəsi saxlayır.
-RustGIS couldn't record which changes are missing. {error}	RustGIS hansı dəyişikliklərin çatışmadığını qeyd edə bilmədi. {error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS dəyişikliklərinizin ilkin qeydini kənara qoya bilmədi.
-RustGIS deep learning package	RustGIS dərin öyrənmə paketi
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	RustGIS keçən dəfə düzgün bağlanmadı, ona görə də başlanğıc layihəniz əvəzinə World Atlas ilə açıldı. Hazır olanda layihəni Layihə menyusundan açın.
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS-də bu alət yoxdur. Onun aid olduğu alətləri quraşdırın və ya düyünü silin.
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS dəyişiklikləri qeyd etməkdə geri qaldı, ona görə yeni bərpa nüsxəsi saxlayır.
-RustGIS field package	RustGIS çöl paketi
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS təmiz Rust ilə yazılmış azad və açıq mənbəli CİS-dir. O, masaüstündə və brauzerdə işləyir və hər əməliyyat komanda sətrindən də işlədə biləcəyiniz bir komandadır.
-RustGIS is closing	RustGIS bağlanır
-RustGIS items	RustGIS elementləri
-RustGIS layer file	RustGIS lay faylı
-RustGIS layers, maps and projects	RustGIS layları, xəritələri və layihələri
-RustGIS layout	RustGIS tərtibatı
-RustGIS maps and projects	RustGIS xəritələri və layihələri
-RustGIS model	RustGIS modeli
-RustGIS or Jupyter notebook	RustGIS və ya Jupyter bloknotu
-RustGIS plugin	RustGIS plagini
-RustGIS presentation	RustGIS təqdimatı
-RustGIS project	RustGIS layihəsi
-RustGIS project template	RustGIS layihə şablonu
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	RustGIS ötən dəfə daxili xəta ilə qarşılaşdı. Təfərrüatlar {path} faylındadır; lütfən, onları xəta hesabatına əlavə edin.
-RustGIS report or report template	RustGIS hesabatı və ya hesabat şablonu
-RustGIS runs it and writes the outcome to:	RustGIS onu icra edir və nəticəni buraya yazır:
-RustGIS styles	RustGIS üslubları
-RustGIS task	RustGIS tapşırığı
-RustGIS was updated to {version}.	RustGIS {version} versiyasına yeniləndi.
-RustGIS {latest} is available.	RustGIS {latest} mövcuddur.
-RustGIS {version} installs when RustGIS closes.	RustGIS {version} RustGIS bağlananda quraşdırılır.
-RustGIS {version} is the latest version.	RustGIS {version} ən son versiyadır.
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version} quraşdırılmadı: Kömək › Yeniləmələri yoxla bölməsindən yenidən cəhd edin və ya buraxılış səhifəsindən quraşdırın.
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	MappaGIS əməliyyatları: {access} Agentin öz shell, fayl və veb girişi onun icazələrinə tabedir.
+MappaGIS bookmarks	MappaGIS əlfəcinləri
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	MappaGIS əvvəl saxlanmış açarın sistem açar dəstindən silindiyini təsdiqləyə bilmədi.
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS GeoLibre alətlər siyahısını saxlaya bilmədi; növbəti ziyarətdə yenidən sadalanacaq
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS {file} faylını aça bilmədi, ona görə son avtomatik saxlamaya qədərki dəyişikliklər ayrıca surət kimi açılacaq.
+MappaGIS couldn't reach the server.	MappaGIS serverə qoşula bilmədi.
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS bəzi dəyişiklikləri qeyd edə bilmədi, ona görə yeni bərpa nüsxəsi saxlayır.
+MappaGIS couldn't record which changes are missing. {error}	MappaGIS hansı dəyişikliklərin çatışmadığını qeyd edə bilmədi. {error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS dəyişikliklərinizin ilkin qeydini kənara qoya bilmədi.
+MappaGIS deep learning package	MappaGIS dərin öyrənmə paketi
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	MappaGIS keçən dəfə düzgün bağlanmadı, ona görə də başlanğıc layihəniz əvəzinə World Atlas ilə açıldı. Hazır olanda layihəni Layihə menyusundan açın.
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS-də bu alət yoxdur. Onun aid olduğu alətləri quraşdırın və ya düyünü silin.
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS dəyişiklikləri qeyd etməkdə geri qaldı, ona görə yeni bərpa nüsxəsi saxlayır.
+MappaGIS field package	MappaGIS çöl paketi
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS təmiz Rust ilə yazılmış azad və açıq mənbəli CİS-dir. O, masaüstündə və brauzerdə işləyir və hər əməliyyat komanda sətrindən də işlədə biləcəyiniz bir komandadır.
+MappaGIS is closing	MappaGIS bağlanır
+MappaGIS items	MappaGIS elementləri
+MappaGIS layer file	MappaGIS lay faylı
+MappaGIS layers, maps and projects	MappaGIS layları, xəritələri və layihələri
+MappaGIS layout	MappaGIS tərtibatı
+MappaGIS maps and projects	MappaGIS xəritələri və layihələri
+MappaGIS model	MappaGIS modeli
+MappaGIS or Jupyter notebook	MappaGIS və ya Jupyter bloknotu
+MappaGIS plugin	MappaGIS plagini
+MappaGIS presentation	MappaGIS təqdimatı
+MappaGIS project	MappaGIS layihəsi
+MappaGIS project template	MappaGIS layihə şablonu
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	MappaGIS ötən dəfə daxili xəta ilə qarşılaşdı. Təfərrüatlar {path} faylındadır; lütfən, onları xəta hesabatına əlavə edin.
+MappaGIS report or report template	MappaGIS hesabatı və ya hesabat şablonu
+MappaGIS runs it and writes the outcome to:	MappaGIS onu icra edir və nəticəni buraya yazır:
+MappaGIS styles	MappaGIS üslubları
+MappaGIS task	MappaGIS tapşırığı
+MappaGIS was updated to {version}.	MappaGIS {version} versiyasına yeniləndi.
+MappaGIS {latest} is available.	MappaGIS {latest} mövcuddur.
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS {version} MappaGIS bağlananda quraşdırılır.
+MappaGIS {version} is the latest version.	MappaGIS {version} ən son versiyadır.
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version} quraşdırılmadı: Kömək › Yeniləmələri yoxla bölməsindən yenidən cəhd edin və ya buraxılış səhifəsindən quraşdırın.
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4560,7 +4560,7 @@ S3…	S3…
 Sa	Şə
 Same	Eyni
 Sample data (Natural Earth)	Nümunə məlumat (Natural Earth)
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	Nümunə məlumat © Natural Earth (ictimai mülkiyyət). RustGIS Apache-2.0 lisenziyası altındadır.
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	Nümunə məlumat © Natural Earth (ictimai mülkiyyət). MappaGIS Apache-2.0 lisenziyası altındadır.
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	Nümunə məlumat: Natural Earth (ictimai mülkiyyət). Apache-2.0 lisenziyası altındadır.
 Sans-serif	Sans-serif
 Satellite Embedding Change	Peyk embeddinqi dəyişikliyi
@@ -4761,7 +4761,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	Xəta hesabatının tələb etdiyi diaqnostikaya baxın, sonra onu kopyalayın və ya GitHub-da xəta hesabatı açın.
 See the map as people with colour vision deficiencies do.	Xəritəni rəng görmə çatışmazlığı olan insanların gördüyü kimi görün.
 See the tools you've run.	İşə saldığınız alətlərə baxın.
-See whether a newer RustGIS has been released.	RustGIS-in daha yeni versiyasının buraxılıb-buraxılmadığını yoxla.
+See whether a newer MappaGIS has been released.	MappaGIS-in daha yeni versiyasının buraxılıb-buraxılmadığını yoxla.
 SELECT	SELECT
 Select	Seç
 Select (click)	Seç (klik)
@@ -4873,7 +4873,7 @@ Set the pixels inside a polygon	Poliqon daxilindəki pikselləri təyin et
 Set the pixels inside a polygon.	Poliqon daxilindəki pikselləri təyin edin.
 Set Up the Assistant	Köməkçini qur
 Settings	Parametrlər
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	Parametrlər məşğuldur. Tam oxuma yaddaş həddi bu işə salma üçün dəyişdi. RustGIS saxlamağı yenidən cəhd edəcək.
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	Parametrlər məşğuldur. Tam oxuma yaddaş həddi bu işə salma üçün dəyişdi. MappaGIS saxlamağı yenidən cəhd edəcək.
 Settings › Customize	Parametrlər › Fərdiləşdir
 Settings › Customize › Keyboard Shortcuts	Parametrlər › Fərdiləşdir › Klaviatura qısayolları
 Settings › Datum Grids	Parametrlər › Datum torları
@@ -5044,8 +5044,8 @@ signed in	daxil olunub
 Signed in as {name}.	{name} kimi daxil olunub.
 Signed in to {portal}	{portal} portalına daxil olunub
 Signed in to {portal} as {user}	{portal} portalına {user} kimi daxil olunub
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	Bu kompüterdə çıxış edildi, lakin OpenAI bunu təsdiqləmədi. RustGIS-i ChatGPT ayarlarında ayıra bilərsiniz.
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	Bu kompüterdə çıxış edildi, lakin sistem açar zənciri oxunmadı, ona görə OpenAI-dan sessiyanı bitirmək istənmədi. RustGIS-i ChatGPT ayarlarında ayıra bilərsiniz.
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	Bu kompüterdə çıxış edildi, lakin OpenAI bunu təsdiqləmədi. MappaGIS-i ChatGPT ayarlarında ayıra bilərsiniz.
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	Bu kompüterdə çıxış edildi, lakin sistem açar zənciri oxunmadı, ona görə OpenAI-dan sessiyanı bitirmək istənmədi. MappaGIS-i ChatGPT ayarlarında ayıra bilərsiniz.
 Significance level	Əhəmiyyətlilik səviyyəsi
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	ChatGPT ilə giriş masaüstü interfeysdə qurulur: Daha çox › Masaüstü interfeysdən istifadə et.
 Signing in with ChatGPT works in the desktop app.	ChatGPT ilə giriş masaüstü tətbiqində işləyir.
@@ -5106,7 +5106,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	Bəzi məzmun hələ yüklənirdi: yenidən çəkmək üçün Önizləməni basın.
 Some images aren't shown: the notebook's images use all the memory set aside for them.	Bəzi şəkillər göstərilmir: bloknotun şəkilləri onlar üçün ayrılmış bütün yaddaşı istifadə edir.
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	Layihənin bəzi S3 mənbələri onları oxuyan saxlanmış bağlantını seçməyinizi gözləyir
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	Bu sessiyada dəyişdirilmiş bəzi parametrlər RustGIS bağlanarkən saxlanılmadı: {why}.
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	Bu sessiyada dəyişdirilmiş bəzi parametrlər MappaGIS bağlanarkən saxlanılmadı: {why}.
 something assumed	nəsə fərz edildi
 Sort	Sırala
 Sort by	Sıralama
@@ -5423,10 +5423,10 @@ The agent exited. Send a message to start a new session.	Agent çıxdı. Yeni se
 The agent session closed after being idle. Send a message to start a new session.	Agent sessiyası boş qaldıqdan sonra bağlandı. Yeni sessiya başlatmaq üçün mesaj göndərin.
 The agent session closed.	Agent sessiyası bağlandı.
 The agent stopped before it could start.	Agent başlaya bilməmiş dayandı.
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	Agentin öz shell, fayl və veb girişi həmin agentin icazələrinə tabedir. RustGIS yalnız onun RustGIS vasitəsilə etdiklərinə nəzarət edir.
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	Agentin öz shell, fayl və veb girişi həmin agentin icazələrinə tabedir. MappaGIS yalnız onun MappaGIS vasitəsilə etdiklərinə nəzarət edir.
 The agent's requests that offer a one-time approval are allowed automatically.	Agentin birdəfəlik təsdiq təklif edən sorğularına avtomatik icazə verilir.
 The AI Assistant is off. Pictures not attached: {n}.	Sİ köməkçisi söndürülüb. Qoşulmamış şəkillər: {n}.
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	Sİ köməkçisinin söhbəti RustGIS bağlanana qədər saxlanılır: onu görmək üçün genişlənməni yenidən yandırın.
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	Sİ köməkçisinin söhbəti MappaGIS bağlanana qədər saxlanılır: onu görmək üçün genişlənməni yenidən yandırın.
 The AI Assistant's full access ended.	Sİ köməkçisinin tam girişi başa çatdı.
 The AI Assistant's running request was stopped; what it had already done stays.	Sİ köməkçisinin icra olunan sorğusu dayandırıldı; artıq etdikləri qalır.
 The angles run counterclockwise, as in mathematics	Bucaqlar riyaziyyatda olduğu kimi saat əqrəbinin əksinə gedir
@@ -5442,7 +5442,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	Yazılmış ərazi ±180°-ni keçir: orada kəsilir.
 The arrangement picked is no longer saved: pick the placement again.	Seçilmiş düzülüş artıq saxlanmayıb: yerləşdirməni yenidən seçin.
 The arrangement that moves the surrounds least off their corners and covers the map least.	Ətraf elementləri öz künclərindən ən az uzaqlaşdıran və xəritəni ən az örtən düzülüş.
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	Köməkçi faylları, interneti, skriptləri və quraşdırılmış plaginləri soruşmadan istifadə edə bilər. Qorunan və ya tanınmayan fayl yolları, SQL sorğuları, plagin quraşdırmaları, bağlantılar, girişlər, saxlanmış etimadnamələr, tətbiq parametrləri və layihənin əvəz edilməsi barədə yenə soruşur. RustGIS bağlanana qədər davam edir.
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	Köməkçi faylları, interneti, skriptləri və quraşdırılmış plaginləri soruşmadan istifadə edə bilər. Qorunan və ya tanınmayan fayl yolları, SQL sorğuları, plagin quraşdırmaları, bağlantılar, girişlər, saxlanmış etimadnamələr, tətbiq parametrləri və layihənin əvəz edilməsi barədə yenə soruşur. MappaGIS bağlanana qədər davam edir.
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	Köməkçi bacarıqdan istifadə edərkən onun təlimatlarına əməl edir. Nə deyirlərsə desinlər, təsdiqinizi tələb edən əmrləri yenə də soruşur.
 The assistant is busy; stop it or wait for it to finish.	Köməkçi məşğuldur; onu dayandırın və ya bitirməsini gözləyin.
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	Köməkçi faylları, interneti, skriptləri və plaginləri soruşmadan işlədir. «Soruş» rejiminə qayıtmaq üçün klikləyin
@@ -5463,7 +5463,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	brauzer taymer planlaşdıra bilmədi
 the browser could not schedule the next part of the read	brauzer oxunuşun növbəti hissəsini planlaşdıra bilmədi
 the browser couldn't process the authenticated request	brauzer autentifikasiyalı sorğunu emal edə bilmədi
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	Brauzer RustGIS-ə mübadilə buferini vermədi ({why}): {keys} ilə yapışdırın.
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	Brauzer MappaGIS-ə mübadilə buferini vermədi ({why}): {keys} ilə yapışdırın.
 the browser kept neither a copy of it nor where to download it	brauzer nə onun nüsxəsini, nə də haradan endiriləcəyini saxlamayıb
 the browser refused the read	brauzer oxunuşu rədd etdi
 the browser refused the removal	brauzer silinməni rədd etdi
@@ -5495,17 +5495,17 @@ The cross is off the map: move the map under it.	Xaç xəritədən kənardadır:
 the CSV being imported	idxal edilən CSV
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	Girişləri redaktə edərkən cari hündürlük qüvvədə qalır. Qiyməti və vahidləri tətbiq etmək üçün «Hündürlüyü tətbiq et» düyməsinə klikləyin.
 The cursor's line and column, and how many characters are selected	Kursorun sətri və sütunu, həmçinin neçə simvolun seçildiyi
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	Məlumat mənbələri hələ saxlanılmayıb: RustGIS-in başqa nüsxəsi öz parametrlərini məşğul saxlayır. Yenidən cəhd edilir.
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	Məlumat mənbələri saxlanılmadı: daha yeni RustGIS onları bu versiyanın oxuya bilmədiyi formada saxlayıb, ona görə də olduğu kimi qalır.
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	Bu sessiyada dəyişdirilmiş məlumat mənbələri RustGIS bağlanarkən saxlanılmadı: {why}.
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	Məlumat mənbələri hələ saxlanılmayıb: MappaGIS-in başqa nüsxəsi öz parametrlərini məşğul saxlayır. Yenidən cəhd edilir.
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	Məlumat mənbələri saxlanılmadı: daha yeni MappaGIS onları bu versiyanın oxuya bilmədiyi formada saxlayıb, ona görə də olduğu kimi qalır.
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	Bu sessiyada dəyişdirilmiş məlumat mənbələri MappaGIS bağlanarkən saxlanılmadı: {why}.
 The database's table names for completion couldn't be read: {reason}	Tamamlama üçün verilənlər bazasının cədvəl adları oxuna bilmədi: {reason}
-The dataset has nothing RustGIS can add	Məlumat dəstində RustGIS-in əlavə edə biləcəyi heç nə yoxdur
+The dataset has nothing MappaGIS can add	Məlumat dəstində MappaGIS-in əlavə edə biləcəyi heç nə yoxdur
 The default: projection and datum, filled in on the sheet	Standart: proyeksiya və datum, vərəqdə doldurulur
 The default: projection, datum and graticule, filled in on the sheet	Standart: proyeksiya, datum və koordinat şəbəkəsi, vərəqdə doldurulur
 the deletion	silinmə
 The desktop app adds data cubes	Məlumat kublarını masaüstü tətbiq əlavə edir
 The desktop interface is on. View › Touch Interface brings this one back.	Masaüstü interfeys açıqdır. Görünüş › Toxunma interfeysi bunu geri qaytarır.
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	Cihazda yaddaş azdır: RustGIS daha sürətli çəkmək üçün saxladığı xəritə tayllarını və çəkilişləri atdı. Lazım olduqda onlar yenidən yaradılır və ya endirilir.
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	Cihazda yaddaş azdır: MappaGIS daha sürətli çəkmək üçün saxladığı xəritə tayllarını və çəkilişləri atdı. Lazım olduqda onlar yenidən yaradılır və ya endirilir.
 The distance between lines, as a multiple of the usual	Sətirlər arasındakı məsafə, adi məsafənin misli kimi
 The distance between two marks along the line	Xətt boyunca iki işarə arasındakı məsafə
 The distance to widen by is a number, 0 or more	Genişləndirmə məsafəsi 0 və ya daha böyük ədəddir
@@ -5565,13 +5565,13 @@ The image context changed. Select the image again before drawing.	Təsvirin kont
 the images' projected system, else degrees	təsvirlərin proyeksiyalı sistemi, əks halda dərəcələr
 The index was started, but the formula was not remembered: {why}	İndeks başladıldı, lakin düstur yadda saxlanmadı: {why}
 The installed GeoLibre runner lists no tools.	Quraşdırılmış GeoLibre işlədicisi heç bir alət göstərmir.
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	Quraşdırıcı endirilib və yoxlanılıb. RustGIS bağlanır, yeniləməni quraşdırır və yenidən açılır.
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	Quraşdırıcı endirilib və yoxlanılıb. MappaGIS bağlanır, yeniləməni quraşdırır və yenidən açılır.
 The instance after the backslash is empty: name it, or take the backslash out	Tərs xətdən sonrakı nüsxə boşdur: onun adını yazın və ya tərs xətti silin
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	İnterfeysin rəngləri, aralıqları və mətn ölçüləri: daxili mövzu və ya mövzular qovluğundan fayl.
 The interface thread was held {held}, over {limit}: {steps}	İnterfeys axını {held} gecikdirildi, hədd {limit}: {steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	İnternet, ixrac edilmiş faylların endirilməsi, skriptlər və quraşdırılmış plaginlər soruşmadan icra olunur. Plagin quraşdırmazdan, bağlantıları, girişləri, saxlanmış etimadnamələri və ya tətbiq parametrlərini dəyişməzdən və layihəni əvəz etməzdən əvvəl yenə soruşur. Bu səhifəni bağlayana və ya yenidən yükləyənə qədər davam edir.
 the item's id or collection is too long to check against its document	elementin ID-si və ya kolleksiyası sənədi ilə yoxlamaq üçün çox uzundur
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	Elementin öz sənədi oxunmadı: {e}. RustGIS əvəzində ondan bunu oxudu: ilk 100 sadə xüsusiyyət, uzun mətnlər qısaldılıb.
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	Elementin öz sənədi oxunmadı: {e}. MappaGIS əvəzində ondan bunu oxudu: ilk 100 sadə xüsusiyyət, uzun mətnlər qısaldılıb.
 The job covers the map view	İş xəritə görünüşünü əhatə edir
 The kept tool translations can't be read: {error}	Saxlanmış alət tərcümələri oxuna bilmir: {error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	Açar bu ünvana göndərilən hər sorğuya bu parametr kimi əlavə olunur. O, heç vaxt bağlantıda və ya layihədə saxlanılmır.
@@ -5602,7 +5602,7 @@ the layout export	tərtibat ixracı
 The legend couldn't be loaded.	Legenda yüklənə bilmədi.
 The level every feature's outline draws at, over that level's fills	Hər obyektin konturunun çəkildiyi səviyyə, həmin səviyyənin doldurmalarının üstündə
 The link doesn't say its STAC API: Find Items searches {api}	Keçid öz STAC API-sini göstərmir: «Elementləri tap» {api} üzrə axtarır
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	Baxmaq üçün plaginlərin siyahısı. RustGIS plagin reyestri üçün boş saxlayın.
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	Baxmaq üçün plaginlərin siyahısı. MappaGIS plagin reyestri üçün boş saxlayın.
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	Lokator və legenda bu üslubun sütununda yerləşir: bu küncləri yalnız şimal oxu və miqyas xətkeşi tutur.
 The log cut it short or took its secrets out: it would run only in part	Jurnal onu qısaltdı və ya sirləri çıxardı: yalnız qismən işləyərdi
 The login is available for this session but was not remembered on this computer.	Giriş bu sessiya üçün əlçatandır, lakin bu kompüterdə yadda saxlanılmayıb.
@@ -5622,7 +5622,7 @@ The map has no raster with a colour scale.	Xəritədə rəng şkalalı rastr yox
 The map has no tile archive read from a file.	Xəritədə fayldan oxunan kafel arxivi yoxdur.
 The map is drawn in this system already	Xəritə artıq bu sistemdə çəkilir
 The map is tilted. Circle and box editing requires zero pitch.	Xəritə əyilib. Dairə və düzbucaqlı redaktəsi sıfır meyl tələb edir.
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	xəritə RustGIS-də ekranda deyil (tərtibat və ya kataloq göstərilir), ona görə ekrandan kənarda çəkildi
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	xəritə MappaGIS-də ekranda deyil (tərtibat və ya kataloq göstərilir), ona görə ekrandan kənarda çəkildi
 the map it was asked for isn't open	tələb olunan xəritə açıq deyil
 The map view as it is now	Xəritə görünüşü indiki halında
 The map was switched or renamed since the bookmark was picked: pick it again.	Əlfəcin seçiləndən sonra xəritə dəyişdirilib və ya adı dəyişdirilib: onu yenidən seçin.
@@ -5752,11 +5752,11 @@ The same size on the screen at every zoom.	Hər miqyasda ekranda eyni ölçü.
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	Nümunə kafel bağlantının mənşəyini dəyişir. Saxlanmış girişlə yoxlamaq üçün konkret host adından istifadə edin.
 The saved area coordinates are invalid	Saxlanmış ərazi koordinatları yararsızdır
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	Saxlanmış nəşr tərtibatı düzülüşlərini oxumaq mümkün deyil: onlar olduğu kimi saxlanılır, indi saxlanılan düzülüşlər isə yalnız tətbiq bağlanana qədər qalır.
-The saved changes were modified while RustGIS was restoring them.	Saxlanmış dəyişikliklər RustGIS onları bərpa edərkən dəyişdirildi.
+The saved changes were modified while MappaGIS was restoring them.	Saxlanmış dəyişikliklər MappaGIS onları bərpa edərkən dəyişdirildi.
 The saved coordinate format isn't known to this version, so map coordinates are shown.	Saxlanmış koordinat formatı bu versiyaya məlum deyil, ona görə xəritə koordinatları göstərilir.
 The saved copy of your changes is damaged.	Dəyişikliklərinizin saxlanmış nüsxəsi zədələnib.
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	Nəşr tərtibatlarının saxlanmış seçilmiş düzülüşü istifadə edilə bilmir ({why}), ona görə «classic» istifadə olunur.
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	Saxlanmış düsturlar oxuna bilmir (zədələnib və ya daha yeni RustGIS-dən), ona görə olduğu kimi saxlanılır
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	Saxlanmış düsturlar oxuna bilmir (zədələnib və ya daha yeni MappaGIS-dən), ona görə olduğu kimi saxlanılır
 The saved login could not be forgotten. The connection was not changed.	Saxlanmış girişi unutmaq mümkün olmadı. Bağlantı dəyişdirilmədi.
 The saved login could not be used. Enter it again.	Saxlanmış girişdən istifadə etmək mümkün olmadı. Onu yenidən daxil edin.
 The saved login is unavailable. Enter it for this session.	Saxlanmış giriş əlçatan deyil. Onu bu sessiya üçün daxil edin.
@@ -5769,7 +5769,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	Saxlanmış relyef şablonları tətbiq başlayanda oxuna bilmədi, ona görə bu dəyişiklik tərcihlərlə saxlanmır: tətbiq bağlanana qədər qalır.
 The saved S3 connection no longer matches this source.	Saxlanmış S3 bağlantısı artıq bu mənbəyə uyğun gəlmir.
 The saved sign-in changed. Select your account again.	Saxlanmış giriş dəyişib. Hesabınızı yenidən seçin.
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	Saxlanmış axın parametri «{value}» 1-dən 1024-ə qədər ədəd deyil; RustGIS defoltdan istifadə edir.
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	Saxlanmış axın parametri «{value}» 1-dən 1024-ə qədər ədəd deyil; MappaGIS defoltdan istifadə edir.
 The saved whole-read memory cap couldn't be read. Using Automatic.	Saxlanmış tam oxuma yaddaş həddi oxuna bilmədi. Avtomatik istifadə olunur.
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	Saxlanmış tam oxuma yaddaş həddi bu versiyada dəstəklənmir. Avtomatik istifadə olunur.
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	Saxlanmış '{code}' dünyagörüşü bu versiyaya məlum deyil, ona görə siz birini seçənə qədər nəzərə alınmır
@@ -5825,7 +5825,7 @@ The slider's span, step and playback are on View › Time.	Sürgünün aralığ�
 The smallest size the label shrinks to.	Etiketin kiçiləcəyi ən kiçik ölçü.
 The source changed. Preview the conversion again.	Mənbə dəyişdi. Çevirməni yenidən önizləyin.
 The start-up project {path} didn't open: {error}	{path} başlanğıc layihəsi açılmadı: {error}
-The start-up project {path} isn't a RustGIS project file.	{path} başlanğıc layihəsi RustGIS layihə faylı deyil.
+The start-up project {path} isn't a MappaGIS project file.	{path} başlanğıc layihəsi MappaGIS layihə faylı deyil.
 the start-up projection	başlanğıc proyeksiyası
 The statistic wasn't added: each field takes at most {limit} characters.	Statistika əlavə edilmədi: hər sahə ən çox {limit} simvol qəbul edir.
 The step's layer {name} isn't in the map.	Addımın layı {name} xəritədə yoxdur.
@@ -5839,7 +5839,7 @@ The summary failed unexpectedly	Yekunlaşdırma gözlənilmədən uğursuz oldu
 The summary finished after another project was opened, so it wasn't added	Yekunlaşdırma başqa layihə açıldıqdan sonra başa çatdığı üçün əlavə edilmədi
 The system keychain could not complete the request.	Sistem açar dəsti sorğunu tamamlaya bilmədi.
 The system keychain is locked or access was refused.	Sistem açar dəsti kilidlidir və ya girişə icazə verilmədi.
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	Sistem açar zənciri əlçatan deyil, ona görə bu giriş yadda saxlanmayacaq: RustGIS bağlanana qədər qüvvədədir.
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	Sistem açar zənciri əlçatan deyil, ona görə bu giriş yadda saxlanmayacaq: MappaGIS bağlanana qədər qüvvədədir.
 The system keychain is unavailable.	Sistem açar dəsti əlçatan deyil.
 The system refused a thread to do this on ({error}); try again	Sistem bunu etmək üçün axın verməkdən imtina etdi ({error}); yenidən cəhd edin
 the system refused a thread to read them on ({error})	sistem onları oxumaq üçün axın verməkdən imtina etdi ({error})
@@ -5921,8 +5921,8 @@ There is nothing to frame there: pick another map extent.	Orada çərçivəyə s
 Thermal	Termal
 These changes can't be restored because {file} can't be opened.	Bu dəyişikliklər bərpa oluna bilməz, çünki {file} açıla bilmir.
 These changes can't be restored because {file} was changed since.	Bu dəyişikliklər bərpa oluna bilməz, çünki {file} sonradan dəyişdirilib.
-These changes need a newer version of RustGIS.	Bu dəyişikliklər RustGIS-in daha yeni versiyasını tələb edir.
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	Bu diaqnostika kiminsə nəyin səhv getdiyini tapmasına kömək edir: bu RustGIS və kompüter, rast gəlinən xətalar, son əmrləri yenidən işə salan skript və Mesajlar. RustGIS-in tanıdığı giriş məlumatları və gizli açarlar çıxarılır, lakin hər parolu digər mətndən ayırmaq olmur, fayl yolları və lay adları isə qalır. Əvvəlcə oxuyun və paylaşmaq istəmədiyiniz hər şeyi silin: Kopyala və GitHub-da bildir mətni sizin saxladığınız kimi istifadə edir.
+These changes need a newer version of MappaGIS.	Bu dəyişikliklər MappaGIS-in daha yeni versiyasını tələb edir.
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	Bu diaqnostika kiminsə nəyin səhv getdiyini tapmasına kömək edir: bu MappaGIS və kompüter, rast gəlinən xətalar, son əmrləri yenidən işə salan skript və Mesajlar. MappaGIS-in tanıdığı giriş məlumatları və gizli açarlar çıxarılır, lakin hər parolu digər mətndən ayırmaq olmur, fayl yolları və lay adları isə qalır. Əvvəlcə oxuyun və paylaşmaq istəmədiyiniz hər şeyi silin: Kopyala və GitHub-da bildir mətni sizin saxladığınız kimi istifadə edir.
 These layers share no numeric field.	Bu layların ortaq ədədi sahəsi yoxdur.
 Thesis figure, full page (160 × 225 mm)	Dissertasiya şəkli, tam səhifə (160 × 225 mm)
 Thesis figure, half page (160 × 110 mm)	Dissertasiya şəkli, yarım səhifə (160 × 110 mm)
@@ -5963,22 +5963,22 @@ This font isn't installed here, so the text is drawn in the serif	Bu şrift bura
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	Bu təsvir marker ola bilməz: onun pikselləri {side} × {side}-dən çoxdur; onu kiçiltin
 This image can't be a marker: it is an SVG that isn't UTF-8 text	Bu təsvir marker ola bilməz: UTF-8 mətni olmayan SVG-dir
 This image can't be a marker: it is an SVG too small to draw	Bu təsvir marker ola bilməz: çəkmək üçün çox kiçik SVG-dir
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	Bu təsvir marker ola bilməz: üslub cədvəlləri, element atributları, ad sahələri və ya entitiləri RustGIS-in icazə verdiyindən çox oxuma tələb edən SVG-dir
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	Bu təsvir marker ola bilməz: ölçüsünü RustGIS-in bilə bilmədiyi radiuslu SVG-dir (em və ya ex ilə, em və ya ex ilə verilmiş ölçünün %-i ilə, yaxud 100%-dən böyük iç-içə % ölçünün %-i ilə)
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	Bu təsvir marker ola bilməz: RustGIS-in marker təsvirlərində çəkmədiyi filtrlər, mətn, təsvirlər, animasiya və ya digər fayllara keçidlər olan SVG-dir
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	Bu təsvir marker ola bilməz: üslub cədvəlləri, element atributları, ad sahələri və ya entitiləri MappaGIS-in icazə verdiyindən çox oxuma tələb edən SVG-dir
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	Bu təsvir marker ola bilməz: ölçüsünü MappaGIS-in bilə bilmədiyi radiuslu SVG-dir (em və ya ex ilə, em və ya ex ilə verilmiş ölçünün %-i ilə, yaxud 100%-dən böyük iç-içə % ölçünün %-i ilə)
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	Bu təsvir marker ola bilməz: MappaGIS-in marker təsvirlərində çəkmədiyi filtrlər, mətn, təsvirlər, animasiya və ya digər fayllara keçidlər olan SVG-dir
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	Bu təsvir marker ola bilməz: 40 000-dən çox XML düyünü olan və ya 64 səviyyədən dərin iç-içə SVG-dir
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	Bu təsvir marker ola bilməz: {side} × {side} təsvirdən daha çox çəkilməli olan SVG-dir
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	Bu təsvir marker ola bilməz: base64 kimi {mib} MiB-dan uzundur; onu kiçildin
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	Bu təsvir marker ola bilməz: oxuna bilən PNG, JPEG və ya SVG deyil
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	Bu təsvir marker ola bilməz: RustGIS yenidən başlayana qədər deşifrə etdiyi qədər marker təsvirini artıq deşifrə edib; başqasından istifadə etmək üçün onu yenidən başlatın
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	Bu təsvir marker ola bilməz: MappaGIS yenidən başlayana qədər deşifrə etdiyi qədər marker təsvirini artıq deşifrə edib; başqasından istifadə etmək üçün onu yenidən başlatın
 This image is too large for a marker: at most about 1.5 MiB	Bu təsvir marker üçün çox böyükdür: ən çoxu təxminən 1,5 MiB
 This image is unavailable. Choose another image or No image.	Bu təsvir əlçatan deyil. Başqa təsvir və ya «Təsvir yoxdur» seçin.
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	Bu, pull request önizləməsidir. Önizləmələr brauzerin yaddaşını bir-biri ilə bölüşür, ona görə bu önizləmə orada heç nə saxlamır: parametrlər, süni intellekt provayderi açarları və ünvanları, plagin parametrləri səhifə bağlanana qədər qalır.
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	Bu adi poliqondur. Onu dəqiq forma kimi redaktə etmək üçün sağ klikləyib «Formaya çevir…» seçin; əks halda «Təpələri redaktə et»dən istifadə edin.
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	Bu elementin oxumaq üçün öz ünvanı yoxdur, ona görə RustGIS ondan bunu oxudu: ilk 100 sadə xüsusiyyət, uzun mətnlər qısaldılıb.
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	Bu elementin oxumaq üçün öz ünvanı yoxdur, ona görə MappaGIS ondan bunu oxudu: ilk 100 sadə xüsusiyyət, uzun mətnlər qısaldılıb.
 This item has no band {names}	Bu elementdə {names} kanalı yoxdur
 This item is from a local or private network, whose files Bands and Index don't read yet	Bu element lokal və ya özəl şəbəkədəndir; Kanallar və İndeks onun fayllarını hələ oxumur
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	Bu elementin öz ünvanı oxumaq üçün çox uzundur (2000 simvoldan çox), ona görə RustGIS ondan bunu oxudu: ilk 100 sadə xüsusiyyət, uzun mətnlər qısaldılıb.
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	Bu elementin öz ünvanı oxumaq üçün çox uzundur (2000 simvoldan çox), ona görə MappaGIS ondan bunu oxudu: ilk 100 sadə xüsusiyyət, uzun mətnlər qısaldılıb.
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	Bu layda faylında hələ olmayan dəyişikliklər var. «Mənbədə dərc et» onları fayla yazır.
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	Bu layda faylında olmayan dəyişikliklər var və fayl oxunandan bəri diskdə dəyişib. «Mənbədə dərc et» həmin dəyişikliyin üzərinə yazmaq əvəzinə imtina edir; «Obyektləri ixrac et» dəyişiklikləri yeni faylda saxlayır.
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	Bu layda faylında olmayan dəyişikliklər var. Fayl oxunduğu vəziyyətə qayıdana qədər «Mənbədə dərc et» onları yaza bilməz; «Obyektləri ixrac et» onları yeni faylda saxlayır.
@@ -5997,7 +5997,7 @@ This map's thumbnail, from an image.	Təsvirdən bu xəritənin miniatürü.
 This map's thumbnail, from the view.	Görünüşdən bu xəritənin miniatürü.
 This platform does not report the system theme	Bu platforma sistem mövzusunu bildirmir
 This plugin can:	Bu plagin bunları edə bilər:
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	Bu plagin RustGIS-in qum qutusundan kənarda, kompüterinizdə proqram kimi işləyir. Sizin edə bildiyiniz hər şeyi edə bilər: fayllarınızı oxuyub dəyişə, şəbəkədən istifadə edə və başqa proqramlar işə sala bilər. Onu yalnız müəllifinə etibar edirsinizsə quraşdırın.
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	Bu plagin MappaGIS-in qum qutusundan kənarda, kompüterinizdə proqram kimi işləyir. Sizin edə bildiyiniz hər şeyi edə bilər: fayllarınızı oxuyub dəyişə, şəbəkədən istifadə edə və başqa proqramlar işə sala bilər. Onu yalnız müəllifinə etibar edirsinizsə quraşdırın.
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	Bu poliqon Redaktədə başladılıb. Aktiv sinfi tətbiq etmək üçün Seçilmiş annotasiyaya təyin et seçin.
 This project	Bu layihə
 This project uses a connection for {origin} that is not saved on this computer.	Bu layihə {origin} üçün bu kompüterdə saxlanmamış bağlantıdan istifadə edir.
@@ -6016,8 +6016,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	Bu addım
 This step names no tool to show.	Bu addım göstəriləcək alət göstərmir.
 This value cannot be shown as a list. Edit its JSON below.	Bu dəyər siyahı kimi göstərilə bilməz. JSON-unu aşağıda redaktə edin.
-This version of RustGIS can't check {file} to restore these changes.	RustGIS-in bu versiyası bu dəyişiklikləri bərpa etmək üçün {file} faylını yoxlaya bilmir.
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS-in bu versiyası {file} faylını yoxlaya bilmir, ona görə son avtomatik saxlamaya qədərki dəyişikliklər ayrıca surət kimi açılacaq.
+This version of MappaGIS can't check {file} to restore these changes.	MappaGIS-in bu versiyası bu dəyişiklikləri bərpa etmək üçün {file} faylını yoxlaya bilmir.
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS-in bu versiyası {file} faylını yoxlaya bilmir, ona görə son avtomatik saxlamaya qədərki dəyişikliklər ayrıca surət kimi açılacaq.
 Threads	Axınlar
 Thumbnail	Miniatür
 Tick length	Bölgü işarəsinin uzunluğu
@@ -6157,7 +6157,7 @@ Turn Labels Off	Etiketləri söndür
 Turn labels on or off.	Etiketləri yandırın və ya söndürün.
 Turn Off	Söndür
 Turn off for collections without eo:cloud_cover	eo:cloud_cover olmayan kolleksiyalar üçün söndürün
-Turn on or off the optional parts of RustGIS, such as Imagery.	RustGIS-in Imagery kimi könüllü hissələrini aktiv və ya deaktiv edin.
+Turn on or off the optional parts of MappaGIS, such as Imagery.	MappaGIS-in Imagery kimi könüllü hissələrini aktiv və ya deaktiv edin.
 Turn on the Basemaps plugin	Əsas xəritələr plaginini aktivləşdir
 Turn the mark by the layer's rotation field, its offset with it	İşarəni layın fırlanma sahəsi ilə, sürüşməsi ilə birlikdə döndər
 Turn the time slider off: every feature shows again.	Zaman sürgüsünü söndür: bütün obyektlər yenidən görünür.
@@ -6232,7 +6232,7 @@ Unknown shortcut binding field.	Naməlum qısayol təyinatı sahəsi.
 Unknown shortcut command.	Naməlum qısayol əmri.
 unknown tab: give general, source, display, query or time	naməlum vərəq: general, source, display, query və ya time göstərin
 UNKNOWN TOOL	NAMƏLUM ALƏT
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	GeoLibre alətlərini boşaldın və RustGIS başlayanda onları yükləməyi dayandırın.
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	GeoLibre alətlərini boşaldın və MappaGIS başlayanda onları yükləməyi dayandırın.
 Unsaved changes	Saxlanmamış dəyişikliklər
 Unsplit Line	Xətləri bitişdir
 Unsplit Lines	Xətləri birləşdir
@@ -6438,7 +6438,7 @@ Weekly usage	Həftəlik istifadə
 Weight	Çəki
 Weight Statistics	Statistikanı çəkilərlə hesabla
 Weights	Çəkilər
-Welcome to RustGIS	RustGIS-ə xoş gəlmisiniz
+Welcome to MappaGIS	MappaGIS-ə xoş gəlmisiniz
 West	Qərb
 West must be less than East, and South less than North.	Qərb Şərqdən, Cənub isə Şimaldan kiçik olmalıdır.
 West {west}, South {south}, East {east}, North {north}	Qərb {west}, Cənub {south}, Şərq {east}, Şimal {north}
@@ -6449,8 +6449,8 @@ WGS 84 / Web Mercator	WGS 84 / Web Mercator
 What each slice or bar says beside it: its value, its share in percent, or both	Hər dilimin və ya sütunun yanında nə yazılır: dəyəri, faizlə payı və ya hər ikisi
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	Sətirlər qutuya sığmadıqda nəyin güzəştə getdiyi: mətnin ölçüsü, sütunlar və ya heç nə, son sətirlər kənarda qalır
 What happened	Nə baş verdi
-What RustGIS opens with: the World Atlas sample or a blank map.	RustGIS-in nə ilə açılacağı: World Atlas nümunəsi və ya boş xəritə.
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	RustGIS-in nə ilə açılacağı: World Atlas nümunəsi, boş xəritə, seçdiyiniz layihə və ya ən son açılan ya da saxlanan layihə.
+What MappaGIS opens with: the World Atlas sample or a blank map.	MappaGIS-in nə ilə açılacağı: World Atlas nümunəsi və ya boş xəritə.
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	MappaGIS-in nə ilə açılacağı: World Atlas nümunəsi, boş xəritə, seçdiyiniz layihə və ya ən son açılan ya da saxlanan layihə.
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	Koordinat şəbəkəsinin nə çəkdiyi: enliklər və uzunluqlar, ölçülü tor, UTM zonaları və ya MGRS toru.
 What the map view shows.	Xəritə görünüşünün göstərdiyi.
 What the walls stand on: the ground, a field or the constant Base (m).	Divarların nəyin üzərində dayandığı: yer səthi, sahə və ya sabit Əsas (m).
@@ -6465,8 +6465,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	Yazılan saxlanmadı: yazılarkən mesaj göndərildi.
 What's near a point	Nöqtənin yaxınlığında nə var
 What's new	Yeniliklər
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	Koordinat sisteminin ən dəqiq datum çevirməsi RustGIS-də olmayan bir tor tələb etdikdə onu PROJ-un tor serverindən (cdn.proj.org) endir. Bu söndürüldükdə artıq endirilmiş torlar bu sessiya ərzində istifadə olunmağa davam edir.
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	Koordinat sisteminin ən dəqiq datum çevirməsi RustGIS-də olmayan bir tor tələb etdikdə onu PROJ-un tor serverindən (cdn.proj.org) endir. Bu söndürüldükdə artıq endirilmiş torlar istifadə olunmağa davam edir: onlardan istifadəni dayandırmaq üçün RustGIS-in tətbiq məlumatlarındakı datum-grids qovluğunu silin və RustGIS-i yenidən başladın (PROJ üçün quraşdırılmış torlar yenə də istifadə olunur).
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	Koordinat sisteminin ən dəqiq datum çevirməsi MappaGIS-də olmayan bir tor tələb etdikdə onu PROJ-un tor serverindən (cdn.proj.org) endir. Bu söndürüldükdə artıq endirilmiş torlar bu sessiya ərzində istifadə olunmağa davam edir.
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	Koordinat sisteminin ən dəqiq datum çevirməsi MappaGIS-də olmayan bir tor tələb etdikdə onu PROJ-un tor serverindən (cdn.proj.org) endir. Bu söndürüldükdə artıq endirilmiş torlar istifadə olunmağa davam edir: onlardan istifadəni dayandırmaq üçün MappaGIS-in tətbiq məlumatlarındakı datum-grids qovluğunu silin və MappaGIS-i yenidən başladın (PROJ üçün quraşdırılmış torlar yenə də istifadə olunur).
 When a file holds several layers, choose the ones to add instead of adding them all.	Faylda bir neçə lay olduqda hamısını əlavə etmək əvəzinə əlavə ediləcəkləri seçin.
 When its place is taken, the label tries the other places round the point, corners first.	Yeri tutulduqda etiket əvvəlcə künclərdən başlayaraq nöqtə ətrafındakı digər yerləri yoxlayır.
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	Etiket öz ölçüsündə heç yerə sığmadıqda, hər yeri üç dəfəyədək daha kiçik ölçülərlə, bu ölçüyə qədər yenidən yoxlayır. Əllə daşınmış etiketə, bütün etiketləri göstərən sinfə, xəttə perpendikulyar və ya tapıldıqda bələdçi boyunca gedən etikete tətbiq olunmur.

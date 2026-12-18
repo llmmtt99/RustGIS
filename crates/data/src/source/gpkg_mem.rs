@@ -269,7 +269,7 @@ impl GpkgMemSource {
         };
         info.note_columns(
             &left_out,
-            ["of a type RustGIS has no field for was left out", "of types RustGIS has no field for were left out"],
+            ["of a type MappaGIS has no field for was left out", "of types MappaGIS has no field for were left out"],
         );
         let mut src = GpkgMemSource { info, db, table, geom_col, field_cols, reproject };
         // The extent the file declares, else the envelopes in the geometry headers.
@@ -291,7 +291,7 @@ impl GpkgMemSource {
             match src.peek_zm() {
                 Some(true) => src.info.drop_zm(None),
                 Some(false) => {}
-                None => src.info.notes.push("couldn't tell whether it has Z or M values, which RustGIS doesn't keep"),
+                None => src.info.notes.push("couldn't tell whether it has Z or M values, which MappaGIS doesn't keep"),
             }
         }
         Ok(src)

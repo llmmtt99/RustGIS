@@ -656,7 +656,7 @@ impl Budget {
     /// it plans to use ([`rustgis_data::memory::usable`]), or the copy passes what the computer has
     /// free now less [`rustgis_data::memory::margin`] (other programs use the rest), history is set
     /// aside until they fit. What is set aside counts as free for the copy, before the margin is
-    /// taken off: its memory goes back to RustGIS's allocator, which the copy then reuses, not to
+    /// taken off: its memory goes back to MappaGIS's allocator, which the copy then reuses, not to
     /// the system. Copies of other edits still running count against what is free only once they
     /// have allocated it. Redo is set aside first, farthest first, as the edit clears it anyway,
     /// then Undo, oldest first. What is set aside is freed just before the edit copies, or given

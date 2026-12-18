@@ -113,7 +113,7 @@ pub fn samples_floor() -> usize {
 /// Most samples (pixels × bands) held in memory: on the desktop, as many as a quarter of the
 /// computer's memory holds at 8 bytes each (a sample takes 4, and reading briefly needs about
 /// twice that), from [`samples_floor`] up to [`SAMPLES_CEILING`] (#1291 step 2, #1318).
-/// Less once RustGIS holds more than half the memory, never below the floor ([`crate::memory::planned`], #2431).
+/// Less once MappaGIS holds more than half the memory, never below the floor ([`crate::memory::planned`], #2431).
 pub fn max_samples() -> usize {
     crate::memory::planned(samples_floor(), SAMPLES_CEILING, 8)
 }
@@ -2963,7 +2963,7 @@ pub(crate) fn read_ascii(path: &Path, text: &str, name: &str, nodata: Option<f64
                 Ok((Some(prj), _)) if prj != crs => {
                     Some(format!("the .prj file's coordinate system ({}) is set aside for the one given ({})", prj.label(), crs.label()))
                 }
-                // A `.prj` there that can't be read, or names a system RustGIS doesn't know.
+                // A `.prj` there that can't be read, or names a system MappaGIS doesn't know.
                 Ok((None, Some(_))) | Err(_) => {
                     Some(format!("the .prj file isn't read: the coordinate system given ({}) is used", crs.label()))
                 }
@@ -2988,7 +2988,7 @@ pub(crate) fn read_ascii(path: &Path, text: &str, name: &str, nodata: Option<f64
 }
 
 /// The coordinate system and WKT notice in the `.prj` next to an ASCII grid. An unreadable
-/// definition returns no system and explains why, so the grid says it assumes longitude/latitude. Another body's system RustGIS
+/// definition returns no system and explains why, so the grid says it assumes longitude/latitude. Another body's system MappaGIS
 /// doesn't understand is an error instead, because the grid would land in the wrong place as
 /// longitude/latitude.
 fn sidecar_crs(path: &Path) -> Result<(Option<Crs>, Option<crate::loss::Note>)> {
@@ -4314,7 +4314,7 @@ mod scan_tests {
         let r = read_scan_limited("big", Cursor::new(&png), 900).unwrap();
         assert_scan(&r, (20, 15), 3, ColorHint::Rgb { alpha: false });
         assert_eq!(r.overview, Some((40, 30)));
-        // Past the decoded-size allowance it is refused rather than allocated, in RustGIS's words.
+        // Past the decoded-size allowance it is refused rather than allocated, in MappaGIS's words.
         let e = read_scan_limited("big", Cursor::new(&png), 100).unwrap_err().to_string();
         assert!(e.contains("save it as a TIFF"), "{e}");
         // A file larger than the allowance is refused before it is read (whatever its extension).

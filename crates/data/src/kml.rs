@@ -861,7 +861,7 @@ impl Reader {
                 if self.skipped > 0 {
                     report.messages.push(crate::loss::Note::loss(
                         crate::loss::LossCode::DroppedFeature,
-                        format!("{name}: {} placemarks without a geometry RustGIS draws were skipped", self.skipped),
+                        format!("{name}: {} placemarks without a geometry MappaGIS draws were skipped", self.skipped),
                     ));
                 }
                 if self.duplicate_entries > 0 {
@@ -893,7 +893,7 @@ impl Reader {
                     };
                     let columns = if has_ids { "name, description, folder, style and id" } else { "name, description, folder and style" };
                     report.messages.push(format!(
-                        "{name}: {count} renamed, as RustGIS gives every placemark a {columns} column: {}{more}",
+                        "{name}: {count} renamed, as MappaGIS gives every placemark a {columns} column: {}{more}",
                         listed.join(", ")
                     ));
                 }
@@ -1001,7 +1001,7 @@ mod tests {
         )
         .unwrap();
         let said: Vec<_> = layers.iter().flat_map(|l| l.report.messages.iter().map(|m| (m.as_str(), m.loss))).collect();
-        assert_eq!(said, [("a: 1 placemarks without a geometry RustGIS draws were skipped", Some(crate::loss::LossCode::DroppedFeature))]);
+        assert_eq!(said, [("a: 1 placemarks without a geometry MappaGIS draws were skipped", Some(crate::loss::LossCode::DroppedFeature))]);
     }
 
     #[test]
@@ -1591,7 +1591,7 @@ mod tests {
         assert_eq!(
             report.messages,
             [
-                "t: 1 extended data name was renamed, as RustGIS gives every placemark a name, description, folder and style column: 'NAME' → 'NAME_1'"
+                "t: 1 extended data name was renamed, as MappaGIS gives every placemark a name, description, folder and style column: 'NAME' → 'NAME_1'"
             ]
         );
 

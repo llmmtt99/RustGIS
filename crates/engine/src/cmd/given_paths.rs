@@ -100,7 +100,7 @@ impl Session {
     /// `params` with the file parameters of command `id` as the command will read them, resolved
     /// ([`resolve_given`]) for a caller that is an `agent` or not. As given where files are
     /// downloaded (the browser), which keeps only a path's file name, and for a plugin's command,
-    /// whose parameters RustGIS doesn't know.
+    /// whose parameters MappaGIS doesn't know.
     pub(crate) fn given_paths<'a>(&self, agent: bool, id: &str, params: &'a Value) -> Result<Cow<'a, Value>, String> {
         if !self.resolves_paths(id) {
             return Ok(Cow::Borrowed(params));

@@ -299,7 +299,7 @@ pub(crate) fn write_gpx_of<'a, I: Iterator<Item = Row<'a>>>(
 
 pub(crate) fn start_gpx(out: &mut impl Write) -> crate::Result<()> {
     out.write_all(
-        b"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx version=\"1.1\" creator=\"RustGIS\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n",
+        b"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx version=\"1.1\" creator=\"MappaGIS\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n",
     )?;
     Ok(())
 }

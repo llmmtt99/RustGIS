@@ -145,7 +145,7 @@ fn open(bytes: PdfData, page: Option<&str>) -> Result<(Pdf, usize, usize)> {
     let pdf = Pdf::new(bytes).map_err(|e| {
         DataError::Format(match e {
             hayro::hayro_syntax::LoadPdfError::Decryption(_) => "the PDF is encrypted, and isn't read".to_string(),
-            hayro::hayro_syntax::LoadPdfError::Invalid => "not a PDF RustGIS can read".to_string(),
+            hayro::hayro_syntax::LoadPdfError::Invalid => "not a PDF MappaGIS can read".to_string(),
         })
     })?;
     let count = pdf.pages().len();
@@ -349,7 +349,7 @@ fn walk(
     }
 }
 
-/// A PDF text string as RustGIS 0.9.0 read a layer's name, so that the layers it saved open
+/// A PDF text string as MappaGIS 0.9.0 read a layer's name, so that the layers it saved open
 /// again: UTF-16 (big-endian) or UTF-8 after its byte order mark, else PDFDocEncoding, where 0x9F
 /// is U+FFFD and the other bytes it defines no character for are read as Latin-1. Nothing is
 /// counted.
@@ -418,7 +418,7 @@ fn layers_limited(name: &str, bytes: PdfData, page: Option<&str>, place: bool, m
     let picked: Vec<&Group> = match only {
         Some("") => Vec::new(),
         Some(o) => {
-            // A layer saved by RustGIS 0.9.0, which read some names otherwise, by the name it gave:
+            // A layer saved by MappaGIS 0.9.0, which read some names otherwise, by the name it gave:
             // the name as read now first, the name as 0.9.0 read it only when no layer has it now.
             // When 0.9.0 gave it to another layer, which one a project saved by 0.9.0 meant can't
             // be told: it opens as named now, and the other is said.
@@ -429,7 +429,7 @@ fn layers_limited(name: &str, bytes: PdfData, page: Option<&str>, place: bool, m
                 && a.id != b.id
             {
                 out.lost.push(format!(
-                    "PDF layer '{}' is opened as its name reads now; '{}', which RustGIS 0.9.0 read as '{}', may be the one a project saved by 0.9.0 meant",
+                    "PDF layer '{}' is opened as its name reads now; '{}', which MappaGIS 0.9.0 read as '{}', may be the one a project saved by 0.9.0 meant",
                     crate::loss::shown(&a.name),
                     crate::loss::shown(&b.name),
                     crate::loss::shown(o)
@@ -650,7 +650,7 @@ fn with_only(
     let all: Vec<String> = all.iter().map(r).collect();
     out.extend(
         format!(
-            "{} {} obj\n<< /Type /Catalog /Pages {} /OCProperties << /OCGs [{}] /D << /BaseState /OFF /ON [{}] /RustGISOnly true >> >> >>\nendobj\n",
+            "{} {} obj\n<< /Type /Catalog /Pages {} /OCProperties << /OCGs [{}] /D << /BaseState /OFF /ON [{}] /MappaGISOnly true >> >> >>\nendobj\n",
             root.obj_number,
             root.gen_number,
             r(&pages),
@@ -677,7 +677,7 @@ fn only_on(pdf: &Pdf) -> bool {
         .get::<Dict>(xref.root_id())
         .and_then(|c| c.get::<Dict>(b"OCProperties".as_slice()))
         .and_then(|p| p.get::<Dict>(b"D".as_slice()));
-    d.is_some_and(|d| d.contains_key(b"RustGISOnly".as_slice()))
+    d.is_some_and(|d| d.contains_key(b"MappaGISOnly".as_slice()))
 }
 
 /// A drawing on a transparent background as red, green, blue and alpha bands, named `name`,
@@ -1536,8 +1536,8 @@ fn viewport(vp: &Dict<'_>, measure: &Dict<'_>, gcs: Option<&Dict<'_>>, text: Opt
     let gcs = gcs.ok_or("it doesn't say its coordinate system")?;
     let epsg = gcs.get::<i64>(b"EPSG".as_slice()).and_then(|c| u32::try_from(c).ok());
     // As a `.prj` and a code are read together elsewhere (a GeoPackage's): the code, unless the
-    // text gives another shift or body; the text alone when the code isn't one RustGIS knows.
-    let unknown = |code: u32| format!("its coordinate system, EPSG:{code}, isn't one RustGIS knows");
+    // text gives another shift or body; the text alone when the code isn't one MappaGIS knows.
+    let unknown = |code: u32| format!("its coordinate system, EPSG:{code}, isn't one MappaGIS knows");
     let unreadable = |e: String| format!("its coordinate system can't be read ({e})");
     let (crs, note) = match (text, epsg) {
         (Some(t), Some(code)) => match (wkt::read_wkt_over_code(t, code), Crs::from_epsg(code)) {
@@ -1709,7 +1709,7 @@ fn place_by_viewport(mut r: Raster, page: &Page<'_>, scale: f64, max: usize) -> 
     let lgidict = frames.then(|| {
         crate::loss::Note::loss(
             crate::loss::LossCode::DroppedPlacement,
-            format!("its coordinates are in a form RustGIS doesn't read (OGC /LGIDict): {unplaced}"),
+            format!("its coordinates are in a form MappaGIS doesn't read (OGC /LGIDict): {unplaced}"),
         )
     });
     if found.is_empty() {
@@ -1747,7 +1747,7 @@ fn place_by_viewport(mut r: Raster, page: &Page<'_>, scale: f64, max: usize) -> 
                 if frames {
                     placed.lost.push(crate::loss::Note::loss(
                         crate::loss::LossCode::DroppedPlacement,
-                        "its map frames in a form RustGIS doesn't read (OGC /LGIDict) are left out: it is placed by its ISO viewport",
+                        "its map frames in a form MappaGIS doesn't read (OGC /LGIDict) are left out: it is placed by its ISO viewport",
                     ));
                 }
                 if off > 1.0 {
@@ -2003,7 +2003,7 @@ mod tests {
             assert!(!r.georeferenced, "{extra}");
             assert_eq!(
                 r.lost.texts().collect::<Vec<_>>(),
-                ["its coordinates are in a form RustGIS doesn't read (OGC /LGIDict): it opens without coordinates"]
+                ["its coordinates are in a form MappaGIS doesn't read (OGC /LGIDict): it opens without coordinates"]
             );
             assert_eq!(r.lost[0].loss, Some(crate::loss::LossCode::DroppedPlacement));
             // Opened as a scan, nothing is said.
@@ -2022,7 +2022,7 @@ mod tests {
         assert!(r.georeferenced, "{:?}", r.lost);
         assert_eq!(
             r.lost.texts().collect::<Vec<_>>(),
-            ["its map frames in a form RustGIS doesn't read (OGC /LGIDict) are left out: it is placed by its ISO viewport"]
+            ["its map frames in a form MappaGIS doesn't read (OGC /LGIDict) are left out: it is placed by its ISO viewport"]
         );
         assert_eq!(r.lost[0].loss, Some(crate::loss::LossCode::DroppedPlacement));
         // The viewport alone: nothing said.
@@ -2039,7 +2039,7 @@ mod tests {
     #[test]
     fn a_utf16_coordinate_system_is_read() {
         let hex16 = |s: &str| format!("<FEFF{}>", s.encode_utf16().map(|u| format!("{u:04X}")).collect::<String>());
-        // As RustGIS writes a GeoPDF of a `local:10,45` map: its label has degree signs, so its
+        // As MappaGIS writes a GeoPDF of a `local:10,45` map: its label has degree signs, so its
         // text is UTF-16, and it has no EPSG code to fall back on.
         let def = "+proj=aeqd +lat_0=45 +lon_0=10 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs";
         let own = wkt::proj4_to_wkt(def, "Local (10.00°, 45.00°)").unwrap();
@@ -2910,7 +2910,7 @@ mod tests {
         for (got, want) in [(e.min_x, 10.0), (e.max_x, 12.0), (e.min_y, 40.0), (e.max_y, 41.0)] {
             assert!((got - want).abs() < 1e-9, "{e:?}");
         }
-        // A code RustGIS doesn't know: its WKT is read instead.
+        // A code MappaGIS doesn't know: its WKT is read instead.
         let r = read_bytes("geo", tiny_pdf("0 0 72 36", &geo(&wgs84.replace("4326", "999999"))), None, true).unwrap();
         assert!(r.georeferenced, "{:?}", r.lost);
         // A second, smaller frame (an inset) is counted, and the larger places the page; read as
@@ -3115,7 +3115,7 @@ mod tests {
         }
     }
 
-    /// A layer RustGIS 0.9.0 saved by the name it read some other way (UTF-8 bytes without a mark,
+    /// A layer MappaGIS 0.9.0 saved by the name it read some other way (UTF-8 bytes without a mark,
     /// read as PDFDocEncoding) opens again by that name; a name no layer had in either reading is
     /// still refused. A name that is one layer's now and was another's in 0.9.0 opens the layer
     /// it names now, and the other is said.
@@ -3145,7 +3145,7 @@ mod tests {
         let listed = read_bytes("m", build(&objects), Some(&all.layers[0].subdataset), true).unwrap();
         assert_eq!(listed.name, all.layers[0].raster.name);
         assert_eq!(square(&listed, 20.0), square(&all.layers[0].raster, 20.0));
-        let said = "PDF layer 'Água' is opened as its name reads now; 'Água (2)', which RustGIS 0.9.0 read as 'Água', \
+        let said = "PDF layer 'Água' is opened as its name reads now; 'Água (2)', which MappaGIS 0.9.0 read as 'Água', \
                     may be the one a project saved by 0.9.0 meant";
         assert!(listed.lost.says(said) && listed.lost.texts().filter(|t| t.contains("0.9.0")).count() == 1, "{:?}", listed.lost);
         // The second's own name now, and the first's name in 0.9.0, each open their layer, and
@@ -3483,7 +3483,7 @@ mod tests {
         with_only(&mut copy, &bytes, id(1), id(2), &all, &[id(6)]).unwrap();
         assert!(copy.starts_with(&bytes) && copy.len() < longest, "{} bytes", copy.len());
         assert_eq!(copy.as_ptr(), at, "copied again");
-        assert_eq!(String::from_utf8_lossy(&copy).matches("/RustGISOnly").count(), 1);
+        assert_eq!(String::from_utf8_lossy(&copy).matches("/MappaGISOnly").count(), 1);
         let pdf = Pdf::new(copy).unwrap();
         assert!(only_on(&pdf));
     }

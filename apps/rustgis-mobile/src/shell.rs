@@ -22,7 +22,7 @@ pub const MEMORY_UNSAID: u64 = 1536 << 20;
 
 /// Says, in the window, that the limits plan with [`MEMORY_UNSAID`].
 pub fn say_memory_unsaid(app: &mut RustGisApp) {
-    app.session.warn(tl!("This device didn't say how much memory RustGIS may use, so its limits plan for 1.5 GiB."));
+    app.session.warn(tl!("This device didn't say how much memory MappaGIS may use, so its limits plan for 1.5 GiB."));
 }
 
 /// What the shell asks of a phone beyond [`Platform`].
@@ -825,7 +825,7 @@ impl egui::DroppedFile for Pushed {
 /// gave no such folder.
 pub fn pushed(dir: Option<PathBuf>, app: &mut RustGisApp) -> Vec<PathBuf> {
     let Some(dir) = dir else {
-        app.session.warn(tl!("This device gives RustGIS no folder for files put on it: there are no pushed files to open."));
+        app.session.warn(tl!("This device gives MappaGIS no folder for files put on it: there are no pushed files to open."));
         return Vec::new();
     };
     let entries = match std::fs::read_dir(&dir) {
@@ -907,7 +907,7 @@ pub fn front_end(root: Option<&Path>, secrets: Option<Arc<dyn SecretStore>>) -> 
             Err(e) => app.session.notify(i18n::fmt("Autosave couldn't keep a recovery copy: {error}", &[("error", &e)]), true),
         }
     } else {
-        app.session.warn(tl!("This device gives RustGIS no folder of its own: settings, the tile cache and recovery copies are off."));
+        app.session.warn(tl!("This device gives MappaGIS no folder of its own: settings, the tile cache and recovery copies are off."));
     }
     // As on the desktop: commands run on the window's thread must not hold it.
     app.session.in_place_wait = false;
@@ -954,7 +954,7 @@ fn services(settings: bool, secrets: Option<Arc<dyn SecretStore>>) -> rustgis_ui
             match result {
                 Ok(Updated::Saved(set_aside)) => settings_saved(Ok(set_aside)),
                 Ok(Updated::Unchanged) => settings_saved(Ok(None)),
-                // A newer RustGIS's setting is never written over: said once for the key.
+                // A newer MappaGIS's setting is never written over: said once for the key.
                 Ok(Updated::Newer) => {
                     if let Some(notice) = rustgis_engine::prefs::newer_notice_once(key) {
                         settings_saved(Err(notice));
@@ -1017,11 +1017,11 @@ fn services(settings: bool, secrets: Option<Arc<dyn SecretStore>>) -> rustgis_ui
             match overtaken {
                 0 => {}
                 1 => settings_problem(i18n::fmt(
-                    "1 setting changed here wasn't saved: another copy of RustGIS saved it since, so that copy's value is kept.",
+                    "1 setting changed here wasn't saved: another copy of MappaGIS saved it since, so that copy's value is kept.",
                     &[],
                 )),
                 count => settings_problem(i18n::fmt(
-                    "{count} settings changed here weren't saved: another copy of RustGIS saved them since, so that copy's values are kept.",
+                    "{count} settings changed here weren't saved: another copy of MappaGIS saved them since, so that copy's values are kept.",
                     &[("count", &count.to_string())],
                 )),
             }
@@ -1072,7 +1072,7 @@ fn read_settings() -> serde_json::Map<String, serde_json::Value> {
         if !SAID.swap(true, Ordering::Relaxed) {
             log::warn!("{error}");
             settings_problem(i18n::fmt(
-                "Your settings couldn't be read ({error}), so RustGIS is using its defaults.",
+                "Your settings couldn't be read ({error}), so MappaGIS is using its defaults.",
                 &[("error", &error)],
             ));
         }
@@ -1091,7 +1091,7 @@ fn settings_saved(result: Result<Option<PathBuf>, String>) {
     // replaced without the lock whose sync then failed is an error.
     if let Some(why) = rustgis_engine::prefs::unlocked_once() {
         settings_problem(i18n::fmt(
-            "Settings are saved without a lock ({why}), so two copies of RustGIS open at once can overwrite each other's saved settings, data sources included.",
+            "Settings are saved without a lock ({why}), so two copies of MappaGIS open at once can overwrite each other's saved settings, data sources included.",
             &[("why", &why)],
         ));
     }
@@ -1100,7 +1100,7 @@ fn settings_saved(result: Result<Option<PathBuf>, String>) {
             *last = None;
             if let Some(path) = set_aside {
                 settings_problem(i18n::fmt(
-                    "Your settings couldn't be read, so RustGIS started new ones. The old settings file was kept as {path}.",
+                    "Your settings couldn't be read, so MappaGIS started new ones. The old settings file was kept as {path}.",
                     &[("path", &path.display().to_string())],
                 ));
             }
@@ -1144,7 +1144,7 @@ pub fn run<P: Phone + 'static>(
     app.touch = app.chrome;
     app.session.mark_saved();
     eframe::run_native(
-        "RustGIS",
+        "MappaGIS",
         options,
         Box::new(move |cc| {
             app.enable_native_font_downloads(&cc.egui_ctx);

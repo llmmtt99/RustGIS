@@ -812,7 +812,7 @@ impl RoomMade {
     }
 }
 
-/// What a bug RustGIS caught while doing `what` says ([`rustgis_data::incident::message`]), with its
+/// What a bug MappaGIS caught while doing `what` says ([`rustgis_data::incident::message`]), with its
 /// incident's reference: the panic `payload` is told apart from a refusal, and its details kept.
 pub(crate) fn bug(what: &str, payload: &(dyn std::any::Any + Send)) -> String {
     rustgis_data::incident::bug(what, payload)
@@ -2780,12 +2780,12 @@ impl Session {
                 let size = undo_memory::size_said(full_copy);
                 match free {
                     Some(free) => Err(format!(
-                        "{label}: not enough memory to edit {name}: {why} (about {size}), and the computer has only about {} free now, with about {} kept for drawing and the window, as other programs (and memory RustGIS freed but keeps for reuse) use the rest. Close other programs, or remove layers or tables you no longer need, then try again.",
+                        "{label}: not enough memory to edit {name}: {why} (about {size}), and the computer has only about {} free now, with about {} kept for drawing and the window, as other programs (and memory MappaGIS freed but keeps for reuse) use the rest. Close other programs, or remove layers or tables you no longer need, then try again.",
                         undo_memory::size_said(free),
                         undo_memory::size_said(self.undo_memory.memory.map_or(0, rustgis_data::memory::margin)),
                     )),
                     None => Err(format!(
-                        "{label}: not enough memory to edit {name}: {why} (about {size}), and the open layers and tables already hold about {} of the {} RustGIS plans to use on this computer. Remove layers or tables you no longer need, then try again.",
+                        "{label}: not enough memory to edit {name}: {why} (about {size}), and the open layers and tables already hold about {} of the {} MappaGIS plans to use on this computer. Remove layers or tables you no longer need, then try again.",
                         undo_memory::size_said(held),
                         undo_memory::size_said(usable),
                     )),
@@ -2992,7 +2992,7 @@ impl Session {
         let landing = mutates.then(|| self.reliefs_landing.clone());
         let outer_said = std::mem::take(&mut self.reliefs_said_now);
         let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(self))).unwrap_or_else(|payload| {
-            // A bug in RustGIS: said as one, with a reference to its details in Messages.
+            // A bug in MappaGIS: said as one, with a reference to its details in Messages.
             let incident = rustgis_data::incident::caught(payload.as_ref());
             Err(rustgis_data::incident::message(label, mutates, &incident.id))
         });
@@ -3683,11 +3683,11 @@ impl Session {
             // Android: the bundled roots are the only source yet (`rustgis_data::http`).
             #[cfg(target_os = "android")]
             self.warn(
-                "HTTPS servers are checked against the Mozilla roots bundled with RustGIS, not this device's own certificates: a server trusted only by a certificate installed on the device is refused",
+                "HTTPS servers are checked against the Mozilla roots bundled with MappaGIS, not this device's own certificates: a server trusted only by a certificate installed on the device is refused",
             );
             #[cfg(not(target_os = "android"))]
             self.warn(
-                "This system has no CA certificates, so HTTPS servers are checked against the Mozilla roots bundled with RustGIS: install the system's CA certificates (or set SSL_CERT_FILE or SSL_CERT_DIR) to use its trust instead",
+                "This system has no CA certificates, so HTTPS servers are checked against the Mozilla roots bundled with MappaGIS: install the system's CA certificates (or set SSL_CERT_FILE or SSL_CERT_DIR) to use its trust instead",
             );
         }
     }
@@ -3867,7 +3867,7 @@ impl Session {
 
     /// Says, once per system, that a coordinate system this project uses (a map's projection, a
     /// layer's or a raster's) or a command used (an export's target, on its worker thread too)
-    /// needed a datum grid RustGIS doesn't have, so a less accurate transformation placed it:
+    /// needed a datum grid MappaGIS doesn't have, so a less accurate transformation placed it:
     /// after the command, or the frame, that first used it, in one notice with their count.
     fn say_grid_notes(&mut self) {
         use rustgis_data::raster::crs::{definition_and_label, grid_notes_text, needs_a_missing_grid, take_used};
@@ -3962,7 +3962,7 @@ impl Session {
                 // Said here: not again by the next ask while they are under way.
                 self.sync_grid_turns();
                 self.grid_downloads_said.extend(coming.iter().cloned());
-                format!(". RustGIS is downloading {}", names_said(&coming))
+                format!(". MappaGIS is downloading {}", names_said(&coming))
             } else if crate::grids::enabled()
                 && found.iter().all(|(d, _)| behind.iter().any(|(b, _)| b == d) || pairs.iter().any(|(p, _)| p == d))
             {
@@ -4031,7 +4031,7 @@ impl Session {
         }
         if rustgis_data::raster::crs::take_unnamed_grid_need() {
             self.notify(
-                "A coordinate system that RustGIS can't name, one of the thousands used this run, needed a datum grid RustGIS doesn't have yet, so the next transformation was used; places may be metres off",
+                "A coordinate system that MappaGIS can't name, one of the thousands used this run, needed a datum grid MappaGIS doesn't have yet, so the next transformation was used; places may be metres off",
                 false,
             );
         }
@@ -4140,7 +4140,7 @@ impl Session {
     }
 
     /// Says once that the table of web addresses held to the internet is full
-    /// ([`render::rustgis_tiles::cache::take_public_only_full`]): from then on, until RustGIS
+    /// ([`render::rustgis_tiles::cache::take_public_only_full`]): from then on, until MappaGIS
     /// restarts, an address it has no record of is read only from the internet, so the user's own
     /// on this computer or the local network is refused.
     fn say_public_only_full(&mut self) {
@@ -4150,7 +4150,7 @@ impl Session {
         }
         if render::rustgis_tiles::cache::take_public_only_full() {
             self.warn(
-                "web addresses: RustGIS has recorded as many addresses that may reach only the internet as it can hold, so until it restarts an address it hasn't seen before is read only from the internet, not this computer or the local network",
+                "web addresses: MappaGIS has recorded as many addresses that may reach only the internet as it can hold, so until it restarts an address it hasn't seen before is read only from the internet, not this computer or the local network",
             );
         }
     }
@@ -5538,3 +5538,9 @@ pub(crate) fn levels_unread_notice<'a>(
         (rustgis_data::loss::LossCode::ApproximatedLevels, text)
     })
 }
+
+#[allow(dead_code)]
+pub(crate) mod builtin_templates;
+/// Built-in plugin id from brand.toml (Stage 2 template takeover).
+#[allow(dead_code)]
+pub(crate) const BUILTIN_PLUGIN_ID: &str = "tl-cad-sync";

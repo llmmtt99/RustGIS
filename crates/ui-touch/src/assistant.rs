@@ -511,7 +511,7 @@ fn conversation(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens, state: &mut Chat)
 fn messages(app: &RustGisApp, ui: &mut Ui, t: &Tokens) -> Option<usize> {
     if app.assistant.messages().is_empty() && !app.assistant.waiting() {
         let hint = tl!(
-            "Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't."
+            "Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't."
         );
         ui.label(RichText::new(hint).size(15.0).color(t.text_dim));
         return None;

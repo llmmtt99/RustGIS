@@ -5,6 +5,12 @@ edition.workspace = true
 license.workspace = true
 publish = false
 description = "RustGIS command line: run commands and geoprocessing, render maps, inspect data"
+default-run = "mappagis-cli"
+
+# Branding: our CLI does not compete for the upstream `rustgis-cli` name on PATH.
+[[bin]]
+name = "mappagis-cli"
+path = "src/main.rs"
 
 [lints]
 workspace = true

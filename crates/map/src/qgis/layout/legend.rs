@@ -1,7 +1,7 @@
 //! A QGIS layout's legends (piece 12b of #882), each linked like the other surrounds to the
 //! frame its map item became on its page ([`super::surround::link`]): the layers it lists (all
 //! the project's, or those its own list names, in that order and under their own names), every
-//! class or only what its map draws, and its text's size and colour. What a RustGIS legend draws
+//! class or only what its map draws, and its text's size and colour. What a MappaGIS legend draws
 //! otherwise is said.
 
 use super::surround::{Counts, Link, Linked};
@@ -17,14 +17,14 @@ pub(super) struct LegendLayer {
     /// The map shows it (its box and every group's above it checked).
     shown: bool,
     /// Drawn by Unique Values (its categories or rules), whether it draws all other values (a QGIS
-    /// category of an empty value, an ELSE rule): a RustGIS legend's `<all other values>` row.
+    /// category of an empty value, an ELSE rule): a MappaGIS legend's `<all other values>` row.
     other: Option<bool>,
     /// Of several rows (any renderer but a single symbol), which a column could split.
     several: bool,
 }
 
 /// The import's layers as legends list them: in the project's order, by QGIS id, and by name as
-/// RustGIS's legend matches one (any ASCII case); and the main annotation layer's name, which a
+/// MappaGIS's legend matches one (any ASCII case); and the main annotation layer's name, which a
 /// QGIS legend never lists.
 #[derive(Default)]
 pub(super) struct ProjectLayers {
@@ -53,7 +53,7 @@ impl ProjectLayers {
         self.layers.get(i).map(|l| l.name.as_str())
     }
 
-    /// How many of the import's layers have the name `name` (any ASCII case), as RustGIS matches one.
+    /// How many of the import's layers have the name `name` (any ASCII case), as MappaGIS matches one.
     pub(super) fn named(&self, name: &str) -> usize {
         self.by_name.get(&name.to_ascii_lowercase()).map_or(0, Vec::len)
     }
@@ -85,7 +85,7 @@ pub(super) fn project_layers(layers: &[super::super::ProjectLayer], annotations:
             out.distinct.push((l.name.to_ascii_lowercase(), i));
         }
         named.push(i);
-        // What a legend shows of it: only a layer the map shows (RustGIS's legend lists no other).
+        // What a legend shows of it: only a layer the map shows (MappaGIS's legend lists no other).
         let on = l.visible;
         (out.hidden, out.several) = (out.hidden || !on, out.several || (on && several));
         (out.with_other, out.without_other) =
@@ -119,7 +119,7 @@ pub(super) fn legend_item(
     let far = !map.is_empty() && !super::surround::on_page(tally, &map, place.page);
     counts.legend_far += usize::from(far);
     let link = if map.is_empty() || far { Link::FirstFrame } else { Link::Surround };
-    // Its rows' text (`symbolLabel`), as RustGIS draws all of a legend's text in proportion to it.
+    // Its rows' text (`symbolLabel`), as MappaGIS draws all of a legend's text in proportion to it.
     let styles = child(item, "styles");
     let style = |name: &str| styles.and_then(|s| s.children().find(|c| c.has_tag_name("style") && c.attribute("name") == Some(name)));
     let text = style("symbolLabel").and_then(|s| child(s, "text-style"));
@@ -136,7 +136,7 @@ pub(super) fn legend_item(
     let text_size = size.clamp(*LAYOUT_TEXT_SIZE.start(), *LAYOUT_TEXT_SIZE.end());
     counts.legend_text_sizes += usize::from(text_size != size);
     // Its title's, groups' and layers' text in QGIS's sizes (16, 14 and 12 pt) and plain, in an
-    // installed family or a sans: RustGIS's, in proportion to its rows'. Others said.
+    // installed family or a sans: MappaGIS's, in proportion to its rows'. Others said.
     let default_sizes = [("title", 16.0), ("group", 14.0), ("subgroup", 12.0), ("symbolLabel", 12.0)];
     let styled = default_sizes.iter().any(|(name, pt)| {
         style(name).and_then(|s| child(s, "text-style")).is_some_and(|t| {
@@ -156,8 +156,8 @@ pub(super) fn legend_item(
     let mut listed: Vec<usize> = Vec::new();
     let mut on_list = std::collections::HashSet::new();
     let mut labels_of = std::collections::BTreeMap::new();
-    // What each name (as RustGIS's legend matches one, any ASCII case) shows: its first listed
-    // layer's own name for it, or its name. RustGIS shows one text a name.
+    // What each name (as MappaGIS's legend matches one, any ASCII case) shows: its first listed
+    // layer's own name for it, or its name. MappaGIS shows one text a name.
     let mut shows: std::collections::HashMap<String, String> = std::collections::HashMap::new();
     if own && let Some(tree) = tree {
         let (mut groups, mut classes, mut own_rows) = (0usize, 0usize, 0usize);
@@ -203,12 +203,12 @@ pub(super) fn legend_item(
                     }
                 }
             }
-            // Its classes' own labels (`legend/label-N`): RustGIS's, said.
+            // Its classes' own labels (`legend/label-N`): MappaGIS's, said.
             classes += usize::from(
                 c.descendants().any(|d| d.has_tag_name("Option") && d.attribute("name").is_some_and(|n| n.starts_with("legend/label-"))),
             );
             // Its own rows (classes left out or reordered), a text made by an expression, a symbol
-            // size or a split of its own: as RustGIS lists a layer, said.
+            // size or a split of its own: as MappaGIS lists a layer, said.
             own_rows += usize::from(
                 option("legend/node-order").is_some()
                     || c.attribute("legend_exp").is_some_and(|e| !e.trim().is_empty())
@@ -224,7 +224,7 @@ pub(super) fn legend_item(
     // What it lists, from its own list, or for the project's layers from what the import read of
     // them once: one hidden, with all other values or without, of several rows.
     let (any_hidden, with_other, without_other, several) = if own {
-        // Of those the map shows, as RustGIS's legend lists them.
+        // Of those the map shows, as MappaGIS's legend lists them.
         let kinds: Vec<bool> = listed.iter().filter_map(|i| layer(i).filter(|l| l.shown).and_then(|l| l.other)).collect();
         (
             listed.iter().any(|i| layer(i).is_some_and(|l| !l.shown)),
@@ -236,16 +236,16 @@ pub(super) fn legend_item(
         (project.hidden, project.with_other, project.without_other, project.several)
     };
     // QGIS lists a layer the map hides, unless filtered by its map or listing the map's visible
-    // layers; RustGIS's legend lists what the map shows, said.
+    // layers; MappaGIS's legend lists what the map shows, said.
     let filtered = item.attribute("legendFilterByMap") == Some("1") && !map.is_empty() && !far;
     let unfiltered_list = item.attribute("legendFilterByMap") != Some("1") && item.attribute("syncMode") != Some("VisibleLayers");
     counts.legend_hidden += usize::from(unfiltered_list && any_hidden);
-    // QGIS draws a row for all other values only where a layer has one; RustGIS's legend shows
+    // QGIS draws a row for all other values only where a layer has one; MappaGIS's legend shows
     // that row for all its Unique Values layers or none: none unless one has it, and where some
     // have it and others don't, all, said.
     let hide_other = !with_other;
     counts.legend_other += usize::from(with_other && without_other);
-    // RustGIS names a legend's layers, in any ASCII case: two of one name are one to it. One
+    // MappaGIS names a legend's layers, in any ASCII case: two of one name are one to it. One
     // listed beside another of its name left out lists both, said. Its listed layers by name,
     // counted once (its own list's; the project's lists every name).
     let mut listed_names: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
@@ -270,7 +270,7 @@ pub(super) fn legend_item(
     }
     tally.legend_names_kept += names;
     let project = &tally.layers;
-    // Those it leaves out, by name, as a RustGIS legend leaves them out (a name a listed layer
+    // Those it leaves out, by name, as a MappaGIS legend leaves them out (a name a listed layer
     // has is listed); the main annotation layer, which a QGIS legend never lists, always.
     let mut exclude: Vec<String> = Vec::new();
     if own {
@@ -289,7 +289,7 @@ pub(super) fn legend_item(
     }
     counts.legend_cut += usize::from(exclude.len() > MAX_LEGEND_EXCLUDED || listed.len() > MAX_LEGEND_EXCLUDED);
     let exclude: Vec<String> = exclude.into_iter().take(MAX_LEGEND_EXCLUDED).collect();
-    // Its order by name, each once (RustGIS's legend orders a name once, any ASCII case; two
+    // Its order by name, each once (MappaGIS's legend orders a name once, any ASCII case; two
     // layers of one name are one to it, said above).
     let mut ordered = std::collections::HashSet::new();
     let layer_order: Vec<String> = if own {
@@ -304,15 +304,15 @@ pub(super) fn legend_item(
         Vec::new()
     };
     let rows = if own { listed.len() } else { project.layers.len() };
-    // Its columns, within RustGIS's.
+    // Its columns, within MappaGIS's.
     let wanted = num(item, "columnCount").map_or(1.0, f64::trunc);
     let columns = wanted.clamp(1.0, MAX_LEGEND_COLUMNS as f64) as usize;
     counts.legend_columns += usize::from(columns as f64 != wanted);
-    // In several columns QGIS keeps each layer's rows together (unless `splitLayer`); RustGIS
+    // In several columns QGIS keeps each layer's rows together (unless `splitLayer`); MappaGIS
     // evens its columns, splitting a layer: said.
     counts.legend_split += usize::from(columns > 1 && several && item.attribute("splitLayer") != Some("1"));
-    // Its symbols' size (mm, 7 × 4 by default), as a patch in points at RustGIS's default text
-    // size: RustGIS grows it with its text.
+    // Its symbols' size (mm, 7 × 4 by default), as a patch in points at MappaGIS's default text
+    // size: MappaGIS grows it with its text.
     let patch = |k: &str, default: f64, range: &std::ops::RangeInclusive<f64>| {
         let mm = num(item, k).unwrap_or(default);
         let pt = mm * crate::layout::PT_PER_MM * LEGEND_TEXT_PT / text_size;
@@ -321,7 +321,7 @@ pub(super) fn legend_item(
     let (patch_width, wide) = patch("symbolWidth", 7.0, &LEGEND_PATCH_WIDTH_RANGE);
     let (patch_height, tall) = patch("symbolHeight", 4.0, &LEGEND_PATCH_HEIGHT_RANGE);
     counts.legend_patches += usize::from(wide || tall);
-    // Its spacing, alignment, wrapping, symbol size limits or columns of one width: as RustGIS
+    // Its spacing, alignment, wrapping, symbol size limits or columns of one width: as MappaGIS
     // draws a legend.
     let other = |k: &str, default: f64| num(item, k).is_some_and(|v| (v - default).abs() > 1e-9);
     counts.legend_layout += usize::from(
@@ -333,7 +333,7 @@ pub(super) fn legend_item(
             || other("equalColumnWidth", 0.0)
             || item.attribute("wrapChar").is_some_and(|w| !w.is_empty()),
     );
-    // Its layers filtered by the atlas's feature (12c), as RustGIS's by its map's.
+    // Its layers filtered by the atlas's feature (12c), as MappaGIS's by its map's.
     counts.legend_layout += usize::from(other("legendFilterByAtlas", 0.0));
     let title = item.attribute("title").unwrap_or_default();
     counts.legend_long += usize::from(title.chars().nth(MAX_LEGEND_LABEL_CHARS).is_some());

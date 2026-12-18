@@ -1,4 +1,4 @@
-//! A QGIS project's print layouts as RustGIS layouts (piece 12a of #882): each page a layout,
+//! A QGIS project's print layouts as MappaGIS layouts (piece 12a of #882): each page a layout,
 //! its map items map frames (placed on the imported map by the engine, from the extent each shows),
 //! its labels text, its pictures pictures (read by the engine, from the file each names), its
 //! rectangles and ellipses those shapes, and its lines and polygons straight lines along their
@@ -10,7 +10,7 @@
 //! its layer ([`table`], piece 12c), and its atlas a map series of the first map following it on
 //! each page ([`atlas`]).
 //!
-//! What a RustGIS layout has no place for is noted, counted over all the layouts: HTML and the
+//! What a MappaGIS layout has no place for is noted, counted over all the layouts: HTML and the
 //! other item kinds, groups, blending, and settings set by expressions. A QGIS 2
 //! composer isn't read.
 
@@ -25,7 +25,7 @@ use rustgis_data::loss::LossCode;
 
 /// The most layouts an import reads; those past it are noted.
 pub const MAX_LAYOUTS: usize = 200;
-/// The most items of a page that become elements; a RustGIS layout keeps 500 ([`Layout::clamp`]).
+/// The most items of a page that become elements; a MappaGIS layout keeps 500 ([`Layout::clamp`]).
 pub const MAX_ELEMENTS: usize = 500;
 /// The most pages of one layout read, each a layout of its own.
 const MAX_PAGES: usize = 50;
@@ -42,7 +42,7 @@ const MAX_NODES: usize = 200;
 /// bytes: past it, a label is left without them, said.
 const MAX_TITLE_TEXT: usize = 4 << 20;
 
-/// A QGIS layout's page, as a RustGIS layout, with what the engine finishes: its map frames'
+/// A QGIS layout's page, as a MappaGIS layout, with what the engine finishes: its map frames'
 /// places and its pictures' images.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ProjectLayout {
@@ -108,7 +108,7 @@ pub struct LayoutPicture {
     pub notes: Vec<&'static str>,
 }
 
-/// What the layouts held that their RustGIS layouts don't carry over, counted over them all.
+/// What the layouts held that their MappaGIS layouts don't carry over, counted over them all.
 #[derive(Default)]
 pub(super) struct Tally {
     north_arrows: usize,
@@ -164,7 +164,7 @@ pub(super) struct Tally {
     cut_names: usize,
     renamed: usize,
     date_formats: usize,
-    /// Dates, times and map scales printed in RustGIS's format.
+    /// Dates, times and map scales printed in MappaGIS's format.
     formats: usize,
     /// Layouts with no page that reads, given an A4 one.
     no_pages: usize,
@@ -211,8 +211,8 @@ pub(super) struct Tally {
     /// Overviews of a map another overview of the same item already outlines, kept once.
     overviews_twice: usize,
     bar_text_styles: usize,
-    /// Legends as RustGIS's: text sizes past a layout's, text styles of their own, groups listed
-    /// flat, classes' own labels, hidden layers listed, lists past RustGIS's, columns past its,
+    /// Legends as MappaGIS's: text sizes past a layout's, text styles of their own, groups listed
+    /// flat, classes' own labels, hidden layers listed, lists past MappaGIS's, columns past its,
     /// symbol sizes past its, spacing or layout of their own, and those given a size.
     legend_text_sizes: usize,
     legend_styles: usize,
@@ -259,11 +259,11 @@ pub(super) struct Tally {
     /// [`table::MAX_TABLE_FIELDS`].
     table_fields_kept: usize,
     tables_past: usize,
-    /// Attribute tables with no text format RustGIS reads, drawn at QGIS's default.
+    /// Attribute tables with no text format MappaGIS reads, drawn at QGIS's default.
     table_no_text: usize,
     /// Attribute tables of one of two layers of a name, with columns past those read, with their
-    /// own headings, sorted by several columns, with most rows past RustGIS's, with text sizes
-    /// past RustGIS's or styles of their own, with grids, cells, spacing or alignment of their
+    /// own headings, sorted by several columns, with most rows past MappaGIS's, with text sizes
+    /// past MappaGIS's or styles of their own, with grids, cells, spacing or alignment of their
     /// own, or filtered.
     table_names: usize,
     table_columns: usize,
@@ -295,14 +295,14 @@ pub(super) struct Tally {
     true_north: usize,
     /// Numeric scale bars of a map other than their layout's first, printing its scale.
     numeric_other: usize,
-    /// Numeric scale bars, printing the scale in RustGIS's format.
+    /// Numeric scale bars, printing the scale in MappaGIS's format.
     numeric_formats: usize,
     /// Numeric scale bars' text sizes outside what a text takes (1 to 400 pt), and overviews
     /// switched off.
     numeric_sizes: usize,
     overviews_off: usize,
-    /// Scale bars as RustGIS's nearest: their style, colours, units, divisions (past RustGIS's),
-    /// subdivisions, division values chosen anew (a fitted bar's, or a fixed one RustGIS can't
+    /// Scale bars as MappaGIS's nearest: their style, colours, units, divisions (past MappaGIS's),
+    /// subdivisions, division values chosen anew (a fitted bar's, or a fixed one MappaGIS can't
     /// keep), placement, and text sizes (past a layout's).
     bar_styles: usize,
     bar_colors: usize,
@@ -311,7 +311,7 @@ pub(super) struct Tally {
     bar_subdivisions: usize,
     bar_values: usize,
     /// Scale bars of several divisions before zero, which QGIS draws as one division split into
-    /// that many and RustGIS as that many whole divisions.
+    /// that many and MappaGIS as that many whole divisions.
     bar_left_split: usize,
     bar_layout: usize,
     bar_text_sizes: usize,
@@ -345,7 +345,7 @@ pub(super) fn table_fields_kept_read() -> usize {
 }
 
 /// `text` written into a label as it reads: its braces as parentheses, as a brace starts one of
-/// RustGIS's tokens (`{date}`).
+/// MappaGIS's tokens (`{date}`).
 fn as_written(text: &str) -> String {
     text.replace('{', "(").replace('}', ")")
 }
@@ -1117,7 +1117,7 @@ fn older_style(item: Node, tally: &mut Tally) -> (f64, Rgba, bool, bool, f64, Op
     let weight = parts.get(4).and_then(|v| v.parse::<i64>().ok()).unwrap_or(50);
     let bold = (63..=99).contains(&weight) || weight >= 600;
     let italic = parts.get(5) == Some(&"1");
-    // Underline and strikeout, which RustGIS's text lacks: said.
+    // Underline and strikeout, which MappaGIS's text lacks: said.
     let unread = [(parts.get(6) == Some(&"1"), "underlines"), (parts.get(7) == Some(&"1"), "strikeouts")];
     tally.unread_texts += usize::from(unread.iter().any(|(set, _)| *set));
     for (set, what) in unread {
@@ -1128,11 +1128,11 @@ fn older_style(item: Node, tally: &mut Tally) -> (f64, Rgba, bool, bool, f64, Op
     (size.unwrap_or(10.0), c, bold, italic, 0.0, family)
 }
 
-/// A label's text with its `[% … %]` expressions as RustGIS's layout tokens where one prints
+/// A label's text with its `[% … %]` expressions as MappaGIS's layout tokens where one prints
 /// the same (its QGIS layout's name, `layout`, as written, its braces as parentheses, counted), or
-/// in RustGIS's format (counted);
+/// in MappaGIS's format (counted);
 /// the others kept as written, counted. Its own words keep their braces as parentheses (counted),
-/// so only the tokens put here are read as RustGIS's.
+/// so only the tokens put here are read as MappaGIS's.
 pub(super) fn tokens(text: &str, tally: &mut Tally, (page, pages): (usize, usize), layout: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
@@ -1214,7 +1214,7 @@ pub(super) fn tokens(text: &str, tally: &mut Tally, (page, pages): (usize, usize
                 tally.formats += 1;
                 Some("{date}")
             }
-            // A date in a format of its own (the whole expression): RustGIS's date, noted.
+            // A date in a format of its own (the whole expression): MappaGIS's date, noted.
             e if e.strip_prefix("format_date(now(),'").and_then(|f| f.strip_suffix("')")).is_some_and(|f| !f.contains('\'')) => {
                 tally.date_formats += 1;
                 Some("{date}")
@@ -1240,7 +1240,7 @@ pub(super) fn tokens(text: &str, tally: &mut Tally, (page, pages): (usize, usize
 }
 
 /// `text`, a label's own words, pushed onto `out` as it reads ([`as_written`]): a brace in it is
-/// counted, as RustGIS would read it as the start of a token.
+/// counted, as MappaGIS would read it as the start of a token.
 fn written(out: &mut String, text: &str, tally: &mut Tally) {
     if text.contains(['{', '}']) {
         tally.braces += 1;
@@ -1291,13 +1291,13 @@ fn picture_item(
     if num(item, "pictureRotation").is_some_and(|r| r.rem_euclid(360.0) != 0.0) {
         notes.push("pictures whose image is turned inside their box, drawn upright");
     }
-    // Resize modes: zoom 0 and zoom-and-resize-frame 3 fit it keeping its aspect, as RustGIS
+    // Resize modes: zoom 0 and zoom-and-resize-frame 3 fit it keeping its aspect, as MappaGIS
     // draws a picture; stretch 1, clip 2 and frame-to-image-size 4 don't.
     let mode = num(item, "resizeMode").unwrap_or(0.0);
     if mode == 1.0 || mode == 2.0 || mode == 4.0 {
         notes.push("pictures stretched, clipped or sized to their image, drawn fitted in their box");
     } else if mode == 0.0 && num(item, "anchorPoint").is_some_and(|a| a != 4.0) {
-        // Zoom fits it keeping its aspect at its anchor (QGIS's default the top left); RustGIS
+        // Zoom fits it keeping its aspect at its anchor (QGIS's default the top left); MappaGIS
         // centres it, which moves one whose aspect isn't its box's.
         notes.push("pictures fitted at a corner or side of their box, drawn centred in it");
     }
@@ -1502,7 +1502,7 @@ impl Tally {
             (self.legends_past, &format!("legends past the {} layer names an import's legends keep", legend::MAX_LEGEND_NAMES)),
             (self.legend_groups, "legends' groups, their layers listed on their own"),
             (self.legend_class_labels, "legends' own labels for their layers' classes, showing the layers'"),
-            (self.legend_hidden, "legends listing layers the map hides, which a RustGIS legend leaves out"),
+            (self.legend_hidden, "legends listing layers the map hides, which a MappaGIS legend leaves out"),
             (
                 self.legend_cut,
                 &format!(
@@ -1518,7 +1518,7 @@ impl Tally {
             (self.table_cells, "attribute tables' background colours and cell styles"),
             (self.html, "HTML frames"),
             (self.markers, "marker items"),
-            (self.svg, "SVG pictures (RustGIS's pictures are PNG or JPEG)"),
+            (self.svg, "SVG pictures (MappaGIS's pictures are PNG or JPEG)"),
             (self.no_picture, "pictures that name no file"),
             (self.unplaced, "items whose place or shape doesn't read"),
             (self.no_pages, "layouts with no page that reads, given an A4 page"),
@@ -1547,7 +1547,7 @@ impl Tally {
             (
                 self.tables_mapless,
                 LossCode::DroppedFeature,
-                "attribute tables on a page without a map (a RustGIS table lists a layer of a map frame's map)",
+                "attribute tables on a page without a map (a MappaGIS table lists a layer of a map frame's map)",
             ),
             (self.table_sources, LossCode::DroppedFeature, "attribute tables of the atlas's feature or of a relation's children"),
             (self.table_layers, LossCode::DroppedFeature, "attribute tables of a layer that didn't come in"),
@@ -1563,7 +1563,7 @@ impl Tally {
                 LossCode::DroppedFeature,
                 "attribute tables adding frames as their rows need them, showing what their first frame holds",
             ),
-            (self.table_rows, LossCode::DroppedFeature, "attribute tables' rows past the 500 RustGIS's table lists"),
+            (self.table_rows, LossCode::DroppedFeature, "attribute tables' rows past the 500 MappaGIS's table lists"),
             (
                 self.table_columns,
                 LossCode::DroppedColumn,
@@ -1598,7 +1598,7 @@ impl Tally {
         let approximated = [
             (self.renamed, "items whose id another element's name had, numbered"),
             (self.groups, "item groups, their items kept on their own"),
-            (self.north_arrows, "north arrows (pictures turned with a map), drawn as RustGIS's arrow"),
+            (self.north_arrows, "north arrows (pictures turned with a map), drawn as MappaGIS's arrow"),
             (self.true_north, "north arrows to true north or offset from the map's, pointing to the map's north"),
             (self.overview_fills, "map overviews' fills, drawn as their outlines"),
             (self.overview_ways, "map overviews inverted, centring their map, blended or dashed, drawn as plain outlines"),
@@ -1615,12 +1615,12 @@ impl Tally {
             (self.table_text_sizes, "attribute tables' text sizes outside 4 to 100 pt, drawn at the nearest"),
             (
                 self.table_styles,
-                "attribute tables' text bold, italic, buffered or in a font of its own, or headers in a size or colour of their own, drawn in RustGIS's",
+                "attribute tables' text bold, italic, buffered or in a font of its own, or headers in a size or colour of their own, drawn in MappaGIS's",
             ),
-            (self.table_grid, "attribute tables' grid lines, drawn as RustGIS's banded rows"),
+            (self.table_grid, "attribute tables' grid lines, drawn as MappaGIS's banded rows"),
             (
                 self.table_layout,
-                "attribute tables' column widths, alignment, margins, wrapping or what they show when empty, as RustGIS draws a table",
+                "attribute tables' column widths, alignment, margins, wrapping or what they show when empty, as MappaGIS draws a table",
             ),
             (
                 self.table_filters,
@@ -1629,13 +1629,13 @@ impl Tally {
             (self.table_no_text, "attribute tables whose text format doesn't read, drawn at 10 pt in black"),
             (
                 self.legend_styles,
-                "legends' title, group and layer texts in sizes, faces or fonts of their own, in RustGIS's proportion to their rows",
+                "legends' title, group and layer texts in sizes, faces or fonts of their own, in MappaGIS's proportion to their rows",
             ),
-            (self.legend_columns, &format!("legends' columns brought within RustGIS's (1 to {})", crate::layout::MAX_LEGEND_COLUMNS)),
-            (self.legend_patches, "legends' symbol sizes brought within RustGIS's"),
+            (self.legend_columns, &format!("legends' columns brought within MappaGIS's (1 to {})", crate::layout::MAX_LEGEND_COLUMNS)),
+            (self.legend_patches, "legends' symbol sizes brought within MappaGIS's"),
             (
                 self.legend_layout,
-                "legends' spacing, alignment, wrapping, symbol size limits, even columns or atlas filter, as RustGIS draws a legend",
+                "legends' spacing, alignment, wrapping, symbol size limits, even columns or atlas filter, as MappaGIS draws a legend",
             ),
             (
                 self.legend_other,
@@ -1644,9 +1644,9 @@ impl Tally {
             (self.legend_split, "legends in several columns keeping each layer whole, their columns evened, a layer split between them"),
             (
                 self.legend_rows,
-                "legends giving a layer rows of its own (classes left out or reordered), a text by an expression, a symbol size or a split, as RustGIS lists a layer",
+                "legends giving a layer rows of its own (classes left out or reordered), a text by an expression, a symbol size or a split, as MappaGIS lists a layer",
             ),
-            (self.legend_names, "legends listing one of two layers of a name, which RustGIS's legend lists both of"),
+            (self.legend_names, "legends listing one of two layers of a name, which MappaGIS's legend lists both of"),
             (
                 self.legend_long,
                 &format!("legends' titles and layer labels longer than {} characters, cut there", crate::layout::MAX_LEGEND_LABEL_CHARS),
@@ -1655,19 +1655,19 @@ impl Tally {
             (self.legend_far, "legends of a map not on their page (or not read), showing their page's first map"),
             (self.legend_sized, "legends sized to their content that QGIS hasn't sized yet, given room for a row a layer"),
             (self.bar_text_styles, "scale bars' text bold, italic, underlined, buffered or shadowed, drawn plain"),
-            (self.numeric_formats, "numeric scale bars, printing the scale in RustGIS's format (1:25,000)"),
+            (self.numeric_formats, "numeric scale bars, printing the scale in MappaGIS's format (1:25,000)"),
             (self.numeric_sizes, "numeric scale bars' text sizes outside 1 to 400 pt, drawn at the nearest"),
             (self.numeric_other, "numeric scale bars of a map other than their layout's first, printing the first's scale"),
-            (self.bar_styles, "scale bars of a double box, hollow, ticks down or across, or another style, in RustGIS's nearest"),
+            (self.bar_styles, "scale bars of a double box, hollow, ticks down or across, or another style, in MappaGIS's nearest"),
             (self.bar_colors, "scale bars whose lines, labels and dark divisions differ in colour, drawn in one"),
             (
                 self.bar_units,
-                "scale bars in map units, degrees, yards, nautical miles, centimetres or millimetres, in RustGIS's choice of units",
+                "scale bars in map units, degrees, yards, nautical miles, centimetres or millimetres, in MappaGIS's choice of units",
             ),
             (
                 self.bar_divisions,
                 &format!(
-                    "scale bars' divisions brought within RustGIS's (1 to {}, {} before zero)",
+                    "scale bars' divisions brought within MappaGIS's (1 to {}, {} before zero)",
                     crate::layout::MAX_SCALE_DIVISIONS,
                     crate::layout::MAX_SCALE_BEFORE_ZERO
                 ),
@@ -1679,7 +1679,7 @@ impl Tally {
             ),
             (
                 self.bar_layout,
-                "scale bars' heights, line widths, spacing, alignment in their box or labels over their divisions' middles, as RustGIS draws them",
+                "scale bars' heights, line widths, spacing, alignment in their box or labels over their divisions' middles, as MappaGIS draws them",
             ),
             (self.bar_text_sizes, "scale bars' text sizes outside 4 to 100 pt, drawn at the nearest"),
             (self.map_backgrounds, "map items' background colours, drawn as the map's own"),
@@ -1689,7 +1689,7 @@ impl Tally {
             (self.translucent, "translucent maps, drawn opaque"),
             (self.data_defined, "items with settings set by expressions, drawn as set"),
             (self.not_exported, "items left out of exports, kept hidden"),
-            (self.expressions, "label expressions with no RustGIS counterpart, kept as written"),
+            (self.expressions, "label expressions with no MappaGIS counterpart, kept as written"),
             (self.project_title, "labels showing the project's title, which show the name of the map the import makes"),
             (self.html_labels, "labels in HTML, as their plain text"),
             (self.justified, "justified labels, aligned left"),
@@ -1722,16 +1722,16 @@ impl Tally {
                     "layout names longer than {MAX_LAYOUT_NAME} characters (a later page's with its number) and item ids longer than {MAX_ELEMENT_NAME}, cut to fit"
                 ),
             ),
-            (self.date_formats, "dates in a format of their own, in RustGIS's"),
+            (self.date_formats, "dates in a format of their own, in MappaGIS's"),
             (
                 self.formats,
-                "label expressions printing a date, a time, the map's scale or the map's coordinate system (its name, nothing on a page without a map), in RustGIS's format",
+                "label expressions printing a date, a time, the map's scale or the map's coordinate system (its name, nothing on a page without a map), in MappaGIS's format",
             ),
             (self.font_sizes, "labels in QGIS 3's older style whose font size doesn't read, drawn at 10 pt"),
             (self.label_sizes, "label sizes outside 1 to 400 pt, drawn at the nearest"),
             (
                 self.braces,
-                "pieces of labels' text, layout names and project titles with braces, written as parentheses (a brace starts a RustGIS token)",
+                "pieces of labels' text, layout names and project titles with braces, written as parentheses (a brace starts a MappaGIS token)",
             ),
         ];
         for (n, what) in approximated {

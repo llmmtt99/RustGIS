@@ -1,5 +1,5 @@
 //! A file an agent's operation was let through for, at Full or Project folder access, because it
-//! wasn't in RustGIS's own folders, then swapped for a link into one of them before it is opened,
+//! wasn't in MappaGIS's own folders, then swapped for a link into one of them before it is opened,
 //! is refused as it is opened, and nothing is added (#4005). So is one the user approved, or
 //! remembered, at a level where every file asks (#4128). One test per caller and level whose run
 //! is now checked again; the user's own reads and an approved protected file are unchanged.
@@ -21,9 +21,9 @@ impl Revocation for Live {
 pub(crate) const GEOJSON: &str =
     r#"{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"n":1},"geometry":{"type":"Point","coordinates":[1,2]}}]}"#;
 /// What a standalone server's refusal tells its caller to do instead.
-const STANDALONE: &str = "run it in the RustGIS app or with rustgis-cli run";
+const STANDALONE: &str = "run it in the MappaGIS app or with rustgis-cli run";
 /// What the assistant's and a connected agent's refusal tells them to do instead.
-pub(crate) const YOURSELF: &str = "run it yourself in RustGIS";
+pub(crate) const YOURSELF: &str = "run it yourself in MappaGIS";
 
 fn standalone(access: AgentAccess) -> Scope {
     Scope::agent(access, false, "stdio", None, Arc::new(Live))
@@ -32,7 +32,7 @@ pub(crate) fn assistant(level: AssistantAccess) -> Scope {
     Scope::assistant(4005, Arc::new(Live)).with_access(level)
 }
 
-/// A folder holding `name`, and RustGIS's plugin folder holding a file of the same name.
+/// A folder holding `name`, and MappaGIS's plugin folder holding a file of the same name.
 pub(crate) struct Swap {
     root: PathBuf,
     folder: PathBuf,
@@ -83,7 +83,7 @@ impl Swap {
     /// The refusal the run gives as it opens the file, with the caller's way out.
     pub(crate) fn refusal(&self, yourself: &str) -> String {
         format!(
-            "{} is in, or links into, RustGIS's own settings, data or plugin folders; use a file outside them, or {yourself}",
+            "{} is in, or links into, MappaGIS's own settings, data or plugin folders; use a file outside them, or {yourself}",
             self.file.display()
         )
     }
@@ -304,7 +304,7 @@ fn open_guard_leaves_the_users_own_read_through_a_link() {
     assert_eq!(added, 1);
 }
 
-/// Unchanged: a file in RustGIS's own folders that the user approved for the assistant at Full
+/// Unchanged: a file in MappaGIS's own folders that the user approved for the assistant at Full
 /// access is read; only a file let through without approval is checked again.
 #[test]
 fn open_guard_leaves_an_approved_protected_file() {
@@ -441,7 +441,7 @@ fn open_guard_adds_a_file_left_in_place_after_approval_at_ask_access() {
     assert_eq!(s.map().layers.len() - before, 1);
 }
 
-/// Unchanged: a file in RustGIS's own folders that the user approved at Ask access is read, as at
+/// Unchanged: a file in MappaGIS's own folders that the user approved at Ask access is read, as at
 /// Full access; only a file outside them when it was approved is checked again.
 #[test]
 fn open_guard_leaves_an_approved_protected_file_at_ask_access() {
@@ -460,7 +460,7 @@ fn open_guard_leaves_an_approved_protected_file_at_ask_access() {
 /// The refusal a run gives as it writes `path`, with the caller's way out.
 fn refusal_at(path: &Path, yourself: &str) -> String {
     format!(
-        "{} is in, or links into, RustGIS's own settings, data or plugin folders; use a file outside them, or {yourself}",
+        "{} is in, or links into, MappaGIS's own settings, data or plugin folders; use a file outside them, or {yourself}",
         path.display()
     )
 }
@@ -782,7 +782,7 @@ fn open_guard_leaves_the_users_own_file_read_in_place_through_a_link() {
     alike(&swap);
     let added = s.run("layer.addData", &json!({"path": swap.file, "stream": true, "qgisStyle": false}));
     let error = read_again_swapped(&mut s, added, &swap);
-    assert!(!error.as_deref().is_some_and(|e| e.contains("RustGIS's own settings")), "{error:?}");
+    assert!(!error.as_deref().is_some_and(|e| e.contains("MappaGIS's own settings")), "{error:?}");
 }
 
 /// A large tiled GeoTIFF (`super::tiled_files::checkerboard`), as `checks.tif` in a fresh swap's
@@ -1003,7 +1003,7 @@ fn refused_now(swap: &Swap, said: &str) -> bool {
 
 /// The assistant's later run of `command` on the layer, its error. The commands that read pixels
 /// of a layer read in place, other than a tool's run and Process, ask first when an agent runs
-/// them, as RustGIS can't list the files they read: `by_user` runs those as the user, or an agent
+/// them, as MappaGIS can't list the files they read: `by_user` runs those as the user, or an agent
 /// the user approved, does, under the guard the layer kept all the same.
 fn later_error(s: &mut Session, command: &str, p: Value, by_user: bool) -> String {
     let ran = if by_user { s.run(command, &p) } else { s.run_scoped(assistant(AssistantAccess::Full), &Call::command(command, p)) };
@@ -1840,7 +1840,7 @@ fn open_guard_refuses_a_style_beside_a_file_swapped_after_admission() {
     swap.swap();
     let style = swap.folder.join("roads.qml");
     let refusal = format!(
-        "{} is in, or links into, RustGIS's own settings, data or plugin folders; use a file outside them, or {YOURSELF}",
+        "{} is in, or links into, MappaGIS's own settings, data or plugin folders; use a file outside them, or {YOURSELF}",
         style.display()
     );
     assert_eq!(rustgis_data::open_guard::with_guard(Some(guard), read), Some(Err(refusal)));
@@ -1948,7 +1948,7 @@ fn open_guard_refuses_an_mbtiles_archive_drawn_after_its_companion_was_linked_si
     approve_archive(&mut s, &swap);
     let journal = link_into_plugins(&swap, "red.mbtiles-journal");
     let refusal = format!(
-        "{} is in, or links into, RustGIS's own settings, data or plugin folders; use a file outside them, or {YOURSELF}",
+        "{} is in, or links into, MappaGIS's own settings, data or plugin folders; use a file outside them, or {YOURSELF}",
         journal.display()
     );
     let errors = drawn_tiles(&mut s);
@@ -1970,7 +1970,7 @@ fn open_guard_refuses_an_mbtiles_archive_drawn_into_another_projection_after_its
     approve_archive(&mut s, &swap);
     let journal = link_into_plugins(&swap, "red.mbtiles-journal");
     let refusal = format!(
-        "{} is in, or links into, RustGIS's own settings, data or plugin folders; use a file outside them, or {YOURSELF}",
+        "{} is in, or links into, MappaGIS's own settings, data or plugin folders; use a file outside them, or {YOURSELF}",
         journal.display()
     );
     let errors = drawn_tiles(&mut s);
@@ -2137,7 +2137,7 @@ fn open_guard_refuses_an_mbtiles_archive_added_as_tiles_drawn_after_its_companio
     s.run_permitted(scope, approved.allow(), &call).unwrap();
     let journal = link_into_plugins(&swap, "red.mbtiles-journal");
     let refusal = format!(
-        "{} is in, or links into, RustGIS's own settings, data or plugin folders; use a file outside them, or {YOURSELF}",
+        "{} is in, or links into, MappaGIS's own settings, data or plugin folders; use a file outside them, or {YOURSELF}",
         journal.display()
     );
     let errors = drawn_tiles(&mut s);
@@ -2145,7 +2145,7 @@ fn open_guard_refuses_an_mbtiles_archive_added_as_tiles_drawn_after_its_companio
 }
 
 /// Add Tile Layer's admission binds the archive or style file it names (#4005) without asking
-/// otherwise than before: one outside RustGIS's own folders asks as it did, since the files it
+/// otherwise than before: one outside MappaGIS's own folders asks as it did, since the files it
 /// reads can't all be listed, and a web address runs as it did. Only a file in, or linking into,
 /// those folders asks for that reason now, naming it.
 #[test]
@@ -2161,7 +2161,7 @@ fn add_tile_layer_binds_the_file_it_names_and_asks_as_before() {
     let add = |url: &Path| Call::command("map.addTiles", json!({"url": url}));
     for url in [&swap.file, &style] {
         let error = s.run_scoped(full.clone(), &add(url)).unwrap_err();
-        assert!(error.contains("RustGIS can't list every file it would read or write before it runs"), "{error}");
+        assert!(error.contains("MappaGIS can't list every file it would read or write before it runs"), "{error}");
     }
     let web = json!({"url": "https://example.com/{z}/{x}/{y}.png"});
     assert_eq!(crate::cmd::tiles::added_file(&web), None, "a web address binds no file");

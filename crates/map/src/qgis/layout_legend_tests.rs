@@ -1,5 +1,5 @@
 //! A QGIS layout's legends (piece 12b of #882), written in the shapes QGIS 4.4 writes them: the
-//! layers they list, their classes, their look, and what a RustGIS legend draws otherwise.
+//! layers they list, their classes, their look, and what a MappaGIS legend draws otherwise.
 
 use super::*;
 use crate::layout::{ElementKind, MAX_LEGEND_COLUMNS};
@@ -88,7 +88,7 @@ fn a_legend_of_the_projects_layers_comes_in_showing_its_maps_frame() {
     assert!(layout_notes(&report).is_empty(), "{:?}", report.notes);
 }
 
-/// A legend filtered by its map's content lists what the map draws, as RustGIS's does.
+/// A legend filtered by its map's content lists what the map draws, as MappaGIS's does.
 #[test]
 fn a_legend_filtered_by_its_map_lists_what_it_draws() {
     let p = read(
@@ -127,13 +127,13 @@ fn a_legends_own_list_gives_its_layers_and_names() {
     );
 }
 
-/// A legend listing a layer the map hides says so (RustGIS's lists what the map shows); one whose
+/// A legend listing a layer the map hides says so (MappaGIS's lists what the map shows); one whose
 /// own list leaves it out doesn't.
 #[test]
 fn a_legend_listing_a_hidden_layer_is_said() {
     let mut report = Report::default();
     read(&project(true, &legend(r#"syncMode="AllProjectLayers""#, &styles(12.0, "0,0,0,255"))), &mut report);
-    assert!(said(&report, "legends listing layers the map hides, which a RustGIS legend leaves out (1)"), "{:?}", report.notes);
+    assert!(said(&report, "legends listing layers the map hides, which a MappaGIS legend leaves out (1)"), "{:?}", report.notes);
     let tree = r#"<layer-tree-group><layer-tree-layer id="roads_1" name="Roads" checked="Qt::Checked"/></layer-tree-group>"#;
     let mut report = Report::default();
     read(&project(true, &legend("", &(styles(12.0, "0,0,0,255") + tree))), &mut report);
@@ -173,7 +173,7 @@ fn an_unsized_legend_is_given_room() {
     );
 }
 
-/// A legend's columns past RustGIS's, its text styles and spacing of its own, are said.
+/// A legend's columns past MappaGIS's, its text styles and spacing of its own, are said.
 #[test]
 fn a_legends_settings_past_rustgis_are_said() {
     let item = legend(r#"syncMode="AllProjectLayers""#, &styles(12.0, "0,0,0,255").replace(r#"fontSize="16""#, r#"fontSize="22""#))
@@ -183,9 +183,9 @@ fn a_legends_settings_past_rustgis_are_said() {
     let p = read(&project(false, &item), &mut report);
     assert!(matches!(legend_of(&p).unwrap().0.kind, ElementKind::Legend { columns, .. } if columns == MAX_LEGEND_COLUMNS));
     for part in [
-        "legends' columns brought within RustGIS's (1 to 6) (1)",
-        "legends' title, group and layer texts in sizes, faces or fonts of their own, in RustGIS's proportion to their rows (1)",
-        "legends' spacing, alignment, wrapping, symbol size limits, even columns or atlas filter, as RustGIS draws a legend (1)",
+        "legends' columns brought within MappaGIS's (1 to 6) (1)",
+        "legends' title, group and layer texts in sizes, faces or fonts of their own, in MappaGIS's proportion to their rows (1)",
+        "legends' spacing, alignment, wrapping, symbol size limits, even columns or atlas filter, as MappaGIS draws a legend (1)",
     ] {
         assert!(said(&report, part), "{part}: {:?}", report.notes);
     }
@@ -292,7 +292,7 @@ fn other_values_follow_rules_and_wrapped_renderers() {
     assert!(said(&report, "showing that row for all (1)"), "{:?}", report.notes);
 }
 
-/// A legend filtered by its map lists none of the layers the map hides, as RustGIS's: nothing
+/// A legend filtered by its map lists none of the layers the map hides, as MappaGIS's: nothing
 /// said; one of a map on another page shows its page's first map and lists every class, said.
 #[test]
 fn filtered_and_far_legends() {
@@ -336,7 +336,7 @@ fn own_rows_and_shared_names_are_said() {
     assert!(notes.iter().any(|n| n.contains("listing one of two layers of a name")), "{notes:?}");
 }
 
-/// A legend's text size, symbol size and title past RustGIS's are brought within it, said.
+/// A legend's text size, symbol size and title past MappaGIS's are brought within it, said.
 #[test]
 fn a_legends_sizes_past_rustgis_are_said() {
     let long = "T".repeat(300);
@@ -350,7 +350,7 @@ fn a_legends_sizes_past_rustgis_are_said() {
     assert_eq!(title.chars().count(), crate::layout::MAX_LEGEND_LABEL_CHARS);
     for part in [
         "legends' text sizes outside 4 to 100 pt, drawn at the nearest (1)",
-        "legends' symbol sizes brought within RustGIS's (1)",
+        "legends' symbol sizes brought within MappaGIS's (1)",
         "legends' titles and layer labels longer than 200 characters, cut there (1)",
     ] {
         assert!(said(&report, part), "{part}: {:?}", report.notes);
@@ -396,7 +396,7 @@ fn own_settings_visible_layers_columns_and_no_map() {
     assert!(matches!(legend_of(&p).unwrap().0.kind, ElementKind::Legend { all_classes: true, .. }));
 }
 
-/// A legend's own list naming one of two layers of a name leaves neither out (RustGIS names
+/// A legend's own list naming one of two layers of a name leaves neither out (MappaGIS names
 /// them as one), said; the main annotation layer, which a QGIS legend never lists, is left out.
 #[test]
 fn shared_names_and_the_annotation_layer() {
@@ -411,7 +411,7 @@ fn shared_names_and_the_annotation_layer() {
     assert!(exclude.iter().any(|e| e == "Places"), "{exclude:?}");
     assert!(p.main_annotations.is_some());
     assert!(exclude.iter().any(|e| e == "Annotations"), "{exclude:?}");
-    assert!(said(&report, "legends listing one of two layers of a name, which RustGIS's legend lists both of (1)"), "{:?}", report.notes);
+    assert!(said(&report, "legends listing one of two layers of a name, which MappaGIS's legend lists both of (1)"), "{:?}", report.notes);
 }
 
 /// A legend's own list past the entries the layer tree reader takes is cut there, said.
@@ -446,7 +446,7 @@ fn a_transparent_or_switched_off_catch_all_keeps_its_row() {
     }
 }
 
-/// Two listed layers of one name can't both keep their own names in a RustGIS legend: the first
+/// Two listed layers of one name can't both keep their own names in a MappaGIS legend: the first
 /// kept, said.
 #[test]
 fn two_labels_for_one_name_keep_the_first() {
@@ -514,7 +514,7 @@ fn legends_past_the_names_an_import_keeps_are_left_out() {
 }
 
 /// A layer of a name shown under that name, then another of it with its own: the first's text is
-/// what RustGIS shows for both, the second's said.
+/// what MappaGIS shows for both, the second's said.
 #[test]
 fn a_plain_name_first_keeps_its_text() {
     let tree =

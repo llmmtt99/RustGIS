@@ -51,10 +51,10 @@ const PEEK_BYTES: usize = 1 << 20;
 const MAX_COLUMNS: usize = 64;
 
 /// What the notice of top-level columns not read as fields says of one, then of several.
-const LEFT_OUT: [&str; 2] = ["of a type RustGIS has no field for was left out", "of types RustGIS has no field for were left out"];
+const LEFT_OUT: [&str; 2] = ["of a type MappaGIS has no field for was left out", "of types MappaGIS has no field for were left out"];
 
 /// The notice of a file whose first geometries couldn't be looked at for Z or M values.
-const UNTOLD_ZM: &str = "couldn't tell whether it has Z or M values, which RustGIS doesn't keep";
+const UNTOLD_ZM: &str = "couldn't tell whether it has Z or M values, which MappaGIS doesn't keep";
 
 /// The least [`max_decoded_bytes`] allows, and its limit in the browser.
 const DECODED_FLOOR: usize = if cfg!(target_arch = "wasm32") { 128 << 20 } else { 512 << 20 };
@@ -63,7 +63,7 @@ const DECODED_CEILING: usize = 3 << 30;
 
 /// Most bytes of text and geometry one row group's read may decode into owned values, whatever the
 /// view: on the desktop a quarter of the computer's memory, from [`DECODED_FLOOR`] up to
-/// [`DECODED_CEILING`]; less once RustGIS holds more than half of it ([`crate::memory::planned`], #2431).
+/// [`DECODED_CEILING`]; less once MappaGIS holds more than half of it ([`crate::memory::planned`], #2431).
 /// A file's sizes don't bound it: one long dictionary entry used by every row is copied for each.
 fn max_decoded_bytes() -> u64 {
     u64::try_from(crate::memory::planned(DECODED_FLOOR, DECODED_CEILING, 1)).unwrap_or(u64::MAX)
@@ -1121,7 +1121,7 @@ impl ParquetSource {
             let geoms = read_bytes(rg.as_ref(), self.geom_col, take, &budget)?;
             // A catalog's reader gives no notices, so a value dropped from a row is refused.
             if self.exact && geoms.iter().flatten().any(|b| wkb::has_zm(b)) {
-                return Err(DataError::Format(format!("GeoParquet: row group {g} has Z or M values, which RustGIS doesn't keep")));
+                return Err(DataError::Format(format!("GeoParquet: row group {g} has Z or M values, which MappaGIS doesn't keep")));
             }
             if self.exact {
                 let curved = self.info.notes.iter().find(|n| n.loss == Some(crate::loss::LossCode::ApproximatedCurve));
@@ -3190,7 +3190,7 @@ fn read_vectors_with(file: &Arc<Remote>, extent: &Extent, column: &str, limits: 
         return Err(DataError::Format(format!("GeoParquet: {others} of its geometries aren't single points, which aren't read here")));
     }
     if zm > 0 {
-        return Err(DataError::Format(format!("GeoParquet: {zm} of its points have Z or M values, which RustGIS doesn't keep")));
+        return Err(DataError::Format(format!("GeoParquet: {zm} of its points have Z or M values, which MappaGIS doesn't keep")));
     }
     if hit > max_groups || total > max_points {
         return Err(DataError::Format(format!("the area holds {total} points in {hit} row groups, more than are read at once: zoom in")));
@@ -3319,7 +3319,7 @@ pub fn write_in(ds: &crate::Dataset, crs: Crs) -> Result<Vec<u8>> {
 
 /// The GeoParquet `crs` (PROJJSON) of a system other than longitude/latitude, which GeoParquet
 /// takes when a column has none. Only a system with an EPSG code: its PROJJSON carries the code,
-/// which every release of RustGIS reads ([`crs_code`]), where one without would be read as
+/// which every release of MappaGIS reads ([`crs_code`]), where one without would be read as
 /// longitude/latitude. `None` for one without a code, or one terrio-crs can't write.
 pub(crate) fn projjson(crs: Crs) -> Option<serde_json::Value> {
     let code = u32::from(crs.epsg());
@@ -3335,7 +3335,7 @@ pub(crate) fn projjson(crs: Crs) -> Option<serde_json::Value> {
 pub(crate) fn projjson_refusal(crs: Crs) -> String {
     match crs.epsg() {
         0 => "it has no EPSG code; give the system as an EPSG code".to_string(),
-        code => format!("RustGIS can't write a PROJJSON definition of EPSG:{code}"),
+        code => format!("MappaGIS can't write a PROJJSON definition of EPSG:{code}"),
     }
 }
 
@@ -3579,7 +3579,7 @@ pub(crate) fn write_features<W: std::io::Write + Send>(
 
     let mut props = WriterProperties::builder()
         .set_compression(Compression::ZSTD(ZstdLevel::try_new(9).map_err(err)?))
-        .set_created_by("RustGIS".to_string());
+        .set_created_by("MappaGIS".to_string());
     if has_geom {
         // Keep the covering for range reads; split its doubles into byte streams so Zstd can
         // compress their shared exponent bytes without rounding any coordinate values.

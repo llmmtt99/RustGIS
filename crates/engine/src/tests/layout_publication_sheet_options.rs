@@ -53,7 +53,7 @@ fn a_portuguese_sheet_writes_its_words_in_portuguese() {
     let reference = text(&l, "Reference");
     assert!(reference.contains("Projeção: UTM fuso 24S"), "{reference}");
     assert!(reference.contains("Datum: SIRGAS 2000 · Gratícula:"), "{reference}");
-    assert_eq!(text(&l, "Author"), "Feito com o RustGIS · {date}");
+    assert_eq!(text(&l, "Author"), "Feito com o MappaGIS · {date}");
     assert!(l.decimal_comma && l.day_first_date);
     // Its date day first, as the page draws it.
     let info = crate::render::layout::PageInfo { page: 1, pages: 1, page_name: String::new() };
@@ -89,7 +89,7 @@ fn english_is_the_default_and_another_language_is_refused() {
     assert_eq!(serde_json::to_value(&plain.elements).unwrap(), serde_json::to_value(&english.elements).unwrap());
     assert_eq!(text(&plain, "Sources Heading"), "SOURCES");
     assert!(text(&plain, "Reference").contains("Projection: UTM zone 24S"));
-    assert_eq!(text(&plain, "Author"), "Made with RustGIS · {date}");
+    assert_eq!(text(&plain, "Author"), "Made with MappaGIS · {date}");
     assert!(!plain.decimal_comma && !plain.day_first_date);
     assert!(serde_json::to_value(&plain).unwrap().get("day_first_date").is_none(), "left out of the file");
     let e = publish(&mut s, json!({"language": "fr"})).unwrap_err();

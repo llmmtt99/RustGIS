@@ -1,7 +1,7 @@
 //! Agents on this computer, through the Agent Client Protocol ([ACP](https://agentclientprotocol.com)):
 //! the assistant can hand a task to a coding agent the user already has (Claude Code, Codex,
-//! Gemini CLI, …) with `delegate`. RustGIS is the ACP client, as an editor is. It starts the
-//! agent, gives it RustGIS's MCP server (the app's relay, with a token for this run), sends the
+//! Gemini CLI, …) with `delegate`. MappaGIS is the ACP client, as an editor is. It starts the
+//! agent, gives it MappaGIS's MCP server (the app's relay, with a token for this run), sends the
 //! task, shows what the agent does, and asks the user whenever the agent asks for permission.
 //!
 //! Plain data here: which agents there are, how to start them, and an ACP session as a state
@@ -12,23 +12,23 @@
 
 use serde_json::{Value, json};
 
-/// The ACP major version RustGIS speaks.
+/// The ACP major version MappaGIS speaks.
 pub const PROTOCOL_VERSION: u64 = 1;
 
-/// An agent RustGIS can start: natively in ACP mode, or through an ACP adapter.
+/// An agent MappaGIS can start: natively in ACP mode, or through an ACP adapter.
 #[derive(Debug, PartialEq, Eq)]
 pub struct AgentSpec {
     /// The id the model names it by.
     pub id: &'static str,
     pub label: &'static str,
     /// The AI it runs, as people know it: the name the Assistant pane lists it under, beside the
-    /// same AI set up in RustGIS. An agent that runs whatever AI it is set up with goes by its own.
+    /// same AI set up in MappaGIS. An agent that runs whatever AI it is set up with goes by its own.
     pub brand: &'static str,
     /// Whose account it answers with, as the Assistant pane says it: "Your Google account". Empty
     /// for an agent that runs whatever AI it is set up with.
     pub account: &'static str,
     /// Whether the Assistant pane offers to chat with it. It does when the agent is the only way
-    /// to use its account, or is the AI the user chose (goose, OpenCode); not when RustGIS reaches
+    /// to use its account, or is the AI the user chose (goose, OpenCode); not when MappaGIS reaches
     /// the same account itself (Codex: the ChatGPT sign-in; Gemini CLI: a Gemini key), nor for
     /// Claude Code, whose Agent SDK terms need Anthropic's approval for a Claude plan used this way.
     pub chat: bool,
@@ -37,7 +37,7 @@ pub struct AgentSpec {
     /// Arguments that start it in ACP mode (a native ACP agent).
     pub acp_args: &'static [&'static str],
     /// The ACP adapter it needs instead: a program, or the npm package `npx` runs (pinned to a
-    /// version, so nothing newer than what RustGIS was released with runs unasked).
+    /// version, so nothing newer than what MappaGIS was released with runs unasked).
     pub adapter: Option<Adapter>,
 }
 
@@ -129,17 +129,17 @@ impl AgentSpec {
 }
 
 /// What the agent is told before the task.
-const BRIEF: &str = "You are working for RustGIS's AI assistant, on the map the user has open in RustGIS. RustGIS's MCP \
+const BRIEF: &str = "You are working for MappaGIS's AI assistant, on the map the user has open in MappaGIS. MappaGIS's MCP \
 server `rustgis` acts on that map: list_layers, read_features, view_map, search_commands, run_command, search_tools, \
-describe_tool, run_tool, search_docs, read_doc. Use your own tools for what RustGIS can't do (calling a web API, running a \
-script). Save what you make in your working folder as files RustGIS reads (GeoJSON, CSV with coordinates, GeoPackage, \
+describe_tool, run_tool, search_docs, read_doc. Use your own tools for what MappaGIS can't do (calling a web API, running a \
+script). Save what you make in your working folder as files MappaGIS reads (GeoJSON, CSV with coordinates, GeoPackage, \
 GeoTIFF) and add them to the map with run_command layer.addData {\"path\": …} and the file's full path, so the user sees them. The user approves \
-your actions in RustGIS. End with a short report of what you did and found (layer names, numbers, files): your last \
+your actions in MappaGIS. End with a short report of what you did and found (layer names, numbers, files): your last \
 message is all the assistant sees.\n\nTask: ";
 
 /// What a follow-up task is introduced with.
-const FOLLOW_UP: &str = "Follow-up task from RustGIS's assistant (the same map; end with a short report again):\n\n";
-const DIRECT_BRIEF: &str = "You are chatting with the user in RustGIS. Use the rustgis MCP server to work on the open map. The user sees your replies and can approve your requests in the chat pane.\n\n";
+const FOLLOW_UP: &str = "Follow-up task from MappaGIS's assistant (the same map; end with a short report again):\n\n";
+const DIRECT_BRIEF: &str = "You are chatting with the user in MappaGIS. Use the rustgis MCP server to work on the open map. The user sees your replies and can approve your requests in the chat pane.\n\n";
 
 /// Who is talking to the ACP agent.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -376,7 +376,7 @@ fn short(v: Option<&Value>, max: usize) -> String {
 }
 
 impl Session {
-    /// A session for `task`, working in `cwd`, with RustGIS's MCP server started by `mcp`
+    /// A session for `task`, working in `cwd`, with MappaGIS's MCP server started by `mcp`
     /// (program and arguments), and the first line to send (`initialize`).
     /// `auto`: the user lets agents act without asking (their full-access mode).
     pub fn new(label: &str, task: &str, cwd: &str, mcp: Vec<String>, auto: bool) -> (Session, String) {
@@ -414,9 +414,9 @@ impl Session {
             "initialize",
             json!({
                 "protocolVersion": PROTOCOL_VERSION,
-                // RustGIS reads and writes no files and runs no terminals for the agent: it uses its own.
+                // MappaGIS reads and writes no files and runs no terminals for the agent: it uses its own.
                 "clientCapabilities": {"fs": {"readTextFile": false, "writeTextFile": false}, "terminal": false},
-                "clientInfo": {"name": "rustgis", "title": "RustGIS", "version": env!("CARGO_PKG_VERSION")}
+                "clientInfo": {"name": "rustgis", "title": "MappaGIS", "version": env!("CARGO_PKG_VERSION")}
             }),
         );
         (s, init)
@@ -434,8 +434,8 @@ impl Session {
                     events.extend(self.flush());
                     events.push(Event::Permission(self.permission(id.clone(), msg.get("params").unwrap_or(&Value::Null))));
                 } else {
-                    // RustGIS offers no files or terminals (see `initialize`).
-                    out.push(json!({"jsonrpc": "2.0", "id": id, "error": {"code": -32601, "message": format!("RustGIS doesn't provide {method}")}}).to_string());
+                    // MappaGIS offers no files or terminals (see `initialize`).
+                    out.push(json!({"jsonrpc": "2.0", "id": id, "error": {"code": -32601, "message": format!("MappaGIS doesn't provide {method}")}}).to_string());
                 }
             }
             (Some("session/update"), None) => {
@@ -443,7 +443,7 @@ impl Session {
                 if update.get("sessionUpdate").and_then(Value::as_str) == Some("config_option_update") {
                     if self.session_id.as_deref().is_some_and(|sid| msg.pointer("/params/sessionId").and_then(Value::as_str) == Some(sid)) {
                         // A snapshot lists every option, so one without a model option removes it. One
-                        // whose model option RustGIS can't read keeps the known list, as a reply does.
+                        // whose model option MappaGIS can't read keeps the known list, as a reply does.
                         // `category` is optional, so the known option is also recognized by its id.
                         let known = self.models.as_ref().and_then(|models| models.config_id.clone());
                         let removed = known.as_deref().is_some_and(|known| {
@@ -468,7 +468,7 @@ impl Session {
                     events.extend(self.update(update, &mut out));
                 }
             }
-            // A response to one of RustGIS's requests.
+            // A response to one of MappaGIS's requests.
             (None, Some(id)) => self.response(id.as_u64(), &msg, &mut out, &mut events),
             _ => {}
         }
@@ -562,7 +562,7 @@ impl Session {
             (Some(INIT), Phase::Initializing) => {
                 let version = result.get("protocolVersion").and_then(Value::as_u64).unwrap_or(0);
                 if version != PROTOCOL_VERSION {
-                    let report = format!("{} speaks ACP version {version}; RustGIS speaks version {PROTOCOL_VERSION}.", self.label);
+                    let report = format!("{} speaks ACP version {version}; MappaGIS speaks version {PROTOCOL_VERSION}.", self.label);
                     events.extend(self.finish_with(report, true));
                     return;
                 }
@@ -728,9 +728,9 @@ impl Session {
             },
             Ready::Refuse => {
                 let why = if self.modes.is_empty() {
-                    "the agent advertised no modes, so RustGIS can't confirm that it asks before acting"
+                    "the agent advertised no modes, so MappaGIS can't confirm that it asks before acting"
                 } else {
-                    "RustGIS can't confirm that the agent asks before acting"
+                    "MappaGIS can't confirm that the agent asks before acting"
                 };
                 events.extend(self.refuse_mode(why));
                 Vec::new()
@@ -816,7 +816,7 @@ impl Session {
     }
 
     /// Track mode notifications as well as replies: an auto-off turn entering an unsafe mode
-    /// must be cancelled even when RustGIS didn't request that change.
+    /// must be cancelled even when MappaGIS didn't request that change.
     fn update(&mut self, u: &Value, out: &mut Vec<String>) -> Vec<Event> {
         let s = |k: &str| u.get(k).and_then(Value::as_str).unwrap_or("").to_string();
         match u.get("sessionUpdate").and_then(Value::as_str) {

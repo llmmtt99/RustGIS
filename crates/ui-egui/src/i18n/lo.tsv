@@ -132,12 +132,12 @@ A mosaic takes at least one panel.	ໂມເສກຕ້ອງມີຢ່າງ
 A mosaic takes at most {max} panels.	ໂມເສກມີໄດ້ສູງສຸດ {max} ແຜງ.
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	ຊື່ ຫຼື ລະຫັດ EPSG, WKT ຫຼື ສະຕຣິງ PROJ; ຫວ່າງ: ລະບົບຂອງແຜນທີ່ເອງເມື່ອມັນຖືກສາຍແສງ, ບໍ່ດັ່ງນັ້ນແມ່ນເຂດ UTM ທີ່ຈຸດກາງຂອງມຸມມອງ
 a name, or owner/name such as giswqs/geospatial	ຊື່, ຫຼື ເຈົ້າຂອງ/ຊື່ ເຊັ່ນ giswqs/geospatial
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	ຈຸດເຊື່ອມຕໍ່ທີ່ມີຊື່ເຊິ່ງນຳໃຊ້ຄືນໄດ້. ຄີຈະຖືກເກັບໄວ້ຈົນກວ່າ RustGIS ຈະປິດ ເວັ້ນເສຍແຕ່ທ່ານເລືອກໃຫ້ຈື່ໄວ້ໃນຄອມພິວເຕີນີ້; ຕົວເຊື່ອມຕໍ່ເອງຈະບໍ່ເກັບຄີໄວ້ເລີຍ.
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	ຈຸດເຊື່ອມຕໍ່ທີ່ມີຊື່ເຊິ່ງນຳໃຊ້ຄືນໄດ້. ຄີຈະຖືກເກັບໄວ້ຈົນກວ່າ MappaGIS ຈະປິດ ເວັ້ນເສຍແຕ່ທ່ານເລືອກໃຫ້ຈື່ໄວ້ໃນຄອມພິວເຕີນີ້; ຕົວເຊື່ອມຕໍ່ເອງຈະບໍ່ເກັບຄີໄວ້ເລີຍ.
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	Endpoint ທີ່ມີຊື່ທີ່ທ່ານສາມາດໃຊ້ຄືນໄດ້. ລະຫັດຜ່ານ ແລະ ຄີຈະຢູ່ສະເພາະເຊສຊັນນີ້ ເວັ້ນເສຍແຕ່ທ່ານເລືອກຈົດຈຳໄວ້ໃນຄອມພິວເຕີເຄື່ອງນີ້; ການເຊື່ອມຕໍ່ເອງບໍ່ເຄີຍເກັບພວກມັນໄວ້.
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	ຈຸດເຊື່ອມຕໍ່ທີ່ມີຊື່ເຊິ່ງນຳໃຊ້ຄືນໄດ້. ລະຫັດຜ່ານຈະຢູ່ສະເພາະຮອບການໃຊ້ນີ້ ເວັ້ນເສຍແຕ່ທ່ານເລືອກໃຫ້ບັນທຶກໄວ້ໃນບ່ອນເກັບລະຫັດຜ່ານຂອງຄອມພິວເຕີນີ້.
 A new GeoPackage	GeoPackage ໃໝ່
 A new table in a GeoPackage	ຕາຕະລາງໃໝ່ໃນ GeoPackage
-a newer RustGIS saved them in a form this version can't read	RustGIS ລຸ້ນໃໝ່ກວ່າໄດ້ບັນທຶກພວກມັນໃນຮູບແບບທີ່ລຸ້ນນີ້ອ່ານບໍ່ໄດ້
+a newer MappaGIS saved them in a form this version can't read	MappaGIS ລຸ້ນໃໝ່ກວ່າໄດ້ບັນທຶກພວກມັນໃນຮູບແບບທີ່ລຸ້ນນີ້ອ່ານບໍ່ໄດ້
 A node cannot connect to itself.	ໂນດບໍ່ສາມາດເຊື່ອມຕໍ່ຫາຕົວມັນເອງໄດ້.
 A notebook of text and command cells.	ປຶ້ມບັນທຶກໂນ້ດບຸກທີ່ປະກອບດ້ວຍຫ້ອງຂໍ້ຄວາມ ແລະ ຫ້ອງຄຳສັ່ງ.
 a number	ຕົວເລກ
@@ -203,8 +203,8 @@ A zone is a polygon layer's name or id.	ເຂດແມ່ນຊື່ ຫຼື
 A5 Grid	ຕາໜ່າງ A5
 About	ກ່ຽວກັບ
 About plugins	ກ່ຽວກັບປລັກອິນ
-About RustGIS	ກ່ຽວກັບ RustGIS
-About RustGIS.	ກ່ຽວກັບ RustGIS.
+About MappaGIS	ກ່ຽວກັບ MappaGIS
+About MappaGIS.	ກ່ຽວກັບ MappaGIS.
 Above	ເທິງ
 Above Left	ເທິງຊ້າຍ
 Above Right	ເທິງຂວາ
@@ -434,8 +434,8 @@ Agent threads	ເທຣດຂອງເອເຈັນ
 Agent threads stopped: {n}.	ຢຸດເທຣດຂອງເອເຈນແລ້ວ: {n}.
 Agent work	ການເຮັດວຽກຂອງເອເຈັນ
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	ເອເຈັນມີສິດເຂົ້າເຖິງເຕັມຮູບແບບ: ອາດຈະສັ່ງລັນສະຄຣິບ, ໜ້າວຽກ, ໂມເດວ ແລະ ປລັກອິນ. ກົດເພື່ອຢຸດຕົວສົ່ງຕໍ່ MCP
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	ເອເຈນໃນຄອມພິວເຕີນີ້ຍັງສາມາດຄວບຄຸມ RustGIS ໄດ້: ສິ່ງນັ້ນບໍ່ແມ່ນສ່ວນໜຶ່ງຂອງສ່ວນຂະຫຍາຍ. ຄລິກສະຖານະຂອງມັນໃນແຖບສະຖານະເພື່ອຢຸດມັນ.
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	ເອເຈັນໃນເຄື່ອງນີ້ທີ່ເຊື່ອມຕໍ່ (Claude Code, Codex, Cursor ແລະ ອື່ນໆ) ເຮັດວຽກເທິງແຜນທີ່ທີ່ເປີດຢູ່ນີ້ ດ້ວຍເຄື່ອງມືຂອງ RustGIS: ສາມາດເປີດ, ບັນທຶກໄຟລ໌ ແລະ ໃຊ້ອິນເຕີເນັດໄດ້. ສ່ວນສະຄຣິບ ແລະ ການຈັດການປລັກອິນຈະຍັງປິດຢູ່.
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	ເອເຈນໃນຄອມພິວເຕີນີ້ຍັງສາມາດຄວບຄຸມ MappaGIS ໄດ້: ສິ່ງນັ້ນບໍ່ແມ່ນສ່ວນໜຶ່ງຂອງສ່ວນຂະຫຍາຍ. ຄລິກສະຖານະຂອງມັນໃນແຖບສະຖານະເພື່ອຢຸດມັນ.
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	ເອເຈັນໃນເຄື່ອງນີ້ທີ່ເຊື່ອມຕໍ່ (Claude Code, Codex, Cursor ແລະ ອື່ນໆ) ເຮັດວຽກເທິງແຜນທີ່ທີ່ເປີດຢູ່ນີ້ ດ້ວຍເຄື່ອງມືຂອງ MappaGIS: ສາມາດເປີດ, ບັນທຶກໄຟລ໌ ແລະ ໃຊ້ອິນເຕີເນັດໄດ້. ສ່ວນສະຄຣິບ ແລະ ການຈັດການປລັກອິນຈະຍັງປິດຢູ່.
 Agents then run commands, change files and use the web on this computer without asking you.	ເອເຈັນຈະສັ່ງຄຳສັ່ງ, ແກ້ໄຂໄຟລ໌ ແລະ ໃຊ້ອິນເຕີເນັດໃນເຄື່ອງນີ້ໂດຍບໍ່ໄດ້ຖາມທ່ານ.
 Agents without MCP can write a script (one command per line) to:	ເອເຈັນທີ່ບໍ່ມີ MCP ສາມາດຂຽນສະຄຣິບ (ໜຶ່ງຄຳສັ່ງຕໍ່ແຖວ) ເພື່ອ:
 Aggregate Points to A5	ຮວບຮວມຈຸດເຂົ້າສູ່ A5
@@ -467,12 +467,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	ອະນຸຍາດໃຫ້ເລືອກຟີເຈີ
 Allow only certain combinations of values across fields.	ອະນຸຍາດສະເພາະຄ່າທີ່ເຂົ້າຄູ່ກັນໄດ້ລະຫວ່າງຟິວເທົ່ານັ້ນ.
 Allow this action?	ອະນຸຍາດການກະທຳນີ້ບໍ?
-Allow this agent's RustGIS action?	ອະນຸຍາດການກະທຳຂອງເອເຈັນນີ້ໃນ RustGIS ບໍ?
+Allow this agent's MappaGIS action?	ອະນຸຍາດການກະທຳຂອງເອເຈັນນີ້ໃນ MappaGIS ບໍ?
 Along lines	ຕາມແນວເສັ້ນ
 Along Selected Line	ຕາມແນວເສັ້ນທີ່ເລືອກ
 Alpine	ແບບພູສູງ
 Also opens supported files and creates new exports in the saved project's folder.	ຍັງເປີດໄຟລ໌ທີ່ຮອງຮັບ ແລະ ສ້າງການສົ່ງອອກໃໝ່ໃນໂຟນເດີຂອງໂຄງການທີ່ບັນທຶກແລ້ວ.
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	ຍັງໃຊ້ໄຟລ໌, ອິນເຕີເນັດ, ສະຄຣິບ ແລະ ປລັກອິນທີ່ຕິດຕັ້ງແລ້ວ ຈົນກວ່າ RustGIS ຈະປິດ. ໄຟລ໌ທີ່ຖືກປ້ອງກັນ, SQL ແລະ ການປ່ຽນການຕັ້ງຄ່າແອັບຍັງຖາມຢູ່.
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	ຍັງໃຊ້ໄຟລ໌, ອິນເຕີເນັດ, ສະຄຣິບ ແລະ ປລັກອິນທີ່ຕິດຕັ້ງແລ້ວ ຈົນກວ່າ MappaGIS ຈະປິດ. ໄຟລ໌ທີ່ຖືກປ້ອງກັນ, SQL ແລະ ການປ່ຽນການຕັ້ງຄ່າແອັບຍັງຖາມຢູ່.
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -485,11 +485,11 @@ Always	ສະເໝີ
 Always allow	ອະນຸຍາດສະເໝີ
 Always on a box	ຢູ່ໃນກ່ອງສະເໝີ
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3 ຫຼື ບໍລິການທີ່ຮອງຮັບ S3 (MinIO, Cloudflare R2, Wasabi…) ດ້ວຍ endpoint. ຄີຈະຖືກເກັບຈົນກວ່າ RustGIS ປິດ; ການເຊື່ອມຕໍ່ທີ່ບັນທຶກຈະເກັບພຽງຊື່, endpoint ແລະ region, ບໍ່ເກັບ secret ເລີຍ.
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3 ຫຼື ບໍລິການທີ່ຮອງຮັບ S3 (MinIO, Cloudflare R2, Wasabi…) ດ້ວຍ endpoint. ຄີຈະຖືກເກັບຈົນກວ່າ MappaGIS ປິດ; ການເຊື່ອມຕໍ່ທີ່ບັນທຶກຈະເກັບພຽງຊື່, endpoint ແລະ region, ບໍ່ເກັບ secret ເລີຍ.
 Ambient	ແສງລ້ອມຮອບ
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	ມີການກະທຳໜຶ່ງລໍຖ້າການອະນຸມັດຈາກທ່ານ.
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	ເອເຈັນເຊື່ອມຕໍ່ເມື່ອມັນເລີ່ມ, ຫຼັງຈາກເພີ່ມ RustGIS ໃສ່ມັນແລ້ວ. ເອເຈັນທີ່ໃຊ້ HTTP ບໍ່ໄດ້ເຊື່ອມຕໍ່ຕະຫຼອດ: ສະເພາະການເອີ້ນຂອງມັນເທົ່ານັ້ນທີ່ສະແດງຢູ່ນີ້.
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	ເອເຈັນເຊື່ອມຕໍ່ເມື່ອມັນເລີ່ມ, ຫຼັງຈາກເພີ່ມ MappaGIS ໃສ່ມັນແລ້ວ. ເອເຈັນທີ່ໃຊ້ HTTP ບໍ່ໄດ້ເຊື່ອມຕໍ່ຕະຫຼອດ: ສະເພາະການເອີ້ນຂອງມັນເທົ່ານັ້ນທີ່ສະແດງຢູ່ນີ້.
 An agent on this computer asks to:	ເອເຈັນໃນເຄື່ອງນີ້ຮ້ອງຂໍເພື່ອ:
 An agent's own shell, files and web access follow that agent's permissions.	ເຊລ, ໄຟລ໌ ແລະ ການເຂົ້າເຖິງເວັບຂອງເອເຈັນເອງ ປະຕິບັດຕາມສິດຂອງເອເຈັນນັ້ນ.
 An API key in the URL path is saved as typed, not in the credential store.	API key ໃນເສັ້ນທາງ URL ຖືກບັນທຶກຕາມທີ່ພິມ, ບໍ່ແມ່ນໃນບ່ອນເກັບຂໍ້ມູນປະຈຳຕົວ.
@@ -522,7 +522,7 @@ Annotate	ໝາຍເຫດ
 Annotation export uses GeoJSON.	ການສົ່ງອອກໝາຍເຫດໃຊ້ GeoJSON.
 Annotations	ຄຳອະທິບາຍປະກອບ
 Another AI…	AI ອື່ນ…
-another copy of RustGIS kept its preferences busy	RustGIS ອີກສຳເນົາໜຶ່ງກຳລັງໃຊ້ການຕັ້ງຄ່າຂອງມັນຢູ່
+another copy of MappaGIS kept its preferences busy	MappaGIS ອີກສຳເນົາໜຶ່ງກຳລັງໃຊ້ການຕັ້ງຄ່າຂອງມັນຢູ່
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	ອີກໄຟລ໌ໜຶ່ງທີ່ລາກມາວາງບໍ່ໄດ້ຖືກເປີດ: ໃຫ້ລາກມາວາງໃໝ່ອີກຄັ້ງຫຼັງຈາກຕອບເລື່ອງການບັນທຶກການປ່ຽນແປງແລ້ວ.
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	ໄຟລ໌ອື່ນບໍ່ໄດ້ຖືກເປີດ: ເປີດມັນອີກຄັ້ງເມື່ອທ່ານຕອບກ່ຽວກັບການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກແລ້ວ.
 Another layer has a listed layer's name: rename one of them	ຊັ້ນຂໍ້ມູນອື່ນມີຊື່ຂອງຊັ້ນຂໍ້ມູນທີ່ຢູ່ໃນລາຍການ: ປ່ຽນຊື່ອັນໃດອັນໜຶ່ງ
@@ -593,9 +593,9 @@ As listed	ຕາມລາຍການ
 As percentages	ເປັນເປີເຊັນ
 As the provider counts them, under the last reply. Some servers don't say.	ຕາມທີ່ຜູ້ໃຫ້ບໍລິການນັບ, ຢູ່ລຸ່ມຄຳຕອບສຸດທ້າຍ. ບາງເຊີບເວີບໍ່ບອກ.
 Ask	ຖາມ
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	ຖາມຄຳຖາມກ່ຽວກັບຂໍ້ມູນຂອງທ່ານ ຫຼື ອະທິບາຍສິ່ງທີ່ຕ້ອງການເຮັດກັບແຜນທີ່. ຜູ້ຊ່ວຍຈະສັ່ງຄຳສັ່ງ RustGIS ໃຫ້ທ່ານ. ການປ່ຽນແປງໂຄງການສາມາດກັບຄືນໄດ້; ໄຟລ໌ທີ່ມັນຂຽນບໍ່ສາມາດກັບຄືນໄດ້.
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	ຖາມຄຳຖາມກ່ຽວກັບຂໍ້ມູນຂອງທ່ານ ຫຼື ອະທິບາຍສິ່ງທີ່ຕ້ອງການເຮັດກັບແຜນທີ່. ຜູ້ຊ່ວຍຈະສັ່ງຄຳສັ່ງ MappaGIS ໃຫ້ທ່ານ. ການປ່ຽນແປງໂຄງການສາມາດກັບຄືນໄດ້; ໄຟລ໌ທີ່ມັນຂຽນບໍ່ສາມາດກັບຄືນໄດ້.
 Ask about the map, or tell it what to do…	ຖາມກ່ຽວກັບແຜນທີ່ ຫຼື ບອກສິ່ງທີ່ຕ້ອງການໃຫ້ເຮັດ…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	ຖາມກ່ຽວກັບແຜນທີ່, ຫຼື ບອກຜູ້ຊ່ວຍວ່າຈະເຮັດຫຍັງກັບມັນ. ມັນດຳເນີນຄຳສັ່ງຂອງ RustGIS ໃຫ້ທ່ານ. ການປ່ຽນແປງໂຄງການສາມາດກັບຄືນໄດ້; ໄຟລ໌ທີ່ມັນຂຽນບໍ່ສາມາດກັບຄືນໄດ້.
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	ຖາມກ່ຽວກັບແຜນທີ່, ຫຼື ບອກຜູ້ຊ່ວຍວ່າຈະເຮັດຫຍັງກັບມັນ. ມັນດຳເນີນຄຳສັ່ງຂອງ MappaGIS ໃຫ້ທ່ານ. ການປ່ຽນແປງໂຄງການສາມາດກັບຄືນໄດ້; ໄຟລ໌ທີ່ມັນຂຽນບໍ່ສາມາດກັບຄືນໄດ້.
 Ask about your data, or tell the assistant what to do with the map.	ຖາມກ່ຽວກັບຂໍ້ມູນ ຫຼື ບອກຜູ້ຊ່ວຍສິ່ງທີ່ຕ້ອງການໃຫ້ເຮັດກັບແຜນທີ່.
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	ຂໍໃຫ້ OpenRouter ຍົກເວັ້ນ endpoint ທີ່ເກັບກຳຂໍ້ມູນຄຳຮ້ອງຂໍ. ການປິດຕົວເລືອກນີ້ຈະອະນຸຍາດ endpoint ຫຼາຍຂຶ້ນ, ຂຶ້ນກັບການຕັ້ງຄ່າບັນຊີ OpenRouter ຂອງທ່ານ.
 Ask Which Layers to Add	ຖາມວ່າຈະເພີ່ມຊັ້ນຂໍ້ມູນໃດແດ່
@@ -1145,7 +1145,7 @@ Colormap	ແຜນຜັງສີ
 Colors from the raster's own color table.	ສີຈາກຕາຕະລາງສີຂອງຣາສເຕີເອງ.
 Colour	ສີ
 Colour ramps	ແຖບສີ
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	ຊຸດສີ (RustGIS, QGIS, GDAL, GMT)
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	ຊຸດສີ (MappaGIS, QGIS, GDAL, GMT)
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	ໃສ່ສີເຖິງຄວາມໜາແໜ້ນທີ່ທ່ານກຳນົດເອງ ເພື່ອໃຫ້ແຜນທີ່ຂອງຫຼາຍບ່ອນປຽບທຽບກັນໄດ້. ປິດ: ເຖິງບ່ອນທີ່ໜາແໜ້ນທີ່ສຸດໃນມຸມມອງ.
 Coloured light	ແສງສີ
 Colours	ສີ
@@ -1192,7 +1192,7 @@ Connect to S3	ເຊື່ອມຕໍ່ຫາ S3
 Connect, or pick a layer	ເຊື່ອມຕໍ່, ຫຼື ເລືອກຊັ້ນຂໍ້ມູນ
 Connected agent access	ສິດເຂົ້າເຖິງຂອງເອເຈັນທີ່ເຊື່ອມຕໍ່
 Connected agent approval	ການອະນຸມັດເອເຈັນທີ່ເຊື່ອມຕໍ່
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	ເອເຈັນທີ່ເຊື່ອມຕໍ່ ແລະ ສະຄຣິບທີ່ສົ່ງຜ່ານຂົວໄຟລ໌ສາມາດເຮັດວຽກກັບແຜນທີ່ທີ່ເປີດຢູ່ໄດ້. ການເລືອກນີ້ຈະຖືກຈື່ໄວ້ໃນການເປີດຄັ້ງຕໍ່ໄປ; ສິດເຂົ້າເຖິງເຕັມຈະຢູ່ຈົນກວ່າ RustGIS ປິດ.
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	ເອເຈັນທີ່ເຊື່ອມຕໍ່ ແລະ ສະຄຣິບທີ່ສົ່ງຜ່ານຂົວໄຟລ໌ສາມາດເຮັດວຽກກັບແຜນທີ່ທີ່ເປີດຢູ່ໄດ້. ການເລືອກນີ້ຈະຖືກຈື່ໄວ້ໃນການເປີດຄັ້ງຕໍ່ໄປ; ສິດເຂົ້າເຖິງເຕັມຈະຢູ່ຈົນກວ່າ MappaGIS ປິດ.
 Connected agents: {n}	ເອເຈັນທີ່ເຊື່ອມຕໍ່: {n}
 Connected agents: {n} ({names})	ເອເຈັນທີ່ເຊື່ອມຕໍ່: {n} ({names})
 Connected for editing: {db}	ເຊື່ອມຕໍ່ເພື່ອດັດແກ້ແລ້ວ: {db}
@@ -1520,7 +1520,7 @@ Delete Task	ລຶບໜ້າວຽກ
 Delete Task Step	ລຶບຂັ້ນຕອນໜ້າວຽກ
 Delete the certificate option from Options and tick Trust the server's certificate instead	ລຶບຕົວເລືອກໃບຢັ້ງຢືນອອກຈາກ ຕົວເລືອກ ແລະ ໝາຍຕິກ ເຊື່ອຖືໃບຢັ້ງຢືນຂອງເຊີບເວີ ແທນ
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	ລຶບຕົວເລືອກໃບຢັ້ງຢືນອອກຈາກ ຕົວເລືອກ: ການບໍ່ໝາຍຕິກ ເຊື່ອຖືໃບຢັ້ງຢືນຂອງເຊີບເວີ ກໍ່ໃຫ້ຜົນຄືກັນ
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	ລຶບຕົວເປີດໃຊ້ GeoLibre ທີ່ RustGIS ຕິດຕັ້ງໄວ້. ທ່ານສາມາດຕິດຕັ້ງໃໝ່ໄດ້ທຸກເວລາ.
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	ລຶບຕົວເປີດໃຊ້ GeoLibre ທີ່ MappaGIS ຕິດຕັ້ງໄວ້. ທ່ານສາມາດຕິດຕັ້ງໃໝ່ໄດ້ທຸກເວລາ.
 Delete the layout {name}?	ລຶບໜ້າຈັດວາງ {name} ບໍ?
 Delete the map {name}?	ລຶບແຜນທີ່ {name} ບໍ?
 Delete the selected features.	ລຶບຟີເຈີທີ່ເລືອກອອກ.
@@ -1844,7 +1844,7 @@ Elevation model	ໂມເດວຄວາມສູງ
 Elevation profile	ໜ້າຕັດລະດັບຄວາມສູງ
 Elevation profiles along lines, cross sections and more.	ຮູບຕັດໜ້າດິນຕາມເສັ້ນ, ໜ້າຕັດຂວາງ ແລະ ອື່ນໆ.
 Elevation Raster	ແຣັສເຕີລະດັບຄວາມສູງ
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	ຄຳຮ້ອງຂໍທີ່ເຂົ້າເງື່ອນໄຂໃນ RustGIS ຈະໃຊ້ແພັກເກດ ChatGPT ຂອງທ່ານ. ທ່ານສາມາດຈັດການການນຳໃຊ້ໄດ້ໃນການຕັ້ງຄ່າ ChatGPT.
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	ຄຳຮ້ອງຂໍທີ່ເຂົ້າເງື່ອນໄຂໃນ MappaGIS ຈະໃຊ້ແພັກເກດ ChatGPT ຂອງທ່ານ. ທ່ານສາມາດຈັດການການນຳໃຊ້ໄດ້ໃນການຕັ້ງຄ່າ ChatGPT.
 Ellipse	ຮູບວົງຮີ
 Embedded sessions open peer project JSON only	ເຊສຊັນທີ່ຝັງໄວ້ເປີດໄດ້ສະເພາະ JSON ໂຄງການຂອງ peer
 Embedded sessions receive projects from the host page	ເຊສຊັນທີ່ຝັງໄວ້ຮັບໂຄງການຈາກໜ້າເວັບ host
@@ -1997,7 +1997,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	ສົ່�
 Export…	ສົ່ງອອກ…
 Expression	ນິພົດ
 Extensions	ສ່ວນຂະຫຍາຍ
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	ສ່ວນຂະຫຍາຍແມ່ນສ່ວນທີ່ເລືອກໄດ້ຂອງ RustGIS: ບໍ່ຕ້ອງດາວໂຫຼດຫຍັງ. ປິດອັນໃດອັນໜຶ່ງເພື່ອເຊື່ອງປຸ່ມ ແລະ ຄຳສັ່ງຂອງມັນ.
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	ສ່ວນຂະຫຍາຍແມ່ນສ່ວນທີ່ເລືອກໄດ້ຂອງ MappaGIS: ບໍ່ຕ້ອງດາວໂຫຼດຫຍັງ. ປິດອັນໃດອັນໜຶ່ງເພື່ອເຊື່ອງປຸ່ມ ແລະ ຄຳສັ່ງຂອງມັນ.
 Extensions…	ສ່ວນຂະຫຍາຍ…
 Extent	ຂອບເຂດ
 Extent in	ຂອບເຂດເປັນ
@@ -2120,7 +2120,7 @@ Find any command by name (Ctrl+K).	ຄົ້ນຫາທຸກຄຳສັ່ງ
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	ຊອກຫາໄຟລ໌ຂອງແຕ່ລະໄທລ໌ໃນທຸກປີ; ເພີ່ມປີ ຈະສະແດງພວກມັນເປັນຊັ້ນຂໍ້ມູນດຽວທີ່ຕາມແຖບເລື່ອນເວລາ
 Find Items	ຊອກຫາລາຍການ
 Find Place	ຄົ້ນຫາສະຖານທີ່
-Find plugins in the RustGIS plugin registry.	ຊອກຫາປລັກອິນໃນທະບຽນປລັກອິນຂອງ RustGIS.
+Find plugins in the MappaGIS plugin registry.	ຊອກຫາປລັກອິນໃນທະບຽນປລັກອິນຂອງ MappaGIS.
 Find Similar	ຄົ້ນຫາອັນທີ່ຄ້າຍຄືກັນ
 Find Tools	ຄົ້ນຫາເຄື່ອງມື
 Finding routes…	ກຳລັງຊອກຫາເສັ້ນທາງ…
@@ -2177,7 +2177,7 @@ Font	ຟອນ
 font URL has no file name	URL ຂອງຟອນບໍ່ມີຊື່ໄຟລ໌
 Footprint	ຂອບເຂດ
 for a store that doesn't say	ສຳລັບບ່ອນເກັບຂໍ້ມູນທີ່ບໍ່ໄດ້ລະບຸ
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ສຳລັບ ArcGIS Online, ລະຫັດ client ID ແມ່ນແອັບຂອງ RustGIS ເອງ. ສຳລັບ ArcGIS Enterprise portal, ໃຫ້ລົງທະບຽນແອັບ OAuth ໃນລະບົບ (ເນື້ອຫາ › ລາຍການໃໝ່ › ຂໍ້ມູນປະຈຳຕົວນັກພັດທະນາ) ທີ່ກຳນົດ redirect URL ເປັນ {redirect}, ແລ້ວປ້ອນ client ID ນັ້ນ.
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ສຳລັບ ArcGIS Online, ລະຫັດ client ID ແມ່ນແອັບຂອງ MappaGIS ເອງ. ສຳລັບ ArcGIS Enterprise portal, ໃຫ້ລົງທະບຽນແອັບ OAuth ໃນລະບົບ (ເນື້ອຫາ › ລາຍການໃໝ່ › ຂໍ້ມູນປະຈຳຕົວນັກພັດທະນາ) ທີ່ກຳນົດ redirect URL ເປັນ {redirect}, ແລ້ວປ້ອນ client ID ນັ້ນ.
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	ສຳລັບ img1.tiff, ແນະນຳ img1.geojson. ເລືອກບ່ອນໃນກ່ອງບັນທຶກ.
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	ສຳລັບຜູ້ຊ່ວຍໃນແຜງນີ້. ເອເຈັນທີ່ເຊື່ອມຕໍ່ ແລະ ໜ້າຕ່າງເອເຈັນຮັກສາການຕັ້ງຄ່າຂອງຕົນເອງ.
 for the layers that change with time, as they list their times (2024-06-01, 1995)	ສຳລັບຊັ້ນຂໍ້ມູນທີ່ປ່ຽນແປງຕາມເວລາ, ຕາມຮູບແບບເວລາທີ່ລະບຸໄວ້ (2024-06-01, 1995)
@@ -2197,8 +2197,8 @@ format is pdf, png or svg	format ແມ່ນ pdf, png ຫຼື svg
 Formatted	ຈັດຮູບແບບ
 Formula	ສູດ
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	ພົບໃນຄອມພິວເຕີນີ້: {names}. ທ່ານສາມາດເຊື່ອມຕໍ່ອັນໜຶ່ງເພື່ອເຮັດວຽກກັບແຜນທີ່ນີ້ດ້ວຍການເຂົ້າສູ່ລະບົບຂອງມັນເອງ, ຄວບຄູ່ກັບຜູ້ຊ່ວຍຢູ່ນີ້.
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	ພົບ: {names}. ວຽກຂອງເອເຈັນຖືກເກັບໄວ້ໃນ Documents › RustGIS › Agent work.
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	ພົບ: {names}. ເອເຈັນເຮັດວຽກເທິງແຜນທີ່ນີ້ຜ່ານເຄື່ອງມືຂອງ RustGIS ແລະ ເຄື່ອງມືຂອງມັນເອງ (ເວັບ, ສະຄຣິບ, ໄຟລ໌) ໃນໂຟນເດີສະເພາະ ເຊິ່ງເກັບໄວ້ທີ່ ເອກະສານ › RustGIS › Agent work. ມັນຈະຖາມທ່ານກ່ອນທຸກການກະທຳ.
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	ພົບ: {names}. ວຽກຂອງເອເຈັນຖືກເກັບໄວ້ໃນ Documents › MappaGIS › Agent work.
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	ພົບ: {names}. ເອເຈັນເຮັດວຽກເທິງແຜນທີ່ນີ້ຜ່ານເຄື່ອງມືຂອງ MappaGIS ແລະ ເຄື່ອງມືຂອງມັນເອງ (ເວັບ, ສະຄຣິບ, ໄຟລ໌) ໃນໂຟນເດີສະເພາະ ເຊິ່ງເກັບໄວ້ທີ່ ເອກະສານ › MappaGIS › Agent work. ມັນຈະຖາມທ່ານກ່ອນທຸກການກະທຳ.
 Fr	ສຸ
 fraction dropped	ສ່ວນເສດຖືກຕັດອອກ
 Frame	ກອບ
@@ -2475,7 +2475,7 @@ How near on the page a point must lie to be drawn apart.	ຈຸດຕ້ອງ�
 How near on the page a point must lie to join a cluster.	ຈຸດຕ້ອງຢູ່ໃກ້ກັນເທົ່າໃດໃນໜ້າເພື່ອເຂົ້າກຸ່ມ.
 How near points are drawn apart, and how.	ຈຸດຖືກແຕ້ມແຍກອອກຈາກກັນໃກ້ເທົ່າໃດ, ແລະແນວໃດ.
 How near points join, and the clusters' symbol.	ຈຸດລວມກັນໃກ້ເທົ່າໃດ, ແລະສັນຍະລັກຂອງກຸ່ມ.
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	ຄວາມຖີ່ທີ່ RustGIS ບັນທຶກສຳເນົາວຽກທີ່ຍັງບໍ່ໄດ້ບັນທຶກ ເພື່ອນຳກັບມາຄືນຫຼັງຈາກໂປຣແກຣມຄ້າງ ຫຼື ດັບ.
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	ຄວາມຖີ່ທີ່ MappaGIS ບັນທຶກສຳເນົາວຽກທີ່ຍັງບໍ່ໄດ້ບັນທຶກ ເພື່ອນຳກັບມາຄືນຫຼັງຈາກໂປຣແກຣມຄ້າງ ຫຼື ດັບ.
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	ຄວາມອ່ອນຂອງຂອບເງົາທີ່ທອດລົງ: ເຄິ່ງໜຶ່ງຂອງຂະໜາດປາກົດຂອງຕາເວັນ, ຈາກ 0.5° (ຄົມຊັດ) ຫາ 15°
 How tall the line and polygon patches are, in points at the default text size	ແຜ່ນເສັ້ນ ແລະ ຮູບຫຼາຍແຈສູງເທົ່າໃດ, ເປັນພອຍທີ່ຂະໜາດຂໍ້ຄວາມເລີ່ມຕົ້ນ
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	ວິທີອ່ານພື້ນດິນລະຫວ່າງຜູ້ສັງເກດ ແລະ ຫ້ອງ: ຫ້ອງທີ່ແຕ່ລະຈຸດຕົກຢູ່, ຫຼື ລະຫວ່າງຈຸດກາງຂອງຫ້ອງ. ລະຫວ່າງຫ້ອງກໍເປັນການປະມານເຊັ່ນກັນ, ແຕ່ໃກ້ຄຽງກວ່າເທິງພື້ນດິນທີ່ນູນຂຶ້ນ ເຊັ່ນ ພູທີ່ເບິ່ງຈາກຍອດ, ບ່ອນທີ່ຫ້ອງທີ່ໃກ້ທີ່ສຸດອາດບັງຫ້ອງທີ່ຢູ່ພາຍໃນເສັ້ນຂອບຟ້າ.
@@ -2572,7 +2572,7 @@ In place, holding a {w} × {h} overview	ໃນບ່ອນເດີມ, ພ້�
 In Progress	ກຳລັງດຳເນີນການ
 in progress	ກຳລັງດຳເນີນການ
 In project	ໃນໂຄງການ
-In RustGIS, it can:	ໃນ RustGIS ສາມາດ:
+In MappaGIS, it can:	ໃນ MappaGIS ສາມາດ:
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	ໃນບຣາວເຊີ, ໃຫ້ເລືອກ .shp ແລະ .dbf ພ້ອມກັນກັບໄຟລ໌ເສີມ, ຫຼື ເລືອກໄຟລ໌ ZIP. ການກຳນົດທັບຈະນຳໃຊ້ກັບທຸກໆ Shapefile ໃນ ZIP ນັ້ນ.
 In the coordinate system's units, or degrees without one	ໃນຫົວໜ່ວຍຂອງລະບົບພິກັດ, ຫຼື ອົງສາຖ້າບໍ່ມີ
 In the coordinate system's units: metres for UTM.	ໃນຫົວໜ່ວຍຂອງລະບົບພິກັດ: ແມັດ ສຳລັບ UTM.
@@ -2705,7 +2705,7 @@ its default	ຄ່າເລີ່ມຕົ້ນຂອງມັນ
 Its default: {default}. Its times: {times}	ຄ່າເລີ່ມຕົ້ນຂອງມັນ: {default}. ເວລາຂອງມັນ: {times}
 its drawing thread ended unexpectedly	ເທຣດແຕ້ມຂອງມັນສິ້ນສຸດໂດຍບໍ່ຄາດຄິດ
 Its file isn't open.	ໄຟລ໌ຂອງມັນບໍ່ໄດ້ເປີດຢູ່.
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	ໄຟວໍລ໌ ({firewall}) ໄດ້ບລັອກ RustGIS. ບໍລິການອາດອະນຸຍາດສະເພາະບາງແອັບພລິເຄຊັນ: ໃຫ້ຕິດຕໍ່ຜູ້ເບິ່ງແຍງລະບົບ ແລະ ສົ່ງລາຍລະອຽດດ້ານລຸ່ມນີ້ໃຫ້ເຂົາເຈົ້າ.
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	ໄຟວໍລ໌ ({firewall}) ໄດ້ບລັອກ MappaGIS. ບໍລິການອາດອະນຸຍາດສະເພາະບາງແອັບພລິເຄຊັນ: ໃຫ້ຕິດຕໍ່ຜູ້ເບິ່ງແຍງລະບົບ ແລະ ສົ່ງລາຍລະອຽດດ້ານລຸ່ມນີ້ໃຫ້ເຂົາເຈົ້າ.
 its layer was removed	ຊັ້ນຂໍ້ມູນຂອງມັນຖືກລຶບອອກ
 Its own colour for its text and lines; off, the default dark grey	ສີຂອງມັນເອງສຳລັບຂໍ້ຄວາມ ແລະ ເສັ້ນ; ປິດ, ສີເທົາເຂັ້ມເລີ່ມຕົ້ນ
 Its place is not shown in the frame	ຕຳແໜ່ງຂອງມັນບໍ່ໄດ້ສະແດງໃນກອບ
@@ -2755,12 +2755,12 @@ Keep Them	ຮັກສາພວກມັນໄວ້
 Keep this endpoint under Data Sources › Connections, without its password or keys	ເກັບຈຸດເຊື່ອມຕໍ່ນີ້ໄວ້ກ້ອງ ແຫຼ່ງຂໍ້ມູນ › ການເຊື່ອມຕໍ່ ໂດຍບໍ່ມີລະຫັດຜ່ານ ຫຼື ຄີຂອງມັນ
 Keep this result	ຮັກສາຜົນຮັບນີ້ໄວ້
 Keep Tool	ຮັກສາເຄື່ອງມືໄວ້
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	ສືບຕໍ່ໃຊ້ Claude Code, Codex, Cursor ຫຼື ເອເຈັນອື່ນໃນເທີມິນອນ ຫຼື ແອັບຂອງມັນເອງ, ດ້ວຍການເຂົ້າສູ່ລະບົບຂອງມັນເອງ. ມັນເຮັດວຽກກັບແຜນທີ່ທີ່ເປີດຢູ່ນີ້ດ້ວຍເຄື່ອງມືຂອງ RustGIS.
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	ສືບຕໍ່ໃຊ້ Claude Code, Codex, Cursor ຫຼື ເອເຈັນອື່ນໃນເທີມິນອນ ຫຼື ແອັບຂອງມັນເອງ, ດ້ວຍການເຂົ້າສູ່ລະບົບຂອງມັນເອງ. ມັນເຮັດວຽກກັບແຜນທີ່ທີ່ເປີດຢູ່ນີ້ດ້ວຍເຄື່ອງມືຂອງ MappaGIS.
 Keep value	ຮັກສາຄ່າໄວ້
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	ເກັບລະຫັດ Access Key ID ແລະ Secret Access Key ໄວ້ໃນບ່ອນເກັບຂໍ້ມູນປະຈຳຕົວຂອງຄອມພິວເຕີເຄື່ອງນີ້, ຈະບໍ່ເກັບໄວ້ໃນການເຊື່ອມຕໍ່ ຫຼື ໂຄງການຢ່າງເດັດຂາດ.
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	ຮັກສາພາກສ່ວນຂອງສອງຊັ້ນຂໍ້ມູນຮູບຫຼາຍແຈທີ່ມີພຽງຊັ້ນດຽວກວມເອົາ ພ້ອມກັບຄຸນລັກສະນະຂອງຊັ້ນຂໍ້ມູນນັ້ນ.
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	ເກັບໂທເຄັນໄວ້ໃນບ່ອນເກັບຂໍ້ມູນປະຈຳຕົວຂອງລະບົບ ເພື່ອໃຫ້ພ້ອມໃຊ້ເມື່ອ RustGIS ເລີ່ມຕົ້ນໃໝ່. ຖ້າບໍ່ເລືອກ, ໂທເຄັນທີ່ຈື່ໄວ້ກ່ອນໜ້າຈະຖືກລຶບອອກເມື່ອທ່ານບັນທຶກອັນໃໝ່.
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	ເກັບຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານໄວ້ໃນບ່ອນເກັບຂໍ້ມູນປະຈຳຕົວຂອງລະບົບ, ເພື່ອໃຫ້ RustGIS ເຂົ້າສູ່ລະບົບເອງເມື່ອເລີ່ມອີກຄັ້ງ. ບໍ່ແມ່ນສຳລັບບັນຊີທີ່ມີການຢືນຢັນຕົວຕົນສອງຂັ້ນຕອນ. ຖ້າບໍ່ໝາຍ, ການເຂົ້າສູ່ລະບົບທີ່ຈົດຈຳໄວ້ກ່ອນຈະຖືກລຶບເມື່ອທ່ານເຂົ້າສູ່ລະບົບ.
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	ເກັບໂທເຄັນໄວ້ໃນບ່ອນເກັບຂໍ້ມູນປະຈຳຕົວຂອງລະບົບ ເພື່ອໃຫ້ພ້ອມໃຊ້ເມື່ອ MappaGIS ເລີ່ມຕົ້ນໃໝ່. ຖ້າບໍ່ເລືອກ, ໂທເຄັນທີ່ຈື່ໄວ້ກ່ອນໜ້າຈະຖືກລຶບອອກເມື່ອທ່ານບັນທຶກອັນໃໝ່.
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	ເກັບຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານໄວ້ໃນບ່ອນເກັບຂໍ້ມູນປະຈຳຕົວຂອງລະບົບ, ເພື່ອໃຫ້ MappaGIS ເຂົ້າສູ່ລະບົບເອງເມື່ອເລີ່ມອີກຄັ້ງ. ບໍ່ແມ່ນສຳລັບບັນຊີທີ່ມີການຢືນຢັນຕົວຕົນສອງຂັ້ນຕອນ. ຖ້າບໍ່ໝາຍ, ການເຂົ້າສູ່ລະບົບທີ່ຈົດຈຳໄວ້ກ່ອນຈະຖືກລຶບເມື່ອທ່ານເຂົ້າສູ່ລະບົບ.
 Kept in the order you give them, with ▲ and ▼	ຄົງໄວ້ຕາມລຳດັບທີ່ທ່ານກຳນົດ, ດ້ວຍ ▲ ແລະ ▼
 Kernel Density	ຄວາມໜາແໜ້ນເຄີເນວ
 Kernel Type	ປະເພດເຄີເນວ
@@ -2906,7 +2906,7 @@ Length {length} · gain {gain} · loss {loss}	ລວງຍາວ {length} · ເ
 Less	ໜ້ອຍລົງ
 Let the assistant hand tasks to agents on this computer	ອະນຸຍາດໃຫ້ຜູ້ຊ່ວຍມອບໝາຍວຽກໃຫ້ກັບຕົວແທນໃນຄອມພິວເຕີເຄື່ອງນີ້
 Let the legend share its rows out among its columns again	ໃຫ້ຄຳອະທິບາຍສັນຍະລັກແບ່ງແຖວຂອງມັນໃຫ້ຖັນຕ່າງໆອີກຄັ້ງ
-Let your Agents Control RustGIS	ອະນຸຍາດໃຫ້ຕົວແທນຂອງທ່ານຄວບຄຸມ RustGIS
+Let your Agents Control MappaGIS	ອະນຸຍາດໃຫ້ຕົວແທນຂອງທ່ານຄວບຄຸມ MappaGIS
 Letter spacing	ໄລຍະຫ່າງຕົວອັກສອນ
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	ຄັນກັ້ນນ້ຳ, ຂັ້ນໄດ ແລະ ຮ່ອງນ້ຳຕື້ນໃນພື້ນທີ່ທີ່ຮາບພຽງກວ່າ 4°, ສ່ອງແສງຕາມຄວາມສູງເໜືອພື້ນດິນອ້ອມຂ້າງ, ຈາກ 0 (ບໍ່ມີ) ຫາ 1
 Level	ລະດັບ
@@ -2983,7 +2983,7 @@ List this class in the legend	ສະແດງຄລາສນີ້ໃນຄຳ�
 List this layer in the legend	ສະແດງຊັ້ນຂໍ້ມູນນີ້ໃນຄຳອະທິບາຍສັນຍະລັກ
 List what it holds	ສະແດງລາຍການສິ່ງທີ່ບັນຈຸພາຍໃນ
 List {class} of {name}	ສະແດງ {class} ຂອງ {name}
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	ສະແດງໄວ້ເພື່ອການຄົ້ນຫາ: RustGIS ຍັງບໍ່ສາມາດອ່ານຊຸດຂໍ້ມູນນີ້ໄດ້. ຂໍ້ມູນ ແລະ ບົດຄົ້ນຄວ້າໄດ້ຖືກເຊື່ອມໂຍງໄວ້ຂ້າງເທິງ.
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	ສະແດງໄວ້ເພື່ອການຄົ້ນຫາ: MappaGIS ຍັງບໍ່ສາມາດອ່ານຊຸດຂໍ້ມູນນີ້ໄດ້. ຂໍ້ມູນ ແລະ ບົດຄົ້ນຄວ້າໄດ້ຖືກເຊື່ອມໂຍງໄວ້ຂ້າງເທິງ.
 Listing datasets…	ກຳລັງສະແດງລາຍການຊຸດຂໍ້ມູນ…
 Listing…	ກຳລັງສະແດງລາຍການ…
 Lit	ດ້ານສະຫວ່າງ
@@ -3058,8 +3058,8 @@ Low Percentile	ເປີເຊັນໄທລ໌ຕ່ຳ
 Lower Priority	ຫຼຸດລຳດັບຄວາມສຳຄັນ
 Lowest Elevation	ລະດັບຄວາມສູງຕ່ຳສຸດ
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	ສ້າງຂຶ້ນໃນ RustGIS: ຕົວຢ່າງ, ຮູບແຕ້ມ ແລະ ຜົນຮັບຈາກເຄື່ອງມື
-Made with RustGIS · {date}	ສ້າງດ້ວຍ RustGIS · {date}
+Made in MappaGIS: samples, drawings and tool outputs	ສ້າງຂຶ້ນໃນ MappaGIS: ຕົວຢ່າງ, ຮູບແຕ້ມ ແລະ ຜົນຮັບຈາກເຄື່ອງມື
+Made with MappaGIS · {date}	ສ້າງດ້ວຍ MappaGIS · {date}
 Magnifier	ແວ່ນຂະຫຍາຍ
 Major Lakes	ທະເລສາບສຳຄັນ
 Major Rivers	ແມ່ນ້ຳສຳຄັນ
@@ -3169,7 +3169,7 @@ Measurement units must be metric or imperial	ຫົວໜ່ວຍວັດແ�
 Measurements so far.	ຄ່າທີ່ແທກໄດ້ທັງໝົດຮອດປະຈຸບັນ.
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	ວັດສ່ວນ 10-85 ແລະ, ພ້ອມກັບແອ່ງ, ສ່ວນຈຸດສູນກາງຂອງເສັ້ນທາງນ້ຳໄຫຼທີ່ຍາວທີ່ສຸດແຕ່ລະເສັ້ນ: ຄວາມຍາວ, ຄວາມສູງເທິງ ແລະລຸ່ມນ້ຳ ແລະຄວາມຊັນສະເລ່ຍ, ອ່ານຈາກແບບຈຳລອງລະດັບຄວາມສູງ.
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	ວັດແທກຄ່າໃຊ້ຈ່າຍ ແລະ ຄວາມຍາວຂອງເສັ້ນທາງທີ່ຖືກທີ່ສຸດຕາມເຄືອຂ່າຍເສັ້ນ ຈາກແຕ່ລະຕົ້ນທາງໄປແຕ່ລະປາຍທາງ.
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	ຂີດຈຳກັດໜ່ວຍຄວາມຈຳສຳລັບການອ່ານຟີເຈີທັງໝົດຈາກແຫຼ່ງທີ່ອ່ານເປັນຕອນໆໄດ້, ໃຫ້ສູງສຸດສາມສ່ວນສີ່ຂອງໜ່ວຍຄວາມຈຳລົບສ່ວນທີ່ RustGIS ໃຊ້ຢູ່.
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	ຂີດຈຳກັດໜ່ວຍຄວາມຈຳສຳລັບການອ່ານຟີເຈີທັງໝົດຈາກແຫຼ່ງທີ່ອ່ານເປັນຕອນໆໄດ້, ໃຫ້ສູງສຸດສາມສ່ວນສີ່ຂອງໜ່ວຍຄວາມຈຳລົບສ່ວນທີ່ MappaGIS ໃຊ້ຢູ່.
 Mensuration	ການວັດແທກພາບຖ່າຍ
 Mensuration Tools	ເຄື່ອງມືການວັດແທກພາບຖ່າຍ
 Merge	ລວມເຂົ້າກັນ
@@ -3260,7 +3260,7 @@ More room between the middle and the ring, or between a grid's places.	ມີບ
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	ມີການເຊື່ອມຕໍ່ທີ່ບັນທຶກໄວ້ຫຼາຍກວ່າໜຶ່ງອັນທີ່ສາມາດອ່ານຖັງເຫຼົ່ານີ້ໄດ້. ກະລຸນາເລືອກອັນທີ່ຈະໃຊ້ອ່ານແຕ່ລະຖັງ; ແຫຼ່ງຂໍ້ມູນຂອງໂຄງການທີ່ອ່ານມັນຈະຍັງຄົງປິດຢູ່ຈົນກວ່າທ່ານຈະເລືອກ.
 more than {bound}	ຫຼາຍກວ່າ {bound}
 more than {n}	ຫຼາຍກວ່າ {n}
-More unsaved changes will be offered next time RustGIS starts.	ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກເພີ່ມເຕີມຈະຖືກສະເໜີໃນເທື່ອຕໍ່ໄປທີ່ RustGIS ເລີ່ມ.
+More unsaved changes will be offered next time MappaGIS starts.	ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກເພີ່ມເຕີມຈະຖືກສະເໜີໃນເທື່ອຕໍ່ໄປທີ່ MappaGIS ເລີ່ມ.
 Morocco	ໂມຣັອກໂກ
 Mosaic	ໂມເສກ
 Mosaic images into an orthomosaic	ຕໍ່ພາບຖ່າຍເຂົ້າກັນເປັນພາບຕໍ່ອໍໂທ (Orthomosaic)
@@ -3347,7 +3347,7 @@ Nearest cell	ຫ້ອງທີ່ໃກ້ທີ່ສຸດ
 Nearest Neighbor	ຈຸດບ້ານໃກ້ເຮືອນຄຽງທີ່ໃກ້ທີ່ສຸດ (Nearest Neighbor)
 Neatline	ເສັ້ນຂອບລະວັງ
 Needed to make a token from a password	ຈຳເປັນເພື່ອສ້າງໂທເຄັນຈາກລະຫັດຜ່ານ
-Needs RustGIS {min}	ຕ້ອງການ RustGIS {min}
+Needs MappaGIS {min}	ຕ້ອງການ MappaGIS {min}
 Needs three or more bands.	ຕ້ອງການແຖບຄື້ນ 3 ແຖບຂຶ້ນໄປ.
 Needs two or more numeric fields.	ຕ້ອງການຟິວຕົວເລກສອງຟິວ ຫຼື ຫຼາຍກວ່າ.
 Needs {what}, which isn't given: {place}.	ຕ້ອງການ {what}, ເຊິ່ງບໍ່ໄດ້ໃຫ້ມາ: {place}.
@@ -3442,7 +3442,7 @@ no data	ບໍ່ມີຂໍ້ມູນ
 No data at the points picked.	ບໍ່ມີຂໍ້ມູນຢູ່ຈຸດທີ່ເລືອກ.
 No data cube matches	ບໍ່ມີກ້ອນຂໍ້ມູນ (Data Cube) ທີ່ກົງກັນ
 No datasets match.	ບໍ່ມີຊຸດຂໍ້ມູນທີ່ກົງກັນ.
-No datasets with data RustGIS can add	ບໍ່ມີຊຸດຂໍ້ມູນທີ່ມີຮູບແບບທີ່ RustGIS ສາມາດເພີ່ມໄດ້
+No datasets with data MappaGIS can add	ບໍ່ມີຊຸດຂໍ້ມູນທີ່ມີຮູບແບບທີ່ MappaGIS ສາມາດເພີ່ມໄດ້
 no date in the name	ບໍ່ມີວັນທີໃນຊື່
 No diagnostic entries match this filter.	ບໍ່ມີລາຍການກວດວິນິດໄສທີ່ກົງກັບຕົວກັ່ນຕອງນີ້.
 no document	ບໍ່ມີເອກະສານ
@@ -3561,9 +3561,9 @@ Not a GeoLibre project	ບໍ່ແມ່ນໂຄງການ GeoLibre
 not a number	ບໍ່ແມ່ນຕົວເລກ
 Not a number: {fields}	ບໍ່ແມ່ນຕົວເລກ: {fields}
 not a picture	ບໍ່ແມ່ນຮູບພາບ
-not a RustGIS layout	ບໍ່ແມ່ນໜ້າຈັດວາງ RustGIS
-Not a RustGIS project	ບໍ່ແມ່ນໂຄງການ RustGIS
-not a RustGIS project	ບໍ່ແມ່ນໂຄງການ RustGIS
+not a MappaGIS layout	ບໍ່ແມ່ນໜ້າຈັດວາງ MappaGIS
+Not a MappaGIS project	ບໍ່ແມ່ນໂຄງການ MappaGIS
+not a MappaGIS project	ບໍ່ແມ່ນໂຄງການ MappaGIS
 not a UTM or MGRS grid reference	ບໍ່ແມ່ນພິກັດຕາໜ່າງ UTM ຫຼື MGRS
 not a valid request address	ບໍ່ແມ່ນທີ່ຢູ່ຄຳຮ້ອງຂໍທີ່ຖືກຕ້ອງ
 not a value the field holds	ບໍ່ແມ່ນຄ່າທີ່ຟິວເກັບ
@@ -3587,7 +3587,7 @@ not needed	ບໍ່ຈຳເປັນ
 Not Now	ບໍ່ແມ່ນຕອນນີ້
 Not now	ບໍ່ແມ່ນຕອນນີ້
 Not numbers	ບໍ່ແມ່ນຕົວເລກ
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	ບໍ່ແມ່ນໃນໂທລະສັບ: ເຄື່ອງມືເຫຼົ່ານີ້ເຮັດວຽກເປັນໂປຣແກຣມຂອງມັນເອງ ເຊິ່ງໂທລະສັບບໍ່ສາມາດເຮັດວຽກໄດ້. ໃຊ້ພວກມັນໃນ RustGIS ເທິງຄອມພິວເຕີ.
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	ບໍ່ແມ່ນໃນໂທລະສັບ: ເຄື່ອງມືເຫຼົ່ານີ້ເຮັດວຽກເປັນໂປຣແກຣມຂອງມັນເອງ ເຊິ່ງໂທລະສັບບໍ່ສາມາດເຮັດວຽກໄດ້. ໃຊ້ພວກມັນໃນ MappaGIS ເທິງຄອມພິວເຕີ.
 Not opened: answer about the unsaved changes first, then open it again.	ບໍ່ໄດ້ເປີດ: ຕອບກ່ຽວກັບການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກກ່ອນ, ແລ້ວເປີດມັນອີກຄັ້ງ.
 Not run, because another project opened: {commands}.	ບໍ່ໄດ້ດຳເນີນການ ເພາະໂຄງການອື່ນຖືກເປີດ: {commands}.
 Not sandboxed	ຢູ່ນອກ Sandbox
@@ -3681,9 +3681,9 @@ One per line: code=name	ແຖວລະໜຶ່ງລາຍການ: code=ຊ�
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	ສະແດງພາບດຽວຂອງມຸມມອງ: ສັນຍະລັກ ແລະ ປ້າຍກຳກັບຈະບໍ່ຖືກຕັດຂາດຕາມຂອບໄທລ໌, ແລະ ມີການຮຽກຂໍບໍລິການພຽງຄັ້ງດຽວຕໍ່ມຸມມອງ. ສະແດງເປັນໄທລ໌ເທິງໜ່ວຍໂລກ, ເທິງແຜນທີ່ອຽງ, ຫຼື ໃນການສາຍແຜນທີ່ທີ່ບໍລິການບໍ່ໄດ້ຮອງຮັບ.
 One row	ໜຶ່ງແຖວ
 One set of unsaved changes is damaged.	ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຊຸດໜຶ່ງເສຍຫາຍ.
-One set of unsaved changes needs a newer version of RustGIS.	ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຊຸດໜຶ່ງຕ້ອງໃຊ້ RustGIS ເວີຊັນໃໝ່ກວ່າ.
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຊຸດໜຶ່ງຕ້ອງໃຊ້ RustGIS ເວີຊັນໃໝ່ກວ່າ. ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຊຸດໜຶ່ງເສຍຫາຍ.
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຊຸດໜຶ່ງຕ້ອງໃຊ້ RustGIS ເວີຊັນໃໝ່ກວ່າ. ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກ {damaged} ຊຸດເສຍຫາຍ.
+One set of unsaved changes needs a newer version of MappaGIS.	ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຊຸດໜຶ່ງຕ້ອງໃຊ້ MappaGIS ເວີຊັນໃໝ່ກວ່າ.
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຊຸດໜຶ່ງຕ້ອງໃຊ້ MappaGIS ເວີຊັນໃໝ່ກວ່າ. ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຊຸດໜຶ່ງເສຍຫາຍ.
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຊຸດໜຶ່ງຕ້ອງໃຊ້ MappaGIS ເວີຊັນໃໝ່ກວ່າ. ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກ {damaged} ຊຸດເສຍຫາຍ.
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	ເສັ້ນຂອບໜຶ່ງເສັ້ນ ຈາກສັນຍະລັກ. ເພີ່ມເສັ້ນຂອບສຳລັບຂອບນອກ, ເສັ້ນຂະໜານ ແລະ ໄລຍະຫຍັບ.
 One-time code	ລະຫັດໃຊ້ຄັ້ງດຽວ
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	ສະເພາະຄັງເກັບໄທລ໌ທີ່ອ່ານຈາກໄຟລ໌ (PMTiles ຫຼື MBTiles) ເທົ່ານັ້ນທີ່ສາມາດສ້ອມແປງໄດ້.
@@ -3712,7 +3712,7 @@ open a layout first	ກະລຸນາເປີດໜ້າຈັດວາງກ
 Open a layout first.	ເປີດໜ້າຈັດວາງກ່ອນ.
 Open a model file (*.model.json)	ເປີດໄຟລ໌ຕົວແບບ (*.model.json)
 Open a model of this project	ເປີດຕົວແບບຂອງໂຄງການນີ້
-Open a RustGIS or Jupyter notebook.	ເປີດໂນ້ດບຸກ RustGIS ຫຼື Jupyter.
+Open a MappaGIS or Jupyter notebook.	ເປີດໂນ້ດບຸກ MappaGIS ຫຼື Jupyter.
 open a standalone table first	ເປີດຕາຕະລາງອິດສະຫຼະກ່ອນ
 Open an attribute table first.	ເປີດຕາຕະລາງຄຸນລັກສະນະກ່ອນ.
 Open an offline area to edit.	ເປີດພື້ນທີ່ອອບລາຍນ໌ເພື່ອແກ້ໄຂ.
@@ -3743,7 +3743,7 @@ Open the layer's attribute table.	ເປີດຕາຕະລາງຄຸນລ�
 Open the layer's table.	ເປີດຕາຕະລາງຂອງຊັ້ນຂໍ້ມູນ.
 Open the plugin's panel.	ເປີດແຜງປລັກອິນ.
 Open the Release Page	ເປີດໜ້າລຸ້ນປ່ອຍ
-Open the RustGIS user guide.	ເປີດຄູ່ມືຜູ້ໃຊ້ RustGIS.
+Open the MappaGIS user guide.	ເປີດຄູ່ມືຜູ້ໃຊ້ MappaGIS.
 Open the selected layer's table.	ເປີດຕາຕະລາງຂອງຊັ້ນຂໍ້ມູນທີ່ເລືອກ.
 Open the Symbology pane.	ເປີດຊ່ອງສັນຍະລັກ.
 Open the task's steps	ເປີດຂັ້ນຕອນຂອງໜ້າວຽກ
@@ -4001,9 +4001,9 @@ Plugin Panel State	ສະຖານະແຜງປລັກອິນ
 Plugin registry	ຄັງທະບຽນປລັກອິນ
 Plugins	ປລັກອິນ
 Plugins are .rgplugin files. Install only plugins from people you trust.	ປລັກອິນແມ່ນໄຟລ໌ .rgplugin. ຕິດຕັ້ງສະເພາະປລັກອິນຈາກບຸກຄົນທີ່ທ່ານໄວ້ວາງໃຈເທົ່ານັ້ນ.
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	ບໍ່ສາມາດຕິດຕັ້ງປລັກອິນໃນ iOS: Apple ບໍ່ອະນຸຍາດໃຫ້ແອັບດາວໂຫຼດໂຄດທີ່ເພີ່ມໜ້າທີ່ຂອງມັນ. ໃຊ້ພວກມັນໃນ RustGIS ເທິງຄອມພິວເຕີ ຫຼື ໃນບຣາວເຊີ.
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	ບໍ່ສາມາດຕິດຕັ້ງປລັກອິນໃນ iOS: Apple ບໍ່ອະນຸຍາດໃຫ້ແອັບດາວໂຫຼດໂຄດທີ່ເພີ່ມໜ້າທີ່ຂອງມັນ. ໃຊ້ພວກມັນໃນ MappaGIS ເທິງຄອມພິວເຕີ ຫຼື ໃນບຣາວເຊີ.
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	ປລັກອິນທີ່ໝາຍວ່າ 'ຢູ່ນອກ Sandbox' ຈະເຮັດວຽກເປັນໂປຣແກຣມເທິງຄອມພິວເຕີຂອງທ່ານໂດຍກົງ, ແລະ ສາມາດເຮັດໄດ້ທຸກຢ່າງທີ່ທ່ານສາມາດເຮັດໄດ້.
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	ປລັກອິນເຮັດວຽກໃນ Sandbox: ພວກມັນບໍ່ສາມາດເຂົ້າເຖິງໄຟລ໌ ຫຼື ເຄືອຂ່າຍຂອງທ່ານໄດ້, ແລະ ຈະປ່ຽນແປງໂຄງການຜ່ານຄຳສັ່ງຂອງ RustGIS ເອງເທົ່ານັ້ນ, ພາຍໃຕ້ສິດອະນຸຍາດທີ່ທ່ານຍອມຮັບ.
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	ປລັກອິນເຮັດວຽກໃນ Sandbox: ພວກມັນບໍ່ສາມາດເຂົ້າເຖິງໄຟລ໌ ຫຼື ເຄືອຂ່າຍຂອງທ່ານໄດ້, ແລະ ຈະປ່ຽນແປງໂຄງການຜ່ານຄຳສັ່ງຂອງ MappaGIS ເອງເທົ່ານັ້ນ, ພາຍໃຕ້ສິດອະນຸຍາດທີ່ທ່ານຍອມຮັບ.
 Plugins › Extensions	ປລັກອິນ › ສ່ວນຂະຫຍາຍ
 PMTiles archive	ຄັງເກັບ PMTiles
 PNG	PNG
@@ -4116,7 +4116,7 @@ projected system (EPSG:32616), or degrees	ລະບົບພິກັດຮາ�
 Projected, on a map projection	ແບບສາຍ, ເທິງການສາຍແຜນທີ່
 Projection	ການສາຍແຜນທີ່
 Projections	ການສາຍແຜນທີ່
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	ໂຄງການ ແລະ ຂໍ້ມູນ JSON (RustGIS, QGIS, GeoLibre)
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	ໂຄງການ ແລະ ຂໍ້ມູນ JSON (MappaGIS, QGIS, GeoLibre)
 Properties	ຄຸນສົມບັດ
 Properties…	ຄຸນສົມບັດ…
 Property	ຄຸນສົມບັດ
@@ -4214,7 +4214,7 @@ Read the picture from a PNG or JPEG file, and remember the file	ອ່ານຮ�
 Read the points in the view, coloured by their principal components	ອ່ານຈຸດໃນມຸມມອງ, ໃສ່ສີຕາມອົງປະກອບຫຼັກ (Principal Components) ຂອງພວກມັນ
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	ອ່ານແຫຼ່ງຂໍ້ມູນທ້ອງຖິ່ນຂອງຊັ້ນຂໍ້ມູນທີ່ເລືອກຄືນໃໝ່. ໂຟນເດີຈະໂຫຼດຄືນໃໝ່ເມື່ອທ່ານເລືອກ ໂຫຼດຂໍ້ມູນຄືນໃໝ່ ເທົ່ານັ້ນ; ມັນບໍ່ໄດ້ຖືກເຝົ້າຕິດຕາມ. ການຍົກເລີກການດຳເນີນການກູ້ຄືນຂໍ້ມູນ ແລະ ການຕັ້ງຄ່າໃນໜ່ວຍຄວາມຈຳ, ບໍ່ແມ່ນໄຟລ໌ທີ່ຖືກຂຽນທັບ ຫຼື ເນື້ອຫາສະຕຣີມໃນອະດີດ.
 Read the user guide	ອ່ານຄູ່ມືຜູ້ໃຊ້ແລ້ວ
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	ການອ່ານໄຟລ໌ Granule ຈຳເປັນຕ້ອງມີໂທເຄັນ Earthdata Login ເຊິ່ງໃຊ້ໄດ້ກັບທຸກໆ NASA DAAC. ມັນຈະຖືກເກັບໄວ້ຈົນກວ່າ RustGIS ຈະປິດ ລົງເວັ້ນແຕ່ທ່ານຈະເລືອກ 'ຈົດຈຳ', ຈະບໍ່ເກັບໄວ້ໃນໂຄງການຢ່າງເດັດຂາດ, ແລະ ຈະສົ່ງໄປຍັງເຊີບເວີຂໍ້ມູນ Earthdata ຂອງ NASA ເທົ່ານັ້ນ.
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	ການອ່ານໄຟລ໌ Granule ຈຳເປັນຕ້ອງມີໂທເຄັນ Earthdata Login ເຊິ່ງໃຊ້ໄດ້ກັບທຸກໆ NASA DAAC. ມັນຈະຖືກເກັບໄວ້ຈົນກວ່າ MappaGIS ຈະປິດ ລົງເວັ້ນແຕ່ທ່ານຈະເລືອກ 'ຈົດຈຳ', ຈະບໍ່ເກັບໄວ້ໃນໂຄງການຢ່າງເດັດຂາດ, ແລະ ຈະສົ່ງໄປຍັງເຊີບເວີຂໍ້ມູນ Earthdata ຂອງ NASA ເທົ່ານັ້ນ.
 Reading dates…	ກຳລັງອ່ານວັນທີ…
 Reading for {command}…	ກຳລັງອ່ານສຳລັບ {command}…
 Reading full-resolution pixel…	ກຳລັງອ່ານພິກເຊວຄວາມລະອຽດເຕັມ…
@@ -4507,44 +4507,44 @@ Running…	ກຳລັງດຳເນີນການ…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	ການເຮັດວຽກກັບຜູ້ໃຫ້ບໍລິການນີ້ຈະບໍ່ຢຸດພັກຕາມຂັ້ນຕອນອີກຕໍ່ໄປ. ການຕັ້ງຄ່າສາມາດເປີດມັນຄືນໄດ້.
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	ດຳເນີນການ {agent} ໃນຄອມພິວເຕີນີ້. ການເຂົ້າສູ່ລະບົບ, ຂີດຈຳກັດ ແລະ ຄ່າໃຊ້ຈ່າຍຂອງມັນເອງຈະນຳໃຊ້. Shell, ໄຟລ໌ ແລະ ການເຂົ້າເຖິງເວັບຂອງມັນເປັນໄປຕາມສິດຂອງມັນ.
 Russia	ຣັດເຊຍ
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	ການກະທຳຂອງ RustGIS: {access} Shell, ໄຟລ໌ ແລະ ການເຂົ້າເຖິງເວັບຂອງເອເຈັນເອງເປັນໄປຕາມສິດຂອງມັນ.
-RustGIS bookmarks	ບຸກມາກ RustGIS
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	RustGIS ບໍ່ສາມາດຢືນຢັນໄດ້ວ່າຄີທີ່ບັນທຶກໄວ້ກ່ອນໜ້ານີ້ຖືກລຶບອອກຈາກ System Keychain ແລ້ວຫຼືບໍ່.
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS ບໍ່ສາມາດເກັບລາຍການເຄື່ອງມື GeoLibre ໄວ້ໄດ້; ມັນຈະຖືກສະແດງອີກຄັ້ງໃນການເຂົ້າຊົມຄັ້ງຕໍ່ໄປ
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS ເປີດ {file} ບໍ່ໄດ້, ດັ່ງນັ້ນການປ່ຽນແປງຂອງທ່ານເຖິງການບັນທຶກອັດຕະໂນມັດຄັ້ງຫຼ້າສຸດຈະເປີດເປັນສຳເນົາແຍກຕ່າງຫາກ.
-RustGIS couldn't reach the server.	RustGIS ບໍ່ສາມາດເຊື່ອມຕໍ່ຫາເຊີບເວີໄດ້.
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS ບໍ່ສາມາດບັນທຶກການປ່ຽນແປງບາງຢ່າງ, ສະນັ້ນມັນກຳລັງເກັບສຳເນົາກູ້ຄືນໃໝ່.
-RustGIS couldn't record which changes are missing. {error}	RustGIS ບໍ່ສາມາດບັນທຶກວ່າການປ່ຽນແປງໃດທີ່ຂາດຫາຍໄປ. {error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS ບໍ່ສາມາດແຍກບັນທຶກຕົ້ນສະບັບຂອງການປ່ຽນແປງຂອງທ່ານໄວ້ໄດ້.
-RustGIS deep learning package	ແພັກເກດ Deep Learning ຂອງ RustGIS
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	ຄັ້ງກ່ອນໜ້າ RustGIS ບໍ່ໄດ້ຖືກປິດຢ່າງຖືກຕ້ອງ, ຈຶ່ງເລີ່ມຕົ້ນດ້ວຍແຜນທີ່ World Atlas ແທນທີ່ຈະເປັນໂຄງການເລີ່ມຕົ້ນຂອງທ່ານ. ໃຫ້ເປີດໂຄງການຈາກເມນູໂຄງການເມື່ອທ່ານພ້ອມ.
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS ບໍ່ມີເຄື່ອງມືນີ້. ໃຫ້ຕິດຕັ້ງຊຸດເຄື່ອງມືທີ່ກ່ຽວຂ້ອງ, ຫຼື ລຶບໂນດນີ້ອອກ.
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS ບັນທຶກການປ່ຽນແປງບໍ່ທັນ, ສະນັ້ນມັນກຳລັງເກັບສຳເນົາກູ້ຄືນໃໝ່.
-RustGIS field package	ແພັກເກັດພາກສະໜາມ RustGIS
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS ເປັນ GIS ຟຣີ ແລະ ເປີດເຜີຍລະຫັດຕົ້ນສະບັບ (Open Source) ທີ່ຂຽນດ້ວຍພາສາ Rust ແທ້ໆ. ສາມາດເຮັດວຽກເທິງເດັສທັອບ ແລະ ໃນບຣາວເຊີ, ທຸກໆການກະທຳແມ່ນຄຳສັ່ງທີ່ທ່ານສາມາດສັ່ງງານຜ່ານແຖວຄຳສັ່ງ (Command line) ໄດ້ເຊັ່ນກັນ.
-RustGIS is closing	RustGIS ກຳລັງປິດ
-RustGIS items	ລາຍການ RustGIS
-RustGIS layer file	ໄຟລ໌ຊັ້ນຂໍ້ມູນ RustGIS
-RustGIS layers, maps and projects	ຊັ້ນຂໍ້ມູນ, ແຜນທີ່ ແລະ ໂຄງການ RustGIS
-RustGIS layout	ໜ້າຈັດວາງ RustGIS
-RustGIS maps and projects	ແຜນທີ່ ແລະ ໂຄງການ RustGIS
-RustGIS model	ຕົວແບບ RustGIS
-RustGIS or Jupyter notebook	ໂນ້ດບຸກ RustGIS ຫຼື Jupyter
-RustGIS plugin	ປລັກອິນ RustGIS
-RustGIS presentation	ການນຳສະເໜີ RustGIS
-RustGIS project	ໂຄງການ RustGIS
-RustGIS project template	ແມ່ແບບໂຄງການ RustGIS
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	ຄັ້ງກ່ອນໜ້ານີ້ RustGIS ພົບຂໍ້ຜິດພາດພາຍໃນ. ລາຍລະອຽດຢູ່ໃນ {path}; ກະລຸນາຄັດຕິດຂໍ້ມູນດັ່ງກ່າວໄປກັບການລາຍງານຂໍ້ຜິດພາດ.
-RustGIS report or report template	ນິພົນ ຫຼື ແມ່ແບບນິພົນ RustGIS
-RustGIS runs it and writes the outcome to:	RustGIS ດຳເນີນການມັນ ແລະ ຂຽນຜົນລັບໄປທີ່:
-RustGIS styles	ຮູບແບບ RustGIS
-RustGIS task	ໜ້າວຽກ RustGIS
-RustGIS was updated to {version}.	RustGIS ຖືກອັບເດດເປັນ {version} ແລ້ວ.
-RustGIS {latest} is available.	ມີ RustGIS ລຸ້ນ {latest} ພ້ອມໃຫ້ໃຊ້ງານແລ້ວ.
-RustGIS {version} installs when RustGIS closes.	RustGIS {version} ຈະຕິດຕັ້ງເມື່ອປິດ RustGIS.
-RustGIS {version} is the latest version.	RustGIS {version} ແມ່ນລຸ້ນຫຼ້າສຸດແລ້ວ.
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version} ບໍ່ໄດ້ຖືກຕິດຕັ້ງ: ລອງອີກຄັ້ງຈາກ ການຊ່ວຍເຫຼືອ › ກວດສອບການອັບເດດ, ຫຼື ຕິດຕັ້ງຈາກໜ້າລຸ້ນປ່ອຍ.
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	ການກະທຳຂອງ MappaGIS: {access} Shell, ໄຟລ໌ ແລະ ການເຂົ້າເຖິງເວັບຂອງເອເຈັນເອງເປັນໄປຕາມສິດຂອງມັນ.
+MappaGIS bookmarks	ບຸກມາກ MappaGIS
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	MappaGIS ບໍ່ສາມາດຢືນຢັນໄດ້ວ່າຄີທີ່ບັນທຶກໄວ້ກ່ອນໜ້ານີ້ຖືກລຶບອອກຈາກ System Keychain ແລ້ວຫຼືບໍ່.
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS ບໍ່ສາມາດເກັບລາຍການເຄື່ອງມື GeoLibre ໄວ້ໄດ້; ມັນຈະຖືກສະແດງອີກຄັ້ງໃນການເຂົ້າຊົມຄັ້ງຕໍ່ໄປ
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS ເປີດ {file} ບໍ່ໄດ້, ດັ່ງນັ້ນການປ່ຽນແປງຂອງທ່ານເຖິງການບັນທຶກອັດຕະໂນມັດຄັ້ງຫຼ້າສຸດຈະເປີດເປັນສຳເນົາແຍກຕ່າງຫາກ.
+MappaGIS couldn't reach the server.	MappaGIS ບໍ່ສາມາດເຊື່ອມຕໍ່ຫາເຊີບເວີໄດ້.
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS ບໍ່ສາມາດບັນທຶກການປ່ຽນແປງບາງຢ່າງ, ສະນັ້ນມັນກຳລັງເກັບສຳເນົາກູ້ຄືນໃໝ່.
+MappaGIS couldn't record which changes are missing. {error}	MappaGIS ບໍ່ສາມາດບັນທຶກວ່າການປ່ຽນແປງໃດທີ່ຂາດຫາຍໄປ. {error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS ບໍ່ສາມາດແຍກບັນທຶກຕົ້ນສະບັບຂອງການປ່ຽນແປງຂອງທ່ານໄວ້ໄດ້.
+MappaGIS deep learning package	ແພັກເກດ Deep Learning ຂອງ MappaGIS
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	ຄັ້ງກ່ອນໜ້າ MappaGIS ບໍ່ໄດ້ຖືກປິດຢ່າງຖືກຕ້ອງ, ຈຶ່ງເລີ່ມຕົ້ນດ້ວຍແຜນທີ່ World Atlas ແທນທີ່ຈະເປັນໂຄງການເລີ່ມຕົ້ນຂອງທ່ານ. ໃຫ້ເປີດໂຄງການຈາກເມນູໂຄງການເມື່ອທ່ານພ້ອມ.
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS ບໍ່ມີເຄື່ອງມືນີ້. ໃຫ້ຕິດຕັ້ງຊຸດເຄື່ອງມືທີ່ກ່ຽວຂ້ອງ, ຫຼື ລຶບໂນດນີ້ອອກ.
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS ບັນທຶກການປ່ຽນແປງບໍ່ທັນ, ສະນັ້ນມັນກຳລັງເກັບສຳເນົາກູ້ຄືນໃໝ່.
+MappaGIS field package	ແພັກເກັດພາກສະໜາມ MappaGIS
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS ເປັນ GIS ຟຣີ ແລະ ເປີດເຜີຍລະຫັດຕົ້ນສະບັບ (Open Source) ທີ່ຂຽນດ້ວຍພາສາ Rust ແທ້ໆ. ສາມາດເຮັດວຽກເທິງເດັສທັອບ ແລະ ໃນບຣາວເຊີ, ທຸກໆການກະທຳແມ່ນຄຳສັ່ງທີ່ທ່ານສາມາດສັ່ງງານຜ່ານແຖວຄຳສັ່ງ (Command line) ໄດ້ເຊັ່ນກັນ.
+MappaGIS is closing	MappaGIS ກຳລັງປິດ
+MappaGIS items	ລາຍການ MappaGIS
+MappaGIS layer file	ໄຟລ໌ຊັ້ນຂໍ້ມູນ MappaGIS
+MappaGIS layers, maps and projects	ຊັ້ນຂໍ້ມູນ, ແຜນທີ່ ແລະ ໂຄງການ MappaGIS
+MappaGIS layout	ໜ້າຈັດວາງ MappaGIS
+MappaGIS maps and projects	ແຜນທີ່ ແລະ ໂຄງການ MappaGIS
+MappaGIS model	ຕົວແບບ MappaGIS
+MappaGIS or Jupyter notebook	ໂນ້ດບຸກ MappaGIS ຫຼື Jupyter
+MappaGIS plugin	ປລັກອິນ MappaGIS
+MappaGIS presentation	ການນຳສະເໜີ MappaGIS
+MappaGIS project	ໂຄງການ MappaGIS
+MappaGIS project template	ແມ່ແບບໂຄງການ MappaGIS
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	ຄັ້ງກ່ອນໜ້ານີ້ MappaGIS ພົບຂໍ້ຜິດພາດພາຍໃນ. ລາຍລະອຽດຢູ່ໃນ {path}; ກະລຸນາຄັດຕິດຂໍ້ມູນດັ່ງກ່າວໄປກັບການລາຍງານຂໍ້ຜິດພາດ.
+MappaGIS report or report template	ນິພົນ ຫຼື ແມ່ແບບນິພົນ MappaGIS
+MappaGIS runs it and writes the outcome to:	MappaGIS ດຳເນີນການມັນ ແລະ ຂຽນຜົນລັບໄປທີ່:
+MappaGIS styles	ຮູບແບບ MappaGIS
+MappaGIS task	ໜ້າວຽກ MappaGIS
+MappaGIS was updated to {version}.	MappaGIS ຖືກອັບເດດເປັນ {version} ແລ້ວ.
+MappaGIS {latest} is available.	ມີ MappaGIS ລຸ້ນ {latest} ພ້ອມໃຫ້ໃຊ້ງານແລ້ວ.
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS {version} ຈະຕິດຕັ້ງເມື່ອປິດ MappaGIS.
+MappaGIS {version} is the latest version.	MappaGIS {version} ແມ່ນລຸ້ນຫຼ້າສຸດແລ້ວ.
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version} ບໍ່ໄດ້ຖືກຕິດຕັ້ງ: ລອງອີກຄັ້ງຈາກ ການຊ່ວຍເຫຼືອ › ກວດສອບການອັບເດດ, ຫຼື ຕິດຕັ້ງຈາກໜ້າລຸ້ນປ່ອຍ.
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4560,7 +4560,7 @@ S3…	S3…
 Sa	ເສ
 Same	ຄືກັນ
 Sample data (Natural Earth)	ຂໍ້ມູນຕົວຢ່າງ (Natural Earth)
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	ຂໍ້ມູນຕົວຢ່າງ © Natural Earth (ສາທາລະນະ). RustGIS ຢູ່ໃຕ້ສັນຍາອະນຸຍາດ Apache-2.0.
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	ຂໍ້ມູນຕົວຢ່າງ © Natural Earth (ສາທາລະນະ). MappaGIS ຢູ່ໃຕ້ສັນຍາອະນຸຍາດ Apache-2.0.
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	ຂໍ້ມູນຕົວຢ່າງ: Natural Earth (ສາທາລະນະ). ຢູ່ໃຕ້ສັນຍາອະນຸຍາດ Apache-2.0.
 Sans-serif	Sans-serif
 Satellite Embedding Change	ການປ່ຽນແປງຕົວຝັງແວັກເຕີພາບດາວທຽມ
@@ -4761,7 +4761,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	ເບິ່ງຂໍ້ມູນການກວດວິນິດໄສທີ່ລາຍງານບັກຕ້ອງການ, ແລ້ວສຳເນົາ ຫຼື ເປີດລາຍງານບັກໃນ GitHub.
 See the map as people with colour vision deficiencies do.	ເບິ່ງແຜນທີ່ໃນມຸມມອງຂອງຜູ້ທີ່ມີຄວາມບົກຜ່ອງທາງການເບິ່ງເຫັນສີ.
 See the tools you've run.	ເບິ່ງເຄື່ອງມືທີ່ທ່ານເຄີຍດຳເນີນການ.
-See whether a newer RustGIS has been released.	ກວດສອບວ່າມີ RustGIS ລຸ້ນໃໝ່ອອກມາແລ້ວຫຼືບໍ່.
+See whether a newer MappaGIS has been released.	ກວດສອບວ່າມີ MappaGIS ລຸ້ນໃໝ່ອອກມາແລ້ວຫຼືບໍ່.
 SELECT	SELECT
 Select	ເລືອກ
 Select (click)	ເລືອກ (ຄລິກ)
@@ -4873,7 +4873,7 @@ Set the pixels inside a polygon	ກຳນົດຄ່າເມັດສີພາ
 Set the pixels inside a polygon.	ກຳນົດຄ່າເມັດສີພາຍໃນຮູບຫຼາຍແຈ.
 Set Up the Assistant	ຕັ້ງຄ່າຜູ້ຊ່ວຍ
 Settings	ການຕັ້ງຄ່າ
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	ການຕັ້ງຄ່າກຳລັງຫຍຸ້ງ. ຂີດຈຳກັດໜ່ວຍຄວາມຈຳສຳລັບການອ່ານທັງໝົດປ່ຽນໄປສຳລັບການແລ່ນນີ້. RustGIS ຈະລອງບັນທຶກອີກຄັ້ງ.
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	ການຕັ້ງຄ່າກຳລັງຫຍຸ້ງ. ຂີດຈຳກັດໜ່ວຍຄວາມຈຳສຳລັບການອ່ານທັງໝົດປ່ຽນໄປສຳລັບການແລ່ນນີ້. MappaGIS ຈະລອງບັນທຶກອີກຄັ້ງ.
 Settings › Customize	ການຕັ້ງຄ່າ › ປັບແຕ່ງ
 Settings › Customize › Keyboard Shortcuts	ການຕັ້ງຄ່າ › ປັບແຕ່ງ › ປຸ່ມລັດແປ້ນພິມ
 Settings › Datum Grids	ການຕັ້ງຄ່າ › ຕາໜ່າງດາຕຳ
@@ -5044,8 +5044,8 @@ signed in	ເຂົ້າສູ່ລະບົບແລ້ວ
 Signed in as {name}.	ເຂົ້າສູ່ລະບົບເປັນ {name}.
 Signed in to {portal}	ເຂົ້າສູ່ລະບົບ {portal} ແລ້ວ
 Signed in to {portal} as {user}	ເຂົ້າສູ່ລະບົບ {portal} ໃນນາມ {user} ແລ້ວ
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	ອອກຈາກລະບົບໃນຄອມພິວເຕີເຄື່ອງນີ້ແລ້ວ, ແຕ່ OpenAI ບໍ່ໄດ້ຢືນຢັນ. ທ່ານສາມາດຕັດການເຊື່ອມຕໍ່ RustGIS ໃນການຕັ້ງຄ່າຂອງ ChatGPT ໄດ້.
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	ອອກຈາກລະບົບໃນຄອມພິວເຕີເຄື່ອງນີ້ແລ້ວ, ແຕ່ບໍ່ສາມາດອ່ານ keychain ຂອງລະບົບໄດ້ ຈຶ່ງບໍ່ໄດ້ຮ້ອງຂໍໃຫ້ OpenAI ສິ້ນສຸດວາລະ. ທ່ານສາມາດຕັດການເຊື່ອມຕໍ່ RustGIS ໃນການຕັ້ງຄ່າຂອງ ChatGPT ໄດ້.
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	ອອກຈາກລະບົບໃນຄອມພິວເຕີເຄື່ອງນີ້ແລ້ວ, ແຕ່ OpenAI ບໍ່ໄດ້ຢືນຢັນ. ທ່ານສາມາດຕັດການເຊື່ອມຕໍ່ MappaGIS ໃນການຕັ້ງຄ່າຂອງ ChatGPT ໄດ້.
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	ອອກຈາກລະບົບໃນຄອມພິວເຕີເຄື່ອງນີ້ແລ້ວ, ແຕ່ບໍ່ສາມາດອ່ານ keychain ຂອງລະບົບໄດ້ ຈຶ່ງບໍ່ໄດ້ຮ້ອງຂໍໃຫ້ OpenAI ສິ້ນສຸດວາລະ. ທ່ານສາມາດຕັດການເຊື່ອມຕໍ່ MappaGIS ໃນການຕັ້ງຄ່າຂອງ ChatGPT ໄດ້.
 Significance level	ລະດັບໄນສຳຄັນ
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	ການເຂົ້າສູ່ລະບົບດ້ວຍ ChatGPT ຕັ້ງຄ່າໃນສ່ວນຕິດຕໍ່ເດັສທັອບ: ເພີ່ມເຕີມ › ໃຊ້ສ່ວນຕິດຕໍ່ເດັສທັອບ.
 Signing in with ChatGPT works in the desktop app.	ການເຂົ້າສູ່ລະບົບດ້ວຍ ChatGPT ສາມາດໃຊ້ງານໄດ້ໃນແອັບເດັສທັອບ.
@@ -5106,7 +5106,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	ບາງເນື້ອຫາຍັງກຳລັງໂຫຼດຢູ່: ກົດ ສະແດງຕົວຢ່າງ ເພື່ອແຕ້ມມັນອີກຄັ້ງ.
 Some images aren't shown: the notebook's images use all the memory set aside for them.	ບາງຮູບພາບບໍ່ໄດ້ສະແດງ: ຮູບພາບຂອງໂນ້ດບຸກໃຊ້ໜ່ວຍຄວາມຈຳທີ່ຈັດສັນໄວ້ຈົນໝົດແລ້ວ.
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	ແຫຼ່ງ S3 ບາງອັນຂອງໂຄງການກຳລັງລໍຖ້າໃຫ້ທ່ານເລືອກການເຊື່ອມຕໍ່ທີ່ບັນທຶກໄວ້ເພື່ອອ່ານພວກມັນ
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	ການຕັ້ງຄ່າບາງຢ່າງທີ່ປ່ຽນໃນເຊດຊັນນີ້ບໍ່ໄດ້ຖືກບັນທຶກເມື່ອ RustGIS ປິດ: {why}.
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	ການຕັ້ງຄ່າບາງຢ່າງທີ່ປ່ຽນໃນເຊດຊັນນີ້ບໍ່ໄດ້ຖືກບັນທຶກເມື່ອ MappaGIS ປິດ: {why}.
 something assumed	ມີການສົມມຸດ
 Sort	ຮຽງລຳດັບ
 Sort by	ຮຽງຕາມ
@@ -5423,10 +5423,10 @@ The agent exited. Send a message to start a new session.	ເອເຈັນອ�
 The agent session closed after being idle. Send a message to start a new session.	ເຊສຊັນເອເຈັນປິດຫຼັງຈາກບໍ່ມີການເຄື່ອນໄຫວ. ສົ່ງຂໍ້ຄວາມເພື່ອເລີ່ມເຊສຊັນໃໝ່.
 The agent session closed.	ເຊດຊັນຂອງເອເຈັນປິດແລ້ວ.
 The agent stopped before it could start.	ເອເຈັນຢຸດກ່ອນທີ່ຈະເລີ່ມໄດ້.
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	Shell, ໄຟລ໌ ແລະ ການເຂົ້າເຖິງເວັບຂອງເອເຈັນເອງເປັນໄປຕາມສິດຂອງເອເຈັນນັ້ນ. RustGIS ຄວບຄຸມສະເພາະສິ່ງທີ່ມັນເຮັດຜ່ານ RustGIS.
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	Shell, ໄຟລ໌ ແລະ ການເຂົ້າເຖິງເວັບຂອງເອເຈັນເອງເປັນໄປຕາມສິດຂອງເອເຈັນນັ້ນ. MappaGIS ຄວບຄຸມສະເພາະສິ່ງທີ່ມັນເຮັດຜ່ານ MappaGIS.
 The agent's requests that offer a one-time approval are allowed automatically.	ຄຳຮ້ອງຂໍຂອງເອເຈັນທີ່ສະເໜີການອະນຸມັດຄັ້ງດຽວຈະຖືກອະນຸຍາດໂດຍອັດຕະໂນມັດ.
 The AI Assistant is off. Pictures not attached: {n}.	AI ຜູ້ຊ່ວຍປິດຢູ່. ຮູບພາບທີ່ບໍ່ໄດ້ແນບ: {n}.
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	ການສົນທະນາຂອງ AI ຜູ້ຊ່ວຍຖືກເກັບໄວ້ຈົນກວ່າ RustGIS ຈະປິດ: ເປີດສ່ວນຂະຫຍາຍຄືນເພື່ອເບິ່ງມັນ.
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	ການສົນທະນາຂອງ AI ຜູ້ຊ່ວຍຖືກເກັບໄວ້ຈົນກວ່າ MappaGIS ຈະປິດ: ເປີດສ່ວນຂະຫຍາຍຄືນເພື່ອເບິ່ງມັນ.
 The AI Assistant's full access ended.	ສິດເຂົ້າເຖິງເຕັມຂອງ AI ຜູ້ຊ່ວຍສິ້ນສຸດແລ້ວ.
 The AI Assistant's running request was stopped; what it had already done stays.	ຄຳຮ້ອງຂໍທີ່ກຳລັງດຳເນີນຂອງ AI ຜູ້ຊ່ວຍຖືກຢຸດແລ້ວ; ສິ່ງທີ່ມັນເຮັດໄປແລ້ວຍັງຄົງຢູ່.
 The angles run counterclockwise, as in mathematics	ມຸມຈະວົນທວນເຂັມໂມງ ຄືກັນກັບໃນຄະນິດສາດ
@@ -5442,7 +5442,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	ພື້ນທີ່ທີ່ພິມຂ້າມ ±180°: ມັນຖືກຕັດຢູ່ບ່ອນນັ້ນ.
 The arrangement picked is no longer saved: pick the placement again.	ການຈັດວາງທີ່ເລືອກບໍ່ໄດ້ຖືກບັນທຶກແລ້ວ: ເລືອກການວາງຕຳແໜ່ງອີກຄັ້ງ.
 The arrangement that moves the surrounds least off their corners and covers the map least.	ການຈັດວາງທີ່ຍ້າຍອົງປະກອບອ້ອມຂ້າງອອກຈາກມຸມຂອງພວກມັນໜ້ອຍທີ່ສຸດ ແລະ ປົກແຜນທີ່ໜ້ອຍທີ່ສຸດ.
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	ຜູ້ຊ່ວຍສາມາດໃຊ້ໄຟລ໌, ອິນເຕີເນັດ, ສະຄຣິບ ແລະ ປລັກອິນທີ່ຕິດຕັ້ງແລ້ວໂດຍບໍ່ຖາມ. ມັນຍັງຖາມກ່ຽວກັບເສັ້ນທາງໄຟລ໌ທີ່ຖືກປ້ອງກັນ ຫຼື ບໍ່ຮູ້ຈັກ, ການສອບຖາມ SQL, ການຕິດຕັ້ງປລັກອິນ, ການເຊື່ອມຕໍ່, ການເຂົ້າສູ່ລະບົບ, ຂໍ້ມູນປະຈຳຕົວທີ່ບັນທຶກໄວ້, ການຕັ້ງຄ່າແອັບ ແລະ ການແທນທີ່ໂຄງການ. ມັນຄົງຢູ່ຈົນກວ່າ RustGIS ຈະປິດ.
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	ຜູ້ຊ່ວຍສາມາດໃຊ້ໄຟລ໌, ອິນເຕີເນັດ, ສະຄຣິບ ແລະ ປລັກອິນທີ່ຕິດຕັ້ງແລ້ວໂດຍບໍ່ຖາມ. ມັນຍັງຖາມກ່ຽວກັບເສັ້ນທາງໄຟລ໌ທີ່ຖືກປ້ອງກັນ ຫຼື ບໍ່ຮູ້ຈັກ, ການສອບຖາມ SQL, ການຕິດຕັ້ງປລັກອິນ, ການເຊື່ອມຕໍ່, ການເຂົ້າສູ່ລະບົບ, ຂໍ້ມູນປະຈຳຕົວທີ່ບັນທຶກໄວ້, ການຕັ້ງຄ່າແອັບ ແລະ ການແທນທີ່ໂຄງການ. ມັນຄົງຢູ່ຈົນກວ່າ MappaGIS ຈະປິດ.
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	ຜູ້ຊ່ວຍຈະປະຕິບັດຕາມຄຳແນະນຳຂອງທັກສະເມື່ອໃຊ້ງານ. ບໍ່ວ່າຄຳແນະນຳຈະລະບຸແນວໃດ, ຄຳສັ່ງທີ່ຕ້ອງໄດ້ຮັບການອະນຸມັດຈາກທ່ານຈະຍັງຄົງຖາມສະເໝີ.
 The assistant is busy; stop it or wait for it to finish.	ຜູ້ຊ່ວຍກຳລັງຕິດວຽກຢູ່; ສັ່ງຢຸດ ຫຼື ລໍຖ້າໃຫ້ສຳເລັດກ່ອນ.
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	ຜູ້ຊ່ວຍດຳເນີນໄຟລ໌, ອິນເຕີເນັດ, ສະຄຣິບ ແລະ ປລັກອິນໂດຍບໍ່ຖາມ. ຄລິກເພື່ອກັບໄປທີ່ ຖາມ
@@ -5463,7 +5463,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	ບຣາວເຊີບໍ່ສາມາດຕັ້ງເວລາໄດ້
 the browser could not schedule the next part of the read	ບຣາວເຊີບໍ່ສາມາດກຳນົດເວລາສ່ວນຕໍ່ໄປຂອງການອ່ານໄດ້
 the browser couldn't process the authenticated request	ບຣາວເຊີບໍ່ສາມາດປະມວນຜົນຄຳຮ້ອງຂໍທີ່ຢືນຢັນຕົວຕົນໄດ້
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	ບຣາວເຊີບໍ່ໄດ້ສົ່ງຄລິບບອດໃຫ້ RustGIS ({why}): ວາງດ້ວຍ {keys}.
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	ບຣາວເຊີບໍ່ໄດ້ສົ່ງຄລິບບອດໃຫ້ MappaGIS ({why}): ວາງດ້ວຍ {keys}.
 the browser kept neither a copy of it nor where to download it	ບຣາວເຊີບໍ່ໄດ້ເກັບທັງສຳເນົາຂອງມັນ ແລະ ບ່ອນທີ່ຈະດາວໂຫຼດມັນ
 the browser refused the read	ບຣາວເຊີປະຕິເສດການອ່ານ
 the browser refused the removal	ບຣາວເຊີປະຕິເສດການລຶບ
@@ -5495,17 +5495,17 @@ The cross is off the map: move the map under it.	ເຄື່ອງໝາຍກ�
 the CSV being imported	CSV ທີ່ກຳລັງນຳເຂົ້າ
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	ລະດັບຄວາມສູງປະຈຸບັນຍັງຄົງມີຜົນໃນຂະນະທີ່ທ່ານດັດແກ້ຂໍ້ມູນຂາເຂົ້າ. ຄລິກ 'ນຳໃຊ້ລະດັບຄວາມສູງ' ເພື່ອນຳໃຊ້ຄ່າ ແລະ ຫົວໜ່ວຍ.
 The cursor's line and column, and how many characters are selected	ແຖວ ແລະ ຖັນຂອງເຄີເຊີ, ແລະ ຈຳນວນຕົວອັກສອນທີ່ຖືກເລືອກ
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	ແຫຼ່ງຂໍ້ມູນຍັງບໍ່ໄດ້ຖືກບັນທຶກ: RustGIS ອີກສຳເນົາໜຶ່ງກຳລັງໃຊ້ການຕັ້ງຄ່າຂອງມັນຢູ່. ກຳລັງລອງໃໝ່.
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	ແຫຼ່ງຂໍ້ມູນບໍ່ໄດ້ຖືກບັນທຶກ: RustGIS ລຸ້ນໃໝ່ກວ່າໄດ້ບັນທຶກພວກມັນໃນຮູບແບບທີ່ລຸ້ນນີ້ອ່ານບໍ່ໄດ້, ດັ່ງນັ້ນຈຶ່ງຮັກສາໄວ້ຕາມເດີມ.
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	ແຫຼ່ງຂໍ້ມູນທີ່ປ່ຽນໃນເຊດຊັນນີ້ບໍ່ໄດ້ຖືກບັນທຶກເມື່ອ RustGIS ປິດ: {why}.
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	ແຫຼ່ງຂໍ້ມູນຍັງບໍ່ໄດ້ຖືກບັນທຶກ: MappaGIS ອີກສຳເນົາໜຶ່ງກຳລັງໃຊ້ການຕັ້ງຄ່າຂອງມັນຢູ່. ກຳລັງລອງໃໝ່.
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	ແຫຼ່ງຂໍ້ມູນບໍ່ໄດ້ຖືກບັນທຶກ: MappaGIS ລຸ້ນໃໝ່ກວ່າໄດ້ບັນທຶກພວກມັນໃນຮູບແບບທີ່ລຸ້ນນີ້ອ່ານບໍ່ໄດ້, ດັ່ງນັ້ນຈຶ່ງຮັກສາໄວ້ຕາມເດີມ.
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	ແຫຼ່ງຂໍ້ມູນທີ່ປ່ຽນໃນເຊດຊັນນີ້ບໍ່ໄດ້ຖືກບັນທຶກເມື່ອ MappaGIS ປິດ: {why}.
 The database's table names for completion couldn't be read: {reason}	ບໍ່ສາມາດອ່ານຊື່ຕາຕະລາງຂອງຖານຂໍ້ມູນສຳລັບການຕື່ມອັດຕະໂນມັດໄດ້: {reason}
-The dataset has nothing RustGIS can add	ຊຸດຂໍ້ມູນນີ້ບໍ່ມີສິ່ງທີ່ RustGIS ສາມາດເພີ່ມໄດ້
+The dataset has nothing MappaGIS can add	ຊຸດຂໍ້ມູນນີ້ບໍ່ມີສິ່ງທີ່ MappaGIS ສາມາດເພີ່ມໄດ້
 The default: projection and datum, filled in on the sheet	ຄ່າເລີ່ມຕົ້ນ: ການສາຍແຜນທີ່ ແລະ datum, ຕື່ມໃສ່ໃນແຜ່ນ
 The default: projection, datum and graticule, filled in on the sheet	ຄ່າເລີ່ມຕົ້ນ: ການສາຍແຜນທີ່, datum ແລະ ເສັ້ນຕາໜ່າງພິກັດ, ຕື່ມໃສ່ໃນແຜ່ນ
 the deletion	ການລຶບ
 The desktop app adds data cubes	ແອັບເດັສທັອບສາມາດເພີ່ມກ້ອນຂໍ້ມູນ (data cubes) ໄດ້
 The desktop interface is on. View › Touch Interface brings this one back.	ສ່ວນຕິດຕໍ່ເດັສທັອບເປີດຢູ່. ມຸມມອງ › ສ່ວນຕິດຕໍ່ສຳຜັດ ນຳອັນນີ້ກັບຄືນມາ.
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	ອຸປະກອນມີໜ່ວຍຄວາມຈຳໜ້ອຍ: RustGIS ໄດ້ຖິ້ມໄທລ໌ແຜນທີ່ ແລະ ພາບແຕ້ມທີ່ເກັບໄວ້ເພື່ອແຕ້ມໄວຂຶ້ນ. ພວກມັນຈະຖືກສ້າງ ຫຼື ດາວໂຫຼດອີກຄັ້ງເມື່ອຕ້ອງການ.
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	ອຸປະກອນມີໜ່ວຍຄວາມຈຳໜ້ອຍ: MappaGIS ໄດ້ຖິ້ມໄທລ໌ແຜນທີ່ ແລະ ພາບແຕ້ມທີ່ເກັບໄວ້ເພື່ອແຕ້ມໄວຂຶ້ນ. ພວກມັນຈະຖືກສ້າງ ຫຼື ດາວໂຫຼດອີກຄັ້ງເມື່ອຕ້ອງການ.
 The distance between lines, as a multiple of the usual	ໄລຍະຫ່າງລະຫວ່າງແຖວ, ເປັນຈຳນວນເທົ່າຂອງໄລຍະປົກກະຕິ
 The distance between two marks along the line	ໄລຍະຫ່າງລະຫວ່າງສອງເຄື່ອງໝາຍຕາມລວງເສັ້ນ
 The distance to widen by is a number, 0 or more	ໄລຍະທີ່ຈະຂະຫຍາຍແມ່ນຕົວເລກ, 0 ຫຼື ຫຼາຍກວ່າ
@@ -5565,13 +5565,13 @@ The image context changed. Select the image again before drawing.	ບໍລິ�
 the images' projected system, else degrees	ລະບົບສາຍແຜນທີ່ຂອງຮູບພາບ, ບໍ່ດັ່ງນັ້ນແມ່ນອົງສາ
 The index was started, but the formula was not remembered: {why}	ເລີ່ມດັດຊະນີແລ້ວ, ແຕ່ບໍ່ໄດ້ຈື່ສູດ: {why}
 The installed GeoLibre runner lists no tools.	ຕົວດຳເນີນການ GeoLibre ທີ່ຕິດຕັ້ງໄວ້ບໍ່ມີລາຍການເຄື່ອງມື.
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	ຕົວຕິດຕັ້ງຖືກດາວໂຫຼດ ແລະ ກວດສອບແລ້ວ. RustGIS ຈະປິດ, ຕິດຕັ້ງການອັບເດດ ແລະ ເປີດຄືນໃໝ່.
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	ຕົວຕິດຕັ້ງຖືກດາວໂຫຼດ ແລະ ກວດສອບແລ້ວ. MappaGIS ຈະປິດ, ຕິດຕັ້ງການອັບເດດ ແລະ ເປີດຄືນໃໝ່.
 The instance after the backslash is empty: name it, or take the backslash out	ອິນສະແຕນຫຼັງເຄື່ອງໝາຍ backslash ຫວ່າງເປົ່າ: ຕັ້ງຊື່ມັນ ຫຼື ເອົາ backslash ອອກ
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	ສີ, ໄລຍະຫ່າງ ແລະ ຂະໜາດຕົວອັກສອນຂອງສ່ວນຕິດຕໍ່: ຮູບແບບສີສັນທີ່ມີໃນຕົວ ຫຼື ໄຟລ໌ຈາກໂຟນເດີ themes.
 The interface thread was held {held}, over {limit}: {steps}	ເທຣດສ່ວນຕິດຕໍ່ຖືກຖ່ວງໄວ້ {held}, ເກີນ {limit}: {steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	ອິນເຕີເນັດ, ການດາວໂຫຼດໄຟລ໌ທີ່ສົ່ງອອກ, ສະຄຣິບ ແລະ ປລັກອິນທີ່ຕິດຕັ້ງແລ້ວດຳເນີນໂດຍບໍ່ຖາມ. ມັນຍັງຖາມກ່ອນຕິດຕັ້ງປລັກອິນ, ປ່ຽນການເຊື່ອມຕໍ່, ການເຂົ້າສູ່ລະບົບ, ຂໍ້ມູນປະຈຳຕົວທີ່ບັນທຶກໄວ້ ຫຼື ການຕັ້ງຄ່າແອັບ, ແລະ ການແທນທີ່ໂຄງການ. ມັນຄົງຢູ່ຈົນກວ່າທ່ານຈະປິດ ຫຼື ໂຫຼດໜ້ານີ້ຄືນໃໝ່.
 the item's id or collection is too long to check against its document	id ຫຼື ຊຸດຂໍ້ມູນຂອງລາຍການຍາວເກີນໄປທີ່ຈະກວດທຽບກັບເອກະສານຂອງມັນ
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	ບໍ່ໄດ້ອ່ານເອກະສານຂອງລາຍການເອງ: {e}. ນີ້ແມ່ນສິ່ງທີ່ RustGIS ອ່ານໄດ້ແທນ: 100 ຄຸນສົມບັດທຳມະດາທຳອິດ, ຂໍ້ຄວາມຍາວຖືກຕັດ.
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	ບໍ່ໄດ້ອ່ານເອກະສານຂອງລາຍການເອງ: {e}. ນີ້ແມ່ນສິ່ງທີ່ MappaGIS ອ່ານໄດ້ແທນ: 100 ຄຸນສົມບັດທຳມະດາທຳອິດ, ຂໍ້ຄວາມຍາວຖືກຕັດ.
 The job covers the map view	ວຽກກວມເອົາມຸມມອງແຜນທີ່
 The kept tool translations can't be read: {error}	ບໍ່ສາມາດອ່ານຄຳແປເຄື່ອງມືທີ່ເກັບໄວ້: {error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	ຄີຖືກເພີ່ມໃສ່ທຸກຄຳຮ້ອງຂໍໄປຍັງທີ່ຢູ່ນີ້ເປັນພາລາມິເຕີນີ້. ມັນບໍ່ເຄີຍຖືກບັນທຶກໃນການເຊື່ອມຕໍ່ ຫຼື ໂຄງການ.
@@ -5602,7 +5602,7 @@ the layout export	ການສົ່ງອອກໜ້າຈັດວາງ
 The legend couldn't be loaded.	ບໍ່ສາມາດໂຫຼດຄຳອະທິບາຍສັນຍະລັກໄດ້.
 The level every feature's outline draws at, over that level's fills	ລະດັບທີ່ເສັ້ນຂອບຂອງທຸກຟີເຈີແຕ້ມ, ທັບສີພື້ນຂອງລະດັບນັ້ນ
 The link doesn't say its STAC API: Find Items searches {api}	ລິ້ງບໍ່ໄດ້ລະບຸ STAC API: ການຄົ້ນຫາລາຍການຈະຄົ້ນຫາ {api}
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	ລາຍຊື່ປລັກອິນທີ່ຈະເບິ່ງ. ປະວ່າງໄວ້ເພື່ອໃຊ້ຄັງລົງທະບຽນປລັກອິນຂອງ RustGIS.
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	ລາຍຊື່ປລັກອິນທີ່ຈະເບິ່ງ. ປະວ່າງໄວ້ເພື່ອໃຊ້ຄັງລົງທະບຽນປລັກອິນຂອງ MappaGIS.
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	ຕົວກຳນົດຕຳແໜ່ງ ແລະ ຄຳອະທິບາຍສັນຍະລັກຢູ່ໃນຖັນຂອງຮູບແບບນີ້: ສະເພາະລູກສອນຊີ້ທິດເໜືອ ແລະ ແຖບມາດຕາສ່ວນເທົ່ານັ້ນທີ່ໃຊ້ມຸມເຫຼົ່ານີ້.
 The log cut it short or took its secrets out: it would run only in part	ບັນທຶກໄດ້ຕັດມັນໃຫ້ສັ້ນ ຫຼື ເອົາຂໍ້ມູນລັບອອກ: ມັນຈະເຮັດວຽກໄດ້ພຽງບາງສ່ວນ
 The login is available for this session but was not remembered on this computer.	ການເຂົ້າສູ່ລະບົບໃຊ້ໄດ້ສຳລັບເຊສຊັນນີ້ ແຕ່ບໍ່ໄດ້ຈົດຈຳໄວ້ໃນຄອມພິວເຕີເຄື່ອງນີ້.
@@ -5622,7 +5622,7 @@ The map has no raster with a colour scale.	ແຜນທີ່ບໍ່ມີແ�
 The map has no tile archive read from a file.	ແຜນທີ່ບໍ່ມີຄັງເກັບໄທລ໌ທີ່ອ່ານຈາກໄຟລ໌.
 The map is drawn in this system already	ແຜນທີ່ຖືກແຕ້ມໃນລະບົບນີ້ແລ້ວ
 The map is tilted. Circle and box editing requires zero pitch.	ແຜນທີ່ຖືກອຽງຢູ່. ການແກ້ໄຂວົງມົນ ແລະ ກອບຕ້ອງມີມຸມກົ້ມເງີຍເປັນສູນ.
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	ແຜນທີ່ບໍ່ໄດ້ສະແດງເທິງໜ້າຈໍໃນ RustGIS (ສະແດງການຈັດໜ້າ ຫຼື ຄາຕາລັອກຢູ່), ດັ່ງນັ້ນຈຶ່ງຖືກແຕ້ມຢູ່ນອກໜ້າຈໍ
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	ແຜນທີ່ບໍ່ໄດ້ສະແດງເທິງໜ້າຈໍໃນ MappaGIS (ສະແດງການຈັດໜ້າ ຫຼື ຄາຕາລັອກຢູ່), ດັ່ງນັ້ນຈຶ່ງຖືກແຕ້ມຢູ່ນອກໜ້າຈໍ
 the map it was asked for isn't open	ແຜນທີ່ທີ່ຮ້ອງຂໍບໍ່ໄດ້ເປີດຢູ່
 The map view as it is now	ມຸມມອງແຜນທີ່ຕາມທີ່ເປັນຢູ່ຕອນນີ້
 The map was switched or renamed since the bookmark was picked: pick it again.	ແຜນທີ່ຖືກສະຫຼັບ ຫຼື ປ່ຽນຊື່ຕັ້ງແຕ່ເລືອກບຸກມາກ: ເລືອກມັນອີກຄັ້ງ.
@@ -5752,11 +5752,11 @@ The same size on the screen at every zoom.	ຂະໜາດດຽວກັນເ�
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	ແຜ່ນຕົວຢ່າງປ່ຽນ origin ຂອງການເຊື່ອມຕໍ່. ໃຊ້ hostname ທີ່ແນ່ນອນເພື່ອທົດສອບດ້ວຍການເຂົ້າສູ່ລະບົບທີ່ບັນທຶກໄວ້.
 The saved area coordinates are invalid	ພິກັດພື້ນທີ່ທີ່ບັນທຶກໄວ້ບໍ່ຖືກຕ້ອງ
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	ອ່ານການຈັດວາງທີ່ບັນທຶກໄວ້ຂອງໂຄງຮ່າງການພິມເຜີຍແຜ່ບໍ່ໄດ້: ພວກມັນຖືກປະໄວ້ຕາມເດີມ, ແລະ ການຈັດວາງທີ່ບັນທຶກຕອນນີ້ຈະຢູ່ພຽງຈົນກວ່າແອັບຈະປິດ.
-The saved changes were modified while RustGIS was restoring them.	ການປ່ຽນແປງທີ່ບັນທຶກໄວ້ຖືກແກ້ໄຂໃນຂະນະທີ່ RustGIS ກຳລັງກູ້ຄືນພວກມັນ.
+The saved changes were modified while MappaGIS was restoring them.	ການປ່ຽນແປງທີ່ບັນທຶກໄວ້ຖືກແກ້ໄຂໃນຂະນະທີ່ MappaGIS ກຳລັງກູ້ຄືນພວກມັນ.
 The saved coordinate format isn't known to this version, so map coordinates are shown.	ຮູບແບບພິກັດທີ່ບັນທຶກໄວ້ລຸ້ນນີ້ບໍ່ຮູ້ຈັກ, ສະນັ້ນຈຶ່ງສະແດງພິກັດແຜນທີ່.
 The saved copy of your changes is damaged.	ສຳເນົາການປ່ຽນແປງຂອງທ່ານທີ່ບັນທຶກໄວ້ເສຍຫາຍ.
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	ການຈັດລຽງທີ່ມັກຂອງໜ້າຈັດວາງສິ່ງພິມທີ່ບັນທຶກໄວ້ບໍ່ສາມາດໃຊ້ໄດ້ ({why}), ສະນັ້ນຈຶ່ງໃຊ້ "classic".
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	ອ່ານສູດທີ່ບັນທຶກໄວ້ບໍ່ໄດ້ (ເສຍຫາຍ, ຫຼືມາຈາກ RustGIS ທີ່ໃໝ່ກວ່າ), ດັ່ງນັ້ນຈຶ່ງເກັບໄວ້ຕາມເດີມ
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	ອ່ານສູດທີ່ບັນທຶກໄວ້ບໍ່ໄດ້ (ເສຍຫາຍ, ຫຼືມາຈາກ MappaGIS ທີ່ໃໝ່ກວ່າ), ດັ່ງນັ້ນຈຶ່ງເກັບໄວ້ຕາມເດີມ
 The saved login could not be forgotten. The connection was not changed.	ບໍ່ສາມາດລືມການເຂົ້າສູ່ລະບົບທີ່ບັນທຶກໄວ້ໄດ້. ການເຊື່ອມຕໍ່ບໍ່ໄດ້ຖືກປ່ຽນແປງ.
 The saved login could not be used. Enter it again.	ບໍ່ສາມາດໃຊ້ການເຂົ້າສູ່ລະບົບທີ່ບັນທຶກໄວ້ໄດ້. ປ້ອນອີກຄັ້ງ.
 The saved login is unavailable. Enter it for this session.	ການເຂົ້າສູ່ລະບົບທີ່ບັນທຶກໄວ້ບໍ່ພ້ອມໃຊ້. ປ້ອນມັນສຳລັບເຊສຊັນນີ້.
@@ -5769,7 +5769,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	ບໍ່ສາມາດອ່ານຄ່າກຳນົດລ່ວງໜ້າພູມີປະເທດທີ່ບັນທຶກໄວ້ເມື່ອແອັບເລີ່ມ, ສະນັ້ນການປ່ຽນແປງນີ້ບໍ່ໄດ້ຖືກເກັບໄວ້ກັບການຕັ້ງຄ່າ: ມັນຢູ່ຈົນກວ່າແອັບປິດ.
 The saved S3 connection no longer matches this source.	ການເຊື່ອມຕໍ່ S3 ທີ່ບັນທຶກໄວ້ບໍ່ກົງກັບແຫຼ່ງຂໍ້ມູນນີ້ອີກຕໍ່ໄປ.
 The saved sign-in changed. Select your account again.	ຂໍ້ມູນການເຂົ້າສູ່ລະບົບທີ່ບັນທຶກໄວ້ມີການປ່ຽນແປງ. ເລືອກບັນຊີຂອງທ່ານຄືນໃໝ່.
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	ການຕັ້ງຄ່າເທຣດທີ່ບັນທຶກໄວ້ “{value}” ບໍ່ແມ່ນຕົວເລກແຕ່ 1 ຫາ 1024; RustGIS ໃຊ້ຄ່າເລີ່ມຕົ້ນ.
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	ການຕັ້ງຄ່າເທຣດທີ່ບັນທຶກໄວ້ “{value}” ບໍ່ແມ່ນຕົວເລກແຕ່ 1 ຫາ 1024; MappaGIS ໃຊ້ຄ່າເລີ່ມຕົ້ນ.
 The saved whole-read memory cap couldn't be read. Using Automatic.	ອ່ານຂີດຈຳກັດໜ່ວຍຄວາມຈຳສຳລັບການອ່ານທັງໝົດທີ່ບັນທຶກໄວ້ບໍ່ໄດ້. ໃຊ້ອັດຕະໂນມັດ.
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	ເວີຊັນນີ້ບໍ່ຮອງຮັບຂີດຈຳກັດໜ່ວຍຄວາມຈຳສຳລັບການອ່ານທັງໝົດທີ່ບັນທຶກໄວ້. ໃຊ້ອັດຕະໂນມັດ.
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	ມຸມມອງໂລກທີ່ບັນທຶກໄວ້ '{code}' ບໍ່ແມ່ນອັນທີ່ເວີຊັນນີ້ຮູ້ຈັກ, ຈຶ່ງຖືກຂ້າມໄປຈົນກວ່າທ່ານຈະເລືອກອັນໃດອັນໜຶ່ງ
@@ -5825,7 +5825,7 @@ The slider's span, step and playback are on View › Time.	ຊ່ວງ, ຂັ�
 The smallest size the label shrinks to.	ຂະໜາດນ້ອຍສຸດທີ່ປ້າຍກຳກັບຫຼຸດລົງເຖິງ.
 The source changed. Preview the conversion again.	ແຫຼ່ງປ່ຽນໄປ. ສະແດງຕົວຢ່າງການແປງອີກຄັ້ງ.
 The start-up project {path} didn't open: {error}	ໂຄງການເລີ່ມຕົ້ນ {path} ບໍ່ສາມາດເປີດໄດ້: {error}
-The start-up project {path} isn't a RustGIS project file.	ໂຄງການເລີ່ມຕົ້ນ {path} ບໍ່ແມ່ນໄຟລ໌ໂຄງການ RustGIS.
+The start-up project {path} isn't a MappaGIS project file.	ໂຄງການເລີ່ມຕົ້ນ {path} ບໍ່ແມ່ນໄຟລ໌ໂຄງການ MappaGIS.
 the start-up projection	ການສາຍແຜນທີ່ຕອນເລີ່ມຕົ້ນ
 The statistic wasn't added: each field takes at most {limit} characters.	ຄ່າສະຖິຕິບໍ່ໄດ້ຖືກເພີ່ມ: ແຕ່ລະຟິວມີໄດ້ສູງສຸດ {limit} ຕົວອັກສອນ.
 The step's layer {name} isn't in the map.	ຊັ້ນຂໍ້ມູນ {name} ຂອງຂັ້ນຕອນນີ້ບໍ່ມີຢູ່ໃນແຜນທີ່.
@@ -5839,7 +5839,7 @@ The summary failed unexpectedly	ການສະຫຼຸບລົ້ມເຫຼ
 The summary finished after another project was opened, so it wasn't added	ການສະຫຼຸບສຳເລັດຫຼັງຈາກເປີດໂຄງການອື່ນແລ້ວ ຈຶ່ງບໍ່ໄດ້ຖືກເພີ່ມເຂົ້າ
 The system keychain could not complete the request.	keychain ຂອງລະບົບບໍ່ສາມາດປະຕິບັດຕາມຄຳຮ້ອງຂໍໄດ້ສຳເລັດ.
 The system keychain is locked or access was refused.	keychain ຂອງລະບົບຖືກລັອກ ຫຼື ການເຂົ້າເຖິງຖືກປະຕິເສດ.
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	keychain ຂອງລະບົບບໍ່ພ້ອມໃຊ້ງານ ດັ່ງນັ້ນການເຂົ້າສູ່ລະບົບນີ້ຈະບໍ່ຖືກຈື່ໄວ້: ມັນຈະຄົງຢູ່ຈົນກວ່າຈະປິດ RustGIS.
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	keychain ຂອງລະບົບບໍ່ພ້ອມໃຊ້ງານ ດັ່ງນັ້ນການເຂົ້າສູ່ລະບົບນີ້ຈະບໍ່ຖືກຈື່ໄວ້: ມັນຈະຄົງຢູ່ຈົນກວ່າຈະປິດ MappaGIS.
 The system keychain is unavailable.	keychain ຂອງລະບົບບໍ່ພ້ອມໃຊ້ງານ.
 The system refused a thread to do this on ({error}); try again	ລະບົບປະຕິເສດການໃຫ້ເທຣດເພື່ອເຮັດສິ່ງນີ້ ({error}); ລອງໃໝ່
 the system refused a thread to read them on ({error})	ລະບົບປະຕິເສດການໃຫ້ເທຣດເພື່ອອ່ານພວກມັນ ({error})
@@ -5921,8 +5921,8 @@ There is nothing to frame there: pick another map extent.	ບໍ່ມີຫຍ�
 Thermal	ຄວາມຮ້ອນ
 These changes can't be restored because {file} can't be opened.	ກູ້ຄືນການປ່ຽນແປງເຫຼົ່ານີ້ບໍ່ໄດ້ເພາະເປີດ {file} ບໍ່ໄດ້.
 These changes can't be restored because {file} was changed since.	ກູ້ຄືນການປ່ຽນແປງເຫຼົ່ານີ້ບໍ່ໄດ້ເພາະ {file} ຖືກປ່ຽນແປງຕັ້ງແຕ່ນັ້ນ.
-These changes need a newer version of RustGIS.	ການປ່ຽນແປງເຫຼົ່ານີ້ຕ້ອງໃຊ້ RustGIS ເວີຊັນໃໝ່ກວ່າ.
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	ຂໍ້ມູນການກວດວິນິດໄສເຫຼົ່ານີ້ຊ່ວຍໃຫ້ຜູ້ອື່ນຊອກຫາວ່າມີຫຍັງຜິດພາດ: RustGIS ແລະ ຄອມພິວເຕີນີ້, ບັກທີ່ພົບ, ຄຳສັ່ງຫຼ້າສຸດເປັນສະຄຣິບທີ່ດຳເນີນພວກມັນອີກຄັ້ງ, ແລະ ຂໍ້ຄວາມ. ຂໍ້ມູນເຂົ້າສູ່ລະບົບ ແລະ ຄວາມລັບທີ່ RustGIS ຮູ້ຈັກຈະຖືກເອົາອອກ, ແຕ່ບໍ່ແມ່ນທຸກລະຫັດຜ່ານທີ່ສາມາດແຍກອອກຈາກຂໍ້ຄວາມອື່ນໄດ້, ແລະ ເສັ້ນທາງໄຟລ໌ ແລະ ຊື່ຊັ້ນຂໍ້ມູນຍັງຄົງຢູ່. ອ່ານມັນກ່ອນ, ແລະ ລຶບສິ່ງໃດກໍຕາມທີ່ທ່ານບໍ່ຢາກແບ່ງປັນ: ສຳເນົາ ແລະ ລາຍງານໃນ GitHub ໃຊ້ຂໍ້ຄວາມຕາມທີ່ທ່ານປະໄວ້.
+These changes need a newer version of MappaGIS.	ການປ່ຽນແປງເຫຼົ່ານີ້ຕ້ອງໃຊ້ MappaGIS ເວີຊັນໃໝ່ກວ່າ.
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	ຂໍ້ມູນການກວດວິນິດໄສເຫຼົ່ານີ້ຊ່ວຍໃຫ້ຜູ້ອື່ນຊອກຫາວ່າມີຫຍັງຜິດພາດ: MappaGIS ແລະ ຄອມພິວເຕີນີ້, ບັກທີ່ພົບ, ຄຳສັ່ງຫຼ້າສຸດເປັນສະຄຣິບທີ່ດຳເນີນພວກມັນອີກຄັ້ງ, ແລະ ຂໍ້ຄວາມ. ຂໍ້ມູນເຂົ້າສູ່ລະບົບ ແລະ ຄວາມລັບທີ່ MappaGIS ຮູ້ຈັກຈະຖືກເອົາອອກ, ແຕ່ບໍ່ແມ່ນທຸກລະຫັດຜ່ານທີ່ສາມາດແຍກອອກຈາກຂໍ້ຄວາມອື່ນໄດ້, ແລະ ເສັ້ນທາງໄຟລ໌ ແລະ ຊື່ຊັ້ນຂໍ້ມູນຍັງຄົງຢູ່. ອ່ານມັນກ່ອນ, ແລະ ລຶບສິ່ງໃດກໍຕາມທີ່ທ່ານບໍ່ຢາກແບ່ງປັນ: ສຳເນົາ ແລະ ລາຍງານໃນ GitHub ໃຊ້ຂໍ້ຄວາມຕາມທີ່ທ່ານປະໄວ້.
 These layers share no numeric field.	ຊັ້ນຂໍ້ມູນເຫຼົ່ານີ້ບໍ່ມີຟິວຕົວເລກຮ່ວມກັນ.
 Thesis figure, full page (160 × 225 mm)	ຮູບປະກອບວິທະຍານິພົນ, ເຕັມໜ້າ (160 × 225 ມມ)
 Thesis figure, half page (160 × 110 mm)	ຮູບປະກອບວິທະຍານິພົນ, ເຄິ່ງໜ້າ (160 × 110 ມມ)
@@ -5963,22 +5963,22 @@ This font isn't installed here, so the text is drawn in the serif	ຟອນນ�
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	ຮູບພາບນີ້ເປັນສັນຍະລັກຈຸດບໍ່ໄດ້: ມັນມີພິກເຊວຫຼາຍກວ່າ {side} × {side}; ກະລຸນາເຮັດໃຫ້ນ້ອຍລົງ
 This image can't be a marker: it is an SVG that isn't UTF-8 text	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນເປັນ SVG ທີ່ບໍ່ແມ່ນຂໍ້ຄວາມ UTF-8
 This image can't be a marker: it is an SVG too small to draw	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນເປັນ SVG ທີ່ນ້ອຍເກີນໄປທີ່ຈະແຕ້ມ
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນເປັນ SVG ທີ່ສະໄຕລ໌ຊີດ, ແອັດທຣິບິວຂອງອົງປະກອບ, namespace ຫຼື entity ຕ້ອງອ່ານຫຼາຍກວ່າທີ່ RustGIS ອະນຸຍາດ
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນເປັນ SVG ທີ່ມີລັດສະໝີທີ່ RustGIS ບໍ່ສາມາດຮູ້ຂະໜາດໄດ້ (ເປັນ em ຫຼື ex, ຫຼື ເປັນ % ຂອງຂະໜາດທີ່ເປັນ em ຫຼື ex, ຫຼື ຂອງຂະໜາດຊ້ອນກັນທີ່ເປັນ % ເກີນ 100%)
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນເປັນ SVG ທີ່ມີຟິວເຕີ, ຂໍ້ຄວາມ, ຮູບພາບ, ພາບເຄື່ອນໄຫວ ຫຼື ລິ້ງໄປຫາໄຟລ໌ອື່ນ, ເຊິ່ງ RustGIS ບໍ່ແຕ້ມໃນຮູບສັນຍະລັກຈຸດ
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນເປັນ SVG ທີ່ສະໄຕລ໌ຊີດ, ແອັດທຣິບິວຂອງອົງປະກອບ, namespace ຫຼື entity ຕ້ອງອ່ານຫຼາຍກວ່າທີ່ MappaGIS ອະນຸຍາດ
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນເປັນ SVG ທີ່ມີລັດສະໝີທີ່ MappaGIS ບໍ່ສາມາດຮູ້ຂະໜາດໄດ້ (ເປັນ em ຫຼື ex, ຫຼື ເປັນ % ຂອງຂະໜາດທີ່ເປັນ em ຫຼື ex, ຫຼື ຂອງຂະໜາດຊ້ອນກັນທີ່ເປັນ % ເກີນ 100%)
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນເປັນ SVG ທີ່ມີຟິວເຕີ, ຂໍ້ຄວາມ, ຮູບພາບ, ພາບເຄື່ອນໄຫວ ຫຼື ລິ້ງໄປຫາໄຟລ໌ອື່ນ, ເຊິ່ງ MappaGIS ບໍ່ແຕ້ມໃນຮູບສັນຍະລັກຈຸດ
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນເປັນ SVG ທີ່ມີ XML node ຫຼາຍກວ່າ 40,000 ອັນ ຫຼື ຊ້ອນກັນເລິກກວ່າ 64 ລະດັບ
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນເປັນ SVG ທີ່ມີສິ່ງທີ່ຕ້ອງແຕ້ມຫຼາຍກວ່າຮູບພາບຂະໜາດ {side} × {side}
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນຍາວກວ່າ {mib} MiB ເມື່ອເປັນ base64; ເຮັດໃຫ້ມັນນ້ອຍລົງ
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	ຮູບພາບນີ້ບໍ່ສາມາດເປັນສັນຍະລັກຈຸດໄດ້: ມັນບໍ່ແມ່ນ PNG, JPEG ຫຼື SVG ທີ່ອ່ານໄດ້
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	ຮູບພາບນີ້ເປັນສັນຍະລັກຈຸດບໍ່ໄດ້: RustGIS ຖອດລະຫັດຮູບສັນຍະລັກຈຸດຄົບຈຳນວນທີ່ມັນເຮັດໄດ້ຈົນກວ່າຈະເປີດໃໝ່ແລ້ວ; ເປີດມັນໃໝ່ເພື່ອໃຊ້ຮູບອື່ນ
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	ຮູບພາບນີ້ເປັນສັນຍະລັກຈຸດບໍ່ໄດ້: MappaGIS ຖອດລະຫັດຮູບສັນຍະລັກຈຸດຄົບຈຳນວນທີ່ມັນເຮັດໄດ້ຈົນກວ່າຈະເປີດໃໝ່ແລ້ວ; ເປີດມັນໃໝ່ເພື່ອໃຊ້ຮູບອື່ນ
 This image is too large for a marker: at most about 1.5 MiB	ຮູບພາບນີ້ໃຫຍ່ເກີນໄປສຳລັບສັນຍະລັກຈຸດ: ສູງສຸດປະມານ 1.5 MiB
 This image is unavailable. Choose another image or No image.	ຮູບພາບນີ້ບໍ່ມີ. ເລືອກຮູບພາບອື່ນ ຫຼື ບໍ່ມີຮູບພາບ.
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	ນີ້ແມ່ນຕົວຢ່າງຂອງ pull request. ຕົວຢ່າງຕ່າງໆໃຊ້ບ່ອນເກັບຂໍ້ມູນຂອງບຣາວເຊີຮ່ວມກັນ, ສະນັ້ນອັນນີ້ບໍ່ບັນທຶກຫຍັງຢູ່ບ່ອນນັ້ນ: ການຕັ້ງຄ່າ, ກະແຈ ແລະ ທີ່ຢູ່ຂອງຜູ້ໃຫ້ບໍລິການ AI, ແລະ ການຕັ້ງຄ່າປລັກອິນ ຈະຢູ່ຈົນກວ່າໜ້າປິດ.
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	ນີ້ແມ່ນຮູບຫຼາຍແຈທຳມະດາ. ເພື່ອແກ້ໄຂມັນເປັນຮູບຮ່າງທີ່ແນ່ນອນ, ຄລິກຂວາມັນແລ້ວເລືອກ ແປງເປັນຮູບຮ່າງ…; ຖ້າບໍ່ດັ່ງນັ້ນໃຫ້ໃຊ້ ແກ້ໄຂບັນດາຈຸດຈອດ.
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	ລາຍການນີ້ບໍ່ມີທີ່ຢູ່ຂອງຕົນເອງໃຫ້ອ່ານ, ດັ່ງນັ້ນນີ້ແມ່ນສິ່ງທີ່ RustGIS ອ່ານໄດ້: 100 ຄຸນສົມບັດທຳມະດາທຳອິດ, ຂໍ້ຄວາມຍາວຖືກຕັດ.
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	ລາຍການນີ້ບໍ່ມີທີ່ຢູ່ຂອງຕົນເອງໃຫ້ອ່ານ, ດັ່ງນັ້ນນີ້ແມ່ນສິ່ງທີ່ MappaGIS ອ່ານໄດ້: 100 ຄຸນສົມບັດທຳມະດາທຳອິດ, ຂໍ້ຄວາມຍາວຖືກຕັດ.
 This item has no band {names}	ລາຍການນີ້ບໍ່ມີແຖບຄື້ນ {names}
 This item is from a local or private network, whose files Bands and Index don't read yet	ລາຍການນີ້ມາຈາກເຄືອຂ່າຍໃນເຄື່ອງ ຫຼື ສ່ວນຕົວ, ເຊິ່ງ ແຖບຄື້ນ ແລະ ດັດຊະນີ ຍັງອ່ານໄຟລ໌ບໍ່ໄດ້
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	ທີ່ຢູ່ຂອງລາຍການນີ້ຍາວເກີນໄປທີ່ຈະອ່ານ (ເກີນ 2,000 ຕົວອັກສອນ), ດັ່ງນັ້ນນີ້ແມ່ນສິ່ງທີ່ RustGIS ອ່ານໄດ້: 100 ຄຸນສົມບັດທຳມະດາທຳອິດ, ຂໍ້ຄວາມຍາວຖືກຕັດ.
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	ທີ່ຢູ່ຂອງລາຍການນີ້ຍາວເກີນໄປທີ່ຈະອ່ານ (ເກີນ 2,000 ຕົວອັກສອນ), ດັ່ງນັ້ນນີ້ແມ່ນສິ່ງທີ່ MappaGIS ອ່ານໄດ້: 100 ຄຸນສົມບັດທຳມະດາທຳອິດ, ຂໍ້ຄວາມຍາວຖືກຕັດ.
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	ຊັ້ນຂໍ້ມູນນີ້ມີການແກ້ໄຂທີ່ໄຟລ໌ຂອງມັນຍັງບໍ່ມີ. ເຜີຍແຜ່ໄປຍັງຕົ້ນທາງ ຂຽນພວກມັນລົງໄຟລ໌.
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	ຊັ້ນຂໍ້ມູນນີ້ມີການແກ້ໄຂທີ່ໄຟລ໌ຂອງມັນບໍ່ມີ, ແລະ ໄຟລ໌ປ່ຽນແປງໃນດິສກ໌ຫຼັງຈາກຖືກອ່ານ. ເຜີຍແຜ່ໄປຍັງຕົ້ນທາງ ປະຕິເສດແທນທີ່ຈະຂຽນທັບການປ່ຽນແປງນັ້ນ; ສົ່ງອອກຟີເຈີ ເກັບການແກ້ໄຂໄວ້ໃນໄຟລ໌ໃໝ່.
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	ຊັ້ນຂໍ້ມູນນີ້ມີການແກ້ໄຂທີ່ໄຟລ໌ຂອງມັນບໍ່ມີ. ເຜີຍແຜ່ໄປຍັງຕົ້ນທາງ ບໍ່ສາມາດຂຽນພວກມັນໄດ້ຈົນກວ່າໄຟລ໌ຈະກັບຄືນເປັນຄືຕອນທີ່ຖືກອ່ານ; ສົ່ງອອກຟີເຈີ ເກັບພວກມັນໄວ້ໃນໄຟລ໌ໃໝ່.
@@ -5997,7 +5997,7 @@ This map's thumbnail, from an image.	ຮູບຕົວຢ່າງຂອງແ�
 This map's thumbnail, from the view.	ຮູບຕົວຢ່າງຂອງແຜນທີ່ນີ້, ຈາກມຸມມອງ.
 This platform does not report the system theme	ແພລດຟອມນີ້ບໍ່ລາຍງານຮູບແບບສີສັນຂອງລະບົບ
 This plugin can:	ປລັກອິນນີ້ສາມາດ:
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	ປລັກອິນນີ້ເຮັດວຽກເປັນໂປຣແກຣມໃນຄອມພິວເຕີຂອງທ່ານ ຢູ່ນອກແຊນບ໋ອກຂອງ RustGIS. ມັນສາມາດເຮັດໄດ້ທຸກຢ່າງທີ່ທ່ານເຮັດໄດ້: ອ່ານ ແລະ ປ່ຽນແປງໄຟລ໌ຂອງທ່ານ, ໃຊ້ເຄືອຂ່າຍ ແລະ ຮັນໂປຣແກຣມອື່ນໆ. ຕິດຕັ້ງສະເພາະເມື່ອທ່ານເຊື່ອຖືຜູ້ພັດທະນາເທົ່ານັ້ນ.
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	ປລັກອິນນີ້ເຮັດວຽກເປັນໂປຣແກຣມໃນຄອມພິວເຕີຂອງທ່ານ ຢູ່ນອກແຊນບ໋ອກຂອງ MappaGIS. ມັນສາມາດເຮັດໄດ້ທຸກຢ່າງທີ່ທ່ານເຮັດໄດ້: ອ່ານ ແລະ ປ່ຽນແປງໄຟລ໌ຂອງທ່ານ, ໃຊ້ເຄືອຂ່າຍ ແລະ ຮັນໂປຣແກຣມອື່ນໆ. ຕິດຕັ້ງສະເພາະເມື່ອທ່ານເຊື່ອຖືຜູ້ພັດທະນາເທົ່ານັ້ນ.
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	ຮູບຫຼາຍແຈນີ້ຖືກເລີ່ມໃນ ແກ້ໄຂ. ເພື່ອນຳໃຊ້ຄລາສທີ່ໃຊ້ຢູ່, ເລືອກ ກຳນົດໃຫ້ໝາຍເຫດທີ່ເລືອກ.
 This project	ໂຄງການນີ້
 This project uses a connection for {origin} that is not saved on this computer.	ໂຄງການນີ້ໃຊ້ການເຊື່ອມຕໍ່ສຳລັບ {origin} ທີ່ບໍ່ໄດ້ບັນທຶກໄວ້ໃນຄອມພິວເຕີນີ້.
@@ -6016,8 +6016,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	ຂັ້ນຕອນນີ້
 This step names no tool to show.	ຂັ້ນຕອນນີ້ບໍ່ໄດ້ລະບຸເຄື່ອງມືທີ່ຈະສະແດງ.
 This value cannot be shown as a list. Edit its JSON below.	ຄ່ານີ້ບໍ່ສາມາດສະແດງເປັນລາຍການໄດ້. ແກ້ໄຂ JSON ຂອງມັນຢູ່ດ້ານລຸ່ມ.
-This version of RustGIS can't check {file} to restore these changes.	RustGIS ເວີຊັນນີ້ກວດ {file} ເພື່ອກູ້ຄືນການປ່ຽນແປງເຫຼົ່ານີ້ບໍ່ໄດ້.
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS ເວີຊັນນີ້ກວດ {file} ບໍ່ໄດ້, ດັ່ງນັ້ນການປ່ຽນແປງຂອງທ່ານເຖິງການບັນທຶກອັດຕະໂນມັດຄັ້ງຫຼ້າສຸດຈະເປີດເປັນສຳເນົາແຍກຕ່າງຫາກ.
+This version of MappaGIS can't check {file} to restore these changes.	MappaGIS ເວີຊັນນີ້ກວດ {file} ເພື່ອກູ້ຄືນການປ່ຽນແປງເຫຼົ່ານີ້ບໍ່ໄດ້.
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS ເວີຊັນນີ້ກວດ {file} ບໍ່ໄດ້, ດັ່ງນັ້ນການປ່ຽນແປງຂອງທ່ານເຖິງການບັນທຶກອັດຕະໂນມັດຄັ້ງຫຼ້າສຸດຈະເປີດເປັນສຳເນົາແຍກຕ່າງຫາກ.
 Threads	ເທຣດ
 Thumbnail	ຮູບຕົວຢ່າງ
 Tick length	ຄວາມຍາວຂີດໝາຍ
@@ -6157,7 +6157,7 @@ Turn Labels Off	ປິດປ້າຍກຳກັບ
 Turn labels on or off.	ເປີດ ຫຼື ປິດ ປ້າຍກຳກັບ.
 Turn Off	ປິດ
 Turn off for collections without eo:cloud_cover	ປິດສຳລັບຊຸດຂໍ້ມູນ (Collection) ທີ່ບໍ່ມີ eo:cloud_cover
-Turn on or off the optional parts of RustGIS, such as Imagery.	ເປີດ ຫຼື ປິດສ່ວນທາງເລືອກຂອງ RustGIS, ເຊັ່ນ Imagery.
+Turn on or off the optional parts of MappaGIS, such as Imagery.	ເປີດ ຫຼື ປິດສ່ວນທາງເລືອກຂອງ MappaGIS, ເຊັ່ນ Imagery.
 Turn on the Basemaps plugin	ເປີດໃຊ້ປລັກອິນ Basemaps
 Turn the mark by the layer's rotation field, its offset with it	ໝູນເຄື່ອງໝາຍຕາມຟິວການໝູນຂອງຊັ້ນຂໍ້ມູນ ພ້ອມທັງໄລຍະຫ່າງຂອງມັນ
 Turn the time slider off: every feature shows again.	ປິດແຖບເລື່ອນເວລາ: ທຸກຟີເຈີຈະສະແດງຄືນໃໝ່.
@@ -6232,7 +6232,7 @@ Unknown shortcut binding field.	ບໍ່ຮູ້ຈັກຟິວກຳນົ
 Unknown shortcut command.	ບໍ່ຮູ້ຈັກຄຳສັ່ງປຸ່ມລັດ.
 unknown tab: give general, source, display, query or time	ແຖບທີ່ບໍ່ຮູ້ຈັກ: ໃຫ້ general, source, display, query ຫຼື time
 UNKNOWN TOOL	ເຄື່ອງມືທີ່ບໍ່ຮູ້ຈັກ
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	ເອົາເຄື່ອງມື GeoLibre ອອກ ແລະ ຢຸດການໂຫຼດພວກມັນເມື່ອ RustGIS ເລີ່ມຕົ້ນ.
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	ເອົາເຄື່ອງມື GeoLibre ອອກ ແລະ ຢຸດການໂຫຼດພວກມັນເມື່ອ MappaGIS ເລີ່ມຕົ້ນ.
 Unsaved changes	ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກ
 Unsplit Line	ເຊື່ອມເສັ້ນທີ່ແຍກກັນ
 Unsplit Lines	ແຍກເສັ້ນ
@@ -6438,7 +6438,7 @@ Weekly usage	ການນຳໃຊ້ປະຈຳອາທິດ
 Weight	ນ້ຳໜັກ
 Weight Statistics	ສະຖິຕິແບບຖ່ວງນ້ຳໜັກ
 Weights	ນ້ຳໜັກ
-Welcome to RustGIS	ຍິນດີຕ້ອນຮັບສູ່ RustGIS
+Welcome to MappaGIS	ຍິນດີຕ້ອນຮັບສູ່ MappaGIS
 West	ຕາເວັນຕົກ
 West must be less than East, and South less than North.	ຕາເວັນຕົກຕ້ອງນ້ອຍກວ່າຕາເວັນອອກ, ແລະ ໃຕ້ນ້ອຍກວ່າເໜືອ.
 West {west}, South {south}, East {east}, North {north}	ຕາເວັນຕົກ {west}, ໃຕ້ {south}, ຕາເວັນອອກ {east}, ເໜືອ {north}
@@ -6449,8 +6449,8 @@ WGS 84 / Web Mercator	WGS 84 / Web Mercator
 What each slice or bar says beside it: its value, its share in percent, or both	ສິ່ງທີ່ແຕ່ລະສ່ວນ ຫຼື ແທ່ງສະແດງຢູ່ຂ້າງມັນ: ຄ່າ, ສ່ວນແບ່ງເປັນເປີເຊັນ, ຫຼື ທັງສອງ
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	ສິ່ງທີ່ຍອມເມື່ອແຖວບໍ່ພໍດີກັບກ່ອງ: ຂະໜາດຂໍ້ຄວາມ, ຖັນ, ຫຼື ບໍ່ມີຫຍັງ, ໂດຍຂ້າມແຖວສຸດທ້າຍ
 What happened	ເກີດຫຍັງຂຶ້ນ
-What RustGIS opens with: the World Atlas sample or a blank map.	ສິ່ງທີ່ RustGIS ຈະເປີດຂຶ້ນມາ: ຕົວຢ່າງ World Atlas ຫຼື ແຜນທີ່ຫວ່າງເປົ່າ.
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	ສິ່ງທີ່ RustGIS ຈະເປີດຂຶ້ນມາ: ຕົວຢ່າງ World Atlas, ແຜນທີ່ຫວ່າງເປົ່າ, ໂຄງການທີ່ທ່ານເລືອກ ຫຼື ໂຄງການຫຼ້າສຸດທີ່ເປີດ ຫຼື ບັນທຶກໄວ້.
+What MappaGIS opens with: the World Atlas sample or a blank map.	ສິ່ງທີ່ MappaGIS ຈະເປີດຂຶ້ນມາ: ຕົວຢ່າງ World Atlas ຫຼື ແຜນທີ່ຫວ່າງເປົ່າ.
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	ສິ່ງທີ່ MappaGIS ຈະເປີດຂຶ້ນມາ: ຕົວຢ່າງ World Atlas, ແຜນທີ່ຫວ່າງເປົ່າ, ໂຄງການທີ່ທ່ານເລືອກ ຫຼື ໂຄງການຫຼ້າສຸດທີ່ເປີດ ຫຼື ບັນທຶກໄວ້.
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	ສິ່ງທີ່ເສັ້ນຕາໜ່າງພິກັດແຕ້ມ: ເສັ້ນຂະໜານ ແລະ ເສັ້ນແວງ, ເສັ້ນຕາໜ່າງວັດແທກ, ເຂດ UTM ຫຼື ຕາໜ່າງ MGRS.
 What the map view shows.	ສິ່ງທີ່ມຸມມອງແຜນທີ່ສະແດງ.
 What the walls stand on: the ground, a field or the constant Base (m).	ສິ່ງທີ່ຝາຕັ້ງຢູ່ເທິງ: ພື້ນດິນ, ຟິວ ຫຼື ຖານ (m) ຄົງທີ່.
@@ -6465,8 +6465,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	ສິ່ງທີ່ພິມບໍ່ໄດ້ຖືກເກັບໄວ້: ຂໍ້ຄວາມຖືກສົ່ງໃນຂະນະທີ່ກຳລັງພິມ.
 What's near a point	ສິ່ງທີ່ຢູ່ໃກ້ຈຸດ
 What's new	ມີຫຍັງໃໝ່
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	ເມື່ອການແປງດາຕຳທີ່ແມ່ນຍຳທີ່ສຸດຂອງລະບົບພິກັດຕ້ອງການຕາໜ່າງທີ່ RustGIS ບໍ່ມີ, ດາວໂຫຼດມັນຈາກເຊີບເວີຕາໜ່າງຂອງ PROJ (cdn.proj.org). ຕາໜ່າງທີ່ດາວໂຫຼດແລ້ວຍັງຖືກໃຊ້ໃນເຊສຊັນນີ້ເມື່ອປິດອັນນີ້.
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	ເມື່ອການແປງດາຕຳທີ່ແມ່ນຍຳທີ່ສຸດຂອງລະບົບພິກັດຕ້ອງການຕາໜ່າງທີ່ RustGIS ບໍ່ມີ, ດາວໂຫຼດມັນຈາກເຊີບເວີຕາໜ່າງຂອງ PROJ (cdn.proj.org). ຕາໜ່າງທີ່ດາວໂຫຼດແລ້ວຍັງຖືກໃຊ້ເມື່ອປິດອັນນີ້: ເພື່ອຢຸດໃຊ້ພວກມັນ, ລຶບໂຟນເດີ datum-grids ໃນຂໍ້ມູນແອັບຂອງ RustGIS ແລ້ວເລີ່ມ RustGIS ອີກຄັ້ງ (ຕາໜ່າງທີ່ຕິດຕັ້ງສຳລັບ PROJ ຍັງຖືກໃຊ້).
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	ເມື່ອການແປງດາຕຳທີ່ແມ່ນຍຳທີ່ສຸດຂອງລະບົບພິກັດຕ້ອງການຕາໜ່າງທີ່ MappaGIS ບໍ່ມີ, ດາວໂຫຼດມັນຈາກເຊີບເວີຕາໜ່າງຂອງ PROJ (cdn.proj.org). ຕາໜ່າງທີ່ດາວໂຫຼດແລ້ວຍັງຖືກໃຊ້ໃນເຊສຊັນນີ້ເມື່ອປິດອັນນີ້.
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	ເມື່ອການແປງດາຕຳທີ່ແມ່ນຍຳທີ່ສຸດຂອງລະບົບພິກັດຕ້ອງການຕາໜ່າງທີ່ MappaGIS ບໍ່ມີ, ດາວໂຫຼດມັນຈາກເຊີບເວີຕາໜ່າງຂອງ PROJ (cdn.proj.org). ຕາໜ່າງທີ່ດາວໂຫຼດແລ້ວຍັງຖືກໃຊ້ເມື່ອປິດອັນນີ້: ເພື່ອຢຸດໃຊ້ພວກມັນ, ລຶບໂຟນເດີ datum-grids ໃນຂໍ້ມູນແອັບຂອງ MappaGIS ແລ້ວເລີ່ມ MappaGIS ອີກຄັ້ງ (ຕາໜ່າງທີ່ຕິດຕັ້ງສຳລັບ PROJ ຍັງຖືກໃຊ້).
 When a file holds several layers, choose the ones to add instead of adding them all.	ເມື່ອໄຟລ໌ໜຶ່ງບັນຈຸຫຼາຍຊັ້ນຂໍ້ມູນ, ໃຫ້ເລືອກຊັ້ນຂໍ້ມູນທີ່ຈະເພີ່ມແທນການເພີ່ມທັງໝົດ.
 When its place is taken, the label tries the other places round the point, corners first.	ເມື່ອບ່ອນນັ້ນຖືກຄອບຄອງແລ້ວ, ປ້າຍກຳກັບຈະພະຍາຍາມວາງຢູ່ຕຳແໜ່ງອື່ນອ້ອມຮອບຈຸດ ໂດຍເລີ່ມຈາກມຸມຕ່າງໆກ່ອນ.
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	ເມື່ອປ້າຍກຳກັບບໍ່ພໍດີບ່ອນໃດໃນຂະໜາດຂອງມັນ, ມັນຈະລອງທຸກບ່ອນອີກຄັ້ງໃນຂະໜາດນ້ອຍລົງສູງສຸດສາມຂະໜາດ, ລົງເຖິງຂະໜາດນີ້. ບໍ່ໃຊ້ກັບປ້າຍກຳກັບທີ່ຍ້າຍດ້ວຍມື ຫຼືຊັ້ນທີ່ສະແດງທຸກປ້າຍ; ແລະບໍ່ໃຊ້ກັບປ້າຍທີ່ຕັ້ງສາກກັບເສັ້ນ ຫຼືຕາມເສັ້ນນຳທາງເມື່ອພົບ.

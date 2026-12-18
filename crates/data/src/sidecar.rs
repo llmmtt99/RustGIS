@@ -279,7 +279,7 @@ impl Sidecars {
         let name = |p: &Path| p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let taken: Vec<String> = SHAPEFILE_COMPANIONS.iter().filter_map(|e| self.existing(e)).map(name).collect();
         Some(format!(
-            "Shapefile: {}: {} is there too, a Shapefile of the same name in another case; RustGIS reads the parts spelled in this one's case ({}), and can't tell for sure which belong to which",
+            "Shapefile: {}: {} is there too, a Shapefile of the same name in another case; MappaGIS reads the parts spelled in this one's case ({}), and can't tell for sure which belong to which",
             self.file.display(),
             name(other),
             if taken.is_empty() { "none".to_string() } else { taken.join(", ") }
@@ -313,7 +313,7 @@ impl Sidecars {
             return None;
         }
         Some(format!(
-            "Shapefile: {}: {} {} there under more than one spelling; RustGIS uses {}, and leaves the others as they are",
+            "Shapefile: {}: {} {} there under more than one spelling; MappaGIS uses {}, and leaves the others as they are",
             self.file.display(),
             twice.len(),
             if twice.len() == 1 { "part is" } else { "parts are" },

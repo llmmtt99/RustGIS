@@ -1,10 +1,10 @@
 //! MySQL and MariaDB: the spatial columns of a database's tables, read live in place (desktop
 //! only).
 //!
-//! RustGIS talks to the server itself (the pure-Rust `mysql` client, TLS through rustls), so
+//! MappaGIS talks to the server itself (the pure-Rust `mysql` client, TLS through rustls), so
 //! nothing else needs installing. Extent queries use the column's spatial index
 //! (`MBRIntersects`); geometry comes as WKB, longitude first (MySQL's geographic coordinate
-//! systems are latitude first unless asked), kept in the table's own system; RustGIS converts it
+//! systems are latitude first unless asked), kept in the table's own system; MappaGIS converts it
 //! to longitude/latitude itself where that is needed (a view's box), since MariaDB has no
 //! `ST_Transform`. A capped read returns an evenly spread sample,
 //! numbered on the server (window functions: MySQL 8 or MariaDB 10.2 and later), so only the rows
@@ -388,7 +388,7 @@ fn connect_tls(config: &Config, password: Option<&str>, waits: Duration) -> Resu
         // A server asking for a local file (`LOAD DATA LOCAL INFILE`) is refused, whatever the
         // client's default.
         .local_infile_handler(Some(mysql::LocalInfileHandler::new(|_, _| {
-            Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, "RustGIS sends the server no local file"))
+            Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, "MappaGIS sends the server no local file"))
         })));
     let unchecked = mysql::SslOpts::default().with_danger_accept_invalid_certs(true);
     let attempts: Vec<Option<mysql::SslOpts>> = match &config.tls {
@@ -1012,7 +1012,7 @@ impl MysqlSource {
         }
         if let Some(window) = window {
             // The column itself, so its spatial index serves. The polygon is a literal (numbers
-            // RustGIS wrote): as a statement parameter, MySQL parses it again for every row,
+            // MappaGIS wrote): as a statement parameter, MySQL parses it again for every row,
             // several times slower.
             w.push_str(&format!(
                 " AND MBRIntersects({g}, ST_GeomFromText('{window}', {}{}))",
@@ -1037,7 +1037,7 @@ impl MysqlSource {
     /// A row read as a feature: the id, the geometry (as the table holds it, in its own system)
     /// and the fields, in the order of the select, with the geometry's box in longitude/latitude
     /// (`None` for one with no place there, [`Reproject::read`]). `None` without an id or a
-    /// geometry RustGIS reads. A value of a date field that isn't a date RustGIS holds is null, counted in `unread` ([`Batch::unread_dates`]).
+    /// geometry MappaGIS reads. A value of a date field that isn't a date MappaGIS holds is null, counted in `unread` ([`Batch::unread_dates`]).
     fn row_feature(&self, r: &mysql::Row, unread: &mut Vec<usize>) -> Option<(Feature, Option<Extent>)> {
         let id = id_of(at(r, 0))?;
         let geometry = match at(r, 1) {
@@ -1189,7 +1189,7 @@ impl MysqlSource {
     }
 
     /// The feature row `r` gives, when it is within `req`: `None` for one outside it, and for one
-    /// RustGIS can't read, which is counted in `out.skipped`. Its dates that aren't ones are
+    /// MappaGIS can't read, which is counted in `out.skipped`. Its dates that aren't ones are
     /// counted in `out` when it is kept.
     fn kept(&self, r: &mysql::Row, req: &Request, out: &mut Batch) -> Option<Feature> {
         let mut unread = Vec::new();
@@ -1282,7 +1282,7 @@ impl FeatureSource for MysqlSource {
     /// timeout is lifted for it. Counts rows and checks Cancel as each arrives; on Cancel, or a
     /// visit that fails, the statement is stopped on the server ([`Conn::kill_query`]) before its
     /// result is let go. It holds the connection's one client throughout ([`Conn::walk`]). A
-    /// server that waits for RustGIS longer than its `net_write_timeout` (a visit that stalls),
+    /// server that waits for MappaGIS longer than its `net_write_timeout` (a visit that stalls),
     /// or that sends nothing for the client's read timeout (150 seconds, as a large table
     /// without a key or a view is numbered before its first row), ends the walk with an error,
     /// never with rows left out. Cancel is looked at before the statement is sent, but not while

@@ -2846,7 +2846,7 @@ pub const MAX_VALUE_TILES: usize = 4096;
 /// The most values one read returns: 64 million, 256 MB, refused before anything is allocated.
 pub const MAX_VALUES_READ: u64 = 64_000_000;
 
-/// A file's header, waiting for it: for an analysis that reads the values (opengeos/RustGIS#579).
+/// A file's header, waiting for it: for an analysis that reads the values (opengeos/MappaGIS#579).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn info_blocking(url: &str) -> Result<Arc<Info>, String> {
     info_until(url, &std::sync::atomic::AtomicBool::new(false))

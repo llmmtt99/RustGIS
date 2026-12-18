@@ -1,4 +1,4 @@
-//! The RustGIS logo, drawn in code: a rust-coloured cog framing a globe split into four
+//! The MappaGIS logo, drawn in code: a rust-coloured cog framing a globe split into four
 //! segments by white gaps, with a tilted orbit. The same design is published as SVG in
 //! rustgis-assets; this keeps the app free of image files.
 
@@ -6,6 +6,11 @@ use tiny_skia::{
     BlendMode, Color, FillRule, GradientStop, LineCap, LinearGradient, Mask, Paint, PathBuilder, Pixmap, Point, SpreadMode, Stroke,
     Transform,
 };
+
+/// The brand's own artwork, embedded from `brand-assets/` (see [`brand_logo`]): the upstream
+/// logo is not drawn or shipped.
+#[path = "brand_logo.rs"]
+mod brand_logo;
 
 const C: f32 = 256.0;
 
@@ -30,7 +35,7 @@ const RUST: ((u8, u8, u8), (u8, u8, u8)) = ((0xE4, 0x78, 0x3D), (0xA8, 0x3F, 0x2
 
 /// The logo as a premultiplied RGBA pixmap of `size`×`size` pixels (16..=1024).
 pub fn pixmap(size: u32) -> Option<Pixmap> {
-    draw(size, false)
+    brand_logo::pixmap(size)
 }
 
 /// The logo as one opaque white shape on a transparent background, `size`×`size` pixels
@@ -38,9 +43,10 @@ pub fn pixmap(size: u32) -> Option<Pixmap> {
 /// cut out, so it still reads as the logo in one colour. For the icons a phone tints itself:
 /// Android's themed icons (the adaptive icon's monochrome layer) and iOS's tinted app icons.
 pub fn monochrome(size: u32) -> Option<Pixmap> {
-    draw(size, true)
+    brand_logo::monochrome(size)
 }
 
+#[allow(dead_code, reason = "the upstream drawing is kept for the logo tests, not for the app")]
 fn draw(size: u32, mono: bool) -> Option<Pixmap> {
     let size = size.clamp(16, 1024);
     let mut pm = Pixmap::new(size, size)?;

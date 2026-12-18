@@ -84,7 +84,7 @@ mod desktop {
     /// The kind of a shared item published to GeoLens. Not one of [`crate::cmd::sharing::KINDS`]:
     /// no file of it is written, so the Manage commands leave it alone.
     const KIND: &str = "geolens";
-    /// The publish contract this RustGIS speaks: the server's `publish_contract` must be the same.
+    /// The publish contract this MappaGIS speaks: the server's `publish_contract` must be the same.
     const CONTRACT: u64 = 2;
     /// How long one request may take.
     const WAIT: std::time::Duration = std::time::Duration::from_secs(60);
@@ -352,7 +352,7 @@ mod desktop {
             Some(CONTRACT) => {}
             Some(n) if n > CONTRACT => {
                 return Err(format!(
-                    "the server publishes with contract {n}, which is newer than this RustGIS's ({CONTRACT}): update RustGIS to publish to it"
+                    "the server publishes with contract {n}, which is newer than this MappaGIS's ({CONTRACT}): update MappaGIS to publish to it"
                 ));
             }
             _ => {
@@ -910,7 +910,7 @@ mod desktop {
                 json!({
                     "manifest_version": "2",
                     "catalog": {"title": plan.catalog.chars().take(200).collect::<String>()},
-                    "client": {"id": "rustgis", "version": env!("CARGO_PKG_VERSION"), "app": concat!("RustGIS ", env!("CARGO_PKG_VERSION")), "project": file_name},
+                    "client": {"id": "rustgis", "version": env!("CARGO_PKG_VERSION"), "app": concat!("MappaGIS ", env!("CARGO_PKG_VERSION")), "project": file_name},
                     "dry_run": dry_run,
                     "datasets": [{
                         "key": remote.dataset_key,

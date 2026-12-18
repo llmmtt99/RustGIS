@@ -529,7 +529,7 @@ mod tests {
         open(&mut app);
         app.dialogs.publication.as_mut().unwrap().step = Step::Review;
         let mut h = harness(app);
-        assert!(h.query_by_label("Made with RustGIS · today's date").is_some());
+        assert!(h.query_by_label("Made with MappaGIS · today's date").is_some());
         assert!(h.query_by_label("Auto: the way the map comes out larger").is_some(), "the turn, decided at Create");
         h.state_mut().dialogs.publication.as_mut().unwrap().size = "figure-1col".into();
         h.run_steps(2);
@@ -540,7 +540,7 @@ mod tests {
     /// with none typed, the row says "(none)" and nothing more.
     #[test]
     fn the_review_says_a_credit_line_switched_off_isnt_used() {
-        let default = "Made with RustGIS · today's date";
+        let default = "Made with MappaGIS · today's date";
         let unused = "(none; the line typed isn't used)";
         let mut app = app();
         open(&mut app);

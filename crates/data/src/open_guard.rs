@@ -1,4 +1,4 @@
-//! Files a run may not open: RustGIS's own settings, data and plugin folders (#4005).
+//! Files a run may not open: MappaGIS's own settings, data and plugin folders (#4005).
 //!
 //! An agent's file operation at Full or Project folder access runs without approval when none of
 //! the files it names is in those folders. That is checked when the call is admitted; the files
@@ -7,7 +7,7 @@
 //! it, refusing one that is then in, or links into, one of the folders, in the admission's words.
 //! It installs one too for a run the user approved, or remembered, at a level where every file
 //! asks, for the files that were outside those folders then (#4128).
-//! Other files the run opens (RustGIS's own results and unpacked packages) aren't checked.
+//! Other files the run opens (MappaGIS's own results and unpacked packages) aren't checked.
 
 use std::cell::RefCell;
 use std::io::ErrorKind;
@@ -25,7 +25,7 @@ pub struct Guard {
 
 impl Guard {
     /// `roots` as the admission resolved them; `bound`, the files the admission checked against
-    /// them; `yourself`, the caller's way out ("run it yourself in RustGIS"), ending the refusal.
+    /// them; `yourself`, the caller's way out ("run it yourself in MappaGIS"), ending the refusal.
     pub fn new(roots: Vec<PathBuf>, bound: &[PathBuf], yourself: &str) -> Self {
         let bound = bound.iter().filter_map(|path| std::path::absolute(path).ok()).collect();
         Self { roots: roots.into(), bound, yourself: yourself.into() }
@@ -217,19 +217,19 @@ pub fn refusal(e: &std::io::Error) -> bool {
 }
 
 /// Why `path` (with `with`, a file read or written with it) isn't opened: it is in, or links into,
-/// RustGIS's own folders. The admission says the same.
+/// MappaGIS's own folders. The admission says the same.
 pub fn protected(path: &Path, with: bool, yourself: &str) -> String {
     format!(
-        "{}{} is in, or links into, RustGIS's own settings, data or plugin folders; use a file outside them, or {yourself}",
+        "{}{} is in, or links into, MappaGIS's own settings, data or plugin folders; use a file outside them, or {yourself}",
         if with { "a file it reads or writes with " } else { "" },
         path.display()
     )
 }
 
-/// Why `path` isn't opened: it couldn't be resolved to check it against RustGIS's own folders.
+/// Why `path` isn't opened: it couldn't be resolved to check it against MappaGIS's own folders.
 pub fn unresolved(path: &Path, with: bool, yourself: &str) -> String {
     format!(
-        "RustGIS couldn't resolve {}{} to check it against its own settings, data and plugin folders; use another file, or {yourself}",
+        "MappaGIS couldn't resolve {}{} to check it against its own settings, data and plugin folders; use another file, or {yourself}",
         if with { "a file it reads or writes with " } else { "" },
         path.display()
     )
@@ -279,7 +279,7 @@ pub fn resolved(path: &Path) -> Option<PathBuf> {
 mod tests {
     use super::*;
 
-    const YOURSELF: &str = "run it yourself in RustGIS";
+    const YOURSELF: &str = "run it yourself in MappaGIS";
 
     /// A protected folder and an ordinary one beside it, both resolved.
     fn folders(name: &str) -> std::io::Result<(tempfile::TempDir, PathBuf, PathBuf)> {
@@ -308,7 +308,7 @@ mod tests {
             // A reader's error says it in these words, not as a failure of the computer.
             assert_eq!(crate::DataError::from(error).to_string(), protected_text(&inside));
             assert!(check(&outside).is_ok());
-            // A file the run wasn't admitted for (RustGIS's own results) isn't checked.
+            // A file the run wasn't admitted for (MappaGIS's own results) isn't checked.
             assert!(check(&own).is_ok());
             // The readers that open by path refuse it before opening it, and record no input.
             let capture = crate::provenance::Capture::start();
@@ -333,7 +333,7 @@ mod tests {
 
     fn protected_text(path: &Path) -> String {
         format!(
-            "{} is in, or links into, RustGIS's own settings, data or plugin folders; use a file outside them, or {YOURSELF}",
+            "{} is in, or links into, MappaGIS's own settings, data or plugin folders; use a file outside them, or {YOURSELF}",
             path.display()
         )
     }
@@ -355,7 +355,7 @@ mod tests {
             assert_eq!(
                 check(&dangling).unwrap_err().to_string(),
                 format!(
-                    "RustGIS couldn't resolve {} to check it against its own settings, data and plugin folders; use another file, or {YOURSELF}",
+                    "MappaGIS couldn't resolve {} to check it against its own settings, data and plugin folders; use another file, or {YOURSELF}",
                     dangling.display()
                 )
             );

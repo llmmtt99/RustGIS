@@ -134,12 +134,12 @@ A mosaic takes at least one panel.	拼图至少需要一个面板。
 A mosaic takes at most {max} panels.	拼图最多包含 {max} 个面板。
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	名称或 EPSG 代码、WKT 或 PROJ 字符串；留空时：地图为投影坐标系则使用地图自身的坐标系，否则使用视图中心所在的 UTM 带
 a name, or owner/name such as giswqs/geospatial	名称，或 owner/name 形式，例如 giswqs/geospatial
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	可重复使用的命名端点。除非选择在此计算机上记住，否则密钥保留到 RustGIS 关闭为止；连接本身从不保存密钥。
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	可重复使用的命名端点。除非选择在此计算机上记住，否则密钥保留到 MappaGIS 关闭为止；连接本身从不保存密钥。
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	可重复使用的命名端点。密码和密钥仅在本次会话中有效，除非您选择在此计算机上记住它们；连接本身从不保存它们。
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	可重复使用的命名端点。除非选择在此计算机的密码存储中记住，否则密码仅在本次会话中有效。
 A new GeoPackage	新的 GeoPackage
 A new table in a GeoPackage	GeoPackage 中的新表
-a newer RustGIS saved them in a form this version can't read	较新版本的 RustGIS 以此版本无法读取的格式保存了它们
+a newer MappaGIS saved them in a form this version can't read	较新版本的 MappaGIS 以此版本无法读取的格式保存了它们
 A node cannot connect to itself.	节点不能连接到自身。
 A notebook of text and command cells.	由文本单元格和命令单元格组成的笔记本。
 a number	数字
@@ -154,7 +154,7 @@ a picture of the wrong size	尺寸错误的图片
 A place or an address	地点或地址
 A PNG, JPEG or SVG file as the marker	用作标记的 PNG、JPEG 或 SVG 文件
 A polygon layer of the frame's map gives the frame its outline, following the map.	图框所在地图的面图层为图框提供轮廓，随地图变化。
-A PostgreSQL/PostGIS connection (host=… port=… dbname=… user=…, or a postgresql:// address), a MySQL or MariaDB address (mysql://user@host:3306/database), a SQL Server address (mssql://user@host:1433/database) or a DuckDB file. PostGIS, MySQL, MariaDB and SQL Server tables are read live, large ones a view at a time; the password is kept until RustGIS closes, never in the project.	输入 PostgreSQL/PostGIS 连接信息（host=… port=… dbname=… user=… 或 postgresql:// 地址）、MySQL 或 MariaDB 地址（mysql://user@host:3306/database）、SQL Server 地址（mssql://user@host:1433/database），或选择 DuckDB 文件。PostGIS、MySQL、MariaDB 和 SQL Server 表会实时读取，大表按当前视图分批读取。密码仅保留至 RustGIS 关闭，不写入工程。
+A PostgreSQL/PostGIS connection (host=… port=… dbname=… user=…, or a postgresql:// address), a MySQL or MariaDB address (mysql://user@host:3306/database), a SQL Server address (mssql://user@host:1433/database) or a DuckDB file. PostGIS, MySQL, MariaDB and SQL Server tables are read live, large ones a view at a time; the password is kept until MappaGIS closes, never in the project.	输入 PostgreSQL/PostGIS 连接信息（host=… port=… dbname=… user=… 或 postgresql:// 地址）、MySQL 或 MariaDB 地址（mysql://user@host:3306/database）、SQL Server 地址（mssql://user@host:1433/database），或选择 DuckDB 文件。PostGIS、MySQL、MariaDB 和 SQL Server 表会实时读取，大表按当前视图分批读取。密码仅保留至 MappaGIS 关闭，不写入工程。
 A previously saved key is still kept unencrypted in the app's preferences until it can be moved to the system keychain.	之前保存的密钥在可以移入系统钥匙串之前，仍以未加密形式保存在应用首选项中。
 A project keeps at least one map	项目至少保留一个地图
 A project save is already in progress.	工程正在保存中。
@@ -208,8 +208,8 @@ A zone is a polygon layer's name or id.	区域为多边形图层的名称或 ID�
 A5 Grid	A5 格网
 About	关于
 About plugins	关于插件
-About RustGIS	关于 RustGIS
-About RustGIS.	关于 RustGIS。
+About MappaGIS	关于 MappaGIS
+About MappaGIS.	关于 MappaGIS。
 Above	上方
 Above Left	左上方
 Above Right	右上方
@@ -439,8 +439,8 @@ Agent threads	智能体线程
 Agent threads stopped: {n}.	已停止的智能体线程：{n}。
 Agent work	Agent work
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	智能体拥有完全访问权限：它们可以运行脚本、任务、模型和插件。单击以停止 MCP 中继
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	本机上的智能体仍可控制 RustGIS：这不属于此扩展。要停止，请单击状态栏中它的状态。
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	已连接的本机智能体（Claude Code、Codex、Cursor 等）使用 RustGIS 的工具处理此处打开的地图：它们可以打开和保存文件并使用网络。脚本和插件管理保持关闭。
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	本机上的智能体仍可控制 MappaGIS：这不属于此扩展。要停止，请单击状态栏中它的状态。
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	已连接的本机智能体（Claude Code、Codex、Cursor 等）使用 MappaGIS 的工具处理此处打开的地图：它们可以打开和保存文件并使用网络。脚本和插件管理保持关闭。
 Agents then run commands, change files and use the web on this computer without asking you.	智能体将不经询问就在这台电脑上运行命令、更改文件并使用网络。
 Agents without MCP can write a script (one command per line) to:	不支持 MCP 的智能体可以将脚本写入以下位置，每行一条命令：
 Aggregate Points to A5	将点聚合到 A5
@@ -472,12 +472,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	允许要素选择
 Allow only certain combinations of values across fields.	仅允许字段间的特定值组合。
 Allow this action?	允许此操作？
-Allow this agent's RustGIS action?	允许此智能体的 RustGIS 操作？
+Allow this agent's MappaGIS action?	允许此智能体的 MappaGIS 操作？
 Along lines	沿线
 Along Selected Line	沿所选线
 Alpine	高山
 Also opens supported files and creates new exports in the saved project's folder.	还可以打开已保存工程文件夹中受支持的文件，并在其中创建新的导出文件。
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	在 RustGIS 关闭之前，还会使用文件、互联网、脚本和已安装的插件。受保护的文件、SQL 和应用设置的更改仍会询问。
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	在 MappaGIS 关闭之前，还会使用文件、互联网、脚本和已安装的插件。受保护的文件、SQL 和应用设置的更改仍会询问。
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -490,11 +490,11 @@ Always	始终
 Always allow	始终允许
 Always on a box	始终带框
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3，或通过端点指定的 S3 兼容服务（MinIO、Cloudflare R2、Wasabi…）。密钥保留到 RustGIS 关闭为止；保存的连接只保存其名称、端点和区域，从不保存私密密钥。
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3，或通过端点指定的 S3 兼容服务（MinIO、Cloudflare R2、Wasabi…）。密钥保留到 MappaGIS 关闭为止；保存的连接只保存其名称、端点和区域，从不保存私密密钥。
 Ambient	环境光
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	有一项操作正在等待您的批准。
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	将 RustGIS 添加到智能体后，智能体会在启动时连接。使用 HTTP 的智能体不会保持连接：此处只显示其调用。
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	将 MappaGIS 添加到智能体后，智能体会在启动时连接。使用 HTTP 的智能体不会保持连接：此处只显示其调用。
 An agent on this computer asks to:	这台电脑上的一个智能体请求：
 An agent's own shell, files and web access follow that agent's permissions.	智能体自身的 shell、文件和网络访问遵循该智能体的权限。
 An API key in the URL path is saved as typed, not in the credential store.	URL 路径中的 API 密钥按输入原样保存，不存入凭据存储。
@@ -527,7 +527,7 @@ Annotate	注记
 Annotation export uses GeoJSON.	注记导出使用 GeoJSON。
 Annotations	注记
 Another AI…	其他 AI…
-another copy of RustGIS kept its preferences busy	另一个 RustGIS 实例正占用其首选项
+another copy of MappaGIS kept its preferences busy	另一个 MappaGIS 实例正占用其首选项
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	另一个拖放的文件未打开：请在答复未保存更改后再次拖放。
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	另一个文件未打开：回答有关未保存更改的问题后，请再次打开它。
 Another layer has a listed layer's name: rename one of them	另一个图层与列出的图层同名：请重命名其中一个
@@ -599,9 +599,9 @@ As listed	按列表
 As percentages	以百分比表示
 As the provider counts them, under the last reply. Some servers don't say.	按提供商的计数，显示在最后一条回复下方。部分服务器不提供。
 Ask	询问
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	提出有关数据的问题，或描述要对地图进行的操作。助手会为您运行 RustGIS 命令。对工程的更改可以撤销，但它写入的文件无法撤销。
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	提出有关数据的问题，或描述要对地图进行的操作。助手会为您运行 MappaGIS 命令。对工程的更改可以撤销，但它写入的文件无法撤销。
 Ask about the map, or tell it what to do…	询问有关地图的问题，或告诉它要做什么…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	询问有关地图的问题，或告诉助手要做什么。它会替您运行 RustGIS 的命令。对工程的更改可以撤销；它写入的文件则不能。
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	询问有关地图的问题，或告诉助手要做什么。它会替您运行 MappaGIS 的命令。对工程的更改可以撤销；它写入的文件则不能。
 Ask about your data, or tell the assistant what to do with the map.	询问有关数据的问题，或告诉助手要对地图做什么。
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	要求 OpenRouter 排除收集请求数据的端点。关闭后可使用更多端点，具体取决于你的 OpenRouter 账户设置。
 Ask Which Layers to Add	询问要添加的图层
@@ -1160,7 +1160,7 @@ Colormap	色彩映射表
 Colors from the raster's own color table.	使用栅格自带颜色表中的颜色。
 Colour	颜色
 Colour ramps	色带
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	色带（RustGIS、QGIS、GDAL、GMT）
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	色带（MappaGIS、QGIS、GDAL、GMT）
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	按您自定的密度上限着色，便于比较多个地点的地图。关闭时：以视图中最密集处为上限。
 Coloured light	彩色光照
 Colours	颜色
@@ -1207,7 +1207,7 @@ Connect to S3	连接到 S3
 Connect, or pick a layer	连接，或选择图层
 Connected agent access	已连接智能体的访问权限
 Connected agent approval	已连接智能体的审批
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	已连接的智能体和通过文件桥接发送的脚本可以操作打开的地图。该选择在启动之间保留；完全访问权限持续到 RustGIS 关闭为止。
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	已连接的智能体和通过文件桥接发送的脚本可以操作打开的地图。该选择在启动之间保留；完全访问权限持续到 MappaGIS 关闭为止。
 Connected agents: {n}	已连接的智能体：{n}
 Connected agents: {n} ({names})	已连接的智能体：{n}（{names}）
 Connected for editing: {db}	已连接以进行编辑：{db}
@@ -1537,7 +1537,7 @@ Delete Task	删除任务
 Delete Task Step	删除任务步骤
 Delete the certificate option from Options and tick Trust the server's certificate instead	请从“选项”中删除证书选项，改为勾选“信任服务器证书”
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	请从“选项”中删除证书选项：不勾选“信任服务器证书”的效果相同
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	删除 RustGIS 安装的 GeoLibre 运行器。可随时重新安装。
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	删除 MappaGIS 安装的 GeoLibre 运行器。可随时重新安装。
 Delete the layout {name}?	删除布局 {name}?
 Delete the map {name}?	删除地图 {name}?
 Delete the selected features.	删除所选要素。
@@ -1864,7 +1864,7 @@ Elevation model	高程模型
 Elevation profile	高程剖面
 Elevation profiles along lines, cross sections and more.	沿线高程剖面、横截面等。
 Elevation Raster	高程栅格
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	RustGIS 中符合条件的请求会使用你的 ChatGPT 套餐。你可以在 ChatGPT 设置中管理用量。
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	MappaGIS 中符合条件的请求会使用你的 ChatGPT 套餐。你可以在 ChatGPT 设置中管理用量。
 Ellipse	椭圆
 Embedded sessions open peer project JSON only	嵌入式会话只能打开对等工程 JSON
 Embedded sessions receive projects from the host page	嵌入式会话从宿主页面接收工程
@@ -2020,7 +2020,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	将矢量�
 Export…	导出…
 Expression	表达式
 Extensions	扩展
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	扩展是 RustGIS 的可选部分：无需下载。关闭某个扩展可隐藏其按钮和命令。
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	扩展是 MappaGIS 的可选部分：无需下载。关闭某个扩展可隐藏其按钮和命令。
 Extensions…	扩展…
 Extent	范围
 Extent in	范围单位
@@ -2146,7 +2146,7 @@ Find any command by name (Ctrl+K).	按名称查找任意命令（Ctrl+K）。
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	查找每个瓦片在所有年份的文件；添加年份会将它们显示为一个随时间滑块变化的图层
 Find Items	查找项目
 Find Place	查找地点
-Find plugins in the RustGIS plugin registry.	在 RustGIS 插件库中查找插件。
+Find plugins in the MappaGIS plugin registry.	在 MappaGIS 插件库中查找插件。
 Find Similar	查找相似
 Find Tools	查找工具
 Finding routes…	正在查找路线…
@@ -2204,7 +2204,7 @@ Font	字体
 font URL has no file name	字体 URL 中没有文件名
 Footprint	覆盖范围
 for a store that doesn't say	用于未注明的存储
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	对于 ArcGIS Online，客户端 ID 是 RustGIS 自带的应用。对于 ArcGIS Enterprise 门户，请在门户上注册一个 OAuth 应用（内容 › 新建项目 › 开发者凭据），其重定向 URL 为 {redirect}，并填写其客户端 ID。
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	对于 ArcGIS Online，客户端 ID 是 MappaGIS 自带的应用。对于 ArcGIS Enterprise 门户，请在门户上注册一个 OAuth 应用（内容 › 新建项目 › 开发者凭据），其重定向 URL 为 {redirect}，并填写其客户端 ID。
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	对于 img1.tiff，建议使用 img1.geojson。请在保存对话框中选择位置。
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	适用于此窗格中的助手。已连接的智能体和智能体窗口保留各自的设置。
 for the layers that change with time, as they list their times (2024-06-01, 1995)	用于随时间变化的图层，按其列出时间的形式（2024-06-01、1995）
@@ -2224,8 +2224,8 @@ format is pdf, png or svg	格式为 pdf、png 或 svg
 Formatted	格式化
 Formula	公式
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	在此计算机上找到：{names}。您可以连接其中一个，使用其自己的登录在此地图上工作，与此处的助手并行。
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	已找到：{names}。智能体的工作保存在 Documents › RustGIS › Agent work 中。
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	已找到：{names}。智能体通过 RustGIS 的工具和它自己的工具（网络、脚本、文件）处理这张地图，在它自己的文件夹中工作，该文件夹保存在 文档 › RustGIS › Agent work 中。每次操作前都会征求你的同意。
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	已找到：{names}。智能体的工作保存在 Documents › MappaGIS › Agent work 中。
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	已找到：{names}。智能体通过 MappaGIS 的工具和它自己的工具（网络、脚本、文件）处理这张地图，在它自己的文件夹中工作，该文件夹保存在 文档 › MappaGIS › Agent work 中。每次操作前都会征求你的同意。
 Fr	五
 fraction dropped	已舍弃小数部分
 Frame	图框
@@ -2451,7 +2451,7 @@ Hide legend and source layers	隐藏图例和源图层
 Hide My Position	隐藏我的位置
 Hide other values	隐藏其他值
 Hide Others	隐藏其他应用
-Hide RustGIS	隐藏 RustGIS
+Hide MappaGIS	隐藏 MappaGIS
 Hide source layers	隐藏源图层
 Hide Steps	隐藏步骤
 Hide the description	隐藏描述
@@ -2505,7 +2505,7 @@ How near on the page a point must lie to be drawn apart.	点在页面上需要�
 How near on the page a point must lie to join a cluster.	点在页面上需要多近才会加入聚类。
 How near points are drawn apart, and how.	设置邻近点错开绘制的距离与方式。
 How near points join, and the clusters' symbol.	设置邻近点合并的距离与聚类的符号。
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	RustGIS 保留未保存工作副本的频率，以便在崩溃后提供恢复。
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	MappaGIS 保留未保存工作副本的频率，以便在崩溃后提供恢复。
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	投射阴影边缘的柔和程度：太阳视直径的一半，从 0.5°（清晰）到 15°
 How tall the line and polygon patches are, in points at the default text size	线和面图块的高度，以默认文本大小下的磅为单位
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	观察点与像元之间的地面如何读取：取每个点所落入的像元，或在像元中心之间插值。“像元之间”同样是估计值，但在隆起的地面上更接近实际，例如从山顶看山时，最近的像元可能会遮挡刚好位于地平线以内的像元。
@@ -2602,7 +2602,7 @@ In place, holding a {w} × {h} overview	原位，保留 {w} × {h} 概视图
 In Progress	进行中
 in progress	进行中
 In project	在工程中
-In RustGIS, it can:	在 RustGIS 中，它可以：
+In MappaGIS, it can:	在 MappaGIS 中，它可以：
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	在浏览器中，请同时选择 .shp 和 .dbf 及所有附属文件，或选择一个 ZIP。该覆盖设置适用于 ZIP 中的每个 Shapefile。
 In the coordinate system's units, or degrees without one	使用坐标系的单位，无坐标系时使用度
 In the coordinate system's units: metres for UTM.	以坐标系单位表示：UTM 为米。
@@ -2739,7 +2739,7 @@ its default	默认值
 Its default: {default}. Its times: {times}	默认值：{default}。时间：{times}
 its drawing thread ended unexpectedly	其绘制线程意外结束
 Its file isn't open.	其文件未打开。
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	其防火墙（{firewall}）阻止了 RustGIS。该服务可能只允许部分应用程序访问：请联系其管理员并将以下详细信息发送给他们。
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	其防火墙（{firewall}）阻止了 MappaGIS。该服务可能只允许部分应用程序访问：请联系其管理员并将以下详细信息发送给他们。
 its layer was removed	其图层已被移除
 Its own colour for its text and lines; off, the default dark grey	为文字和线条单独设色；关闭时使用默认深灰色
 Its place is not shown in the frame	其位置未在图框中显示
@@ -2789,12 +2789,12 @@ Keep Them	保留它们
 Keep this endpoint under Data Sources › Connections, without its password or keys	将此端点保存在数据源 › 连接下，不含其密码或密钥
 Keep this result	保留此结果
 Keep Tool	保持工具
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	继续在 Claude Code、Codex、Cursor 或其他智能体自己的终端或应用中使用，并使用其自己的登录。它借助 RustGIS 的工具操作此处打开的地图。
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	继续在 Claude Code、Codex、Cursor 或其他智能体自己的终端或应用中使用，并使用其自己的登录。它借助 MappaGIS 的工具操作此处打开的地图。
 Keep value	保留值
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	将访问密钥 ID 和私密访问密钥保存在此计算机的凭据存储中，从不保存在连接或工程中。
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	保留两个多边形图层中仅一方覆盖的部分，并带有该图层的属性。
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	将令牌保存在系统凭据存储中，以便 RustGIS 再次启动时仍可使用。取消勾选后，保存其他令牌时会删除之前记住的令牌。
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	将用户名和密码保存在系统凭据存储中，以便 RustGIS 下次启动时自动登录。启用双重身份验证的账户不适用。取消勾选后，本次登录时将删除之前记住的登录信息。
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	将令牌保存在系统凭据存储中，以便 MappaGIS 再次启动时仍可使用。取消勾选后，保存其他令牌时会删除之前记住的令牌。
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	将用户名和密码保存在系统凭据存储中，以便 MappaGIS 下次启动时自动登录。启用双重身份验证的账户不适用。取消勾选后，本次登录时将删除之前记住的登录信息。
 Kept in the order you give them, with ▲ and ▼	保持您用 ▲ 和 ▼ 指定的顺序
 Kernel Density	核密度
 Kernel Type	核类型
@@ -2943,7 +2943,7 @@ Length {length} · gain {gain} · loss {loss}	长度 {length} · 上升 {gain} �
 Less	收起
 Let the assistant hand tasks to agents on this computer	允许助手把任务交给这台电脑上的智能体
 Let the legend share its rows out among its columns again	让图例重新在各列之间分配其行
-Let your Agents Control RustGIS	让你的智能体控制 RustGIS
+Let your Agents Control MappaGIS	让你的智能体控制 MappaGIS
 Letter spacing	字间距
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	坡度小于 4° 地面上的堤坝、梯田和浅沟，按其高出周围地面的高度照亮，从 0（无）到 1
 Level	级别
@@ -3020,7 +3020,7 @@ List this class in the legend	在图例中列出此类
 List this layer in the legend	在图例中列出此图层
 List what it holds	列出其内容
 List {class} of {name}	列出 {name} 的 {class}
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	仅供发现：RustGIS 尚不能读取此数据集。其数据和论文链接见上方。
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	仅供发现：MappaGIS 尚不能读取此数据集。其数据和论文链接见上方。
 Listing datasets…	正在列出数据集…
 Listing…	正在列出…
 Lit	亮面
@@ -3096,8 +3096,8 @@ Low Percentile	低百分位数
 Lower Priority	降低优先级
 Lowest Elevation	最低高程
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	在 RustGIS 中创建：示例、绘图和工具输出
-Made with RustGIS · {date}	使用 RustGIS 制作 · {date}
+Made in MappaGIS: samples, drawings and tool outputs	在 MappaGIS 中创建：示例、绘图和工具输出
+Made with MappaGIS · {date}	使用 MappaGIS 制作 · {date}
 Magnifier	放大镜
 Major Lakes	主要湖泊
 Major Rivers	主要河流
@@ -3208,7 +3208,7 @@ Measurement units must be metric or imperial	测量单位必须为公制或英�
 Measurements so far.	迄今为止的测量结果。
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	测量每条最长流径的 10-85 段，并结合流域测量其质心段：长度、上下游高度和平均坡度，均从高程模型读取。
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	沿线网络测量从每个起点到每个目的地的最低成本路径的成本和长度。
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	从可分块读取的数据源读取所有要素时的内存上限，最多为内存减去 RustGIS 已占用部分后的四分之三。
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	从可分块读取的数据源读取所有要素时的内存上限，最多为内存减去 MappaGIS 已占用部分后的四分之三。
 Mensuration	量测
 Mensuration Tools	量测工具
 Merge	合并
@@ -3300,7 +3300,7 @@ More room between the middle and the ring, or between a grid's places.	增大中
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	有多个已保存的连接可以读取这些存储桶。请为每个存储桶选择读取它的连接；在选择之前，读取它的工程数据源将保持关闭。
 more than {bound}	大于 {bound}
 more than {n}	超过 {n}
-More unsaved changes will be offered next time RustGIS starts.	下次启动 RustGIS 时将提示恢复更多未保存的更改。
+More unsaved changes will be offered next time MappaGIS starts.	下次启动 MappaGIS 时将提示恢复更多未保存的更改。
 Morocco	摩洛哥
 Mosaic	镶嵌
 Mosaic images into an orthomosaic	将影像镶嵌为正射镶嵌
@@ -3387,7 +3387,7 @@ Nearest cell	最近像元
 Nearest Neighbor	最邻近
 Neatline	图廓线
 Needed to make a token from a password	从密码生成令牌时需要
-Needs RustGIS {min}	需要 RustGIS {min}
+Needs MappaGIS {min}	需要 MappaGIS {min}
 Needs three or more bands.	需要三个或更多波段。
 Needs two or more numeric fields.	需要两个或以上数值字段。
 Needs {what}, which isn't given: {place}.	需要 {what}，但未提供：{place}。
@@ -3482,7 +3482,7 @@ no data	无数据
 No data at the points picked.	所选点处无数据。
 No data cube matches	没有匹配的数据立方体
 No datasets match.	没有匹配的数据集。
-No datasets with data RustGIS can add	没有包含 RustGIS 可添加数据的数据集
+No datasets with data MappaGIS can add	没有包含 MappaGIS 可添加数据的数据集
 no date in the name	名称中没有日期
 No diagnostic entries match this filter.	没有符合此筛选条件的诊断条目。
 no document	无文档
@@ -3605,9 +3605,9 @@ Not a GeoLibre project	不是 GeoLibre 工程
 not a number	不是数字
 Not a number: {fields}	不是数字：{fields}
 not a picture	不是图片
-not a RustGIS layout	不是 RustGIS 布局
-Not a RustGIS project	不是 RustGIS 工程
-not a RustGIS project	不是 RustGIS 工程
+not a MappaGIS layout	不是 MappaGIS 布局
+Not a MappaGIS project	不是 MappaGIS 工程
+not a MappaGIS project	不是 MappaGIS 工程
 not a UTM or MGRS grid reference	不是 UTM 或 MGRS 格网参考
 not a valid request address	不是有效的请求地址
 not a value the field holds	不是该字段可容纳的值
@@ -3631,7 +3631,7 @@ not needed	无需填写
 Not Now	暂不处理
 Not now	暂不
 Not numbers	非数值
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	不适用于手机：这些工具作为独立程序运行，而手机无法运行该程序。请在计算机上的 RustGIS 中使用它们。
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	不适用于手机：这些工具作为独立程序运行，而手机无法运行该程序。请在计算机上的 MappaGIS 中使用它们。
 Not opened: answer about the unsaved changes first, then open it again.	未打开：请先回答有关未保存更改的问题，然后再次打开。
 Not run, because another project opened: {commands}.	已打开其他工程，以下命令未执行：{commands}。
 Not sandboxed	未沙箱隔离
@@ -3726,9 +3726,9 @@ One per line: code=name	每行一个：代码=名称
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	视图的一张图片：符号和标注不会在瓦片边缘被截断，每个视图只向服务请求一次。在地球仪、倾斜地图或服务不提供的投影上以瓦片绘制。
 One row	一行
 One set of unsaved changes is damaged.	有一组未保存的更改已损坏。
-One set of unsaved changes needs a newer version of RustGIS.	有一组未保存的更改需要更新版本的 RustGIS。
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	有一组未保存的更改需要更新版本的 RustGIS。有一组未保存的更改已损坏。
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	有一组未保存的更改需要更新版本的 RustGIS。有 {damaged} 组未保存的更改已损坏。
+One set of unsaved changes needs a newer version of MappaGIS.	有一组未保存的更改需要更新版本的 MappaGIS。
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	有一组未保存的更改需要更新版本的 MappaGIS。有一组未保存的更改已损坏。
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	有一组未保存的更改需要更新版本的 MappaGIS。有 {damaged} 组未保存的更改已损坏。
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	来自符号的一条描边。添加描边可绘制轮廓线、平行线和偏移线。
 One-time code	一次性验证码
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	只有从文件读取的瓦片归档（PMTiles 或 MBTiles）才能修复。
@@ -3757,7 +3757,7 @@ open a layout first	请先打开布局
 Open a layout first.	请先打开布局。
 Open a model file (*.model.json)	打开模型文件（*.model.json）
 Open a model of this project	打开此工程的模型
-Open a RustGIS or Jupyter notebook.	打开 RustGIS 或 Jupyter 笔记本。
+Open a MappaGIS or Jupyter notebook.	打开 MappaGIS 或 Jupyter 笔记本。
 open a standalone table first	请先打开独立表
 Open an attribute table first.	请先打开属性表。
 Open an offline area to edit.	打开要编辑的离线区域。
@@ -3788,7 +3788,7 @@ Open the layer's attribute table.	打开图层的属性表。
 Open the layer's table.	打开图层的表。
 Open the plugin's panel.	打开插件的面板。
 Open the Release Page	打开发布页面
-Open the RustGIS user guide.	打开 RustGIS 用户指南。
+Open the MappaGIS user guide.	打开 MappaGIS 用户指南。
 Open the selected layer's table.	打开所选图层的表。
 Open the Symbology pane.	打开符号系统窗格。
 Open the task's steps	打开任务的步骤
@@ -4047,9 +4047,9 @@ Plugin Panel State	插件面板状态
 Plugin registry	插件库
 Plugins	插件
 Plugins are .rgplugin files. Install only plugins from people you trust.	插件是 .rgplugin 文件。请只安装来自您信任的人的插件。
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	无法在 iOS 上安装插件：Apple 不允许应用下载扩展其功能的代码。请在计算机上或浏览器中的 RustGIS 中使用插件。
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	无法在 iOS 上安装插件：Apple 不允许应用下载扩展其功能的代码。请在计算机上或浏览器中的 MappaGIS 中使用插件。
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	标为“未沙箱隔离”的插件则作为程序在您的计算机上运行，能做您能做的任何事。
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	插件在沙箱中运行：它们无法访问您的文件或网络，只能在您接受的权限范围内通过 RustGIS 自身的命令更改工程。
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	插件在沙箱中运行：它们无法访问您的文件或网络，只能在您接受的权限范围内通过 MappaGIS 自身的命令更改工程。
 Plugins › Extensions	插件 › 扩展
 PMTiles archive	PMTiles 归档
 PNG	PNG
@@ -4162,7 +4162,7 @@ projected system (EPSG:32616), or degrees	投影坐标系（EPSG:32616）或度
 Projected, on a map projection	投影坐标，位于地图投影上
 Projection	投影
 Projections	投影
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	工程和 JSON 数据（RustGIS、QGIS、GeoLibre）
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	工程和 JSON 数据（MappaGIS、QGIS、GeoLibre）
 Properties	属性
 Properties…	属性…
 Property	属性
@@ -4207,7 +4207,7 @@ Quick\nAccess	快速\n访问
 Quick Access Toolbar	快速访问工具栏
 Quick actions	快速操作
 Quick Analysis	快速分析
-Quit RustGIS	退出 RustGIS
+Quit MappaGIS	退出 MappaGIS
 Radial	径向
 Radius	半径
 radius km	半径 km
@@ -4261,7 +4261,7 @@ Read the picture from a PNG or JPEG file, and remember the file	从 PNG 或 JPEG
 Read the points in the view, coloured by their principal components	读取视图中的点，按其主成分着色
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	重新读取所选图层的本地数据源。文件夹只有在您选择重新加载数据时才会重新加载；不会被监视。撤销会恢复内存中的数据和配置，但不会恢复被覆盖的文件或历史流式内容。
 Read the user guide	阅读了用户指南
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	读取颗粒的文件需要 Earthdata Login 令牌，该令牌适用于所有 NASA DAAC。除非勾选“记住”，它会保留到 RustGIS 关闭，绝不保存在工程中，并且只发送到 NASA 的 Earthdata 数据服务器。
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	读取颗粒的文件需要 Earthdata Login 令牌，该令牌适用于所有 NASA DAAC。除非勾选“记住”，它会保留到 MappaGIS 关闭，绝不保存在工程中，并且只发送到 NASA 的 Earthdata 数据服务器。
 Reading dates…	正在读取日期…
 Reading for {command}…	正在为 {command} 读取…
 Reading full-resolution pixel…	正在读取全分辨率像素…
@@ -4556,45 +4556,45 @@ Running…	正在运行…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	使用此提供商的运行不再按步数暂停。可在设置中重新开启。
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	在此计算机上运行 {agent}。适用其自己的登录、限制和费用。其 shell、文件和网络访问遵循其权限。
 Russia	俄罗斯
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	RustGIS 操作：{access} 智能体自己的 shell、文件和网络访问遵循其权限。
-RustGIS bookmarks	RustGIS 书签
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	RustGIS 无法确认之前保存的密钥是否已从系统钥匙串中删除。
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS 无法保留 GeoLibre 工具列表；下次访问时将重新列出
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS 无法打开 {file}，因此直到最后一次自动保存的更改将作为单独的副本打开。
-RustGIS couldn't reach the server.	RustGIS 无法连接到服务器。
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS 无法记录某些更改，因此正在保留新的恢复副本。
-RustGIS couldn't record which changes are missing. {error}	RustGIS 无法记录缺失了哪些更改。{error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS 无法另存您的更改的原始记录。
-RustGIS deep learning package	RustGIS 深度学习包
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	RustGIS 上次未正常关闭，因此本次以 World Atlas 启动，而不是你的启动工程。准备好后，请从“工程”菜单打开该工程。
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS 没有此工具。请安装提供该工具的工具集，或删除该节点。
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS 记录更改时落后了，因此正在保留新的恢复副本。
-RustGIS field package	RustGIS 外业数据包
-RustGIS Help	RustGIS 帮助
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS 是一款用纯 Rust 编写的免费开源 GIS。它可在桌面和浏览器中运行，并且每个操作都是一条命令，也可以在命令行中运行。
-RustGIS is closing	RustGIS 正在关闭
-RustGIS items	RustGIS 项目
-RustGIS layer file	RustGIS 图层文件
-RustGIS layers, maps and projects	RustGIS 图层、地图和工程
-RustGIS layout	RustGIS 布局
-RustGIS maps and projects	RustGIS 地图和工程
-RustGIS model	RustGIS 模型
-RustGIS or Jupyter notebook	RustGIS 或 Jupyter 笔记本
-RustGIS plugin	RustGIS 插件
-RustGIS presentation	RustGIS 演示文稿
-RustGIS project	RustGIS 工程
-RustGIS project template	RustGIS 工程模板
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	RustGIS 上次运行时发生内部错误。详细信息在 {path} 中，请将其附加到错误报告。
-RustGIS report or report template	RustGIS 报表或报表模板
-RustGIS runs it and writes the outcome to:	RustGIS 会执行脚本，并将结果写入：
-RustGIS styles	RustGIS 样式
-RustGIS task	RustGIS 任务
-RustGIS was updated to {version}.	RustGIS 已更新到 {version}。
-RustGIS {latest} is available.	RustGIS {latest} 已发布。
-RustGIS {version} installs when RustGIS closes.	RustGIS {version} 将在 RustGIS 关闭时安装。
-RustGIS {version} is the latest version.	RustGIS {version} 是最新版本。
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version} 未安装：请通过“帮助 › 检查更新”重试，或从发布页面安装。
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	MappaGIS 操作：{access} 智能体自己的 shell、文件和网络访问遵循其权限。
+MappaGIS bookmarks	MappaGIS 书签
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	MappaGIS 无法确认之前保存的密钥是否已从系统钥匙串中删除。
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS 无法保留 GeoLibre 工具列表；下次访问时将重新列出
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS 无法打开 {file}，因此直到最后一次自动保存的更改将作为单独的副本打开。
+MappaGIS couldn't reach the server.	MappaGIS 无法连接到服务器。
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS 无法记录某些更改，因此正在保留新的恢复副本。
+MappaGIS couldn't record which changes are missing. {error}	MappaGIS 无法记录缺失了哪些更改。{error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS 无法另存您的更改的原始记录。
+MappaGIS deep learning package	MappaGIS 深度学习包
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	MappaGIS 上次未正常关闭，因此本次以 World Atlas 启动，而不是你的启动工程。准备好后，请从“工程”菜单打开该工程。
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS 没有此工具。请安装提供该工具的工具集，或删除该节点。
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS 记录更改时落后了，因此正在保留新的恢复副本。
+MappaGIS field package	MappaGIS 外业数据包
+MappaGIS Help	MappaGIS 帮助
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS 是一款用纯 Rust 编写的免费开源 GIS。它可在桌面和浏览器中运行，并且每个操作都是一条命令，也可以在命令行中运行。
+MappaGIS is closing	MappaGIS 正在关闭
+MappaGIS items	MappaGIS 项目
+MappaGIS layer file	MappaGIS 图层文件
+MappaGIS layers, maps and projects	MappaGIS 图层、地图和工程
+MappaGIS layout	MappaGIS 布局
+MappaGIS maps and projects	MappaGIS 地图和工程
+MappaGIS model	MappaGIS 模型
+MappaGIS or Jupyter notebook	MappaGIS 或 Jupyter 笔记本
+MappaGIS plugin	MappaGIS 插件
+MappaGIS presentation	MappaGIS 演示文稿
+MappaGIS project	MappaGIS 工程
+MappaGIS project template	MappaGIS 工程模板
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	MappaGIS 上次运行时发生内部错误。详细信息在 {path} 中，请将其附加到错误报告。
+MappaGIS report or report template	MappaGIS 报表或报表模板
+MappaGIS runs it and writes the outcome to:	MappaGIS 会执行脚本，并将结果写入：
+MappaGIS styles	MappaGIS 样式
+MappaGIS task	MappaGIS 任务
+MappaGIS was updated to {version}.	MappaGIS 已更新到 {version}。
+MappaGIS {latest} is available.	MappaGIS {latest} 已发布。
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS {version} 将在 MappaGIS 关闭时安装。
+MappaGIS {version} is the latest version.	MappaGIS {version} 是最新版本。
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version} 未安装：请通过“帮助 › 检查更新”重试，或从发布页面安装。
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4610,7 +4610,7 @@ S3…	S3…
 Sa	六
 Same	相同
 Sample data (Natural Earth)	示例数据（Natural Earth）
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	示例数据 © Natural Earth（公有领域）。RustGIS 采用 Apache-2.0 许可证。
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	示例数据 © Natural Earth（公有领域）。MappaGIS 采用 Apache-2.0 许可证。
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	示例数据：Natural Earth（公有领域）。采用 Apache-2.0 许可证。
 Sans-serif	无衬线
 Satellite Embedding Change	卫星嵌入向量变化
@@ -4812,7 +4812,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	查看错误报告所需的诊断信息，然后复制，或在 GitHub 上打开错误报告。
 See the map as people with colour vision deficiencies do.	以色觉缺陷人士的视角查看地图。
 See the tools you've run.	查看已运行的工具。
-See whether a newer RustGIS has been released.	检查是否发布了更新的 RustGIS。
+See whether a newer MappaGIS has been released.	检查是否发布了更新的 MappaGIS。
 seed	随机种子
 SELECT	SELECT
 Select	选择
@@ -4928,7 +4928,7 @@ Set the pixels inside a polygon	设置多边形内的像素
 Set the pixels inside a polygon.	设置多边形内的像素。
 Set Up the Assistant	设置助手
 Settings	设置
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	设置正忙。全量读取内存上限已在本次运行中更改。RustGIS 将重试保存。
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	设置正忙。全量读取内存上限已在本次运行中更改。MappaGIS 将重试保存。
 Settings › Customize	设置 › 自定义
 Settings › Customize › Keyboard Shortcuts	设置 › 自定义 › 键盘快捷键
 Settings › Datum Grids	设置 › 基准转换格网
@@ -5102,8 +5102,8 @@ signed in	已登录
 Signed in as {name}.	已以 {name} 身份登录。
 Signed in to {portal}	已登录 {portal}
 Signed in to {portal} as {user}	已以 {user} 身份登录 {portal}
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	已在此电脑上退出，但 OpenAI 未确认。你可以在 ChatGPT 设置中断开 RustGIS。
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	已在此电脑上退出，但无法读取系统钥匙串，因此未请求 OpenAI 结束会话。你可以在 ChatGPT 设置中断开 RustGIS。
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	已在此电脑上退出，但 OpenAI 未确认。你可以在 ChatGPT 设置中断开 MappaGIS。
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	已在此电脑上退出，但无法读取系统钥匙串，因此未请求 OpenAI 结束会话。你可以在 ChatGPT 设置中断开 MappaGIS。
 Significance level	显著性水平
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	使用 ChatGPT 登录需在桌面界面中设置：更多 › 使用桌面界面。
 Signing in with ChatGPT works in the desktop app.	使用 ChatGPT 登录仅适用于桌面应用。
@@ -5164,7 +5164,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	部分内容仍在加载：请按“预览”重新绘制。
 Some images aren't shown: the notebook's images use all the memory set aside for them.	部分图像未显示：笔记本的图像已用完为其预留的内存。
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	工程中的部分 S3 数据源正在等待您选择读取它们的已保存连接
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	RustGIS 关闭时，本次会话中更改的部分设置未保存：{why}。
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	MappaGIS 关闭时，本次会话中更改的部分设置未保存：{why}。
 something assumed	有内容被假定
 Sort	排序
 Sort by	排序方式
@@ -5484,10 +5484,10 @@ The agent exited. Send a message to start a new session.	智能体已退出。�
 The agent session closed after being idle. Send a message to start a new session.	智能体会话因空闲而关闭。发送消息以开始新会话。
 The agent session closed.	智能体会话已关闭。
 The agent stopped before it could start.	智能体在启动前已停止。
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	智能体自己的 shell、文件和网络访问遵循该智能体的权限。RustGIS 仅控制它通过 RustGIS 执行的操作。
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	智能体自己的 shell、文件和网络访问遵循该智能体的权限。MappaGIS 仅控制它通过 MappaGIS 执行的操作。
 The agent's requests that offer a one-time approval are allowed automatically.	智能体提供一次性批准的请求将被自动允许。
 The AI Assistant is off. Pictures not attached: {n}.	AI 助手已关闭。未附加的图片：{n}。
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	AI 助手的对话会保留到 RustGIS 关闭：重新打开此扩展即可看到。
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	AI 助手的对话会保留到 MappaGIS 关闭：重新打开此扩展即可看到。
 The AI Assistant's full access ended.	AI 助手的完全访问权限已结束。
 The AI Assistant's running request was stopped; what it had already done stays.	AI 助手正在运行的请求已停止；已完成的部分会保留。
 The angles run counterclockwise, as in mathematics	角度按逆时针方向增加，与数学中相同
@@ -5503,7 +5503,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	输入的区域跨越 ±180°：在该处被截断。
 The arrangement picked is no longer saved: pick the placement again.	所选的排列方式已不再保存：请重新选择放置方式。
 The arrangement that moves the surrounds least off their corners and covers the map least.	使整饰要素偏离其角落最少、覆盖地图最少的排列方式。
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	助手可以不经询问使用文件、互联网、脚本和已安装的插件。对于受保护或无法识别的文件路径、SQL 查询、插件安装、连接、登录、已保存的凭据、应用设置以及替换工程，仍会询问。此设置持续到 RustGIS 关闭为止。
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	助手可以不经询问使用文件、互联网、脚本和已安装的插件。对于受保护或无法识别的文件路径、SQL 查询、插件安装、连接、登录、已保存的凭据、应用设置以及替换工程，仍会询问。此设置持续到 MappaGIS 关闭为止。
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	助手使用某个技能时会遵循其说明。无论说明写了什么，需要你批准的命令仍会询问。
 The assistant is busy; stop it or wait for it to finish.	助手正忙；请停止它或等待其完成。
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	助手会不经询问运行文件、互联网、脚本和插件操作。单击可返回“询问”
@@ -5524,7 +5524,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	浏览器无法安排计时器
 the browser could not schedule the next part of the read	浏览器无法安排读取的下一部分
 the browser couldn't process the authenticated request	浏览器无法处理经过身份验证的请求
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	浏览器未向 RustGIS 提供剪贴板（{why}）：请使用 {keys} 粘贴。
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	浏览器未向 MappaGIS 提供剪贴板（{why}）：请使用 {keys} 粘贴。
 the browser kept neither a copy of it nor where to download it	浏览器既未保存其副本，也未保存其下载地址
 the browser refused the read	浏览器拒绝了读取
 the browser refused the removal	浏览器拒绝了删除
@@ -5557,17 +5557,17 @@ The cross is off the map: move the map under it.	十字在地图之外：请将�
 the CSV being imported	正在导入的 CSV
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	编辑输入时当前高程保持有效。单击“应用高程”以应用该值和单位。
 The cursor's line and column, and how many characters are selected	光标所在的行和列，以及选中了多少个字符
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	数据源尚未保存：另一个 RustGIS 实例正占用其首选项。正在重试。
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	数据源未保存：较新版本的 RustGIS 以此版本无法读取的格式保存了它们，因此保持原样。
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	RustGIS 关闭时，本次会话中更改的数据源未保存：{why}。
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	数据源尚未保存：另一个 MappaGIS 实例正占用其首选项。正在重试。
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	数据源未保存：较新版本的 MappaGIS 以此版本无法读取的格式保存了它们，因此保持原样。
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	MappaGIS 关闭时，本次会话中更改的数据源未保存：{why}。
 The database's table names for completion couldn't be read: {reason}	无法读取用于补全的数据库表名：{reason}
-The dataset has nothing RustGIS can add	该数据集中没有 RustGIS 可添加的内容
+The dataset has nothing MappaGIS can add	该数据集中没有 MappaGIS 可添加的内容
 The default: projection and datum, filled in on the sheet	默认：投影和基准面，填写在图幅上
 The default: projection, datum and graticule, filled in on the sheet	默认：投影、基准面和经纬网，填写在图幅上
 the deletion	删除操作
 The desktop app adds data cubes	桌面应用可添加数据立方体
 The desktop interface is on. View › Touch Interface brings this one back.	桌面界面已开启。“视图 › 触控界面”可切换回此界面。
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	设备内存不足：RustGIS 已丢弃为加快绘制而保留的地图瓦片和图形。需要时会重新生成或下载。
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	设备内存不足：MappaGIS 已丢弃为加快绘制而保留的地图瓦片和图形。需要时会重新生成或下载。
 The distance between lines, as a multiple of the usual	行与行之间的距离，以常规行距的倍数表示
 The distance between two marks along the line	沿线两个标记之间的距离
 The distance to widen by is a number, 0 or more	扩展距离是一个数字，大于或等于 0
@@ -5627,13 +5627,13 @@ The image context changed. Select the image again before drawing.	图像上下�
 the images' projected system, else degrees	影像的投影坐标系，否则为度
 The index was started, but the formula was not remembered: {why}	指数已开始，但公式未被记住：{why}
 The installed GeoLibre runner lists no tools.	已安装的 GeoLibre 运行器未列出任何工具。
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	已下载并校验安装程序。RustGIS 将关闭、安装更新并重新打开。
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	已下载并校验安装程序。MappaGIS 将关闭、安装更新并重新打开。
 The instance after the backslash is empty: name it, or take the backslash out	反斜杠后的实例为空：请填写实例名，或删除反斜杠
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	界面颜色、间距和文字大小：内置主题或 themes 文件夹中的文件。
 The interface thread was held {held}, over {limit}: {steps}	界面线程被占用了 {held}，超过 {limit}：{steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	互联网、导出文件的下载、脚本和已安装的插件会直接运行而不询问。安装插件、更改连接、登录、已保存的凭据或应用设置，以及替换工程之前仍会询问。此设置持续到您关闭或重新加载此页面为止。
 the item's id or collection is too long to check against its document	项目的 id 或集合过长，无法与其文档核对
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	未读取该项目自身的文档：{e}。以下是 RustGIS 改为读取的内容：前 100 个普通属性，长文本已截断。
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	未读取该项目自身的文档：{e}。以下是 MappaGIS 改为读取的内容：前 100 个普通属性，长文本已截断。
 The job covers the map view	作业覆盖地图视图
 The kept tool translations can't be read: {error}	无法读取已保存的工具翻译：{error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	密钥作为此参数添加到发往此地址的每个请求中。它从不保存在连接或工程中。
@@ -5664,7 +5664,7 @@ the layout export	布局导出
 The legend couldn't be loaded.	无法加载图例。
 The level every feature's outline draws at, over that level's fills	所有要素的轮廓绘制所在的级别，位于该级别填充之上
 The link doesn't say its STAC API: Find Items searches {api}	该链接未注明其 STAC API：“查找项目”将搜索 {api}
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	要浏览的插件列表。留空则使用 RustGIS 插件库。
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	要浏览的插件列表。留空则使用 MappaGIS 插件库。
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	定位器和图例位于此样式的栏中：只有指北针和比例尺占用这些角落。
 The log cut it short or took its secrets out: it would run only in part	日志截断了它或移除了其中的密钥：它只能部分运行
 The login is available for this session but was not remembered on this computer.	登录信息可在本次会话中使用，但未在此计算机上记住。
@@ -5684,7 +5684,7 @@ The map has no raster with a colour scale.	地图中没有带色阶的栅格。
 The map has no tile archive read from a file.	地图中没有从文件读取的瓦片归档。
 The map is drawn in this system already	地图已在此坐标系中绘制
 The map is tilted. Circle and box editing requires zero pitch.	地图处于倾斜状态。编辑圆形和矩形框需要俯仰角为零。
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	RustGIS 中地图未显示在屏幕上（正在显示布局或目录），因此已在屏幕外绘制
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	MappaGIS 中地图未显示在屏幕上（正在显示布局或目录），因此已在屏幕外绘制
 the map it was asked for isn't open	所请求的地图未打开
 The map view as it is now	当前的地图视图
 The map was switched or renamed since the bookmark was picked: pick it again.	自选择书签后，地图已切换或重命名：请重新选择。
@@ -5814,11 +5814,11 @@ The same size on the screen at every zoom.	在任何缩放级别下屏幕上大�
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	示例瓦片会改变连接的源（origin）。要使用已保存的登录信息测试，请使用具体的主机名。
 The saved area coordinates are invalid	已保存的区域坐标无效
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	无法读取已保存的出版布局排列：它们保持原样，现在保存的排列只保留到应用关闭为止。
-The saved changes were modified while RustGIS was restoring them.	RustGIS 恢复保存的更改时，这些更改已被修改。
+The saved changes were modified while MappaGIS was restoring them.	MappaGIS 恢复保存的更改时，这些更改已被修改。
 The saved coordinate format isn't known to this version, so map coordinates are shown.	此版本不识别保存的坐标格式，因此显示地图坐标。
 The saved copy of your changes is damaged.	您的更改的保存副本已损坏。
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	无法使用已保存的出版布局收藏排列方式（{why}），因此改用“classic”。
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	无法读取已保存的公式（已损坏，或来自更新版本的 RustGIS），因此保持原样
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	无法读取已保存的公式（已损坏，或来自更新版本的 MappaGIS），因此保持原样
 The saved login could not be forgotten. The connection was not changed.	无法清除已保存的登录信息。连接未更改。
 The saved login could not be used. Enter it again.	无法使用已保存的登录信息。请重新输入。
 The saved login is unavailable. Enter it for this session.	已保存的登录信息不可用。请为本次会话输入。
@@ -5831,7 +5831,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	应用启动时无法读取保存的地形预设，因此此更改不会与首选项一起保留：它仅持续到应用关闭为止。
 The saved S3 connection no longer matches this source.	已保存的 S3 连接与此数据源不再匹配。
 The saved sign-in changed. Select your account again.	保存的登录信息已更改。请重新选择账户。
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	保存的线程设置“{value}”不是 1 到 1024 的数字；RustGIS 使用默认值。
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	保存的线程设置“{value}”不是 1 到 1024 的数字；MappaGIS 使用默认值。
 The saved whole-read memory cap couldn't be read. Using Automatic.	无法读取已保存的全量读取内存上限。将使用自动。
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	此版本不支持已保存的全量读取内存上限。将使用自动。
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	保存的世界观“{code}”不是此版本所认识的，因此在您选择之前将被忽略
@@ -5887,7 +5887,7 @@ The slider's span, step and playback are on View › Time.	滑块的时间跨度
 The smallest size the label shrinks to.	标注可缩小到的最小大小。
 The source changed. Preview the conversion again.	源数据已更改，请重新预览转换结果。
 The start-up project {path} didn't open: {error}	无法打开启动工程 {path}：{error}
-The start-up project {path} isn't a RustGIS project file.	启动工程 {path} 不是 RustGIS 工程文件。
+The start-up project {path} isn't a MappaGIS project file.	启动工程 {path} 不是 MappaGIS 工程文件。
 the start-up projection	启动时的投影
 The statistic wasn't added: each field takes at most {limit} characters.	未添加统计量：每个字段最多 {limit} 个字符。
 The step's layer {name} isn't in the map.	此步骤的图层 {name} 不在地图中。
@@ -5901,7 +5901,7 @@ The summary failed unexpectedly	汇总意外失败
 The summary finished after another project was opened, so it wasn't added	汇总完成时已打开另一个工程，因此未添加
 The system keychain could not complete the request.	系统钥匙串无法完成该请求。
 The system keychain is locked or access was refused.	系统钥匙串已锁定或访问被拒绝。
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	系统钥匙串不可用，因此不会记住此登录：它在 RustGIS 关闭前有效。
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	系统钥匙串不可用，因此不会记住此登录：它在 MappaGIS 关闭前有效。
 The system keychain is unavailable.	系统钥匙串不可用。
 The system refused a thread to do this on ({error}); try again	系统拒绝为此操作提供线程（{error}）；请重试
 the system refused a thread to read them on ({error})	系统拒绝提供读取它们的线程（{error}）
@@ -5983,8 +5983,8 @@ There is nothing to frame there: pick another map extent.	该处没有可框选�
 Thermal	热力
 These changes can't be restored because {file} can't be opened.	无法恢复这些更改，因为无法打开 {file}。
 These changes can't be restored because {file} was changed since.	无法恢复这些更改，因为 {file} 此后已更改。
-These changes need a newer version of RustGIS.	这些更改需要更新版本的 RustGIS。
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	这些诊断信息有助于他人找出问题所在：此 RustGIS 和计算机、遇到的错误、以可重新运行的脚本形式记录的最近命令，以及消息。RustGIS 能识别的登录信息和密钥会被移除，但并非所有密码都能与其他文本区分开，文件路径和图层名称也会保留。请先阅读，并删除任何不想分享的内容：“复制”和“在 GitHub 上报告”会使用你保留的文本。
+These changes need a newer version of MappaGIS.	这些更改需要更新版本的 MappaGIS。
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	这些诊断信息有助于他人找出问题所在：此 MappaGIS 和计算机、遇到的错误、以可重新运行的脚本形式记录的最近命令，以及消息。MappaGIS 能识别的登录信息和密钥会被移除，但并非所有密码都能与其他文本区分开，文件路径和图层名称也会保留。请先阅读，并删除任何不想分享的内容：“复制”和“在 GitHub 上报告”会使用你保留的文本。
 These layers share no numeric field.	这些图层没有共同的数值字段。
 Thesis figure, full page (160 × 225 mm)	论文插图，整页（160 × 225 mm）
 Thesis figure, half page (160 × 110 mm)	论文插图，半页（160 × 110 mm）
@@ -6026,23 +6026,23 @@ This font isn't installed here, so the text is drawn in the serif	此处未安�
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	此图像不能用作标记：像素超过 {side} × {side}；请将其缩小
 This image can't be a marker: it is an SVG that isn't UTF-8 text	此图片不能用作标记：它是一个不是 UTF-8 文本的 SVG
 This image can't be a marker: it is an SVG too small to draw	此图片不能用作标记：它是一个太小而无法绘制的 SVG
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	此图片不能用作标记：它是一个样式表、元素属性、命名空间或实体的读取量超出 RustGIS 允许范围的 SVG
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	此图片不能用作标记：它是一个含有 RustGIS 无法确定大小的半径的 SVG（以 em 或 ex 为单位，或为以 em 或 ex 为单位的尺寸的 %，或为超过 100% 的嵌套尺寸的 %）
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	此图片不能用作标记：它是一个包含滤镜、文本、图像、动画或指向其他文件的链接的 SVG，RustGIS 不会在标记图像中绘制这些内容
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	此图片不能用作标记：它是一个样式表、元素属性、命名空间或实体的读取量超出 MappaGIS 允许范围的 SVG
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	此图片不能用作标记：它是一个含有 MappaGIS 无法确定大小的半径的 SVG（以 em 或 ex 为单位，或为以 em 或 ex 为单位的尺寸的 %，或为超过 100% 的嵌套尺寸的 %）
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	此图片不能用作标记：它是一个包含滤镜、文本、图像、动画或指向其他文件的链接的 SVG，MappaGIS 不会在标记图像中绘制这些内容
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	此图片不能用作标记：它是一个 XML 节点超过 40,000 个或嵌套深于 64 层的 SVG
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	此图片不能用作标记：它是一个需绘制内容多于 {side} × {side} 图像的 SVG
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	此图片不能用作标记：其 base64 长度超过 {mib} MiB；请将其缩小
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	此图片不能用作标记：它不是可读取的 PNG、JPEG 或 SVG
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	此图像不能用作标记：RustGIS 在重启前可解码的标记图像已达上限；请重启后再使用其他图像
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	此图像不能用作标记：MappaGIS 在重启前可解码的标记图像已达上限；请重启后再使用其他图像
 This image is too large for a marker: at most about 1.5 MiB	此图像过大，无法用作标记：最大约 1.5 MiB
 This image is unavailable. Choose another image or No image.	此图像不可用。请选择其他图像或“无图像”。
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	这是拉取请求预览。各预览共享浏览器存储，因此此预览不会在其中保存任何内容：设置、AI 提供商密钥和地址以及插件设置仅持续到页面关闭为止。
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	这是普通多边形。若要将其作为精确形状编辑，请右键单击它并选择“转换为形状…”；否则请使用“编辑折点”。
 this is not a file	不是文件
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	此项目没有可读取的自身地址，因此以下是 RustGIS 读取的内容：前 100 个普通属性，长文本已截断。
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	此项目没有可读取的自身地址，因此以下是 MappaGIS 读取的内容：前 100 个普通属性，长文本已截断。
 This item has no band {names}	此项目没有波段 {names}
 This item is from a local or private network, whose files Bands and Index don't read yet	此条目来自本机或专用网络，波段与指数功能暂不读取此类文件
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	此项目自身的地址过长，无法读取（超过 2,000 个字符），因此以下是 RustGIS 读取的内容：前 100 个普通属性，长文本已截断。
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	此项目自身的地址过长，无法读取（超过 2,000 个字符），因此以下是 MappaGIS 读取的内容：前 100 个普通属性，长文本已截断。
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	此图层有其文件中尚没有的编辑。“发布到源”会将它们写入文件。
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	此图层有其文件中没有的编辑，并且文件自读取后已在磁盘上更改。“发布到源”会拒绝写入而不是覆盖该更改；“导出要素”会将编辑保存在新文件中。
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	此图层有其文件中没有的编辑。在文件恢复为读取时的状态之前，“发布到源”无法写入它们；“导出要素”会将它们保存在新文件中。
@@ -6061,7 +6061,7 @@ This map's thumbnail, from an image.	此地图的缩略图，来自图像。
 This map's thumbnail, from the view.	此地图的缩略图，来自视图。
 This platform does not report the system theme	此平台不报告系统主题
 This plugin can:	此插件可以：
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	此插件作为程序在您的计算机上运行，位于 RustGIS 沙箱之外。它能做您能做的任何事：读取和更改您的文件、使用网络以及运行其他程序。请仅在信任其作者时安装。
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	此插件作为程序在您的计算机上运行，位于 MappaGIS 沙箱之外。它能做您能做的任何事：读取和更改您的文件、使用网络以及运行其他程序。请仅在信任其作者时安装。
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	此多边形是在“编辑”中开始的。要应用当前类，请选择“指定给所选注记”。
 This project	此项目
 This project uses a connection for {origin} that is not saved on this computer.	此工程使用了一个 {origin} 的连接，但此计算机上未保存该连接。
@@ -6080,8 +6080,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	此步骤
 This step names no tool to show.	此步骤未指定要显示的工具。
 This value cannot be shown as a list. Edit its JSON below.	此值无法显示为列表。请在下方编辑其 JSON。
-This version of RustGIS can't check {file} to restore these changes.	此版本的 RustGIS 无法检查 {file}，因此无法恢复这些更改。
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	此版本的 RustGIS 无法检查 {file}，因此直到最后一次自动保存的更改将作为单独的副本打开。
+This version of MappaGIS can't check {file} to restore these changes.	此版本的 MappaGIS 无法检查 {file}，因此无法恢复这些更改。
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	此版本的 MappaGIS 无法检查 {file}，因此直到最后一次自动保存的更改将作为单独的副本打开。
 Threads	线程
 Thumbnail	缩略图
 Tick length	刻度长度
@@ -6223,7 +6223,7 @@ Turn Labels Off	关闭标注
 Turn labels on or off.	打开或关闭标注。
 Turn Off	关闭
 Turn off for collections without eo:cloud_cover	对于没有 eo:cloud_cover 的集合请关闭
-Turn on or off the optional parts of RustGIS, such as Imagery.	开启或关闭 RustGIS 的可选部分，例如影像。
+Turn on or off the optional parts of MappaGIS, such as Imagery.	开启或关闭 MappaGIS 的可选部分，例如影像。
 Turn on the Basemaps plugin	启用底图插件
 Turn the mark by the layer's rotation field, its offset with it	按图层的旋转字段旋转标记，其偏移也随之旋转
 Turn the time slider off: every feature shows again.	关闭时间滑块：所有要素将再次显示。
@@ -6305,7 +6305,7 @@ Unknown shortcut binding field.	未知的快捷键绑定字段。
 Unknown shortcut command.	未知的快捷键命令。
 unknown tab: give general, source, display, query or time	未知选项卡：请使用 general、source、display、query 或 time
 UNKNOWN TOOL	未知工具
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	卸载 GeoLibre 工具，并在 RustGIS 启动时不再加载。
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	卸载 GeoLibre 工具，并在 MappaGIS 启动时不再加载。
 Unsaved changes	未保存的更改
 Unsplit Line	合并分割线
 Unsplit Lines	合并线
@@ -6512,7 +6512,7 @@ Weekly usage	每周用量
 Weight	权重
 Weight Statistics	加权统计
 Weights	权重
-Welcome to RustGIS	欢迎使用 RustGIS
+Welcome to MappaGIS	欢迎使用 MappaGIS
 West	西
 West must be less than East, and South less than North.	西必须小于东，南必须小于北。
 West {west}, South {south}, East {east}, North {north}	西 {west}，南 {south}，东 {east}，北 {north}
@@ -6523,8 +6523,8 @@ WGS 84 / Web Mercator	WGS 84 / Web Mercator
 What each slice or bar says beside it: its value, its share in percent, or both	在每个扇区或条形旁显示的内容：数值、百分比或两者
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	行放不下框时让步的内容：文本大小、列数，或不让步而省略最后几行
 What happened	发生了什么
-What RustGIS opens with: the World Atlas sample or a blank map.	RustGIS 启动时打开的内容：World Atlas 示例或空白地图。
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	RustGIS 启动时打开的内容：World Atlas 示例、空白地图、你选择的工程，或上次打开或保存的工程。
+What MappaGIS opens with: the World Atlas sample or a blank map.	MappaGIS 启动时打开的内容：World Atlas 示例或空白地图。
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	MappaGIS 启动时打开的内容：World Atlas 示例、空白地图、你选择的工程，或上次打开或保存的工程。
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	经纬网绘制的内容：经纬线、量测格网、UTM 带或 MGRS 格网。
 What the map view shows.	地图视图显示的内容。
 What the walls stand on: the ground, a field or the constant Base (m).	墙体立于何处：地面、字段或常量“底部（m）”。
@@ -6539,8 +6539,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	输入的内容未保留：输入时消息已发送。
 What's near a point	某点附近有什么
 What's new	新功能
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	当坐标系精度最高的基准转换需要本地缺少的格网时，从 PROJ 格网服务器（cdn.proj.org）下载。关闭此选项后，本次会话仍会使用已下载的格网。
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	当坐标系精度最高的基准转换需要本地缺少的格网时，从 PROJ 格网服务器（cdn.proj.org）下载。关闭后仍会使用已下载的格网。如需停用，请删除 RustGIS 应用数据中的 datum-grids 文件夹并重启。PROJ 自带或另外安装的格网仍可使用。
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	当坐标系精度最高的基准转换需要本地缺少的格网时，从 PROJ 格网服务器（cdn.proj.org）下载。关闭此选项后，本次会话仍会使用已下载的格网。
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	当坐标系精度最高的基准转换需要本地缺少的格网时，从 PROJ 格网服务器（cdn.proj.org）下载。关闭后仍会使用已下载的格网。如需停用，请删除 MappaGIS 应用数据中的 datum-grids 文件夹并重启。PROJ 自带或另外安装的格网仍可使用。
 When a file holds several layers, choose the ones to add instead of adding them all.	当文件包含多个图层时，选择要添加的图层，而不是全部添加。
 When its place is taken, the label tries the other places round the point, corners first.	当其位置被占用时，标注会尝试点周围的其他位置，优先角部。
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	标注在其大小下无处可放时，会以最多三种更小的大小、直至此大小，重新尝试所有位置。不适用于手动移动的标注、显示所有标注的类别，也不适用于与线垂直的标注，或在有参考线时沿参考线的标注。
@@ -6801,7 +6801,7 @@ Zoom: the map's zoom level, as web maps count it. Bearing: the direction the top
 {name} has no package for {platform}. It is available for: {platforms}.	{name} 没有适用于 {platform} 的软件包。可用于：{platforms}。
 {name} is already set by {path}	{name} 已由 {path} 设置
 {name} is larger than {mb} MB	{name} 大于 {mb} MB
-{name} is not a text file: RustGIS opens GeoJSON, CSV, GeoTIFF and .rgis here	{name} 不是文本文件。RustGIS 可在此处打开 GeoJSON、CSV、GeoTIFF 和 .rgis 文件。
+{name} is not a text file: MappaGIS opens GeoJSON, CSV, GeoTIFF and .rgis here	{name} 不是文本文件。MappaGIS 可在此处打开 GeoJSON、CSV、GeoTIFF 和 .rgis 文件。
 {name} is off: its tab and commands are hidden.	已停用 {name}，其选项卡和命令已隐藏。
 {name} is on.	已启用 {name}。
 {name} now reads {n} project sources	{name} 现已读取 {n} 个工程数据源
@@ -6810,7 +6810,7 @@ Zoom: the map's zoom level, as web maps count it. Bearing: the direction the top
 {name} now reads {n} project sources; {reading} still being read and {failed} could not be read	{name} 现已读取 {n} 个工程数据源，另有 {reading} 个正在读取，{failed} 个读取失败
 {name} runs as a program on your computer: it needs the desktop app or rustgis-cli.	{name} 作为程序在您的计算机上运行：需要桌面应用或 rustgis-cli。
 {name} was withdrawn from the plugin registry: {reason}	{name} 已从插件库下架：{reason}
-{name} {version} needs RustGIS {min} or newer; this is {this}.	{name} {version} 需要 RustGIS {min} 或更高版本，当前版本为 {this}。
+{name} {version} needs MappaGIS {min} or newer; this is {this}.	{name} {version} 需要 MappaGIS {min} 或更高版本，当前版本为 {this}。
 {name}: 1 control character at an end of the name was removed	{name}：已移除名称首尾的 1 个控制字符
 {name}: 1 control character in the name was shown as a space	{name}：名称中有 1 个控制字符，已显示为空格
 {name}: 1 size was held to what the window draws	{name}：已将 1 个尺寸限制在窗口可绘制的范围内
@@ -6849,7 +6849,7 @@ Zoom: the map's zoom level, as web maps count it. Bearing: the direction the top
 {n} files	{n} 个文件
 {n} found where the map is	在当前地图范围内找到 {n} 项
 {n} found; the map holds more than one search reads: zoom in for the rest	找到 {n} 项。当前范围内的结果超过单次检索上限，请放大地图查看其余结果
-{n} installed plugins couldn't be read (from a newer RustGIS, or damaged): they aren't loaded, and are kept as they were.	{n} 个已安装插件无法读取（可能来自新版 RustGIS，或文件已损坏）。已保留原文件并跳过加载。
+{n} installed plugins couldn't be read (from a newer MappaGIS, or damaged): they aren't loaded, and are kept as they were.	{n} 个已安装插件无法读取（可能来自新版 MappaGIS，或文件已损坏）。已保留原文件并跳过加载。
 {n} items in {bucket}	{bucket} 中有 {n} 个条目
 {n} layers	{n} 个图层
 {n} layers in {k} categories	{k} 个类别，共 {n} 个图层

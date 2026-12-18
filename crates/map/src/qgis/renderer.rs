@@ -1,4 +1,4 @@
-//! QGIS renderers (`<renderer-v2>`) as RustGIS ones: single symbol, categorized (Unique Values, by
+//! QGIS renderers (`<renderer-v2>`) as MappaGIS ones: single symbol, categorized (Unique Values, by
 //! a field or an expression), graduated (Graduated Colors), rule-based (Unique Values on one field
 //! or by an expression), the null renderer, 2.5D (an extrusion), the heat map, point clusters and
 //! displacement (each with the renderer inside it), and the renderers that wrap another (inverted
@@ -35,7 +35,7 @@ pub(super) fn read(r: Node, layer: &str, style: &mut Style, report: &mut Report)
     }
     // Classes switched off are kept only where they matter: in a point cluster or displacement
     // renderer, which leaves them out of its groups. Elsewhere a switched-off class draws
-    // nothing either way, and the project needn't require what an older RustGIS can't read.
+    // nothing either way, and the project needn't require what an older MappaGIS can't read.
     if style.cluster.is_none()
         && style.displacement.is_none()
         && let Some(renderer) = style.renderer.as_mut()
@@ -63,7 +63,7 @@ fn read_depth(r: Node, layer: &str, style: &mut Style, report: &mut Report, dept
     let order_by = "features drawn in the order QGIS's order-by sets, drawn in the data's order";
     if r.attribute("enableorderby") == Some("1") {
         if r.attribute("type") == Some("25dRenderer") {
-            // A 2.5D renderer's order-by is QGIS's farthest-first: RustGIS paints its extrusions
+            // A 2.5D renderer's order-by is QGIS's farthest-first: MappaGIS paints its extrusions
             // by their depth itself, in the oblique and the tilted view alike, so it is said only
             // for a layer left flat.
             style.extrusion_flat_notes.push(order_by.to_string());
@@ -248,12 +248,12 @@ pub(super) fn field_name(attr: &str) -> Option<String> {
         .then(|| unquoted.to_string())
 }
 
-/// QGIS's 2.5D renderer as RustGIS's extrusion: polygons raised by the height its layer variable
+/// QGIS's 2.5D renderer as MappaGIS's extrusion: polygons raised by the height its layer variable
 /// `qgis_25d_height` gives (an expression: a number, a field, or a field times a number here; in
 /// the layer's units, made metres where the layer is added, [`super::Style::check_extrusion`]),
 /// roofs of its roof colour, walls shaded when its wall shading is on, and a cast shadow when its
 /// shadow is. QGIS draws the roof shifted by the height at its angle (`qgis_25d_angle`, 70° from
-/// east by default) on the map; RustGIS's oblique view raises it straight up the screen.
+/// east by default) on the map; MappaGIS's oblique view raises it straight up the screen.
 fn two_and_a_half_d<'a, 'i>(
     r: Node<'a, 'i>,
     layer: &str,
@@ -304,7 +304,7 @@ fn two_and_a_half_d<'a, 'i>(
         report.skipped(
             layer,
             format!(
-                "its 2.5D height `{}`, which RustGIS's extrusion doesn't take (a number above 0, a field, or a field times a number above 0): drawn flat",
+                "its 2.5D height `{}`, which MappaGIS's extrusion doesn't take (a number above 0, a field, or a field times a number above 0): drawn flat",
                 super::quoted_expression(height)
             ),
         );
@@ -327,14 +327,14 @@ fn two_and_a_half_d<'a, 'i>(
     };
     let at = angle.map_or("QGIS's angle".to_string(), |a| format!("QGIS's {}° from east", super::two_places(a)));
     let mut notes =
-        vec![format!("its 2.5D renderer, drawn as an extrusion: roofs raised straight up the map (RustGIS's oblique view), not at {at}")];
+        vec![format!("its 2.5D renderer, drawn as an extrusion: roofs raised straight up the map (MappaGIS's oblique view), not at {at}")];
     if let Some(w) = wall.and_then(fill_of)
         && w.with_alpha(255) != roof_fill.with_alpha(255)
     {
         notes.push(format!("its 2.5D walls' colour ({}), drawn as its roofs' colour shaded", w.hex()));
     }
     if shadow {
-        notes.push("its 2.5D shadow, a glow around each footprint, drawn as RustGIS's cast shadow".into());
+        notes.push("its 2.5D shadow, a glow around each footprint, drawn as MappaGIS's cast shadow".into());
     }
     for n in &notes {
         report.approximated(layer, n.clone());
@@ -342,11 +342,11 @@ fn two_and_a_half_d<'a, 'i>(
     style.extrusion_notes = notes;
 }
 
-/// QGIS's heat map renderer as RustGIS's heat map ([`crate::effects::HeatMap`]): its radius in
-/// millimetres, points, pixels or inches as RustGIS points, in metres as metres, and in map units
+/// QGIS's heat map renderer as MappaGIS's heat map ([`crate::effects::HeatMap`]): its radius in
+/// millimetres, points, pixels or inches as MappaGIS points, in metres as metres, and in map units
 /// as the map's units (made metres where the layer is added, [`super::Style::check_heat`]); its
-/// weight expression; its fixed maximum (0: the densest place in the view, as RustGIS's); and its
-/// colour ramp. Its render quality sets how coarse QGIS's cells are: RustGIS picks its own, noted.
+/// weight expression; its fixed maximum (0: the densest place in the view, as MappaGIS's); and its
+/// colour ramp. Its render quality sets how coarse QGIS's cells are: MappaGIS picks its own, noted.
 fn heatmap(r: Node, layer: &str, style: &mut Style, report: &mut Report) {
     // Noted once read, and kept so they can be taken back where no heat map is drawn.
     let mut notes: Vec<(NoteKind, String)> = Vec::new();
@@ -409,7 +409,7 @@ fn heatmap(r: Node, layer: &str, style: &mut Style, report: &mut Report) {
     match child(r, "colorramp").and_then(|c| heat_ramp(c, &mut note)) {
         Some((ramp, first)) => {
             heat.ramp = ramp;
-            // QGIS paints its ramp's first colour wherever no point reaches; RustGIS fades the
+            // QGIS paints its ramp's first colour wherever no point reaches; MappaGIS fades the
             // lowest densities to transparent (alike where that colour is transparent).
             if first.a() > 0 {
                 note(
@@ -428,7 +428,7 @@ fn heatmap(r: Node, layer: &str, style: &mut Style, report: &mut Report) {
         }
     }
     if r.attribute("quality").is_some_and(|q| q.trim() != "3") {
-        note(NoteKind::Approximated, "its heat map render quality, which RustGIS picks for itself".into());
+        note(NoteKind::Approximated, "its heat map render quality, which MappaGIS picks for itself".into());
     }
     note(NoteKind::Approximated, "its heat map legend's colour bar, shown as the layer's point symbol".into());
     for (kind, text) in &notes {
@@ -438,14 +438,14 @@ fn heatmap(r: Node, layer: &str, style: &mut Style, report: &mut Report) {
     style.heat_notes = notes;
 }
 
-/// QGIS's point cluster or displacement renderer (`kind`) as RustGIS's clusters
+/// QGIS's point cluster or displacement renderer (`kind`) as MappaGIS's clusters
 /// ([`crate::effects::Cluster`]) or displacement ([`crate::effects::Displacement`]) on a point
 /// layer, the renderer inside it read as the layer's: its distance on the page; a cluster's
 /// symbol as its circle's size, fill and outline and the colour of the number written on it; a
 /// displacement's placement, ring colour and width, the room added to the ring, and its centre
-/// symbol's fill and size. What RustGIS draws otherwise is noted, and taken back where the layer
+/// symbol's fill and size. What MappaGIS draws otherwise is noted, and taken back where the layer
 /// draws neither ([`super::Style::not_grouped`]). Inside another of them, only the outer one is
-/// drawn, as RustGIS draws one; around a heat map, the heat map is.
+/// drawn, as MappaGIS draws one; around a heat map, the heat map is.
 fn grouping(r: Node, kind: &str, layer: &str, style: &mut Style, report: &mut Report) {
     use crate::effects::{Cluster, Displacement, Placement};
     let cluster = kind == "pointCluster";
@@ -462,12 +462,12 @@ fn grouping(r: Node, kind: &str, layer: &str, style: &mut Style, report: &mut Re
             report.forget_coded(layer, k, loss, &t);
         }
         let inner = if style.cluster.is_some() { "point cluster" } else { "point displacement" };
-        note(NoteKind::Skipped, format!("the {inner} renderer inside its {what} renderer (RustGIS draws one of them: the outer)"));
+        note(NoteKind::Skipped, format!("the {inner} renderer inside its {what} renderer (MappaGIS draws one of them: the outer)"));
         (style.cluster, style.displacement) = (None, None);
     }
     let distance = grouping_distance(r, what, &mut note);
     let centre = child(r, "symbol");
-    // RustGIS draws the centre in its own way: the symbol's shadows and glows are left out, said
+    // MappaGIS draws the centre in its own way: the symbol's shadows and glows are left out, said
     // (coded) with the other grouping notes, so they go where the grouping does.
     let mut fx = Report::default();
     if let Some(sym) = centre
@@ -523,7 +523,7 @@ fn grouping(r: Node, kind: &str, layer: &str, style: &mut Style, report: &mut Re
             Some(v) => {
                 note(
                     NoteKind::Approximated,
-                    format!("its point displacement {name} of {} mm, held to RustGIS's 0 to {} points", two_places(v), two_places(hi)),
+                    format!("its point displacement {name} of {} mm, held to MappaGIS's 0 to {} points", two_places(v), two_places(hi)),
                 );
                 mm(v).clamp(0.0, hi)
             }
@@ -555,7 +555,7 @@ fn grouping(r: Node, kind: &str, layer: &str, style: &mut Style, report: &mut Re
 }
 
 /// A point cluster or displacement renderer's distance (`tolerance` in its `toleranceUnit`) in
-/// RustGIS points on the page, held to RustGIS's range. One in map units (QGIS's unit where none
+/// MappaGIS points on the page, held to MappaGIS's range. One in map units (QGIS's unit where none
 /// is saved) or metres has no fixed size on the page: QGIS's default 3 mm, noted.
 fn grouping_distance(r: Node, what: &str, note: &mut impl FnMut(NoteKind, String)) -> f64 {
     use crate::layout::PT_PER_MM;
@@ -571,7 +571,7 @@ fn grouping_distance(r: Node, what: &str, note: &mut impl FnMut(NoteKind, String
             note(
                 NoteKind::Approximated,
                 format!(
-                    "its {what} distance in {}, taken as QGIS's default 3 mm on the page (RustGIS groups points by where they are drawn)",
+                    "its {what} distance in {}, taken as QGIS's default 3 mm on the page (MappaGIS groups points by where they are drawn)",
                     unit_name(unit)
                 ),
             );
@@ -579,7 +579,7 @@ fn grouping_distance(r: Node, what: &str, note: &mut impl FnMut(NoteKind, String
         }
     };
     if !(lo..=hi).contains(&pt) {
-        note(NoteKind::Approximated, format!("its {what} distance of {} points, held to RustGIS's {lo} to {hi}", shown_points(pt)));
+        note(NoteKind::Approximated, format!("its {what} distance of {} points, held to MappaGIS's {lo} to {hi}", shown_points(pt)));
     }
     pt.clamp(lo, hi)
 }
@@ -592,7 +592,7 @@ fn marker_layers<'a, 'i>(sym: Node<'a, 'i>) -> (Vec<Node<'a, 'i>>, f32) {
     (layers, alpha)
 }
 
-/// The size in RustGIS points of a simple or font marker's settings `p` (QGIS's 2 mm where it
+/// The size in MappaGIS points of a simple or font marker's settings `p` (QGIS's 2 mm where it
 /// has none); else why it has none, for a note: a size in map units, metres, percent or another
 /// unit, which have no fixed size on the page, or one that isn't a number.
 fn marker_size(p: &[(String, String)]) -> Result<f64, String> {
@@ -609,7 +609,7 @@ fn marker_size(p: &[(String, String)]) -> Result<f64, String> {
     }
 }
 
-/// A QGIS unit RustGIS has no fixed page size for, named for a note.
+/// A QGIS unit MappaGIS has no fixed page size for, named for a note.
 fn unit_name(unit: &str) -> String {
     match unit {
         "MapUnit" => "map units".to_string(),
@@ -620,7 +620,7 @@ fn unit_name(unit: &str) -> String {
 }
 
 /// Notes the settings of a grouping symbol's layer `l` (its `what`) set by expressions, which
-/// RustGIS draws as set; `but` names one read elsewhere.
+/// MappaGIS draws as set; `but` names one read elsewhere.
 fn data_defined_notes(l: Node, what: &str, but: Option<&str>, note: &mut impl FnMut(NoteKind, String)) {
     let names: Vec<String> = super::symbol::active_properties_in(l, "data_defined_properties")
         .into_iter()
@@ -636,10 +636,10 @@ fn data_defined_notes(l: Node, what: &str, but: Option<&str>, note: &mut impl Fn
     }
 }
 
-/// A number of points for a note: to two places, or "more than RustGIS holds" where converting
+/// A number of points for a note: to two places, or "more than MappaGIS holds" where converting
 /// it overflowed.
 fn shown_points(v: f64) -> String {
-    if v.is_finite() { two_places(v) } else { "more than RustGIS holds".into() }
+    if v.is_finite() { two_places(v) } else { "more than MappaGIS holds".into() }
 }
 
 /// The colour of a marker's setting `key` in `p`: `or` (QGIS's default, called `shown` in a note)
@@ -661,7 +661,7 @@ fn colour_or(
 }
 
 /// Notes how a marker's outline (its settings `p`, of `what`) is drawn otherwise than QGIS draws
-/// it: RustGIS draws it solid, half a point wide. A width up to a point (about 0.26 mm, QGIS's
+/// it: MappaGIS draws it solid, half a point wide. A width up to a point (about 0.26 mm, QGIS's
 /// hairline 0 among them) passes unnoted.
 fn outline_notes(p: &[(String, String)], what: &str, note: &mut impl FnMut(NoteKind, String)) {
     let style = super::prop(p, "outline_style").map(str::trim).unwrap_or("solid");
@@ -695,7 +695,7 @@ fn faded(c: crate::Rgba, alpha: f32) -> crate::Rgba {
 
 /// A cluster's symbol (`sym`) into `c`: its first simple marker as the circle (its size, fill and
 /// outline colour) and a font marker writing `@cluster_size` as the number's colour; another
-/// layer, another shape, a number of another size or by another expression (RustGIS writes the
+/// layer, another shape, a number of another size or by another expression (MappaGIS writes the
 /// count), noted.
 fn cluster_symbol(sym: Node, c: &mut crate::effects::Cluster, note: &mut impl FnMut(NoteKind, String)) {
     let (layers, alpha) = marker_layers(sym);
@@ -753,7 +753,7 @@ fn cluster_symbol(sym: Node, c: &mut crate::effects::Cluster, note: &mut impl Fn
                     if !(lo..=hi).contains(&s) {
                         note(
                             NoteKind::Approximated,
-                            format!("its cluster symbol's size of {} points, held to RustGIS's {lo} to {hi}", shown_points(s)),
+                            format!("its cluster symbol's size of {} points, held to MappaGIS's {lo} to {hi}", shown_points(s)),
                         );
                     }
                     c.size = s.clamp(lo, hi);
@@ -766,13 +766,13 @@ fn cluster_symbol(sym: Node, c: &mut crate::effects::Cluster, note: &mut impl Fn
         }
     }
     if let Some((p, expression)) = &count {
-        // Written in RustGIS's label font, a sans-serif as QGIS's default DejaVu Sans is.
+        // Written in MappaGIS's label font, a sans-serif as QGIS's default DejaVu Sans is.
         if let Some(font) = super::prop(p, "font").map(str::trim).filter(|f| !f.is_empty() && *f != "DejaVu Sans") {
             let shown = super::quoted_expression(font);
-            note(NoteKind::Approximated, format!("its cluster symbol's number in the font `{shown}`, written in RustGIS's label font"));
+            note(NoteKind::Approximated, format!("its cluster symbol's number in the font `{shown}`, written in MappaGIS's label font"));
         }
         c.count = Some(faded(colour_or(p, "color", crate::Rgba::rgb(0, 0, 0), "cluster symbol's number colour", "black", note), alpha));
-        // RustGIS writes it at four fifths of the circle as drawn, as QGIS's default symbol does.
+        // MappaGIS writes it at four fifths of the circle as drawn, as QGIS's default symbol does.
         if !marker_size(p).is_ok_and(|s| (s / c.size - 0.8).abs() <= 0.1) {
             note(NoteKind::Approximated, "its cluster symbol's number, written at four fifths of the circle's size".into());
         }
@@ -783,12 +783,12 @@ fn cluster_symbol(sym: Node, c: &mut crate::effects::Cluster, note: &mut impl Fn
         }
     }
     if others > 0 {
-        note(NoteKind::Skipped, format!("{others} of its cluster symbol's layers (RustGIS draws a circle and the number of its points)"));
+        note(NoteKind::Skipped, format!("{others} of its cluster symbol's layers (MappaGIS draws a circle and the number of its points)"));
     }
 }
 
 /// A displacement's centre symbol (`sym`) into `d`: its first simple marker's fill, outline and
-/// size, the circle RustGIS draws; none with no layer drawn. A clear one keeps its room and draws
+/// size, the circle MappaGIS draws; none with no layer drawn. A clear one keeps its room and draws
 /// nothing, as QGIS's does. One with no simple marker keeps its room (its first layer's size), its
 /// layers not drawn, noted; another shape, or layers past the first simple marker, noted.
 fn centre_symbol(sym: Node, d: &mut crate::effects::Displacement, note: &mut impl FnMut(NoteKind, String)) {
@@ -797,7 +797,7 @@ fn centre_symbol(sym: Node, d: &mut crate::effects::Displacement, note: &mut imp
     let others = layers.len() - usize::from(first.is_some());
     if others > 0 {
         let drawn = if first.is_some() {
-            "RustGIS draws a circle"
+            "MappaGIS draws a circle"
         } else {
             "no simple marker among them: the centre is drawn empty, its room kept"
         };
@@ -843,8 +843,8 @@ fn centre_symbol(sym: Node, d: &mut crate::effects::Displacement, note: &mut imp
     centre_size(&p, d, note);
 }
 
-/// The centre symbol's size from its marker layer's settings `p` into `d`, held to RustGIS's
-/// range; one RustGIS can't size (in map units, or not a number), QGIS's default 2 mm, noted.
+/// The centre symbol's size from its marker layer's settings `p` into `d`, held to MappaGIS's
+/// range; one MappaGIS can't size (in map units, or not a number), QGIS's default 2 mm, noted.
 fn centre_size(p: &[(String, String)], d: &mut crate::effects::Displacement, note: &mut impl FnMut(NoteKind, String)) {
     let hi = crate::effects::DISPLACEMENT_CENTRE_POINTS;
     match marker_size(p) {
@@ -852,7 +852,7 @@ fn centre_size(p: &[(String, String)], d: &mut crate::effects::Displacement, not
             if !(0.0..=hi).contains(&s) {
                 note(
                     NoteKind::Approximated,
-                    format!("its point displacement centre symbol's size of {} points, held to RustGIS's 0 to {hi}", shown_points(s)),
+                    format!("its point displacement centre symbol's size of {} points, held to MappaGIS's 0 to {hi}", shown_points(s)),
                 );
             }
             d.centre_size = s.clamp(0.0, hi);
@@ -863,7 +863,7 @@ fn centre_size(p: &[(String, String)], d: &mut crate::effects::Displacement, not
     }
 }
 
-/// A heat map's QGIS colour ramp (`<colorramp>`) as a RustGIS ramp, and its first colour: a
+/// A heat map's QGIS colour ramp (`<colorramp>`) as a MappaGIS ramp, and its first colour: a
 /// gradient with its stops, or a preset ramp's n colours as QGIS steps them, each in an equal
 /// n-th of the densities. Another kind isn't read.
 fn heat_ramp(c: Node, note: &mut impl FnMut(NoteKind, String)) -> Option<(Ramp, crate::Rgba)> {
@@ -1030,7 +1030,7 @@ type SymbolOf<'a> = dyn Fn(Option<&str>, &mut Report) -> Option<Converted> + 'a;
 
 fn categorized(r: Node, layer: &str, style: &mut Style, report: &mut Report, sym: &SymbolOf) {
     let cats: Vec<Node> = child(r, "categories").map(|c| c.children().filter(|n| n.has_tag_name("category")).collect()).unwrap_or_default();
-    // By a field, or by an expression (as RustGIS reads it; whether it reads on the layer's
+    // By a field, or by an expression (as MappaGIS reads it; whether it reads on the layer's
     // fields is checked where the layer is added, and a field's name with spaces or other
     // characters, which QGIS writes unquoted, is taken as that field there).
     let attr = r.attribute("attr").unwrap_or_default();
@@ -1197,7 +1197,7 @@ fn graduated(r: Node, layer: &str, style: &mut Style, report: &mut Report, sym: 
         report.approximated(layer, "ranges with gaps or overlaps between them, drawn as if each began where the one before ends");
     }
     let min = ranges.first().map_or(0.0, |r| r.0);
-    // QGIS draws nothing for a value outside every range; a RustGIS graduated renderer gives it the
+    // QGIS draws nothing for a value outside every range; a MappaGIS graduated renderer gives it the
     // first or last class. The import doesn't read the data, so it can't tell whether any value
     // falls outside: the note is always given, on purpose.
     report.approximated(layer, "values below the first range or above the last, drawn in the first or last class (QGIS leaves them out)");
@@ -1235,7 +1235,7 @@ fn graduated(r: Node, layer: &str, style: &mut Style, report: &mut Report, sym: 
 
 /// A rule of a rule-based renderer that draws: its filter and its parents' (an else rule's own
 /// left out), for an else rule and each else rule above it the siblings it takes the rest of (what
-/// none of them draws), and the scale range along the way (RustGIS's scales: drawn out to 1:`.0`,
+/// none of them draws), and the scale range along the way (MappaGIS's scales: drawn out to 1:`.0`,
 /// in to 1:`.1`).
 struct Rule<'a, 'i> {
     filters: Vec<String>,
@@ -1257,7 +1257,7 @@ fn rules(r: Node, layer: &str, style: &mut Style, report: &mut Report, sym: &Sym
         flatten(root, Vec::new(), (None, None), Vec::new(), &mut leaves, 0, &mut left);
     }
     if left > 0 {
-        report.skipped(layer, format!("{left} of its rules, past the {MAX_CLASSES} RustGIS reads or nested more than 32 deep"));
+        report.skipped(layer, format!("{left} of its rules, past the {MAX_CLASSES} MappaGIS reads or nested more than 32 deep"));
     }
     // Each symbol read once, however many ways the rules are tried (its notes said once).
     let seen: std::cell::RefCell<BTreeMap<Option<String>, Option<Converted>>> = Default::default();

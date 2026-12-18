@@ -282,7 +282,7 @@ impl Aggregation {
     }
 }
 
-/// RustGIS points (1/96 inch) per millimetre, in which QGIS's defaults are given.
+/// MappaGIS points (1/96 inch) per millimetre, in which QGIS's defaults are given.
 const MM: f64 = crate::layout::PT_PER_MM;
 
 /// The nearest and farthest a cluster's points lie apart, and its symbol's smallest and largest

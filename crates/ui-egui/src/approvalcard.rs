@@ -116,7 +116,7 @@ fn reason(review: &Review) -> String {
 /// A bounded approval card shared by agent windows, the connected relay and the file bridge.
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn agent_request(ui: &mut Ui, registry: &Registry, reviews: &[Review], waiting: usize) -> Option<bool> {
-    ui.label(RichText::new(tl!("Allow this agent's RustGIS action?")).strong());
+    ui.label(RichText::new(tl!("Allow this agent's MappaGIS action?")).strong());
     if waiting > 1 {
         ui.label(crate::i18n::fmt("{count} requests waiting", &[("count", &waiting.to_string())]));
     }

@@ -33,7 +33,7 @@ pub struct RasterLayer {
     /// pixels are read, so its values are in the units the file says they mean
     /// ([`Raster::to_physical`]), read whole or in place (its overview, and what the map and
     /// identify read of the file, [`Raster::applied_scales`]). A layer saved without it (every one
-    /// saved before RustGIS read them, and one read in place before it scaled those) keeps the values as
+    /// saved before MappaGIS read them, and one read in place before it scaled those) keeps the values as
     /// stored.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub scaled: bool,
@@ -72,7 +72,7 @@ pub struct RasterLayer {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub crs: Option<String>,
     /// A Zarr variable that follows the time slider: its slice is the step the slider shows,
-    /// read by the engine as the slider moves (opengeos/RustGIS#554).
+    /// read by the engine as the slider moves (opengeos/MappaGIS#554).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub time_zarr: Option<ZarrTime>,
     /// For a scan with no coordinates: the longitude/latitude box (west, south, east, north) it
@@ -1249,11 +1249,11 @@ impl RasterLayer {
     }
 
     /// Leaves a notice, as a saved layer's pixels are read, when its style names values of a file
-    /// whose 0 is white: RustGIS read such values inverted before 0.10, and a project doesn't say
+    /// whose 0 is white: MappaGIS read such values inverted before 0.10, and a project doesn't say
     /// which its style's are. A stretch worked out from the pixels draws as it did.
     fn say_stored_values(&mut self, r: &Raster) {
         if !std::mem::replace(&mut self.values_checked, true) && r.white_is_zero && self.style.names_values() {
-            let said = "its file says 0 is white: RustGIS before 0.10 inverted its values, and they are now read as stored. If its ranges, \
+            let said = "its file says 0 is white: MappaGIS before 0.10 inverted its values, and they are now read as stored. If its ranges, \
                         classes or mask were set before 0.10, set them again";
             self.look_lost = Some(self.look_lost.take().map_or_else(|| said.to_string(), |l| format!("{l}; {said}")));
         }

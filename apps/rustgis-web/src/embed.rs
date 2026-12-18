@@ -65,7 +65,7 @@ pub fn parse(v: &Value) -> Option<Msg> {
 /// Interface commands an embedding page may run: panes, tabs, the ribbon, look and language,
 /// units, and harmless view or chrome toggles. Appearance and unit commands here update only the
 /// embedded visit's in-memory interface state ([`pref_pair`] makes `save_pref` a no-op and
-/// `load_pref` empty when `embedded`, so `localStorage` on the RustGIS origin is never read or
+/// `load_pref` empty when `embedded`, so `localStorage` on the MappaGIS origin is never read or
 /// written). Commands that fetch web addresses, open or export files, print, open pages, touch the
 /// clipboard, record tasks or recover autosaves stay out.
 ///

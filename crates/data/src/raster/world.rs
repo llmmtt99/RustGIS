@@ -156,7 +156,7 @@ fn in_any_case(path: &Path) -> Vec<(PathBuf, u64)> {
 }
 
 /// Whether the picture at `path` is placed by a world file: one beside it can be read, a `.prj`
-/// beside it says a coordinate system RustGIS uses, and together they lay the picture (its size
+/// beside it says a coordinate system MappaGIS uses, and together they lay the picture (its size
 /// read from its header, not its pixels) somewhere on Earth. A JPEG so placed opens as a raster,
 /// not as a photo; a stray world file, one without a usable `.prj`, or one whose numbers belong
 /// to another system leaves it a photo. A world file the run's open guard refuses, or a `.prj` it
@@ -338,7 +338,7 @@ mod tests {
             "{:?}",
             r.lost
         );
-        // A .prj RustGIS refuses (another body's system it can't read): still a scan, said.
+        // A .prj MappaGIS refuses (another body's system it can't read): still a scan, said.
         std::fs::write(dir.join("p.pgw"), "0.5\n0\n0\n-0.5\n10.25\n49.75\n").unwrap();
         std::fs::write(
             dir.join("p.prj"),

@@ -132,12 +132,12 @@ A mosaic takes at least one panel.	Mozaika wymaga co najmniej jednego panelu.
 A mosaic takes at most {max} panels.	Mozaika przyjmuje najwyżej {max} paneli.
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	Nazwa lub kod EPSG, WKT albo ciąg PROJ; puste: układ mapy, gdy jest odwzorowana, w przeciwnym razie strefa UTM w środku widoku
 a name, or owner/name such as giswqs/geospatial	nazwa lub właściciel/nazwa, np. giswqs/geospatial
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	Nazwany punkt końcowy do wielokrotnego użytku. Klucze są trzymane do zamknięcia RustGIS, chyba że wybierzesz zapamiętanie ich na tym komputerze. Samo połączenie nigdy ich nie przechowuje.
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	Nazwany punkt końcowy do wielokrotnego użytku. Klucze są trzymane do zamknięcia MappaGIS, chyba że wybierzesz zapamiętanie ich na tym komputerze. Samo połączenie nigdy ich nie przechowuje.
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	Nazwany punkt końcowy do ponownego użycia. Hasła i klucze obowiązują w tej sesji, chyba że zapamiętasz je na tym komputerze; samo połączenie nigdy ich nie przechowuje.
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	Nazwany punkt końcowy do wielokrotnego użytku. Hasła obowiązują w tej sesji, chyba że wybierzesz zapamiętanie ich w magazynie haseł tego komputera.
 A new GeoPackage	Nowy GeoPackage
 A new table in a GeoPackage	Nowa tabela w GeoPackage
-a newer RustGIS saved them in a form this version can't read	nowszy RustGIS zapisał je w formie, której ta wersja nie potrafi odczytać
+a newer MappaGIS saved them in a form this version can't read	nowszy MappaGIS zapisał je w formie, której ta wersja nie potrafi odczytać
 A node cannot connect to itself.	Węzeł nie może połączyć się sam ze sobą.
 A notebook of text and command cells.	Notatnik z komórkami tekstu i poleceń.
 a number	liczba
@@ -203,8 +203,8 @@ A zone is a polygon layer's name or id.	Strefa to nazwa lub id warstwy poligonow
 A5 Grid	Siatka A5
 About	Informacje
 About plugins	Informacje o wtyczkach
-About RustGIS	Informacje o RustGIS
-About RustGIS.	Informacje o RustGIS.
+About MappaGIS	Informacje o MappaGIS
+About MappaGIS.	Informacje o MappaGIS.
 Above	Powyżej
 Above Left	U góry po lewej
 Above Right	U góry po prawej
@@ -434,8 +434,8 @@ Agent threads	Wątki agenta
 Agent threads stopped: {n}.	Zatrzymane wątki agenta: {n}.
 Agent work	Praca agenta
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	Agenci mają pełny dostęp: mogą uruchamiać skrypty, zadania, modele i wtyczki. Kliknij, aby zatrzymać przekaźnik MCP
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	Agenci na tym komputerze nadal mogą sterować RustGIS: to nie jest część rozszerzenia. Kliknij jego stan na pasku stanu, aby to zatrzymać.
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	Agenci na tym komputerze, którzy się łączą (Claude Code, Codex, Cursor i inne), pracują na otwartej tu mapie narzędziami RustGIS: mogą otwierać i zapisywać pliki oraz korzystać z sieci. Skrypty i zarządzanie wtyczkami pozostają wyłączone.
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	Agenci na tym komputerze nadal mogą sterować MappaGIS: to nie jest część rozszerzenia. Kliknij jego stan na pasku stanu, aby to zatrzymać.
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	Agenci na tym komputerze, którzy się łączą (Claude Code, Codex, Cursor i inne), pracują na otwartej tu mapie narzędziami MappaGIS: mogą otwierać i zapisywać pliki oraz korzystać z sieci. Skrypty i zarządzanie wtyczkami pozostają wyłączone.
 Agents then run commands, change files and use the web on this computer without asking you.	Agenci wykonują wtedy polecenia, zmieniają pliki i korzystają z sieci na tym komputerze bez pytania.
 Agents without MCP can write a script (one command per line) to:	Agenci bez MCP mogą napisać skrypt (jedno polecenie na wiersz), aby:
 Aggregate Points to A5	Agreguj punkty do A5
@@ -467,12 +467,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	Zezwól na wybieranie obiektów
 Allow only certain combinations of values across fields.	Zezwalaj tylko na wybrane kombinacje wartości w polach.
 Allow this action?	Zezwolić na to działanie?
-Allow this agent's RustGIS action?	Zezwolić na działanie tego agenta w RustGIS?
+Allow this agent's MappaGIS action?	Zezwolić na działanie tego agenta w MappaGIS?
 Along lines	Wzdłuż linii
 Along Selected Line	Wzdłuż wybranej linii
 Alpine	Alpejski
 Also opens supported files and creates new exports in the saved project's folder.	Otwiera też obsługiwane pliki i tworzy nowe eksporty w folderze zapisanego projektu.
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	Używa też plików, internetu, skryptów i zainstalowanych wtyczek do zamknięcia RustGIS. Chronione pliki, SQL i zmiany ustawień aplikacji nadal wymagają pytania.
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	Używa też plików, internetu, skryptów i zainstalowanych wtyczek do zamknięcia MappaGIS. Chronione pliki, SQL i zmiany ustawień aplikacji nadal wymagają pytania.
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -485,11 +485,11 @@ Always	Zawsze
 Always allow	Zawsze zezwalaj
 Always on a box	Zawsze w ramce
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3 lub usługa zgodna z S3 (MinIO, Cloudflare R2, Wasabi…) przez jej punkt końcowy. Klucze są trzymane do zamknięcia RustGIS. Zapisane połączenie zachowuje nazwę, punkt końcowy i region, nigdy sekret.
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3 lub usługa zgodna z S3 (MinIO, Cloudflare R2, Wasabi…) przez jej punkt końcowy. Klucze są trzymane do zamknięcia MappaGIS. Zapisane połączenie zachowuje nazwę, punkt końcowy i region, nigdy sekret.
 Ambient	Światło otoczenia
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	Działanie czeka na Twoje zatwierdzenie.
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	Agent łączy się przy uruchomieniu, gdy RustGIS zostanie do niego dodany. Agent używający HTTP nie pozostaje połączony: widać tu tylko jego wywołania.
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	Agent łączy się przy uruchomieniu, gdy MappaGIS zostanie do niego dodany. Agent używający HTTP nie pozostaje połączony: widać tu tylko jego wywołania.
 An agent on this computer asks to:	Agent na tym komputerze prosi o:
 An agent's own shell, files and web access follow that agent's permissions.	Własna powłoka, pliki i dostęp do sieci agenta podlegają uprawnieniom tego agenta.
 An API key in the URL path is saved as typed, not in the credential store.	Klucz API w ścieżce URL jest zapisywany tak, jak go wpisano, a nie w magazynie poświadczeń.
@@ -522,7 +522,7 @@ Annotate	Adnotacje
 Annotation export uses GeoJSON.	Eksport adnotacji używa GeoJSON.
 Annotations	Adnotacje
 Another AI…	Inna AI…
-another copy of RustGIS kept its preferences busy	inna kopia RustGIS blokowała swoje preferencje
+another copy of MappaGIS kept its preferences busy	inna kopia MappaGIS blokowała swoje preferencje
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	Inny upuszczony plik nie został otwarty: upuść go ponownie po udzieleniu odpowiedzi w sprawie niezapisanych zmian.
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	Innego pliku nie otwarto: otwórz go ponownie po udzieleniu odpowiedzi w sprawie niezapisanych zmian.
 Another layer has a listed layer's name: rename one of them	Inna warstwa ma nazwę warstwy z listy: zmień nazwę jednej z nich
@@ -593,9 +593,9 @@ As listed	Jak podano
 As percentages	Jako procenty
 As the provider counts them, under the last reply. Some servers don't say.	Tak, jak liczy je dostawca, pod ostatnią odpowiedzią. Niektóre serwery tego nie podają.
 Ask	Pytaj
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	Zadaj pytanie o swoje dane albo opisz, co zrobić z mapą. Asystent uruchamia za Ciebie polecenia RustGIS. Zmiany w projekcie można cofnąć, a zapisanych przez niego plików nie.
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	Zadaj pytanie o swoje dane albo opisz, co zrobić z mapą. Asystent uruchamia za Ciebie polecenia MappaGIS. Zmiany w projekcie można cofnąć, a zapisanych przez niego plików nie.
 Ask about the map, or tell it what to do…	Zapytaj o mapę albo powiedz, co zrobić…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	Zapytaj o mapę albo powiedz Asystentowi, co z nią zrobić. Wykonuje za Ciebie polecenia RustGIS. Zmiany w projekcie można cofnąć, pliki, które zapisuje, nie.
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	Zapytaj o mapę albo powiedz Asystentowi, co z nią zrobić. Wykonuje za Ciebie polecenia MappaGIS. Zmiany w projekcie można cofnąć, pliki, które zapisuje, nie.
 Ask about your data, or tell the assistant what to do with the map.	Zapytaj o swoje dane albo powiedz asystentowi, co zrobić z mapą.
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	Poproś OpenRouter o wykluczenie punktów końcowych, które zbierają dane żądań. Wyłączenie tego dopuszcza więcej punktów końcowych, zgodnie z ustawieniami konta OpenRouter.
 Ask Which Layers to Add	Pytaj, które warstwy dodać
@@ -1145,7 +1145,7 @@ Colormap	Mapa kolorów
 Colors from the raster's own color table.	Kolory z tabeli kolorów rastra.
 Colour	Kolor
 Colour ramps	Skale barw
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	Skale barw (RustGIS, QGIS, GDAL, GMT)
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	Skale barw (MappaGIS, QGIS, GDAL, GMT)
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	Koloruj do własnej gęstości, aby mapy kilku miejsc dało się porównać. Wyłączone: do najgęstszego miejsca w widoku.
 Coloured light	Kolorowe światło
 Colours	Kolory
@@ -1192,7 +1192,7 @@ Connect to S3	Połącz z S3
 Connect, or pick a layer	Połącz albo wybierz warstwę
 Connected agent access	Dostęp połączonych agentów
 Connected agent approval	Zatwierdzanie połączonych agentów
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	Połączeni agenci i skrypty wysłane przez most plikowy mogą pracować na otwartej mapie. Wybór jest zapamiętywany między uruchomieniami; Pełny dostęp trwa do zamknięcia RustGIS.
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	Połączeni agenci i skrypty wysłane przez most plikowy mogą pracować na otwartej mapie. Wybór jest zapamiętywany między uruchomieniami; Pełny dostęp trwa do zamknięcia MappaGIS.
 Connected agents: {n}	Połączeni agenci: {n}
 Connected agents: {n} ({names})	Połączeni agenci: {n} ({names})
 Connected for editing: {db}	Połączono do edycji: {db}
@@ -1520,7 +1520,7 @@ Delete Task	Usuń zadanie
 Delete Task Step	Usuń krok zadania
 Delete the certificate option from Options and tick Trust the server's certificate instead	Usuń opcję certyfikatu z Opcji i zamiast tego zaznacz „Ufaj certyfikatowi serwera”
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	Usuń opcję certyfikatu z Opcji: pozostawienie niezaznaczonego „Ufaj certyfikatowi serwera” działa tak samo
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	Usuń program uruchamiający GeoLibre, który zainstalował RustGIS. Możesz go w każdej chwili zainstalować ponownie.
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	Usuń program uruchamiający GeoLibre, który zainstalował MappaGIS. Możesz go w każdej chwili zainstalować ponownie.
 Delete the layout {name}?	Usunąć układ {name}?
 Delete the map {name}?	Usunąć mapę {name}?
 Delete the selected features.	Usuń zaznaczone obiekty.
@@ -1844,7 +1844,7 @@ Elevation model	Model wysokości
 Elevation profile	Profil wysokości
 Elevation profiles along lines, cross sections and more.	Profile wysokości wzdłuż linii, przekroje i więcej.
 Elevation Raster	Raster wysokości
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	Kwalifikujące się żądania w RustGIS korzystają z Twojego planu ChatGPT. Użyciem zarządzasz w ustawieniach ChatGPT.
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	Kwalifikujące się żądania w MappaGIS korzystają z Twojego planu ChatGPT. Użyciem zarządzasz w ustawieniach ChatGPT.
 Ellipse	Elipsa
 Embedded sessions open peer project JSON only	Osadzone sesje otwierają tylko JSON projektów równorzędnych
 Embedded sessions receive projects from the host page	Osadzone sesje otrzymują projekty od strony nadrzędnej
@@ -1997,7 +1997,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	Eksportuje
 Export…	Eksportuj…
 Expression	Wyrażenie
 Extensions	Rozszerzenia
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	Rozszerzenia to opcjonalne części RustGIS: nic nie trzeba pobierać. Wyłącz rozszerzenie, aby ukryć jego przyciski i polecenia.
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	Rozszerzenia to opcjonalne części MappaGIS: nic nie trzeba pobierać. Wyłącz rozszerzenie, aby ukryć jego przyciski i polecenia.
 Extensions…	Rozszerzenia…
 Extent	Zasięg
 Extent in	Zasięg w
@@ -2120,7 +2120,7 @@ Find any command by name (Ctrl+K).	Znajdź dowolne polecenie po nazwie (Ctrl+K).
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	Znajduje plik każdego kafla dla każdego roku; Dodaj lata pokazuje je jako jedną warstwę podążającą za suwakiem czasu
 Find Items	Znajdź elementy
 Find Place	Znajdź miejsce
-Find plugins in the RustGIS plugin registry.	Znajdź wtyczki w rejestrze wtyczek RustGIS.
+Find plugins in the MappaGIS plugin registry.	Znajdź wtyczki w rejestrze wtyczek MappaGIS.
 Find Similar	Znajdź podobne
 Find Tools	Znajdź narzędzia
 Finding routes…	Wyznaczanie trasy…
@@ -2177,7 +2177,7 @@ Font	Czcionka
 font URL has no file name	adres URL czcionki nie ma nazwy pliku
 Footprint	Zasięg
 for a store that doesn't say	dla magazynu, który tego nie podaje
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	W ArcGIS Online ID klienta to własna aplikacja RustGIS. W portalu ArcGIS Enterprise zarejestruj aplikację OAuth (Content › New item › Developer credentials) z adresem przekierowania {redirect} i podaj jej ID klienta.
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	W ArcGIS Online ID klienta to własna aplikacja MappaGIS. W portalu ArcGIS Enterprise zarejestruj aplikację OAuth (Content › New item › Developer credentials) z adresem przekierowania {redirect} i podaj jej ID klienta.
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	Dla img1.tiff proponuj img1.geojson. Wybierz lokalizację w oknie zapisu.
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	Dla asystenta w tym panelu. Połączone agenty i okna agenta zachowują własne ustawienia.
 for the layers that change with time, as they list their times (2024-06-01, 1995)	dla warstw zmieniających się w czasie, tak jak podają swoje czasy (2024-06-01, 1995)
@@ -2197,8 +2197,8 @@ format is pdf, png or svg	format to pdf, png lub svg
 Formatted	Sformatowany
 Formula	Wzór
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	Znalezione na tym komputerze: {names}. Możesz połączyć jeden z nich, aby pracował na tej mapie z własnym logowaniem, obok tutejszego asystenta.
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	Znaleziono: {names}. Praca agentów jest przechowywana w Dokumenty › RustGIS › Praca agenta.
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	Znaleziono: {names}. Agent pracuje na tej mapie narzędziami RustGIS i własnymi (sieć, skrypty, pliki) w osobnym folderze, w Dokumenty › RustGIS › Praca agenta. O każde działanie pyta.
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	Znaleziono: {names}. Praca agentów jest przechowywana w Dokumenty › MappaGIS › Praca agenta.
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	Znaleziono: {names}. Agent pracuje na tej mapie narzędziami MappaGIS i własnymi (sieć, skrypty, pliki) w osobnym folderze, w Dokumenty › MappaGIS › Praca agenta. O każde działanie pyta.
 Fr	Pt
 fraction dropped	część ułamkowa odrzucona
 Frame	Ramka
@@ -2475,7 +2475,7 @@ How near on the page a point must lie to be drawn apart.	Jak blisko na stronie m
 How near on the page a point must lie to join a cluster.	Jak blisko na stronie musi leżeć punkt, aby dołączył do klastra.
 How near points are drawn apart, and how.	Jak blisko siebie punkty są rysowane osobno i w jaki sposób.
 How near points join, and the clusters' symbol.	Jak blisko siebie punkty się łączą oraz symbol klastrów.
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	Jak często RustGIS zachowuje kopię niezapisanej pracy, aby zaproponować ją po awarii.
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	Jak często MappaGIS zachowuje kopię niezapisanej pracy, aby zaproponować ją po awarii.
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	Jak miękkie są krawędzie rzucanych cieni: połowa pozornej wielkości słońca, od 0.5° (ostre) do 15°
 How tall the line and polygon patches are, in points at the default text size	Jak wysokie są próbki linii i poligonów, w punktach przy domyślnym rozmiarze tekstu
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	Jak odczytywany jest teren między obserwatorem a komórką: komórka, w którą wpada każdy punkt, albo między środkami komórek. Między komórkami to także oszacowanie, ale dokładniejsze na wypukłym terenie, np. wzgórzu oglądanym z jego szczytu, gdzie najbliższa komórka może zasłonić komórki tuż przed horyzontem.
@@ -2572,7 +2572,7 @@ In place, holding a {w} × {h} overview	Na miejscu, z podglądem {w} × {h}
 In Progress	W toku
 in progress	w toku
 In project	W projekcie
-In RustGIS, it can:	W RustGIS może:
+In MappaGIS, it can:	W MappaGIS może:
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	W przeglądarce wskaż pliki .shp i .dbf razem, z plikami towarzyszącymi, albo wskaż ZIP. Nadpisanie działa na każdy Shapefile w archiwum ZIP.
 In the coordinate system's units, or degrees without one	W jednostkach układu współrzędnych lub w stopniach, gdy go brak
 In the coordinate system's units: metres for UTM.	W jednostkach układu współrzędnych: metry dla UTM.
@@ -2705,7 +2705,7 @@ its default	jej wartość domyślna
 Its default: {default}. Its times: {times}	Domyślnie: {default}. Czasy: {times}
 its drawing thread ended unexpectedly	jego wątek rysujący nieoczekiwanie się zakończył
 Its file isn't open.	Jego plik nie jest otwarty.
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	Jego zapora sieciowa ({firewall}) zablokowała RustGIS. Usługa może dopuszczać tylko wybrane aplikacje. Skontaktuj się z jej administratorem i prześlij mu szczegóły poniżej.
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	Jego zapora sieciowa ({firewall}) zablokowała MappaGIS. Usługa może dopuszczać tylko wybrane aplikacje. Skontaktuj się z jej administratorem i prześlij mu szczegóły poniżej.
 its layer was removed	jej warstwa została usunięta
 Its own colour for its text and lines; off, the default dark grey	Własny kolor tekstu i linii; wyłączone: domyślny ciemnoszary
 Its place is not shown in the frame	Jego miejsce nie jest pokazane w ramce
@@ -2755,12 +2755,12 @@ Keep Them	Zachowaj je
 Keep this endpoint under Data Sources › Connections, without its password or keys	Zapisz ten punkt końcowy w Źródła danych › Połączenia, bez hasła i kluczy
 Keep this result	Zachowaj ten wynik
 Keep Tool	Zachowaj narzędzie
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	Używaj dalej Claude Code, Codex, Cursor lub innego agenta w jego własnym terminalu lub aplikacji, z jego własnym logowaniem. Pracuje na mapie otwartej tutaj, używając narzędzi RustGIS.
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	Używaj dalej Claude Code, Codex, Cursor lub innego agenta w jego własnym terminalu lub aplikacji, z jego własnym logowaniem. Pracuje na mapie otwartej tutaj, używając narzędzi MappaGIS.
 Keep value	Zachowaj wartość
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	Przechowuje identyfikator klucza dostępu i tajny klucz dostępu w magazynie poświadczeń tego komputera, nigdy w połączeniu ani projekcie.
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	Zachowuje części dwóch warstw poligonowych pokryte tylko przez jedną z nich, z atrybutami tej warstwy.
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	Przechowuje token w systemowym magazynie poświadczeń, aby był dostępny przy ponownym uruchomieniu RustGIS. Gdy pole jest odznaczone, wcześniej zapamiętany token jest usuwany przy zapisaniu innego.
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	Przechowuje nazwę użytkownika i hasło w systemowym magazynie poświadczeń, aby RustGIS logował się sam przy następnym uruchomieniu. Nie dla konta z uwierzytelnianiem dwuskładnikowym. Gdy odznaczone, wcześniej zapamiętane logowanie jest usuwane przy logowaniu.
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	Przechowuje token w systemowym magazynie poświadczeń, aby był dostępny przy ponownym uruchomieniu MappaGIS. Gdy pole jest odznaczone, wcześniej zapamiętany token jest usuwany przy zapisaniu innego.
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	Przechowuje nazwę użytkownika i hasło w systemowym magazynie poświadczeń, aby MappaGIS logował się sam przy następnym uruchomieniu. Nie dla konta z uwierzytelnianiem dwuskładnikowym. Gdy odznaczone, wcześniej zapamiętane logowanie jest usuwane przy logowaniu.
 Kept in the order you give them, with ▲ and ▼	W kolejności, którą nadasz za pomocą ▲ i ▼
 Kernel Density	Gęstość jądrowa
 Kernel Type	Typ jądra
@@ -2906,7 +2906,7 @@ Length {length} · gain {gain} · loss {loss}	Długość {length} · przewyższe
 Less	Mniej
 Let the assistant hand tasks to agents on this computer	Pozwalaj asystentowi przekazywać zadania agentom na tym komputerze
 Let the legend share its rows out among its columns again	Pozwól legendzie ponownie rozdzielić wiersze między kolumny
-Let your Agents Control RustGIS	Pozwól swoim agentom sterować RustGIS
+Let your Agents Control MappaGIS	Pozwól swoim agentom sterować MappaGIS
 Letter spacing	Odstępy między literami
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	Wały, tarasy i płytkie koryta na terenie łagodniejszym niż 4°, oświetlone według ich wysokości nad otaczającym terenem, od 0 (brak) do 1
 Level	Poziom
@@ -2983,7 +2983,7 @@ List this class in the legend	Pokaż tę klasę w legendzie
 List this layer in the legend	Pokaż tę warstwę w legendzie
 List what it holds	Wyświetl jego zawartość
 List {class} of {name}	Pokaż {class} z {name}
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	Wymieniony dla odkrywania: RustGIS jeszcze nie czyta tego zbioru. Dane i publikacja są podlinkowane powyżej.
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	Wymieniony dla odkrywania: MappaGIS jeszcze nie czyta tego zbioru. Dane i publikacja są podlinkowane powyżej.
 Listing datasets…	Pobieranie listy zbiorów danych…
 Listing…	Wyświetlanie listy…
 Lit	Oświetlone
@@ -3058,8 +3058,8 @@ Low Percentile	Niski percentyl
 Lower Priority	Niższy priorytet
 Lowest Elevation	Najniższa wysokość
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	Utworzone w RustGIS: przykłady, rysunki i wyniki narzędzi
-Made with RustGIS · {date}	Utworzono w RustGIS · {date}
+Made in MappaGIS: samples, drawings and tool outputs	Utworzone w MappaGIS: przykłady, rysunki i wyniki narzędzi
+Made with MappaGIS · {date}	Utworzono w MappaGIS · {date}
 Magnifier	Lupa
 Major Lakes	Duże jeziora
 Major Rivers	Duże rzeki
@@ -3169,7 +3169,7 @@ Measurement units must be metric or imperial	Jednostki miar muszą być metryczn
 Measurements so far.	Dotychczasowe pomiary.
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	Mierzy odcinek 10-85 oraz, razem ze zlewniami, odcinek centroidalny każdej najdłuższej ścieżki spływu: długość, wysokości w górę i w dół rzeki oraz średni spadek, odczytane z modelu wysokości.
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	Mierzy koszt i długość najtańszej drogi wzdłuż sieci linii od każdego punktu początkowego do każdego celu.
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	Limit pamięci przy odczycie wszystkich obiektów ze źródła, które można czytać fragmentami, do trzech czwartych pamięci pomniejszonej o to, co zajmuje RustGIS.
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	Limit pamięci przy odczycie wszystkich obiektów ze źródła, które można czytać fragmentami, do trzech czwartych pamięci pomniejszonej o to, co zajmuje MappaGIS.
 Mensuration	Pomiary
 Mensuration Tools	Narzędzia pomiarowe
 Merge	Połącz
@@ -3260,7 +3260,7 @@ More room between the middle and the ring, or between a grid's places.	Więcej m
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	Więcej niż jedno zapisane połączenie może czytać te koszyki. Wybierz to, które czyta każdy z nich. Źródła projektu, które go czytają, pozostaną zamknięte do tego czasu.
 more than {bound}	więcej niż {bound}
 more than {n}	więcej niż {n}
-More unsaved changes will be offered next time RustGIS starts.	Przy następnym uruchomieniu RustGIS zostaną zaproponowane kolejne niezapisane zmiany.
+More unsaved changes will be offered next time MappaGIS starts.	Przy następnym uruchomieniu MappaGIS zostaną zaproponowane kolejne niezapisane zmiany.
 Morocco	Maroko
 Mosaic	Mozaika
 Mosaic images into an orthomosaic	Połącz obrazy w ortofotomapę
@@ -3347,7 +3347,7 @@ Nearest cell	Najbliższa komórka
 Nearest Neighbor	Najbliższy sąsiad
 Neatline	Obramowanie
 Needed to make a token from a password	Potrzebne do utworzenia tokenu z hasła
-Needs RustGIS {min}	Wymaga RustGIS {min}
+Needs MappaGIS {min}	Wymaga MappaGIS {min}
 Needs three or more bands.	Wymaga trzech lub więcej kanałów.
 Needs two or more numeric fields.	Wymaga co najmniej dwóch pól liczbowych.
 Needs {what}, which isn't given: {place}.	Wymaga {what}, którego nie podano: {place}.
@@ -3442,7 +3442,7 @@ no data	brak danych
 No data at the points picked.	Brak danych w wybranych punktach.
 No data cube matches	Brak pasujących kostek danych
 No datasets match.	Żaden zbiór danych nie pasuje.
-No datasets with data RustGIS can add	Brak zbiorów danych, które RustGIS może dodać
+No datasets with data MappaGIS can add	Brak zbiorów danych, które MappaGIS może dodać
 no date in the name	brak daty w nazwie
 No diagnostic entries match this filter.	Żaden wpis diagnostyczny nie pasuje do tego filtru.
 no document	brak dokumentu
@@ -3561,9 +3561,9 @@ Not a GeoLibre project	To nie projekt GeoLibre
 not a number	nie jest liczbą
 Not a number: {fields}	To nie liczba: {fields}
 not a picture	to nie obraz
-not a RustGIS layout	to nie układ RustGIS
-Not a RustGIS project	To nie jest projekt RustGIS
-not a RustGIS project	to nie projekt RustGIS
+not a MappaGIS layout	to nie układ MappaGIS
+Not a MappaGIS project	To nie jest projekt MappaGIS
+not a MappaGIS project	to nie projekt MappaGIS
 not a UTM or MGRS grid reference	to nie jest odniesienie siatki UTM ani MGRS
 not a valid request address	nieprawidłowy adres żądania
 not a value the field holds	nie jest wartością, którą pole przechowuje
@@ -3587,7 +3587,7 @@ not needed	niepotrzebne
 Not Now	Nie teraz
 Not now	Nie teraz
 Not numbers	Nie liczby
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	Niedostępne na telefonie: te narzędzia działają jako osobny program, którego telefon nie uruchomi. Używaj ich w RustGIS na komputerze.
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	Niedostępne na telefonie: te narzędzia działają jako osobny program, którego telefon nie uruchomi. Używaj ich w MappaGIS na komputerze.
 Not opened: answer about the unsaved changes first, then open it again.	Nie otwarto: najpierw odpowiedz w sprawie niezapisanych zmian, a potem otwórz ponownie.
 Not run, because another project opened: {commands}.	Nie wykonano, ponieważ otwarto inny projekt: {commands}.
 Not sandboxed	Bez piaskownicy
@@ -3681,9 +3681,9 @@ One per line: code=name	Po jednym w wierszu: kod=nazwa
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	Jeden obraz widoku: symbole i etykiety nie są przycinane na krawędziach kafli, a usługa jest odpytywana raz na widok. Na globusie, na pochylonej mapie lub w odwzorowaniu, którego usługa nie oferuje, rysowane w kaflach.
 One row	Jeden wiersz
 One set of unsaved changes is damaged.	Jeden zestaw niezapisanych zmian jest uszkodzony.
-One set of unsaved changes needs a newer version of RustGIS.	Jeden zestaw niezapisanych zmian wymaga nowszej wersji RustGIS.
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	Jeden zestaw niezapisanych zmian wymaga nowszej wersji RustGIS. Jeden zestaw niezapisanych zmian jest uszkodzony.
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	Jeden zestaw niezapisanych zmian wymaga nowszej wersji RustGIS. Uszkodzonych zestawów niezapisanych zmian: {damaged}.
+One set of unsaved changes needs a newer version of MappaGIS.	Jeden zestaw niezapisanych zmian wymaga nowszej wersji MappaGIS.
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	Jeden zestaw niezapisanych zmian wymaga nowszej wersji MappaGIS. Jeden zestaw niezapisanych zmian jest uszkodzony.
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	Jeden zestaw niezapisanych zmian wymaga nowszej wersji MappaGIS. Uszkodzonych zestawów niezapisanych zmian: {damaged}.
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	Jeden obrys, z symbolu. Dodaj obrysy dla otoczek, linii równoległych i przesunięć.
 One-time code	Kod jednorazowy
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	Naprawić można tylko archiwum kafli odczytane z pliku (PMTiles lub MBTiles).
@@ -3712,7 +3712,7 @@ open a layout first	najpierw otwórz układ
 Open a layout first.	Najpierw otwórz układ.
 Open a model file (*.model.json)	Otwórz plik modelu (*.model.json)
 Open a model of this project	Otwórz model tego projektu
-Open a RustGIS or Jupyter notebook.	Otwórz notatnik RustGIS albo Jupyter.
+Open a MappaGIS or Jupyter notebook.	Otwórz notatnik MappaGIS albo Jupyter.
 open a standalone table first	najpierw otwórz samodzielną tabelę
 Open an attribute table first.	Najpierw otwórz tabelę atrybutów.
 Open an offline area to edit.	Otwórz obszar offline do edycji.
@@ -3743,7 +3743,7 @@ Open the layer's attribute table.	Otwórz tabelę atrybutów warstwy.
 Open the layer's table.	Otwórz tabelę warstwy.
 Open the plugin's panel.	Otwórz panel wtyczki.
 Open the Release Page	Otwórz stronę wydania
-Open the RustGIS user guide.	Otwórz podręcznik użytkownika RustGIS.
+Open the MappaGIS user guide.	Otwórz podręcznik użytkownika MappaGIS.
 Open the selected layer's table.	Otwórz tabelę wybranej warstwy.
 Open the Symbology pane.	Otwórz panel Styl.
 Open the task's steps	Otwórz kroki zadania
@@ -4001,9 +4001,9 @@ Plugin Panel State	Stan panelu wtyczki
 Plugin registry	Rejestr wtyczek
 Plugins	Wtyczki
 Plugins are .rgplugin files. Install only plugins from people you trust.	Wtyczki to pliki .rgplugin. Instaluj tylko wtyczki osób, którym ufasz.
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	Wtyczek nie można instalować w systemie iOS: Apple nie pozwala aplikacji pobierać kodu, który rozszerza jej działanie. Używaj ich w RustGIS na komputerze lub w przeglądarce.
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	Wtyczek nie można instalować w systemie iOS: Apple nie pozwala aplikacji pobierać kodu, który rozszerza jej działanie. Używaj ich w MappaGIS na komputerze lub w przeglądarce.
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	Wtyczki oznaczone jako Bez piaskownicy działają jako programy na Twoim komputerze i mogą robić wszystko, co Ty.
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	Wtyczki działają w piaskownicy: nie mają dostępu do Twoich plików ani sieci, a projekt zmieniają tylko poleceniami RustGIS, w granicach uprawnień, które zatwierdzisz.
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	Wtyczki działają w piaskownicy: nie mają dostępu do Twoich plików ani sieci, a projekt zmieniają tylko poleceniami MappaGIS, w granicach uprawnień, które zatwierdzisz.
 Plugins › Extensions	Wtyczki › Rozszerzenia
 PMTiles archive	Archiwum PMTiles
 PNG	PNG
@@ -4116,7 +4116,7 @@ projected system (EPSG:32616), or degrees	układ rzutowany (EPSG:32616) lub stop
 Projected, on a map projection	Płaskie, w odwzorowaniu kartograficznym
 Projection	Odwzorowanie
 Projections	Odwzorowania
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	Projekty i dane JSON (RustGIS, QGIS, GeoLibre)
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	Projekty i dane JSON (MappaGIS, QGIS, GeoLibre)
 Properties	Właściwości
 Properties…	Właściwości…
 Property	Właściwość
@@ -4214,7 +4214,7 @@ Read the picture from a PNG or JPEG file, and remember the file	Odczytaj obraz z
 Read the points in the view, coloured by their principal components	Odczytaj punkty w widoku, pokolorowane według ich składowych głównych
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	Odczytaj ponownie lokalne źródło wybranej warstwy. Foldery wczytują się ponownie tylko po wybraniu Wczytaj ponownie dane; nie są obserwowane. Cofnij przywraca dane w pamięci i konfigurację, a nie nadpisane pliki ani dawną zawartość strumieniową.
 Read the user guide	Przeczytano podręcznik użytkownika
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	Odczyt plików granuli wymaga tokenu Earthdata Login, który działa dla każdego centrum DAAC NASA. Token jest trzymany do zamknięcia RustGIS, chyba że zaznaczysz Zapamiętaj, nigdy nie trafia do projektu i jest wysyłany tylko do serwerów danych Earthdata NASA.
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	Odczyt plików granuli wymaga tokenu Earthdata Login, który działa dla każdego centrum DAAC NASA. Token jest trzymany do zamknięcia MappaGIS, chyba że zaznaczysz Zapamiętaj, nigdy nie trafia do projektu i jest wysyłany tylko do serwerów danych Earthdata NASA.
 Reading dates…	Odczytywanie dat…
 Reading for {command}…	Odczyt dla {command}…
 Reading full-resolution pixel…	Odczytywanie piksela w pełnej rozdzielczości…
@@ -4507,44 +4507,44 @@ Running…	Uruchamianie…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	Przebiegi u tego dostawcy nie są już wstrzymywane po krokach. Można to ponownie włączyć w ustawieniach.
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	Uruchamia {agent} na tym komputerze. Obowiązują jego własne logowanie, limity i koszty. Jego powłoka, pliki i dostęp do sieci podlegają jego uprawnieniom.
 Russia	Rosja
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	Działania RustGIS: {access} Własna powłoka, pliki i dostęp do sieci agenta podlegają jego uprawnieniom.
-RustGIS bookmarks	Zakładki RustGIS
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	RustGIS nie potwierdził usunięcia wcześniej zapisanego klucza z magazynu kluczy systemu.
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS nie mógł zachować listy narzędzi GeoLibre; zostanie wyświetlona ponownie przy następnej wizycie
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS nie mógł otworzyć {file}, więc Twoje zmiany do ostatniego autozapisu zostaną otwarte jako osobna kopia.
-RustGIS couldn't reach the server.	RustGIS nie mógł połączyć się z serwerem.
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS nie mógł zapisać niektórych zmian, więc zachowuje nową kopię odzyskiwania.
-RustGIS couldn't record which changes are missing. {error}	RustGIS nie mógł zapisać, których zmian brakuje. {error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS nie mógł odłożyć oryginalnego zapisu Twoich zmian.
-RustGIS deep learning package	Pakiet uczenia głębokiego RustGIS
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	RustGIS nie zamknął się poprawnie ostatnim razem, więc uruchomił się z Atlasem świata zamiast Twojego projektu startowego. Otwórz projekt z menu Projekt, gdy będziesz gotowy.
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS nie ma tego narzędzia. Zainstaluj narzędzia, z których pochodzi, albo usuń węzeł.
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS nie nadążał z zapisywaniem zmian, więc zachowuje nową kopię odzyskiwania.
-RustGIS field package	Pakiet terenowy RustGIS
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS to darmowy GIS o otwartym kodzie źródłowym, napisany w czystym Rust. Działa na komputerze i w przeglądarce, a każde działanie jest poleceniem, które można też uruchomić z wiersza poleceń.
-RustGIS is closing	RustGIS się zamyka
-RustGIS items	Elementy RustGIS
-RustGIS layer file	Plik warstwy RustGIS
-RustGIS layers, maps and projects	Warstwy, mapy i projekty RustGIS
-RustGIS layout	Układ RustGIS
-RustGIS maps and projects	Mapy i projekty RustGIS
-RustGIS model	Model RustGIS
-RustGIS or Jupyter notebook	Notatnik RustGIS lub Jupyter
-RustGIS plugin	Wtyczka RustGIS
-RustGIS presentation	Prezentacja RustGIS
-RustGIS project	Projekt RustGIS
-RustGIS project template	Szablon projektu RustGIS
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	RustGIS napotkał ostatnim razem błąd wewnętrzny. Szczegóły są w {path}. Dołącz je do zgłoszenia błędu.
-RustGIS report or report template	Raport lub szablon raportu RustGIS
-RustGIS runs it and writes the outcome to:	RustGIS uruchamia go i zapisuje wynik w:
-RustGIS styles	Style RustGIS
-RustGIS task	Zadanie RustGIS
-RustGIS was updated to {version}.	RustGIS został zaktualizowany do wersji {version}.
-RustGIS {latest} is available.	Dostępna jest wersja RustGIS {latest}.
-RustGIS {version} installs when RustGIS closes.	RustGIS {version} zostanie zainstalowany po zamknięciu RustGIS.
-RustGIS {version} is the latest version.	RustGIS {version} to najnowsza wersja.
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version} nie został zainstalowany: spróbuj ponownie przez Pomoc › Sprawdź aktualizacje albo zainstaluj go ze strony wydania.
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	Działania MappaGIS: {access} Własna powłoka, pliki i dostęp do sieci agenta podlegają jego uprawnieniom.
+MappaGIS bookmarks	Zakładki MappaGIS
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	MappaGIS nie potwierdził usunięcia wcześniej zapisanego klucza z magazynu kluczy systemu.
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS nie mógł zachować listy narzędzi GeoLibre; zostanie wyświetlona ponownie przy następnej wizycie
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS nie mógł otworzyć {file}, więc Twoje zmiany do ostatniego autozapisu zostaną otwarte jako osobna kopia.
+MappaGIS couldn't reach the server.	MappaGIS nie mógł połączyć się z serwerem.
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS nie mógł zapisać niektórych zmian, więc zachowuje nową kopię odzyskiwania.
+MappaGIS couldn't record which changes are missing. {error}	MappaGIS nie mógł zapisać, których zmian brakuje. {error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS nie mógł odłożyć oryginalnego zapisu Twoich zmian.
+MappaGIS deep learning package	Pakiet uczenia głębokiego MappaGIS
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	MappaGIS nie zamknął się poprawnie ostatnim razem, więc uruchomił się z Atlasem świata zamiast Twojego projektu startowego. Otwórz projekt z menu Projekt, gdy będziesz gotowy.
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS nie ma tego narzędzia. Zainstaluj narzędzia, z których pochodzi, albo usuń węzeł.
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS nie nadążał z zapisywaniem zmian, więc zachowuje nową kopię odzyskiwania.
+MappaGIS field package	Pakiet terenowy MappaGIS
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS to darmowy GIS o otwartym kodzie źródłowym, napisany w czystym Rust. Działa na komputerze i w przeglądarce, a każde działanie jest poleceniem, które można też uruchomić z wiersza poleceń.
+MappaGIS is closing	MappaGIS się zamyka
+MappaGIS items	Elementy MappaGIS
+MappaGIS layer file	Plik warstwy MappaGIS
+MappaGIS layers, maps and projects	Warstwy, mapy i projekty MappaGIS
+MappaGIS layout	Układ MappaGIS
+MappaGIS maps and projects	Mapy i projekty MappaGIS
+MappaGIS model	Model MappaGIS
+MappaGIS or Jupyter notebook	Notatnik MappaGIS lub Jupyter
+MappaGIS plugin	Wtyczka MappaGIS
+MappaGIS presentation	Prezentacja MappaGIS
+MappaGIS project	Projekt MappaGIS
+MappaGIS project template	Szablon projektu MappaGIS
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	MappaGIS napotkał ostatnim razem błąd wewnętrzny. Szczegóły są w {path}. Dołącz je do zgłoszenia błędu.
+MappaGIS report or report template	Raport lub szablon raportu MappaGIS
+MappaGIS runs it and writes the outcome to:	MappaGIS uruchamia go i zapisuje wynik w:
+MappaGIS styles	Style MappaGIS
+MappaGIS task	Zadanie MappaGIS
+MappaGIS was updated to {version}.	MappaGIS został zaktualizowany do wersji {version}.
+MappaGIS {latest} is available.	Dostępna jest wersja MappaGIS {latest}.
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS {version} zostanie zainstalowany po zamknięciu MappaGIS.
+MappaGIS {version} is the latest version.	MappaGIS {version} to najnowsza wersja.
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version} nie został zainstalowany: spróbuj ponownie przez Pomoc › Sprawdź aktualizacje albo zainstaluj go ze strony wydania.
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4560,7 +4560,7 @@ S3…	S3…
 Sa	So
 Same	Taki sam
 Sample data (Natural Earth)	Dane przykładowe (Natural Earth)
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	Dane przykładowe © Natural Earth (domena publiczna). RustGIS ma licencję Apache-2.0.
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	Dane przykładowe © Natural Earth (domena publiczna). MappaGIS ma licencję Apache-2.0.
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	Dane przykładowe: Natural Earth (domena publiczna). Licencja Apache-2.0.
 Sans-serif	Bezszeryfowa
 Satellite Embedding Change	Zmiana osadzeń satelitarnych
@@ -4761,7 +4761,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	Zobacz diagnostykę potrzebną do zgłoszenia błędu, a potem skopiuj ją lub otwórz zgłoszenie na GitHubie.
 See the map as people with colour vision deficiencies do.	Zobacz mapę tak, jak widzą ją osoby z zaburzeniami widzenia barw.
 See the tools you've run.	Zobacz narzędzia, które uruchomiłeś.
-See whether a newer RustGIS has been released.	Sprawdź, czy wydano nowszą wersję RustGIS.
+See whether a newer MappaGIS has been released.	Sprawdź, czy wydano nowszą wersję MappaGIS.
 SELECT	SELECT
 Select	Zaznacz
 Select (click)	Zaznacz (kliknięcie)
@@ -4873,7 +4873,7 @@ Set the pixels inside a polygon	Ustaw piksele wewnątrz poligonu
 Set the pixels inside a polygon.	Ustaw piksele wewnątrz poligonu.
 Set Up the Assistant	Skonfiguruj Asystenta
 Settings	Ustawienia
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	Ustawienia są zajęte. Limit pamięci odczytu całościowego zmieniono na czas tego uruchomienia. RustGIS ponowi próbę zapisu.
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	Ustawienia są zajęte. Limit pamięci odczytu całościowego zmieniono na czas tego uruchomienia. MappaGIS ponowi próbę zapisu.
 Settings › Customize	Ustawienia › Dostosuj
 Settings › Customize › Keyboard Shortcuts	Ustawienia › Dostosuj › Skróty klawiszowe
 Settings › Datum Grids	Ustawienia › Siatki transformacji datum
@@ -5044,8 +5044,8 @@ signed in	zalogowano
 Signed in as {name}.	Zalogowano jako {name}.
 Signed in to {portal}	Zalogowano do {portal}
 Signed in to {portal} as {user}	Zalogowano do {portal} jako {user}
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	Wylogowano na tym komputerze, ale OpenAI tego nie potwierdziło. Możesz odłączyć RustGIS w ustawieniach ChatGPT.
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	Wylogowano na tym komputerze, ale nie udało się odczytać systemowego pęku kluczy, więc OpenAI nie otrzymało prośby o zakończenie sesji. Możesz odłączyć RustGIS w ustawieniach ChatGPT.
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	Wylogowano na tym komputerze, ale OpenAI tego nie potwierdziło. Możesz odłączyć MappaGIS w ustawieniach ChatGPT.
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	Wylogowano na tym komputerze, ale nie udało się odczytać systemowego pęku kluczy, więc OpenAI nie otrzymało prośby o zakończenie sesji. Możesz odłączyć MappaGIS w ustawieniach ChatGPT.
 Significance level	Poziom istotności
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	Logowanie przez ChatGPT konfiguruje się w interfejsie komputerowym: Więcej › Użyj interfejsu komputerowego.
 Signing in with ChatGPT works in the desktop app.	Logowanie przez ChatGPT działa w aplikacji desktopowej.
@@ -5106,7 +5106,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	Część treści wciąż się wczytywała: naciśnij Podgląd, aby narysować ją ponownie.
 Some images aren't shown: the notebook's images use all the memory set aside for them.	Niektóre obrazy nie są wyświetlane: obrazy notatnika zajęły całą przeznaczoną dla nich pamięć.
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	Niektóre źródła S3 projektu czekają, aż wybierzesz zapisane połączenie, które je czyta
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	Niektóre ustawienia zmienione w tej sesji nie zostały zapisane przy zamykaniu RustGIS: {why}.
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	Niektóre ustawienia zmienione w tej sesji nie zostały zapisane przy zamykaniu MappaGIS: {why}.
 something assumed	coś przyjęto
 Sort	Sortuj
 Sort by	Sortuj według
@@ -5423,10 +5423,10 @@ The agent exited. Send a message to start a new session.	Agent zakończył dzia�
 The agent session closed after being idle. Send a message to start a new session.	Sesja agenta została zamknięta po okresie bezczynności. Wyślij wiadomość, aby rozpocząć nową sesję.
 The agent session closed.	Sesja agenta została zamknięta.
 The agent stopped before it could start.	Agent zatrzymał się, zanim zdążył się uruchomić.
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	Własna powłoka, pliki i dostęp do sieci agenta podlegają jego uprawnieniom. RustGIS kontroluje tylko to, co agent robi przez RustGIS.
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	Własna powłoka, pliki i dostęp do sieci agenta podlegają jego uprawnieniom. MappaGIS kontroluje tylko to, co agent robi przez MappaGIS.
 The agent's requests that offer a one-time approval are allowed automatically.	Żądania agenta, które proponują jednorazowe zatwierdzenie, są dozwolone automatycznie.
 The AI Assistant is off. Pictures not attached: {n}.	Asystent AI jest wyłączony. Niedołączone obrazy: {n}.
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	Rozmowa z Asystentem AI jest zachowywana do zamknięcia RustGIS: włącz ponownie rozszerzenie, aby ją zobaczyć.
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	Rozmowa z Asystentem AI jest zachowywana do zamknięcia MappaGIS: włącz ponownie rozszerzenie, aby ją zobaczyć.
 The AI Assistant's full access ended.	Pełny dostęp asystenta AI został zakończony.
 The AI Assistant's running request was stopped; what it had already done stays.	Bieżące żądanie Asystenta AI zostało zatrzymane. To, co już zrobił, pozostaje.
 The angles run counterclockwise, as in mathematics	Kąty biegną przeciwnie do ruchu wskazówek zegara, jak w matematyce
@@ -5442,7 +5442,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	Wpisany obszar przecina ±180°: zostaje tam przycięty.
 The arrangement picked is no longer saved: pick the placement again.	Wybrany układ nie jest już zapisany: wybierz ponownie rozmieszczenie.
 The arrangement that moves the surrounds least off their corners and covers the map least.	Układ, który najmniej odsuwa elementy otoczenia od ich narożników i najmniej zakrywa mapę.
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	Asystent może bez pytania używać plików, internetu, skryptów i zainstalowanych wtyczek. Nadal pyta o chronione lub nierozpoznane ścieżki plików, zapytania SQL, instalację wtyczek, połączenia, logowania, zapisane poświadczenia, ustawienia aplikacji i zastąpienie projektu. Trwa to do zamknięcia RustGIS.
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	Asystent może bez pytania używać plików, internetu, skryptów i zainstalowanych wtyczek. Nadal pyta o chronione lub nierozpoznane ścieżki plików, zapytania SQL, instalację wtyczek, połączenia, logowania, zapisane poświadczenia, ustawienia aplikacji i zastąpienie projektu. Trwa to do zamknięcia MappaGIS.
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	Asystent stosuje się do instrukcji umiejętności, gdy jej używa. Cokolwiek mówią, jego polecenia wymagające Twojej zgody nadal pytają.
 The assistant is busy; stop it or wait for it to finish.	Asystent jest zajęty. Zatrzymaj go albo poczekaj, aż skończy.
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	Asystent używa plików, internetu, skryptów i wtyczek bez pytania. Kliknij, aby wrócić do trybu „Pytaj”
@@ -5463,7 +5463,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	przeglądarka nie mogła zaplanować zegara
 the browser could not schedule the next part of the read	przeglądarka nie mogła zaplanować następnej części odczytu
 the browser couldn't process the authenticated request	przeglądarka nie mogła przetworzyć uwierzytelnionego żądania
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	Przeglądarka nie udostępniła RustGIS schowka ({why}): wklej za pomocą {keys}.
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	Przeglądarka nie udostępniła MappaGIS schowka ({why}): wklej za pomocą {keys}.
 the browser kept neither a copy of it nor where to download it	przeglądarka nie zachowała ani jej kopii, ani adresu, skąd ją pobrać
 the browser refused the read	przeglądarka odmówiła odczytu
 the browser refused the removal	przeglądarka odmówiła usunięcia
@@ -5495,17 +5495,17 @@ The cross is off the map: move the map under it.	Krzyżyk jest poza mapą: przes
 the CSV being imported	importowany plik CSV
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	Bieżąca wysokość działa, dopóki edytujesz dane wejściowe. Kliknij Zastosuj wysokość, aby zastosować wartość i jednostki.
 The cursor's line and column, and how many characters are selected	Wiersz i kolumna kursora oraz liczba zaznaczonych znaków
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	Źródła danych nie są jeszcze zapisane: inna kopia RustGIS blokuje swoje preferencje. Ponawianie próby.
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	Źródła danych nie są zapisywane: nowszy RustGIS zapisał je w formie, której ta wersja nie potrafi odczytać, więc pozostają bez zmian.
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	Źródła danych zmienione w tej sesji nie zostały zapisane przy zamykaniu RustGIS: {why}.
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	Źródła danych nie są jeszcze zapisane: inna kopia MappaGIS blokuje swoje preferencje. Ponawianie próby.
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	Źródła danych nie są zapisywane: nowszy MappaGIS zapisał je w formie, której ta wersja nie potrafi odczytać, więc pozostają bez zmian.
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	Źródła danych zmienione w tej sesji nie zostały zapisane przy zamykaniu MappaGIS: {why}.
 The database's table names for completion couldn't be read: {reason}	Nie udało się odczytać nazw tabel bazy danych do uzupełniania: {reason}
-The dataset has nothing RustGIS can add	Zbiór danych nie ma nic, co RustGIS może dodać
+The dataset has nothing MappaGIS can add	Zbiór danych nie ma nic, co MappaGIS może dodać
 The default: projection and datum, filled in on the sheet	Domyślnie: odwzorowanie i układ odniesienia, uzupełnione na arkuszu
 The default: projection, datum and graticule, filled in on the sheet	Domyślnie: odwzorowanie, układ odniesienia i siatka kartograficzna, uzupełnione na arkuszu
 the deletion	usunięcie
 The desktop app adds data cubes	Kostki danych dodaje aplikacja desktopowa
 The desktop interface is on. View › Touch Interface brings this one back.	Interfejs komputerowy jest włączony. Widok › Interfejs dotykowy przywraca ten.
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	Urządzeniu brakuje pamięci: RustGIS usunął kafle map i rysunki przechowywane do szybszego rysowania. Zostaną utworzone lub pobrane ponownie w razie potrzeby.
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	Urządzeniu brakuje pamięci: MappaGIS usunął kafle map i rysunki przechowywane do szybszego rysowania. Zostaną utworzone lub pobrane ponownie w razie potrzeby.
 The distance between lines, as a multiple of the usual	Odstęp między wierszami jako wielokrotność zwykłego
 The distance between two marks along the line	Odległość między dwoma znakami wzdłuż linii
 The distance to widen by is a number, 0 or more	Odległość poszerzenia to liczba równa 0 lub większa
@@ -5565,13 +5565,13 @@ The image context changed. Select the image again before drawing.	Kontekst obraz
 the images' projected system, else degrees	układ płaski obrazów, w przeciwnym razie stopnie
 The index was started, but the formula was not remembered: {why}	Wskaźnik został uruchomiony, ale wzór nie został zapamiętany: {why}
 The installed GeoLibre runner lists no tools.	Zainstalowany program uruchamiający GeoLibre nie wymienia żadnych narzędzi.
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	Instalator jest pobierany i sprawdzany. RustGIS zamyka się, instaluje aktualizację i uruchamia się ponownie.
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	Instalator jest pobierany i sprawdzany. MappaGIS zamyka się, instaluje aktualizację i uruchamia się ponownie.
 The instance after the backslash is empty: name it, or take the backslash out	Instancja po ukośniku wstecznym jest pusta: podaj jej nazwę albo usuń ukośnik wsteczny
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	Kolory, odstępy i rozmiary tekstu interfejsu: motyw wbudowany lub plik z folderu motywów.
 The interface thread was held {held}, over {limit}: {steps}	Wątek interfejsu był zajęty przez {held}, ponad {limit}: {steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	Internet, pobieranie wyeksportowanych plików, skrypty i zainstalowane wtyczki działają bez pytania. Nadal pojawia się pytanie przed instalacją wtyczek, zmianą połączeń, logowań, zapisanych poświadczeń lub ustawień aplikacji oraz zastąpieniem projektu. Trwa to do zamknięcia lub przeładowania tej strony.
 the item's id or collection is too long to check against its document	id lub kolekcja elementu są zbyt długie, aby porównać je z jego dokumentem
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	Nie odczytano własnego dokumentu elementu: {e}. Zamiast tego RustGIS odczytał z niego: pierwsze 100 prostych właściwości, długi tekst obcięty.
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	Nie odczytano własnego dokumentu elementu: {e}. Zamiast tego MappaGIS odczytał z niego: pierwsze 100 prostych właściwości, długi tekst obcięty.
 The job covers the map view	Zadanie obejmuje widok mapy
 The kept tool translations can't be read: {error}	Nie można odczytać zachowanych tłumaczeń narzędzi: {error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	Klucz jest dodawany do każdego żądania pod ten adres jako ten parametr. Nigdy nie jest zapisywany w połączeniu ani w projekcie.
@@ -5602,7 +5602,7 @@ the layout export	eksport układu
 The legend couldn't be loaded.	Nie udało się wczytać legendy.
 The level every feature's outline draws at, over that level's fills	Poziom, na którym rysowany jest obrys każdego obiektu, nad wypełnieniami tego poziomu
 The link doesn't say its STAC API: Find Items searches {api}	Łącze nie podaje swojego interfejsu API STAC. Znajdź elementy przeszuka {api}
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	Lista wtyczek do przeglądania. Pozostaw ją pustą, aby użyć rejestru wtyczek RustGIS.
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	Lista wtyczek do przeglądania. Pozostaw ją pustą, aby użyć rejestru wtyczek MappaGIS.
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	Mapka lokalizacyjna i legenda znajdują się w kolumnie tego stylu: tylko strzałka północy i podziałka liniowa zajmują te narożniki.
 The log cut it short or took its secrets out: it would run only in part	Dziennik skrócił je lub usunął z nich sekrety: zostałoby uruchomione tylko częściowo
 The login is available for this session but was not remembered on this computer.	Dane logowania są dostępne w tej sesji, ale nie zostały zapamiętane na tym komputerze.
@@ -5622,7 +5622,7 @@ The map has no raster with a colour scale.	Mapa nie ma rastra ze skalą barw.
 The map has no tile archive read from a file.	Mapa nie ma archiwum kafli odczytanego z pliku.
 The map is drawn in this system already	Mapa jest już rysowana w tym układzie
 The map is tilted. Circle and box editing requires zero pitch.	Mapa jest pochylona. Edycja okręgów i prostokątów wymaga zerowego pochylenia.
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	mapa nie jest widoczna w RustGIS (pokazany jest układ albo katalog), więc narysowano ją poza ekranem
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	mapa nie jest widoczna w MappaGIS (pokazany jest układ albo katalog), więc narysowano ją poza ekranem
 the map it was asked for isn't open	żądana mapa nie jest otwarta
 The map view as it is now	Widok mapy w obecnym stanie
 The map was switched or renamed since the bookmark was picked: pick it again.	Mapę przełączono lub zmieniono jej nazwę od czasu wybrania zakładki: wybierz ją ponownie.
@@ -5752,11 +5752,11 @@ The same size on the screen at every zoom.	Ten sam rozmiar na ekranie przy każd
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	Przykładowy kafel zmienia źródło (origin) połączenia. Użyj konkretnej nazwy hosta, aby testować z zapisanym logowaniem.
 The saved area coordinates are invalid	Zapisane współrzędne obszaru są nieprawidłowe
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	Nie można odczytać zapisanych układów układów publikacji: pozostają bez zmian, a układy zapisane teraz przetrwają tylko do zamknięcia aplikacji.
-The saved changes were modified while RustGIS was restoring them.	Zapisane zmiany zostały zmodyfikowane, gdy RustGIS je przywracał.
+The saved changes were modified while MappaGIS was restoring them.	Zapisane zmiany zostały zmodyfikowane, gdy MappaGIS je przywracał.
 The saved coordinate format isn't known to this version, so map coordinates are shown.	Zapisany format współrzędnych nie jest znany tej wersji, więc pokazywane są współrzędne mapy.
 The saved copy of your changes is damaged.	Zapisana kopia Twoich zmian jest uszkodzona.
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	Zapisanego ulubionego układu układów publikacji nie można użyć ({why}), więc używany jest „classic”.
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	Zapisanych wzorów nie można odczytać (są uszkodzone lub pochodzą z nowszego RustGIS), więc pozostają bez zmian
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	Zapisanych wzorów nie można odczytać (są uszkodzone lub pochodzą z nowszego MappaGIS), więc pozostają bez zmian
 The saved login could not be forgotten. The connection was not changed.	Nie udało się zapomnieć zapisanych danych logowania. Połączenie nie zostało zmienione.
 The saved login could not be used. Enter it again.	Nie udało się użyć zapisanych danych logowania. Podaj je ponownie.
 The saved login is unavailable. Enter it for this session.	Zapisane dane logowania są niedostępne. Podaj je dla tej sesji.
@@ -5769,7 +5769,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	Nie udało się odczytać zapisanych ustawień wstępnych rzeźby przy uruchomieniu aplikacji, więc ta zmiana nie jest zachowana w preferencjach: obowiązuje do zamknięcia aplikacji.
 The saved S3 connection no longer matches this source.	Zapisane połączenie S3 nie pasuje już do tego źródła.
 The saved sign-in changed. Select your account again.	Zapisane logowanie się zmieniło. Wybierz konto ponownie.
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	Zapisane ustawienie wątków „{value}” nie jest liczbą od 1 do 1024; RustGIS używa wartości domyślnej.
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	Zapisane ustawienie wątków „{value}” nie jest liczbą od 1 do 1024; MappaGIS używa wartości domyślnej.
 The saved whole-read memory cap couldn't be read. Using Automatic.	Nie można odczytać zapisanego limitu pamięci odczytu całościowego. Używany jest automatyczny.
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	Zapisany limit pamięci odczytu całościowego nie jest obsługiwany przez tę wersję. Używany jest automatyczny.
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	Zapisana wersja granic „{code}” nie jest znana tej wersji programu, więc jest pomijana, dopóki nie wybierzesz innej
@@ -5825,7 +5825,7 @@ The slider's span, step and playback are on View › Time.	Zakres, krok i odtwar
 The smallest size the label shrinks to.	Najmniejszy rozmiar, do którego etykieta się zmniejsza.
 The source changed. Preview the conversion again.	Źródło się zmieniło. Ponownie wyświetl podgląd konwersji.
 The start-up project {path} didn't open: {error}	Projekt startowy {path} nie otworzył się: {error}
-The start-up project {path} isn't a RustGIS project file.	Projekt startowy {path} nie jest plikiem projektu RustGIS.
+The start-up project {path} isn't a MappaGIS project file.	Projekt startowy {path} nie jest plikiem projektu MappaGIS.
 the start-up projection	odwzorowanie startowe
 The statistic wasn't added: each field takes at most {limit} characters.	Nie dodano statystyki: każde pole ma najwyżej {limit} znaków.
 The step's layer {name} isn't in the map.	Warstwy {name} tego kroku nie ma na mapie.
@@ -5839,7 +5839,7 @@ The summary failed unexpectedly	Podsumowanie nieoczekiwanie się nie powiodło
 The summary finished after another project was opened, so it wasn't added	Podsumowanie zakończyło się po otwarciu innego projektu, więc go nie dodano
 The system keychain could not complete the request.	Magazyn kluczy systemu nie mógł wykonać żądania.
 The system keychain is locked or access was refused.	Magazyn kluczy systemu jest zablokowany albo odmówiono dostępu.
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	Systemowy pęk kluczy jest niedostępny, więc to logowanie nie zostanie zapamiętane: trwa do zamknięcia RustGIS.
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	Systemowy pęk kluczy jest niedostępny, więc to logowanie nie zostanie zapamiętane: trwa do zamknięcia MappaGIS.
 The system keychain is unavailable.	Magazyn kluczy systemu jest niedostępny.
 The system refused a thread to do this on ({error}); try again	System odmówił wątku do wykonania tego ({error}). Spróbuj ponownie
 the system refused a thread to read them on ({error})	system odmówił wątku do ich odczytu ({error})
@@ -5921,8 +5921,8 @@ There is nothing to frame there: pick another map extent.	Nie ma tam nic do obj�
 Thermal	Termiczny
 These changes can't be restored because {file} can't be opened.	Tych zmian nie można przywrócić, ponieważ nie można otworzyć {file}.
 These changes can't be restored because {file} was changed since.	Tych zmian nie można przywrócić, ponieważ {file} został od tego czasu zmieniony.
-These changes need a newer version of RustGIS.	Te zmiany wymagają nowszej wersji RustGIS.
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	Ta diagnostyka pomaga ustalić, co poszło nie tak: ten RustGIS i komputer, napotkane błędy, ostatnie polecenia jako skrypt, który je ponownie uruchamia, oraz Komunikaty. Dane logowania i sekrety rozpoznane przez RustGIS są usuwane, ale nie każde hasło da się odróżnić od innego tekstu, a ścieżki plików i nazwy warstw pozostają. Najpierw je przeczytaj i usuń wszystko, czego nie chcesz udostępniać: Kopiuj i Zgłoś na GitHubie używają tekstu w takiej postaci, w jakiej go zostawisz.
+These changes need a newer version of MappaGIS.	Te zmiany wymagają nowszej wersji MappaGIS.
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	Ta diagnostyka pomaga ustalić, co poszło nie tak: ten MappaGIS i komputer, napotkane błędy, ostatnie polecenia jako skrypt, który je ponownie uruchamia, oraz Komunikaty. Dane logowania i sekrety rozpoznane przez MappaGIS są usuwane, ale nie każde hasło da się odróżnić od innego tekstu, a ścieżki plików i nazwy warstw pozostają. Najpierw je przeczytaj i usuń wszystko, czego nie chcesz udostępniać: Kopiuj i Zgłoś na GitHubie używają tekstu w takiej postaci, w jakiej go zostawisz.
 These layers share no numeric field.	Te warstwy nie mają wspólnego pola liczbowego.
 Thesis figure, full page (160 × 225 mm)	Rycina do pracy dyplomowej, cała strona (160 × 225 mm)
 Thesis figure, half page (160 × 110 mm)	Rycina do pracy dyplomowej, pół strony (160 × 110 mm)
@@ -5963,22 +5963,22 @@ This font isn't installed here, so the text is drawn in the serif	Ta czcionka ni
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	Ten obraz nie może być znacznikiem: ma więcej pikseli niż {side} × {side}; zmniejsz go
 This image can't be a marker: it is an SVG that isn't UTF-8 text	Ten obraz nie może być znacznikiem: to SVG, który nie jest tekstem UTF-8
 This image can't be a marker: it is an SVG too small to draw	Ten obraz nie może być znacznikiem: to SVG zbyt mały, by go narysować
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	Ten obraz nie może być znacznikiem: to SVG, którego arkusze stylów, atrybuty elementów, przestrzenie nazw lub encje wymagają do odczytu więcej, niż pozwala RustGIS
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	Ten obraz nie może być znacznikiem: to SVG z promieniem, którego rozmiaru RustGIS nie może znać (w em lub ex, w % rozmiaru w em lub ex albo zagnieżdżonego rozmiaru w % ponad 100%)
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	Ten obraz nie może być znacznikiem: to SVG z filtrami, tekstem, obrazami, animacją lub łączami do innych plików, których RustGIS nie rysuje w obrazach znaczników
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	Ten obraz nie może być znacznikiem: to SVG, którego arkusze stylów, atrybuty elementów, przestrzenie nazw lub encje wymagają do odczytu więcej, niż pozwala MappaGIS
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	Ten obraz nie może być znacznikiem: to SVG z promieniem, którego rozmiaru MappaGIS nie może znać (w em lub ex, w % rozmiaru w em lub ex albo zagnieżdżonego rozmiaru w % ponad 100%)
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	Ten obraz nie może być znacznikiem: to SVG z filtrami, tekstem, obrazami, animacją lub łączami do innych plików, których MappaGIS nie rysuje w obrazach znaczników
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	Ten obraz nie może być znacznikiem: to SVG z ponad 40 000 węzłów XML lub zagnieżdżony głębiej niż 64 poziomy
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	Ten obraz nie może być znacznikiem: to SVG z większą ilością do narysowania niż obraz {side} × {side}
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	Ten obraz nie może być znacznikiem: jako base64 ma ponad {mib} MiB. Zmniejsz go
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	Ten obraz nie może być znacznikiem: nie jest czytelnym plikiem PNG, JPEG ani SVG
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	Ten obraz nie może być znacznikiem: RustGIS zdekodował już tyle obrazów znaczników, ile może do ponownego uruchomienia; uruchom go ponownie, aby użyć innego
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	Ten obraz nie może być znacznikiem: MappaGIS zdekodował już tyle obrazów znaczników, ile może do ponownego uruchomienia; uruchom go ponownie, aby użyć innego
 This image is too large for a marker: at most about 1.5 MiB	Ten obraz jest za duży na znacznik: najwyżej około 1,5 MiB
 This image is unavailable. Choose another image or No image.	Ten obraz jest niedostępny. Wybierz inny obraz lub Brak obrazu.
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	To jest podgląd pull requesta. Podglądy współdzielą pamięć przeglądarki, więc ten niczego tam nie zapisuje: ustawienia, klucze i adresy dostawców AI oraz ustawienia wtyczek obowiązują do zamknięcia strony.
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	To zwykły poligon. Aby edytować go jako dokładny kształt, kliknij go prawym przyciskiem i wybierz „Konwertuj na kształt…”; w przeciwnym razie użyj „Edytuj wierzchołki”.
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	Ten element nie ma własnego adresu do odczytania, więc RustGIS odczytał z niego: pierwsze 100 prostych właściwości, długi tekst obcięty.
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	Ten element nie ma własnego adresu do odczytania, więc MappaGIS odczytał z niego: pierwsze 100 prostych właściwości, długi tekst obcięty.
 This item has no band {names}	Ten element nie ma kanału {names}
 This item is from a local or private network, whose files Bands and Index don't read yet	Ten element pochodzi z sieci lokalnej lub prywatnej, której plików Kanały i Wskaźnik jeszcze nie odczytują
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	Własny adres tego elementu jest zbyt długi do odczytania (ponad 2000 znaków), więc RustGIS odczytał z niego: pierwsze 100 prostych właściwości, długi tekst obcięty.
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	Własny adres tego elementu jest zbyt długi do odczytania (ponad 2000 znaków), więc MappaGIS odczytał z niego: pierwsze 100 prostych właściwości, długi tekst obcięty.
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	Ta warstwa ma zmiany, których jej plik jeszcze nie ma. Opublikuj w źródle zapisuje je do pliku.
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	Ta warstwa ma zmiany, których jej plik nie ma, a plik zmienił się na dysku od czasu odczytu. Opublikuj w źródle odmawia zamiast nadpisać tę zmianę; Eksportuj obiekty zachowuje zmiany w nowym pliku.
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	Ta warstwa ma zmiany, których jej plik nie ma. Opublikuj w źródle nie może ich zapisać, dopóki plik nie wróci do stanu z chwili odczytu; Eksportuj obiekty zachowuje je w nowym pliku.
@@ -5997,7 +5997,7 @@ This map's thumbnail, from an image.	Miniatura tej mapy z obrazu.
 This map's thumbnail, from the view.	Miniatura tej mapy z widoku.
 This platform does not report the system theme	Ta platforma nie zgłasza motywu systemowego
 This plugin can:	Ta wtyczka może:
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	Ta wtyczka działa jako program na Twoim komputerze, poza piaskownicą RustGIS. Może robić wszystko, co Ty: czytać i zmieniać Twoje pliki, korzystać z sieci i uruchamiać inne programy. Instaluj ją tylko wtedy, gdy ufasz jej autorowi.
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	Ta wtyczka działa jako program na Twoim komputerze, poza piaskownicą MappaGIS. Może robić wszystko, co Ty: czytać i zmieniać Twoje pliki, korzystać z sieci i uruchamiać inne programy. Instaluj ją tylko wtedy, gdy ufasz jej autorowi.
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	Ten poligon rozpoczęto w Edycja. Aby zastosować aktywną klasę, wybierz Przypisz do zaznaczonej adnotacji.
 This project	Ten projekt
 This project uses a connection for {origin} that is not saved on this computer.	Ten projekt używa połączenia dla {origin}, które nie jest zapisane na tym komputerze.
@@ -6016,8 +6016,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	Ten krok
 This step names no tool to show.	Ten krok nie wskazuje narzędzia do pokazania.
 This value cannot be shown as a list. Edit its JSON below.	Tej wartości nie można pokazać jako listy. Edytuj jej JSON poniżej.
-This version of RustGIS can't check {file} to restore these changes.	Ta wersja RustGIS nie może sprawdzić {file}, aby przywrócić te zmiany.
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	Ta wersja RustGIS nie może sprawdzić {file}, więc Twoje zmiany do ostatniego autozapisu zostaną otwarte jako osobna kopia.
+This version of MappaGIS can't check {file} to restore these changes.	Ta wersja MappaGIS nie może sprawdzić {file}, aby przywrócić te zmiany.
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	Ta wersja MappaGIS nie może sprawdzić {file}, więc Twoje zmiany do ostatniego autozapisu zostaną otwarte jako osobna kopia.
 Threads	Wątki
 Thumbnail	Miniatura
 Tick length	Długość znacznika
@@ -6157,7 +6157,7 @@ Turn Labels Off	Wyłącz etykiety
 Turn labels on or off.	Włącz lub wyłącz etykiety.
 Turn Off	Wyłącz
 Turn off for collections without eo:cloud_cover	Wyłącz dla kolekcji bez eo:cloud_cover
-Turn on or off the optional parts of RustGIS, such as Imagery.	Włącz lub wyłącz opcjonalne części RustGIS, takie jak Obrazy.
+Turn on or off the optional parts of MappaGIS, such as Imagery.	Włącz lub wyłącz opcjonalne części MappaGIS, takie jak Obrazy.
 Turn on the Basemaps plugin	Włącz wtyczkę Mapy bazowe
 Turn the mark by the layer's rotation field, its offset with it	Obracaj znak według pola obrotu warstwy, wraz z jego przesunięciem
 Turn the time slider off: every feature shows again.	Wyłącz suwak czasu, aby znów pokazywać wszystkie obiekty.
@@ -6232,7 +6232,7 @@ Unknown shortcut binding field.	Nieznane pole przypisania skrótu.
 Unknown shortcut command.	Nieznane polecenie skrótu.
 unknown tab: give general, source, display, query or time	nieznana karta: podaj general, source, display, query lub time
 UNKNOWN TOOL	NIEZNANE NARZĘDZIE
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	Wyładuj narzędzia GeoLibre i przestań je wczytywać przy starcie RustGIS.
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	Wyładuj narzędzia GeoLibre i przestań je wczytywać przy starcie MappaGIS.
 Unsaved changes	Niezapisane zmiany
 Unsplit Line	Scal linię
 Unsplit Lines	Scal rozdzielone linie
@@ -6438,7 +6438,7 @@ Weekly usage	Użycie tygodniowe
 Weight	Waga
 Weight Statistics	Statystyki ważone
 Weights	Wagi
-Welcome to RustGIS	Witamy w RustGIS
+Welcome to MappaGIS	Witamy w MappaGIS
 West	Zachód
 West must be less than East, and South less than North.	Zachód musi być mniejszy niż wschód, a południe mniejsze niż północ.
 West {west}, South {south}, East {east}, North {north}	Zachód {west}, południe {south}, wschód {east}, północ {north}
@@ -6449,8 +6449,8 @@ WGS 84 / Web Mercator	WGS 84 / Web Mercator
 What each slice or bar says beside it: its value, its share in percent, or both	Co jest wyświetlane obok każdego wycinka lub słupka: wartość, udział procentowy albo oba
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	Co ustępuje, gdy wiersze nie mieszczą się w ramce: rozmiar tekstu, kolumny lub nic, pomijając ostatnie wiersze
 What happened	Co się stało
-What RustGIS opens with: the World Atlas sample or a blank map.	Co otwiera RustGIS: próbkę Atlas świata albo pustą mapę.
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	Co otwiera RustGIS: próbkę Atlas świata, pustą mapę, wybrany projekt albo ostatnio otwarty lub zapisany projekt.
+What MappaGIS opens with: the World Atlas sample or a blank map.	Co otwiera MappaGIS: próbkę Atlas świata albo pustą mapę.
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	Co otwiera MappaGIS: próbkę Atlas świata, pustą mapę, wybrany projekt albo ostatnio otwarty lub zapisany projekt.
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	Co rysuje siatka kartograficzna: szerokości i długości geograficzne, siatkę metryczną, strefy UTM lub siatkę MGRS.
 What the map view shows.	Co pokazuje widok mapy.
 What the walls stand on: the ground, a field or the constant Base (m).	Na czym stoją ściany: na terenie, polu lub stałej Podstawa (m).
@@ -6465,8 +6465,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	Wpisany tekst nie został zachowany: podczas wpisywania wiadomość została wysłana.
 What's near a point	Co jest w pobliżu punktu
 What's new	Co nowego
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	Gdy najdokładniejsza transformacja datum układu współrzędnych wymaga siatki, której RustGIS nie ma, pobierz ją z serwera siatek PROJ (cdn.proj.org). Gdy to jest wyłączone, już pobrane siatki pozostają w użyciu w tej sesji.
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	Gdy najdokładniejsza transformacja datum układu współrzędnych wymaga siatki, której RustGIS nie ma, pobierz ją z serwera siatek PROJ (cdn.proj.org). Gdy to jest wyłączone, już pobrane siatki pozostają w użyciu: aby przestać ich używać, usuń folder datum-grids w danych aplikacji RustGIS i uruchom RustGIS ponownie (siatki zainstalowane dla PROJ są nadal używane).
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	Gdy najdokładniejsza transformacja datum układu współrzędnych wymaga siatki, której MappaGIS nie ma, pobierz ją z serwera siatek PROJ (cdn.proj.org). Gdy to jest wyłączone, już pobrane siatki pozostają w użyciu w tej sesji.
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	Gdy najdokładniejsza transformacja datum układu współrzędnych wymaga siatki, której MappaGIS nie ma, pobierz ją z serwera siatek PROJ (cdn.proj.org). Gdy to jest wyłączone, już pobrane siatki pozostają w użyciu: aby przestać ich używać, usuń folder datum-grids w danych aplikacji MappaGIS i uruchom MappaGIS ponownie (siatki zainstalowane dla PROJ są nadal używane).
 When a file holds several layers, choose the ones to add instead of adding them all.	Gdy plik zawiera kilka warstw, wybierz te do dodania zamiast dodawać wszystkie.
 When its place is taken, the label tries the other places round the point, corners first.	Gdy jej miejsce jest zajęte, etykieta próbuje innych miejsc wokół punktu, zaczynając od narożników.
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	Gdy etykieta nigdzie się nie mieści w swoim rozmiarze, ponownie próbuje każdego miejsca w maksymalnie trzech mniejszych rozmiarach, aż do tego. Nie dotyczy etykiety przesuniętej ręcznie ani klasy pokazującej wszystkie etykiety, ani etykiety prostopadłej do linii lub wzdłuż prowadnicy, gdy ją znajdzie.

@@ -42,7 +42,7 @@ fn bars(l: &crate::layout::Layout) -> Vec<&crate::layout::Element> {
     l.elements.iter().filter(|e| matches!(e.kind, ElementKind::ScaleBar { .. })).collect()
 }
 
-/// A scale bar fitted to its box comes in as RustGIS's, showing its map's frame (drawn above it
+/// A scale bar fitted to its box comes in as MappaGIS's, showing its map's frame (drawn above it
 /// in QGIS's order, so read after it), with nothing said.
 #[test]
 fn a_scale_bar_comes_in_showing_its_maps_frame() {
@@ -78,12 +78,12 @@ fn a_scale_bar_comes_in_showing_its_maps_frame() {
     assert!((text_size - 9.0).abs() < 1e-9);
     assert_eq!(font_name.as_deref(), Some("DejaVu Sans"));
     assert_eq!((*color, *fill), (Rgba::rgb(0, 0, 0), Rgba::rgb(255, 255, 255)));
-    // Only its division values, RustGIS's own (QGIS fits them within its bar's widths).
+    // Only its division values, MappaGIS's own (QGIS fits them within its bar's widths).
     let texts: Vec<&str> = report.notes.iter().map(|n| n.text.as_str()).collect();
     assert_eq!(texts, ["its print layouts' scale bars' division values, chosen anew to fit their box (1)"]);
 }
 
-/// QGIS's styles as RustGIS's nearest: a single box, ticks up and a stepped line as they are; a
+/// QGIS's styles as MappaGIS's nearest: a single box, ticks up and a stepped line as they are; a
 /// double box, a hollow bar, ticks down or across and another style said.
 #[test]
 fn scale_bar_styles_are_rustgis_nearest() {
@@ -111,14 +111,14 @@ fn scale_bar_styles_are_rustgis_nearest() {
         .collect();
     assert_eq!(got, styles.map(|(_, s)| s));
     assert!(
-        said(&report, "scale bars of a double box, hollow, ticks down or across, or another style, in RustGIS's nearest (5)"),
+        said(&report, "scale bars of a double box, hollow, ticks down or across, or another style, in MappaGIS's nearest (5)"),
         "{:?}",
         report.notes
     );
 }
 
-/// Units RustGIS counts in come in as they are, their label kept where it isn't RustGIS's
-/// abbreviation; others are RustGIS's choice, said; divisions past RustGIS's, a fixed value a
+/// Units MappaGIS counts in come in as they are, their label kept where it isn't MappaGIS's
+/// abbreviation; others are MappaGIS's choice, said; divisions past MappaGIS's, a fixed value a
 /// division and subdivisions are said.
 #[test]
 fn scale_bar_units_and_divisions_are_kept_or_said() {
@@ -134,10 +134,10 @@ fn scale_bar_units_and_divisions_are_kept_or_said() {
     assert_eq!(texts, ["its print layouts' scale bars' division values, chosen anew to fit their box (1)"]);
     let (kind, report) = one(r#"style="Single Box" segmentSizeMode="1" unitType="nautical miles" unitLabelString="NM""#);
     assert!(matches!(kind, ElementKind::ScaleBar { units: ScaleUnits::Auto, .. }));
-    assert!(said(&report, "in RustGIS's choice of units (1)"), "{:?}", report.notes);
+    assert!(said(&report, "in MappaGIS's choice of units (1)"), "{:?}", report.notes);
     let (kind, report) = one(r#"style="Line Ticks Up" numSegments="20" numSegmentsLeft="4" numSubdivisions="3""#);
     assert!(matches!(kind, ElementKind::ScaleBar { divisions: 10, divisions_before_zero: 2, .. }));
-    assert!(said(&report, "scale bars' divisions brought within RustGIS's (1 to 10, 2 before zero) (1)"), "{:?}", report.notes);
+    assert!(said(&report, "scale bars' divisions brought within MappaGIS's (1 to 10, 2 before zero) (1)"), "{:?}", report.notes);
     assert!(said(&report, "scale bars' subdivisions (1)"), "{:?}", report.notes);
     assert!(said(&report, "scale bars' division values, chosen anew to fit their box (1)"), "{:?}", report.notes);
 }
@@ -167,7 +167,7 @@ fn a_numeric_scale_bar_prints_the_scale() {
         _ => None,
     });
     assert_eq!(text, Some(("{scale}".to_string(), TextAlign::Center)));
-    assert!(said(&report, "numeric scale bars, printing the scale in RustGIS's format (1:25,000) (1)"), "{:?}", report.notes);
+    assert!(said(&report, "numeric scale bars, printing the scale in MappaGIS's format (1:25,000) (1)"), "{:?}", report.notes);
     assert!(!said(&report, "numeric scale bars of a map other"), "{:?}", report.notes);
     let items = format!("{}{}{}", map("{a}", 10.0, 0, ""), map("{b}", 115.0, 1, ""), bar("{b}", r#"style="Numeric""#, ""));
     let mut report = Report::default();
@@ -180,7 +180,7 @@ fn a_numeric_scale_bar_prints_the_scale() {
 }
 
 /// A picture following a map's north comes in as a north arrow showing that map's frame, said as
-/// RustGIS's arrow; one to true north or offset is said too.
+/// MappaGIS's arrow; one to true north or offset is said too.
 #[test]
 fn a_north_arrow_shows_its_maps_frame() {
     let arrow = |attrs: &str| {
@@ -193,7 +193,7 @@ fn a_north_arrow_shows_its_maps_frame() {
     let l = &p.layouts[0].layout;
     let frame = l.first_frame().unwrap();
     assert!(l.elements.iter().any(|e| matches!(e.kind, ElementKind::NorthArrow { frame: f, .. } if f == frame)));
-    assert!(said(&report, "north arrows (pictures turned with a map), drawn as RustGIS's arrow (1)"), "{:?}", report.notes);
+    assert!(said(&report, "north arrows (pictures turned with a map), drawn as MappaGIS's arrow (1)"), "{:?}", report.notes);
     assert!(!said(&report, "true north"), "{:?}", report.notes);
     let mut report = Report::default();
     read(&layout(PAGE, &(map("{m}", 10.0, 0, "") + &arrow(r#"northMode="1" northOffset="5""#))), &mut report);
@@ -241,7 +241,7 @@ fn a_north_arrows_settings_are_its_own() {
     assert!(!said(&report, "translucent"), "{:?}", report.notes);
 }
 
-/// A scale bar in units RustGIS doesn't count in prints RustGIS's abbreviation, not QGIS's label;
+/// A scale bar in units MappaGIS doesn't count in prints MappaGIS's abbreviation, not QGIS's label;
 /// its text's bold or buffer, and line widths of its own, are said.
 #[test]
 fn a_scale_bar_in_other_units_prints_rustgis_abbreviation() {
@@ -345,8 +345,8 @@ fn the_corpus_surrounds_show_the_main_map() {
     assert_eq!(
         texts,
         [
-            "its print layouts' north arrows (pictures turned with a map), drawn as RustGIS's arrow (1)",
-            "its print layouts' numeric scale bars, printing the scale in RustGIS's format (1:25,000) (1)",
+            "its print layouts' north arrows (pictures turned with a map), drawn as MappaGIS's arrow (1)",
+            "its print layouts' numeric scale bars, printing the scale in MappaGIS's format (1:25,000) (1)",
             "its print layouts' scale bars' division values, chosen anew to fit their box (3)"
         ]
     );
@@ -568,7 +568,7 @@ fn scale_bars_symbols_beyond_a_plain_colour_are_said() {
     assert!(said(&report, "in a plain colour (1)"), "{:?}", report.notes);
 }
 
-/// A bar's line width is compared in millimetres whatever its unit: 0.3 pt is not RustGIS's
+/// A bar's line width is compared in millimetres whatever its unit: 0.3 pt is not MappaGIS's
 /// 0.3 mm, said; 0.3 mm isn't; one in map units is said.
 #[test]
 fn a_bar_line_width_is_read_in_its_unit() {
@@ -623,7 +623,7 @@ fn turned_items(turn: &str, more: &str) -> String {
     )
 }
 
-/// Every item RustGIS can turn comes in turned as QGIS turns it, held within -180..=180, hidden
+/// Every item MappaGIS can turn comes in turned as QGIS turns it, held within -180..=180, hidden
 /// and locked ones too, and keeps its turn through a save; nothing says it was drawn upright.
 #[test]
 fn turned_items_keep_their_turn() {
@@ -672,7 +672,7 @@ fn what_doesnt_turn_comes_in_upright() {
 }
 
 /// A bar of several divisions before zero, which QGIS draws as one division split into them and
-/// RustGIS as that many whole divisions, is said; one of none or one division before zero is not.
+/// MappaGIS as that many whole divisions, is said; one of none or one division before zero is not.
 #[test]
 fn several_divisions_before_zero_are_said() {
     for (left, split) in [("0", false), ("1", false), ("2", true)] {
@@ -686,7 +686,7 @@ fn several_divisions_before_zero_are_said() {
 }
 
 /// A scale bar of QGIS's fixed division length (`segmentSizeMode` 0, or none, its default) keeps
-/// it (#3741), in its units or in metres where RustGIS chooses the units, and says nothing of its
+/// it (#3741), in its units or in metres where MappaGIS chooses the units, and says nothing of its
 /// division values; a fitted one, or one in degrees, is said as before.
 #[test]
 fn a_fixed_division_length_is_kept() {

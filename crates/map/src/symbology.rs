@@ -955,7 +955,7 @@ pub enum Renderer {
         /// The class values switched off (QGIS's unticked categories, read from a style): drawn
         /// with their own symbol (one that draws nothing, as read), and left out of a point
         /// layer's clusters and displacement, as QGIS groups only what its renderer draws. An older
-        /// RustGIS reads it as unset, grouping them.
+        /// MappaGIS reads it as unset, grouping them.
         #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
         off: BTreeSet<String>,
         /// Whether `other` is switched off (a style with no class for the rest, whose features
@@ -1008,7 +1008,7 @@ pub const OTHER_VALUES: &str = "<all other values>";
 
 /// A Graduated Colors `min` for a first class that takes every value up to its bound, when the
 /// field's range is unknown (see [`Renderer::graduated_manual_open`]). It is an ordinary number,
-/// so saved files keep their form. An older RustGIS draws the classes the same, but its legend
+/// so saved files keep their form. An older MappaGIS draws the classes the same, but its legend
 /// shows the number in full.
 pub const OPEN_BELOW: f64 = f64::MIN;
 
@@ -3215,7 +3215,7 @@ pub struct LabelClass {
     #[serde(default, deserialize_with = "de_halo_color", skip_serializing_if = "Option::is_none")]
     pub halo_color: Option<Rgba>,
     /// How far the halo reaches beyond the letters (points, within [`HALO_WIDTH`]), as QGIS's
-    /// buffer size; none is RustGIS's thin halo.
+    /// buffer size; none is MappaGIS's thin halo.
     #[serde(default, deserialize_with = "de_halo_width", skip_serializing_if = "Option::is_none")]
     pub halo_width: Option<f32>,
     /// Space added between letters (points, within a layout text's range), as QGIS's letter
@@ -5558,7 +5558,7 @@ mod tests {
         let base = Symbol::default_for(g, 0);
         let d = heights(&[Some(6.0), Some(9.0), Some(16.0), Some(33.0)]);
         let apply = || Renderer::graduated_manual(&d, &[], "height", &[5.0, 10.0, 20.0], Ramp::Ember, base).unwrap();
-        // What an earlier RustGIS saved: the first class closed at the data's smallest value.
+        // What an earlier MappaGIS saved: the first class closed at the data's smallest value.
         let mut old = apply();
         let red = Rgba::rgb(0xC0, 0x30, 0x20);
         old.set_class_style(&ClassRef::Index(1), &ClassStyle { color: Some(red), label: Some("Low".into()), ..Default::default() }, g)

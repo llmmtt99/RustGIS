@@ -452,7 +452,7 @@ fn sign_in_storage_note(account: Option<&chatgpt::Account>) -> String {
             "The sign-in is still kept in the app's settings folder, readable by your user account: the system keychain is unavailable, so it hasn't been moved there yet."
         ),
         Some(chatgpt::Kept::Session) => tl!(
-            "The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes."
+            "The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes."
         ),
         _ => tl!("The sign-in is kept in the system keychain, never in the app's settings or a project file."),
     }
@@ -493,7 +493,7 @@ fn key_storage_note(app: &RustGisApp, provider: &str) -> String {
                 } else if *reading {
                     notes.push(tl!("A saved key could not be read. A key entered now will be kept for this session only."));
                 } else if *deleting && store {
-                    notes.push(tl!("RustGIS could not confirm that any previously saved key was deleted from the system keychain."));
+                    notes.push(tl!("MappaGIS could not confirm that any previously saved key was deleted from the system keychain."));
                 } else if !legacy || !plaintext {
                     notes.push(tl!("The key is kept for this session only; it has not been remembered."));
                 }
@@ -612,7 +612,7 @@ fn local_agents_setting(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
         let names: Vec<&str> = found.iter().map(|(spec, _)| spec.label).collect();
         let names = names.join(", ");
         let names = [("names", names.as_str())];
-        crate::i18n::fmt("Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.", &names)
+        crate::i18n::fmt("Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.", &names)
     };
     ui.label(RichText::new(note).small().color(t.text_dim));
     if found.iter().any(|(spec, command)| {
@@ -762,7 +762,7 @@ fn plan_notice(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
         egui::Frame::group(ui.style()).show(ui, |ui| {
             ui.label(RichText::new(tl!("You're using your ChatGPT plan")).font(semibold(12.5)));
             ui.label(
-                RichText::new(tl!("Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings."))
+                RichText::new(tl!("Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings."))
                     .small()
                     .color(t.text_dim),
             );
@@ -1173,7 +1173,7 @@ fn transcript(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens, ctx: &egui::Context
         // First, so a short pane shows it.
         #[cfg(not(target_arch = "wasm32"))]
         crate::connectui::offer(app, ui, t);
-        ui.label(RichText::new(tl!("Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.")).color(t.text_dim));
+        ui.label(RichText::new(tl!("Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.")).color(t.text_dim));
         ui.add_space(8.0);
         let mut chosen = None;
         for s in SUGGESTIONS {
@@ -2553,7 +2553,7 @@ pub(crate) mod tests {
     }
 
     /// A choice made is kept as made, even where it matches the default, and a pause a newer
-    /// RustGIS saved, which this one doesn't read, isn't written over by saving the settings.
+    /// MappaGIS saved, which this one doesn't read, isn't written over by saving the settings.
     #[test]
     fn pause_choices_stay_as_made_and_an_unread_one_is_kept() {
         use std::sync::{Arc, Mutex};
@@ -3396,12 +3396,12 @@ pub(crate) mod tests {
         finish(&mut app, None);
         assert!(app.session.notices.is_empty());
         let warning =
-            rustgis_assistant::Error::new(rustgis_assistant::Recovery::Auth, "the ChatGPT sign-ins were saved by a newer RustGIS");
+            rustgis_assistant::Error::new(rustgis_assistant::Recovery::Auth, "the ChatGPT sign-ins were saved by a newer MappaGIS");
         finish(&mut app, Some(warning.clone()));
         finish(&mut app, Some(warning));
         assert_eq!(app.session.notices.len(), 1);
-        assert!(app.session.notices[0].text.contains("newer RustGIS"));
-        assert!(app.assistant.login_error.as_ref().unwrap().detail.contains("newer RustGIS"));
+        assert!(app.session.notices[0].text.contains("newer MappaGIS"));
+        assert!(app.assistant.login_error.as_ref().unwrap().detail.contains("newer MappaGIS"));
         let mut other = plan_app();
         other.assistant.agent.as_mut().unwrap().config = Config::from_env("custom");
         other.session.notices.clear();
@@ -4198,7 +4198,7 @@ pub(crate) mod tests {
         h.state_mut().session.run("extension.disable", &serde_json::json!({"id": "assistant"})).unwrap();
         h.run_steps(4);
         assert_eq!(assistant::access(h.state()), AssistantAccess::ProjectFolder);
-        // A level a newer RustGIS saved asks, and is left as it was.
+        // A level a newer MappaGIS saved asks, and is left as it was.
         saved.lock().unwrap().insert("assistant_access".into(), "websites".into());
         h.state_mut().session.run("extension.enable", &serde_json::json!({"id": "assistant"})).unwrap();
         h.state_mut().assistant.loaded = false;

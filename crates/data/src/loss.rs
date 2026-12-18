@@ -62,7 +62,7 @@ loss_codes! {
     DroppedLegend => (
         "dropped.legend",
         Dropped,
-        "A map service offered legend pictures that RustGIS does not show, so they were left out. These are pictures with addresses that fail RustGIS's checks, are in another format, or past the limit on legends per layer.",
+        "A map service offered legend pictures that MappaGIS does not show, so they were left out. These are pictures with addresses that fail MappaGIS's checks, are in another format, or past the limit on legends per layer.",
         "Use a service with short HTTP or HTTPS addresses for its legend pictures.",
     ),
     DroppedRing => (
@@ -98,7 +98,7 @@ loss_codes! {
     DroppedShapeMeasure => (
         "dropped.shape-measure",
         Dropped,
-        "A File Geodatabase's area or length field (such as Shape_Area or Shape_Length) was left out. The geodatabase keeps these fields for each shape as stored, and RustGIS doesn't keep them in step, so after a clip or an edit they would describe the old shape.",
+        "A File Geodatabase's area or length field (such as Shape_Area or Shape_Length) was left out. The geodatabase keeps these fields for each shape as stored, and MappaGIS doesn't keep them in step, so after a clip or an edit they would describe the old shape.",
         "Use Calculate Geometry to add areas and lengths for the shapes as they are."
     ),
     DroppedCopyright => (
@@ -134,14 +134,14 @@ loss_codes! {
     DroppedRecoveryCommands => (
         "dropped.recovery-commands",
         Dropped,
-        "Some unsaved changes couldn't be restored after RustGIS closed unexpectedly. Copies skipped because they are damaged or need a newer version stay on disk.",
-        "Do the step the message names, and any after it, again. If no step is named, do your last changes again. If the copy needs a newer version, update RustGIS to restore it.",
+        "Some unsaved changes couldn't be restored after MappaGIS closed unexpectedly. Copies skipped because they are damaged or need a newer version stay on disk.",
+        "Do the step the message names, and any after it, again. If no step is named, do your last changes again. If the copy needs a newer version, update MappaGIS to restore it.",
     ),
     DroppedSourceDetails => (
         "dropped.source-details",
         Dropped,
         "Unsupported details of a saved data source were left out when this session replaced its configuration.",
-        "Review the saved data source and re-enter its details in a version of RustGIS that supports them.",
+        "Review the saved data source and re-enter its details in a version of MappaGIS that supports them.",
     ),
     DroppedCells => (
         "dropped.cells",
@@ -158,8 +158,8 @@ loss_codes! {
     DroppedZm => (
         "dropped.zm",
         Dropped,
-        "Z (height) or M (measure) values were not kept. RustGIS keeps x and y only.",
-        "Keep the source file where heights or measures matter: RustGIS keeps x and y only."
+        "Z (height) or M (measure) values were not kept. MappaGIS keeps x and y only.",
+        "Keep the source file where heights or measures matter: MappaGIS keeps x and y only."
     ),
     DroppedUnreadableZ => (
         "dropped.unreadable-z",
@@ -171,7 +171,7 @@ loss_codes! {
         "dropped.crs-name",
         Dropped,
         "A coordinate system's name or definition could not be written with the data, so the file holds the coordinates without it.",
-        "On reading, give the coordinate system in a form RustGIS reads (\"crs\" when adding the data, or Define Projection); on export, keep the source's coordinate system definition with it, or export in WGS 84, which every format can name."
+        "On reading, give the coordinate system in a form MappaGIS reads (\"crs\" when adding the data, or Define Projection); on export, keep the source's coordinate system definition with it, or export in WGS 84, which every format can name."
     ),
     ChangedStaleSidecar => (
         "changed.stale-sidecar",
@@ -230,14 +230,14 @@ loss_codes! {
     DroppedOverLimit => (
         "dropped.over-limit",
         Dropped,
-        "RustGIS included only part of the data because it is past a size limit.",
+        "MappaGIS included only part of the data because it is past a size limit.",
         "Use less data at once, such as by filtering or clipping the source first, or keep fewer fields (columns) in it."
     ),
     DroppedGlyph => (
         "dropped.glyph",
         Dropped,
-        "Text characters were left out of a drawing because the fonts available to RustGIS do not have glyphs for them.",
-        "Make a font that covers those characters available to RustGIS and draw or export again. For Japanese, Chinese or Korean, try Noto Sans CJK.",
+        "Text characters were left out of a drawing because the fonts available to MappaGIS do not have glyphs for them.",
+        "Make a font that covers those characters available to MappaGIS and draw or export again. For Japanese, Chinese or Korean, try Noto Sans CJK.",
     ),
     DroppedEffect => (
         "dropped.effect",
@@ -279,7 +279,7 @@ loss_codes! {
         "dropped.curve",
         Dropped,
         "A curves file held curves a raster layer's tone curve has no channel for, or more than one curve for the same channel, and those were not read: curves past the fourth in a file that lists them in order (often a CMYK or Lab file's), in a slot past blue in a version 1 file whose header is a bitmap of channels, or in a slot past blue of its Crv extension, when they change tones; and a curve its Crv extension replaces with another for the same channel. A curves file doesn't record its colour mode: curves listed in order are read as composite, red, green and blue, a bitmap header's go to the channels its bits name, and an extension's to the channels it names.",
-        "Make the curve in RustGIS, or save it from an RGB image in the image editor, so the file holds the composite, red, green and blue curves.",
+        "Make the curve in MappaGIS, or save it from an RGB image in the image editor, so the file holds the composite, red, green and blue curves.",
     ),
     DroppedClassStyle => (
         "dropped.class-style",
@@ -302,14 +302,14 @@ loss_codes! {
     DroppedStyleEffect => (
         "dropped.style-effect",
         Dropped,
-        "Draw effects of an imported style were left out: the drop shadows and outer glows of annotations', layout items', marker lines' markers, pattern fills', point clusters' and point displacements' own symbols, a group's draw effects where its layers are drawn as one, a second shadow or glow where one is already read (in one effect stack, a renderer inside another, or symbol layers beside the renderer's), shadows and glows that only change the next effect (QGIS's modifier draw mode), and effects RustGIS has none of (inner shadows and glows, blurs, colour effects, transforms, stacks inside a stack and the like).",
-        "To draw one, set the layer's Shadow or Glow in RustGIS (its Effects); for an effect RustGIS has none of, change the source style to a drop shadow or an outer glow on its renderer.",
+        "Draw effects of an imported style were left out: the drop shadows and outer glows of annotations', layout items', marker lines' markers, pattern fills', point clusters' and point displacements' own symbols, a group's draw effects where its layers are drawn as one, a second shadow or glow where one is already read (in one effect stack, a renderer inside another, or symbol layers beside the renderer's), shadows and glows that only change the next effect (QGIS's modifier draw mode), and effects MappaGIS has none of (inner shadows and glows, blurs, colour effects, transforms, stacks inside a stack and the like).",
+        "To draw one, set the layer's Shadow or Glow in MappaGIS (its Effects); for an effect MappaGIS has none of, change the source style to a drop shadow or an outer glow on its renderer.",
     ),
     DroppedPresetSetting => (
         "dropped.preset-setting",
         Dropped,
-        "A relief preset held settings this version doesn't apply from a preset (a newer RustGIS saved them, or a key a preset doesn't take): the light was applied without them, the preset itself keeping them, or the preset was removed with them.",
-        "Apply the preset in the RustGIS that saved it, or set those settings on the layer by hand where this version has them.",
+        "A relief preset held settings this version doesn't apply from a preset (a newer MappaGIS saved them, or a key a preset doesn't take): the light was applied without them, the preset itself keeping them, or the preset was removed with them.",
+        "Apply the preset in the MappaGIS that saved it, or set those settings on the layer by hand where this version has them.",
     ),
     DroppedLegendSetting => (
         "dropped.legend-setting",
@@ -350,7 +350,7 @@ loss_codes! {
     ChangedRepaired => (
         "changed.repaired",
         Changed,
-        "A value a file held that RustGIS can't use, such as a size out of range, a repeated id or a reference to something that isn't there, was changed or cleared.",
+        "A value a file held that MappaGIS can't use, such as a size out of range, a repeated id or a reference to something that isn't there, was changed or cleared.",
         "Check what the notice names, and correct it in the file or set it again.",
     ),
     ChangedCsvGuard => (
@@ -452,26 +452,26 @@ loss_codes! {
     ApproximatedDatum => (
         "approximated.datum",
         Approximated,
-        "A datum RustGIS does not shift was treated as WGS 84, so places may be a little off.",
+        "A datum MappaGIS does not shift was treated as WGS 84, so places may be a little off.",
         "On reading, give the coordinate system with a known transformation to WGS 84; on export, export in the layer's own coordinate system."
     ),
     ApproximatedTransformation => (
         "approximated.transformation",
         Approximated,
         "A more accurate datum transformation, usually a grid shift, wasn't available or wasn't applied, so a less accurate one, or none, was used; places may be off by up to the difference.",
-        "For a datum's grid, turn on Settings › Datum Grids › Download Datum Grids, or put the grid in the `datum-grids` folder in RustGIS's app data on a computer. A grid the file's own definition names isn't applied: give the layer its EPSG code, or a definition with a shift RustGIS applies."
+        "For a datum's grid, turn on Settings › Datum Grids › Download Datum Grids, or put the grid in the `datum-grids` folder in MappaGIS's app data on a computer. A grid the file's own definition names isn't applied: give the layer its EPSG code, or a definition with a shift MappaGIS applies."
     ),
     ApproximatedCurve => (
         "approximated.curve",
         Approximated,
         "Curves, circles, rotated boxes or edges that follow the Earth's curve were read, drawn or written as straight segments.",
-        "Keep the source file where exact curves matter: RustGIS draws curves as straight segments."
+        "Keep the source file where exact curves matter: MappaGIS draws curves as straight segments."
     ),
     ApproximatedMultipatch => (
         "approximated.multipatch",
         Approximated,
         "A multipatch was drawn flat instead of as its 3D faces: as its footprint, with its lowest and highest Z in fields, or as the outline of its points where its faces could not be merged or none of them was seen from above.",
-        "Keep the source file where the 3D faces matter: RustGIS draws a multipatch as its footprint or the outline of its points."
+        "Keep the source file where the 3D faces matter: MappaGIS draws a multipatch as its footprint or the outline of its points."
     ),
     ApproximatedOverview => (
         "approximated.overview",
@@ -500,8 +500,8 @@ loss_codes! {
     ApproximatedStyleEffect => (
         "approximated.style-effect",
         Approximated,
-        "Draw effects of an imported style were drawn otherwise than QGIS draws them: a symbol layer's shadow or glow under the whole layer, different ones in a layer's symbols as the first, one drawn over its symbols under them, one drawn without its symbols (no Source effect) with them, a ramp-coloured glow in its first colour, a blending mode other than normal (a shadow's default multiply too) as RustGIS blends, an offset, spread, blur or opacity past what RustGIS draws at its nearest, one in map units at a fixed scale or in a unit RustGIS doesn't know as millimetres, or a setting that doesn't read at QGIS's default.",
-        "Check the layer's Shadow and Glow in RustGIS (its Effects) and adjust them where the drawing matters.",
+        "Draw effects of an imported style were drawn otherwise than QGIS draws them: a symbol layer's shadow or glow under the whole layer, different ones in a layer's symbols as the first, one drawn over its symbols under them, one drawn without its symbols (no Source effect) with them, a ramp-coloured glow in its first colour, a blending mode other than normal (a shadow's default multiply too) as MappaGIS blends, an offset, spread, blur or opacity past what MappaGIS draws at its nearest, one in map units at a fixed scale or in a unit MappaGIS doesn't know as millimetres, or a setting that doesn't read at QGIS's default.",
+        "Check the layer's Shadow and Glow in MappaGIS (its Effects) and adjust them where the drawing matters.",
     ),
     ApproximatedResolution => (
         "approximated.resolution",
@@ -566,7 +566,7 @@ loss_codes! {
     DroppedPlacement => (
         "dropped.placement",
         Dropped,
-        "A PDF page's coordinates were left out, because they are in a form RustGIS does not read (OGC /LGIDict): the page opens without them, or is placed by its ISO 32000 viewports alone.",
+        "A PDF page's coordinates were left out, because they are in a form MappaGIS does not read (OGC /LGIDict): the page opens without them, or is placed by its ISO 32000 viewports alone.",
         "Export the map again as a PDF that stores its coordinates in an ISO 32000 viewport."
     ),
     ApproximatedPdfFont => (
@@ -590,19 +590,19 @@ loss_codes! {
     AssumedCrs => (
         "assumed.crs",
         Assumed,
-        "The file does not say which coordinate system its coordinates are in, or says one RustGIS cannot use, so RustGIS read them as longitude and latitude (WGS 84).",
+        "The file does not say which coordinate system its coordinates are in, or says one MappaGIS cannot use, so MappaGIS read them as longitude and latitude (WGS 84).",
         "Give the coordinate system the coordinates are in (\"crs\" when adding the data, or Define Projection)."
     ),
     AssumedBandColours => (
         "assumed.band-colours",
         Assumed,
-        "RustGIS chose bands for the RGB display of a raster because its metadata did not identify all three colour channels.",
+        "MappaGIS chose bands for the RGB display of a raster because its metadata did not identify all three colour channels.",
         "Choose the intended red, green and blue bands in the Symbology pane or with the Band Combination command."
     ),
     AssumedEncoding => (
         "assumed.encoding",
         Assumed,
-        "The file does not name its text encoding, or names one RustGIS does not read, so RustGIS assumed one (UTF-8, or Latin-1 for a DXF).",
+        "The file does not name its text encoding, or names one MappaGIS does not read, so MappaGIS assumed one (UTF-8, or Latin-1 for a DXF).",
         "For a Shapefile or dBASE table, set the encoding Add Data parameter or provide a matching .cpg file. Save a DXF as UTF-8."
     ),
     AssumedExtrusionDirection => (
@@ -614,7 +614,7 @@ loss_codes! {
     AssumedNoQuery => (
         "assumed.no-query",
         Assumed,
-        "A layer's definition query could not be read, so RustGIS ignored it and read the layer as if it had no query.",
+        "A layer's definition query could not be read, so MappaGIS ignored it and read the layer as if it had no query.",
         "Fix or clear the layer's definition query (Data › Definition Query)."
     ),
     AssumedTimeZone => (
@@ -775,11 +775,11 @@ impl PartialEq<String> for Note {
 /// Who found what a [`Tally`] counts.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Finder {
-    /// GDAL's conversion of a file RustGIS doesn't read itself.
+    /// GDAL's conversion of a file MappaGIS doesn't read itself.
     Gdal,
     /// DuckDB's conversion of a table.
     Duckdb,
-    /// RustGIS's own check.
+    /// MappaGIS's own check.
     Rustgis,
 }
 

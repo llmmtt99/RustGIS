@@ -4771,7 +4771,7 @@ fn a_turned_texts_picture_covers_its_lines() {
     let two = text_area(
         r,
         "Fonte: IBGE
-Elaboração: RustGIS",
+Elaboração: MappaGIS",
         14.0,
         plain,
         1.0,

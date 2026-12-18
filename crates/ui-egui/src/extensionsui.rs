@@ -104,7 +104,7 @@ pub fn show(app: &mut RustGisApp, ctx: &egui::Context) {
         .show(ctx, |ui| {
             ui.label(
                 egui::RichText::new(tl!(
-                    "Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands."
+                    "Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands."
                 ))
                 .size(12.0)
                 .color(t.text_dim),

@@ -1,5 +1,5 @@
 //! "Connect my agent" (desktop), a view of the AI Assistant pane for using an agent the user
-//! already has. Ticking "Let your Agents Control RustGIS" turns on the MCP relay
+//! already has. Ticking "Let your Agents Control MappaGIS" turns on the MCP relay
 //! ([`rustgis_assistant::relay`]): AI agents on this computer that connect (Claude Code, Codex,
 //! Cursor…) work on the open map using the access level the user chose. While the
 //! relay runs, the view shows who is connected, tests the connection and gives what an agent needs
@@ -60,7 +60,7 @@ pub struct ConnectState {
     offer_answered: Option<bool>,
 }
 
-/// Whether the user lets agents control RustGIS.
+/// Whether the user lets agents control MappaGIS.
 pub fn enabled(app: &RustGisApp) -> bool {
     app.connect.on.unwrap_or_else(|| app.services.load_pref.as_ref().and_then(|l| l(PREF)).as_deref() == Some("on"))
 }
@@ -173,7 +173,7 @@ fn start_bridge(app: &mut RustGisApp) -> Result<(), String> {
     if app.file_bridge.is_some() {
         return Ok(());
     }
-    // Tests never touch the real folder (a running RustGIS holds its lock): one of their own, or none.
+    // Tests never touch the real folder (a running MappaGIS holds its lock): one of their own, or none.
     #[cfg(test)]
     let started = match app.connect.bridge_dir.clone() {
         Some(dir) => rustgis_assistant::filebridge::FileBridge::start_in(dir),
@@ -345,13 +345,13 @@ pub(crate) fn view(app: &mut RustGisApp, ui: &mut egui::Ui, t: &Tokens) {
     ui.label(RichText::new(tl!("Connect my agent")).font(semibold(14.0)));
     ui.label(
         RichText::new(tl!(
-            "Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools."
+            "Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools."
         ))
         .small(),
     );
     ui.label(
         RichText::new(tl!(
-            "The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS."
+            "The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS."
         ))
         .small()
         .color(t.text_dim),
@@ -369,13 +369,13 @@ pub(crate) fn view(app: &mut RustGisApp, ui: &mut egui::Ui, t: &Tokens) {
     instructions(app, ui);
 }
 
-/// "Let your Agents Control RustGIS", and under it full access while ticked.
+/// "Let your Agents Control MappaGIS", and under it full access while ticked.
 fn switch(app: &mut RustGisApp, ui: &mut egui::Ui) {
     let mut on = enabled(app);
     let hint = tl!(
-        "Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes."
+        "Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes."
     );
-    if ui.checkbox(&mut on, tl!("Let your Agents Control RustGIS")).on_hover_text(hint).changed() {
+    if ui.checkbox(&mut on, tl!("Let your Agents Control MappaGIS")).on_hover_text(hint).changed() {
         app.connect.on = Some(on);
         app.connect.error = None;
         save_pref(app, PREF, if on { "on" } else { "off" });
@@ -479,7 +479,7 @@ fn status(app: &mut RustGisApp, ui: &mut egui::Ui, t: &Tokens) {
     } else if n == 0 {
         ui.label(
             RichText::new(tl!(
-                "An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here."
+                "An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here."
             ))
             .small()
             .color(t.text_dim),
@@ -651,7 +651,7 @@ fn ping_relay(app_exe: Option<&Path>, relay: &rustgis_assistant::relay::Relay) -
             "Install rustgis-cli with brew install opengeos/rustgis/rustgis-cli in the standard Homebrew location, or place the release's rustgis-cli in ~/.local/bin."
         );
         #[cfg(not(target_os = "macos"))]
-        let message = tl!("rustgis-cli isn't beside RustGIS");
+        let message = tl!("rustgis-cli isn't beside MappaGIS");
         message.to_string()
     })?;
     let grant = relay.grant_probe()?;
@@ -667,7 +667,7 @@ fn copied_attach_args(port: u16) -> Vec<String> {
     attach_args((port != rustgis_assistant::relay::DEFAULT_PORT).then_some(port))
 }
 
-/// The lines that add RustGIS to Claude Code and to Codex, with `cli` and its `args`.
+/// The lines that add MappaGIS to Claude Code and to Codex, with `cli` and its `args`.
 fn register_commands(cli: &str, args: &[String]) -> [String; 2] {
     let quoted = shell_arg(cli);
     ["claude", "codex"].map(|agent| format!("{agent} mcp add rustgis-app -- {quoted} {}", args.join(" ")))
@@ -683,7 +683,7 @@ fn instructions(app: &RustGisApp, ui: &mut egui::Ui) {
             let (command, result) = (bridge.command_path().display().to_string(), bridge.result_path().display().to_string());
             ui.label(RichText::new(tl!("Agents without MCP can write a script (one command per line) to:")).small());
             copyable(ui, &command, tl!("Copy script path"));
-            ui.label(RichText::new(tl!("RustGIS runs it and writes the outcome to:")).small());
+            ui.label(RichText::new(tl!("MappaGIS runs it and writes the outcome to:")).small());
             copyable(ui, &result, tl!("Copy result path"));
         }
     };
@@ -691,7 +691,7 @@ fn instructions(app: &RustGisApp, ui: &mut egui::Ui) {
         bridge(ui);
         return;
     };
-    // What an agent needs: RustGIS's MCP server, attached to this app.
+    // What an agent needs: MappaGIS's MCP server, attached to this app.
     let cli = cli();
     let args = copied_attach_args(port);
     let config = serde_json::to_string_pretty(&json!({"mcpServers": {"rustgis-app": {"command": cli, "args": args}}})).unwrap_or_default();
@@ -890,7 +890,7 @@ mod tests {
     }
 
     /// The pane's "Connect my agent" shows without opening the settings, opens the view, and the
-    /// lines the view copies are the ones that register RustGIS with its relay.
+    /// lines the view copies are the ones that register MappaGIS with its relay.
     #[test]
     fn the_pane_leads_to_the_commands_to_copy() {
         use egui_kittest::kittest::Queryable;
@@ -901,7 +901,7 @@ mod tests {
         assert!(!h.state().assistant.settings);
         h.get_by_label("Connect my agent").click();
         h.run_steps(3);
-        assert!(h.query_by_label("Let your Agents Control RustGIS").is_some());
+        assert!(h.query_by_label("Let your Agents Control MappaGIS").is_some());
         assert!(h.query_by_label("Test connection").is_none(), "nothing to test while nothing listens");
         assert!(h.state().relay.is_none(), "opening the view turns nothing on");
         h.state_mut().run("ui.mcpRelay", json!({"port": 0})).unwrap();
@@ -920,7 +920,7 @@ mod tests {
         h.get_by_label("Back to the conversation").click();
         h.run_steps(3);
         assert!(!h.state().connect.view);
-        assert!(h.query_by_label("Let your Agents Control RustGIS").is_none());
+        assert!(h.query_by_label("Let your Agents Control MappaGIS").is_none());
     }
 
     /// Opening the view closes the Assistant's settings: Back shows the conversation.
@@ -1060,7 +1060,7 @@ mod tests {
         let relay = rustgis_assistant::relay::Relay::start(0).unwrap();
         let port = relay.port();
         #[cfg(not(target_os = "macos"))]
-        assert_eq!(ping_relay(Some(&app_exe), &relay), Err("rustgis-cli isn't beside RustGIS".to_string()));
+        assert_eq!(ping_relay(Some(&app_exe), &relay), Err("rustgis-cli isn't beside MappaGIS".to_string()));
 
         // The sibling replies only to a ping aimed at this relay with a readable grant file.
         let used_grant = dir.path().join("used-grant-path");

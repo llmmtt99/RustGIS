@@ -144,7 +144,7 @@ fn bad_packages_are_refused() {
         (json!({"id": "x", "name": "X", "version": "one"}), "version"),
         (json!({"id": "x", "name": "X", "version": "1.0.0", "entry": "../evil.wasm"}), "entry"),
         (json!({"id": "x", "name": "X", "version": "1.0.0", "abi": 99}), "ABI"),
-        (json!({"id": "x", "name": "X", "version": "1.0.0", "minRustgisVersion": "999.0.0"}), "needs RustGIS"),
+        (json!({"id": "x", "name": "X", "version": "1.0.0", "minRustgisVersion": "999.0.0"}), "needs MappaGIS"),
         (json!({"id": "x", "name": "X", "version": "1.0.0", "permissions": ["root"]}), "plugin.json"),
         (
             json!({"id": "x", "name": "X", "version": "1.0.0", "tools": [{"id": "t", "name": "T", "params": [{"name": "a", "label": "A", "kind": "laser"}]}]}),
@@ -367,7 +367,7 @@ fn command_timeouts_are_bounded() {
     assert!(e.contains("timeout of 86401 seconds"), "{e}");
 }
 
-/// A command names the sign-in its data needs (#2378): one RustGIS keeps, or none.
+/// A command names the sign-in its data needs (#2378): one MappaGIS keeps, or none.
 #[test]
 fn command_login_is_one_rustgis_keeps() {
     use crate::Login;
@@ -825,10 +825,10 @@ fn plugin_tabs_are_checked() {
     assert!(matches!(ok.entry("tool:m"), Some(crate::Entry::Tool(t)) if t.id == "m"));
     assert!(matches!(ok.entry("h"), Some(crate::Entry::Command(c)) if c.id == "h"));
     for (bad, why) in [
-        (json!({"label": "Map", "groups": [{"label": "G", "items": ["h"]}]}), "RustGIS's tabs"),
-        (json!({"label": "help", "groups": [{"label": "G", "items": ["h"]}]}), "RustGIS's tabs"),
-        (json!({"label": "Style", "groups": [{"label": "G", "items": ["h"]}]}), "RustGIS's tabs"),
-        (json!({"label": "publish", "groups": [{"label": "G", "items": ["h"]}]}), "RustGIS's tabs"),
+        (json!({"label": "Map", "groups": [{"label": "G", "items": ["h"]}]}), "MappaGIS's tabs"),
+        (json!({"label": "help", "groups": [{"label": "G", "items": ["h"]}]}), "MappaGIS's tabs"),
+        (json!({"label": "Style", "groups": [{"label": "G", "items": ["h"]}]}), "MappaGIS's tabs"),
+        (json!({"label": "publish", "groups": [{"label": "G", "items": ["h"]}]}), "MappaGIS's tabs"),
         (json!({"label": "", "groups": [{"label": "G", "items": ["h"]}]}), "label"),
         (json!({"label": "T", "groups": []}), "groups"),
         (json!({"label": "T", "groups": vec![json!({"label": "G", "items": ["h"]}); 9]}), "1 to 8 groups"),
@@ -1616,7 +1616,7 @@ fn file_parameters_need_files_and_hand_tools_the_file() {
 fn path_mode_file_parameters_hand_process_tools_the_path_unread() {
     let wasm: Value = serde_json::from_str(&testing::manifest("path-param", &["files"])).unwrap();
     let mut m: Value = serde_json::from_str(&testing::process_manifest("path-param", &["files"], &["prog".into()])).unwrap();
-    // Only a process plugin's file parameter takes `path`, and the mode must be one RustGIS knows.
+    // Only a process plugin's file parameter takes `path`, and the mode must be one MappaGIS knows.
     let mut bad = wasm.clone();
     bad["tools"][2]["params"][1]["mode"] = json!("path");
     assert!(Manifest::parse(&bad.to_string()).unwrap_err().contains("mode 'path'"));
@@ -2208,7 +2208,7 @@ fn cached_blocklist_survives_refused_refreshes() {
     let _ = std::fs::remove_dir_all(&plugins);
 }
 
-/// `state.json` keeps what a newer RustGIS added through a change here, and one that can't be
+/// `state.json` keeps what a newer MappaGIS added through a change here, and one that can't be
 /// read is said at start and never written over.
 #[test]
 fn plugin_state_keeps_what_this_version_cannot_read() {

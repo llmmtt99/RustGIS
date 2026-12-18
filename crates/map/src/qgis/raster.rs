@@ -1,11 +1,11 @@
-//! QGIS raster renderers (`<pipe><rasterrenderer>`) as a RustGIS [`RasterStyle`]: singleband
+//! QGIS raster renderers (`<pipe><rasterrenderer>`) as a MappaGIS [`RasterStyle`]: singleband
 //! grey as a stretch from black to white, singleband pseudocolour as a stretch along its colour
 //! map (interpolated), as classes (discrete) or as unique values (exact), paletted as unique
 //! values, multiband colour as RGB, hillshade as shaded relief; each with its contrast
 //! enhancement as the stretch, its brightness, contrast and gamma, its resampling, and the values
 //! its transparency and user no-data hide as the mask. `singlebandcolordata` (web tile layers and
-//! pre-coloured RGBA rasters) leaves the layer in RustGIS's default look with no note unless its
-//! pipe carries an adjustment RustGIS doesn't draw there.
+//! pre-coloured RGBA rasters) leaves the layer in MappaGIS's default look with no note unless its
+//! pipe carries an adjustment MappaGIS doesn't draw there.
 
 use std::collections::BTreeMap;
 
@@ -19,22 +19,22 @@ use crate::color::{CustomRamp, Ramp, RampKind};
 use crate::raster::{MAX_UNIQUE_VALUES, RasterMask, RasterRenderer, RasterStyle, Resampling, Stretch};
 use crate::symbology::{ClassMethod, MAX_LABEL, fmt_num, normalize_label};
 
-/// The most bands a QGIS renderer is read naming (RustGIS's bands are checked against the file
+/// The most bands a QGIS renderer is read naming (MappaGIS's bands are checked against the file
 /// when the style is applied).
 const MAX_BAND: usize = 10_000;
 /// The most colour map entries read.
 const MAX_ITEMS: usize = 4096;
 
 /// A raster's style from its layer's `<pipe>` (`node`: a project's `<maplayer>` or a style's
-/// root), or `None` (noted, except for `singlebandcolordata`) for a renderer RustGIS has no match
+/// root), or `None` (noted, except for `singlebandcolordata`) for a renderer MappaGIS has no match
 /// for.
 pub(super) fn read(node: Node, layer: &str, report: &mut Report) -> Option<RasterStyle> {
     let pipe = child(node, "pipe")?;
     let r = child(pipe, "rasterrenderer")?;
     let kind = r.attribute("type").unwrap_or("unknown");
     // `singlebandcolordata` draws the image's own RGBA colours (web tiles and colour-data
-    // rasters), which is RustGIS's default look: return `None` without noting the renderer,
-    // noting only pipe or renderer adjustments RustGIS doesn't apply there.
+    // rasters), which is MappaGIS's default look: return `None` without noting the renderer,
+    // noting only pipe or renderer adjustments MappaGIS doesn't apply there.
     if kind == "singlebandcolordata" {
         color_data_notes(node, pipe, r, layer, report);
         return None;
@@ -44,13 +44,13 @@ pub(super) fn read(node: Node, layer: &str, report: &mut Report) -> Option<Raste
     // A renderer dropped where nothing said why (a band that isn't a band number, a colour map
     // too long for a ramp or with no finite value) is noted here.
     if style.is_none() && report.notes.len() == notes {
-        report.approximated(layer, format!("its raster colouring ({kind} renderer), which RustGIS couldn't read, drawn by its default"));
+        report.approximated(layer, format!("its raster colouring ({kind} renderer), which MappaGIS couldn't read, drawn by its default"));
     }
     style
 }
 
 /// Notes pipe and renderer adjustments on a `singlebandcolordata` layer that aren't applied when
-/// it stays on RustGIS's default drawing (`None` style).
+/// it stays on MappaGIS's default drawing (`None` style).
 fn color_data_notes(node: Node, pipe: Node, r: Node, layer: &str, report: &mut Report) {
     note_alpha_band(r, layer, report);
     let mut mask = RasterMask::default();
@@ -73,7 +73,7 @@ fn color_data_notes(node: Node, pipe: Node, r: Node, layer: &str, report: &mut R
 }
 
 /// Whether `pipe` asks for smoothing when zoomed out (the provider's or the resampler's), which
-/// RustGIS never applies: [`resampling`] reads the zoomed-in method only.
+/// MappaGIS never applies: [`resampling`] reads the zoomed-in method only.
 fn zoomed_out_smoothing(pipe: Node) -> bool {
     let smooth = |m: Option<&str>| m.is_some_and(|m| m != "nearestNeighbour" && !m.is_empty());
     let provider = child(pipe, "provider").and_then(|p| child(p, "resampling"));
@@ -116,7 +116,7 @@ fn renderer_style(node: Node, pipe: Node, r: Node, kind: &str, layer: &str, repo
         }
         "multibandcolor" => {
             let (Some(red), Some(green), Some(blue)) = (band("redBand"), band("greenBand"), band("blueBand")) else {
-                report.approximated(layer, "a multiband raster missing a red, green or blue band, drawn by RustGIS's default");
+                report.approximated(layer, "a multiband raster missing a red, green or blue band, drawn by MappaGIS's default");
                 return None;
             };
             let enh = ["redContrastEnhancement", "greenContrastEnhancement", "blueContrastEnhancement"].map(|t| child(r, t));
@@ -198,7 +198,7 @@ fn note_alpha_band(r: Node, layer: &str, report: &mut Report) {
 fn brightness_contrast(pipe: Node) -> (f64, f64, f64) {
     let Some(bc) = child(pipe, "brightnesscontrast") else { return (0.0, 0.0, 1.0) };
     let num = |k: &str| bc.attribute(k).and_then(|v| v.trim().parse::<f64>().ok()).filter(|v| v.is_finite());
-    // QGIS's brightness runs -255 to 255, RustGIS's -100 to 100; contrast is -100 to 100 in both.
+    // QGIS's brightness runs -255 to 255, MappaGIS's -100 to 100; contrast is -100 to 100 in both.
     (
         num("brightness").map_or(0.0, |b| (b / 2.55).clamp(-100.0, 100.0)),
         num("contrast").map_or(0.0, |c| c.clamp(-100.0, 100.0)),
@@ -217,7 +217,7 @@ fn note_hue_saturation(pipe: Node, layer: &str, report: &mut Report) {
 }
 
 /// Black to white (or white to black) as a two-stop ramp: QGIS's grey is the full range, where
-/// RustGIS's Greys ramp stops short of both ends.
+/// MappaGIS's Greys ramp stops short of both ends.
 fn grey(black_to_white: bool) -> Option<Ramp> {
     let (lo, hi) =
         if black_to_white { (Rgba::rgb(0, 0, 0), Rgba::rgb(255, 255, 255)) } else { (Rgba::rgb(255, 255, 255), Rgba::rgb(0, 0, 0)) };
@@ -253,7 +253,7 @@ fn pseudocolor(r: Node, band: usize, mask: &mut RasterMask, layer: &str, report:
         .collect();
     items.sort_by(|a, b| a.0.total_cmp(&b.0));
     if items.is_empty() {
-        report.approximated(layer, "a pseudocolour raster without a colour map, drawn by RustGIS's default");
+        report.approximated(layer, "a pseudocolour raster without a colour map, drawn by MappaGIS's default");
         return None;
     }
     let num = |k: &str| shader.attribute(k).and_then(|v| v.trim().parse::<f64>().ok()).filter(|v| v.is_finite());
@@ -328,7 +328,7 @@ fn pseudocolor(r: Node, band: usize, mask: &mut RasterMask, layer: &str, report:
     }
 }
 
-/// A colour per value, at most [`MAX_UNIQUE_VALUES`] (noted past them), sorted as RustGIS looks
+/// A colour per value, at most [`MAX_UNIQUE_VALUES`] (noted past them), sorted as MappaGIS looks
 /// them up; the values as the pixels hold them (in f32).
 fn unique(band: usize, mut entries: Vec<(f64, Rgba, Option<(String, bool)>)>, layer: &str, report: &mut Report) -> Option<RasterRenderer> {
     entries.retain(|v| v.0.is_finite());
@@ -394,7 +394,7 @@ fn stretch_of(r: Node, e: Option<Node>, mask: &mut RasterMask) -> Stretch {
     match e.and_then(bounds_of) {
         Some(b) => {
             clip(e, b, mask);
-            // Bounds worked out from the canvas follow the view: RustGIS's dynamic range.
+            // Bounds worked out from the canvas follow the view: MappaGIS's dynamic range.
             dynamic(r).unwrap_or(Stretch::custom(b[0], b[1]))
         }
         None => Stretch::None,
@@ -402,7 +402,7 @@ fn stretch_of(r: Node, e: Option<Node>, mask: &mut RasterMask) -> Stretch {
 }
 
 /// The stretch QGIS works out again as the view changes (`<minMaxOrigin>` with a canvas extent),
-/// as RustGIS's (its dynamic range adjustment then on).
+/// as MappaGIS's (its dynamic range adjustment then on).
 fn dynamic(r: Node) -> Option<Stretch> {
     let o = child(r, "minMaxOrigin")?;
     let text = |t: &str| child(o, t).and_then(|n| n.text()).map(str::trim);

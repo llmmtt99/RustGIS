@@ -1,5 +1,5 @@
 //! A QGIS map item's grids (piece 12b of #882): the first one shown becomes its frame's grid,
-//! written in the shapes QGIS writes them; what RustGIS draws differently is said.
+//! written in the shapes QGIS writes them; what MappaGIS draws differently is said.
 
 use super::*;
 use crate::layout::{CoordFormat, ElementKind, Grid, GridEdges, GridKind, GridStyle, LabelPosition, Orientation, PT_PER_MM};
@@ -24,7 +24,7 @@ fn line(width: &str, unit: &str, style: &str) -> String {
 /// Annotations' text: 8 pt in QGIS's default font, black.
 const TEXT: &str = r#"<text-style fontFamily="Sans Serif" fontSize="8" fontSizeUnit="Point" textColor="0,0,0,255" textOpacity="1"/>"#;
 
-/// A grid RustGIS draws as QGIS does: lines 500 m apart in the map's system, ticks inside on all
+/// A grid MappaGIS draws as QGIS does: lines 500 m apart in the map's system, ticks inside on all
 /// sides, whole annotations inside the map on all sides, across.
 const PLAIN: &str = r#"show="1" gridStyle="0" gridFrameStyle="2" gridFrameSideFlags="15" gridFrameWidth="2" gridFramePenColor="0,0,0,255" gridFramePenThickness="0.3" intervalX="500" intervalY="500" offsetX="0" offsetY="0" unit="0" showAnnotation="1" annotationFormat="0" annotationPrecision="0" blendMode="0" leftAnnotationPosition="0" rightAnnotationPosition="0" topAnnotationPosition="0" bottomAnnotationPosition="0""#;
 
@@ -73,7 +73,7 @@ fn grid_of(p: &Project) -> Option<Grid> {
     })?
 }
 
-/// A grid drawn as RustGIS draws one comes in as it is, with nothing said.
+/// A grid drawn as MappaGIS draws one comes in as it is, with nothing said.
 #[test]
 fn a_measured_grid_comes_in_as_drawn() {
     let mut report = Report::default();
@@ -145,7 +145,7 @@ fn a_graticule_in_another_datum_is_said() {
 }
 
 /// A step in millimetres or centimetres on the page is its map's units at its scale; one in
-/// another system than its map's, or fitted to the page, is RustGIS's own, said. QGIS draws one
+/// another system than its map's, or fitted to the page, is MappaGIS's own, said. QGIS draws one
 /// on the page from the map's corner, labelled with the page's distance from there: said.
 #[test]
 fn a_step_on_the_page_converts_to_map_units() {
@@ -162,7 +162,7 @@ fn a_step_on_the_page_converts_to_map_units() {
     let mut report = Report::default();
     read(&project("EPSG:2056", &plain(r#"unit="0" intervalX="170" intervalY="170""#)), &mut report);
     assert!(texts(&report).is_empty(), "{:?}", texts(&report));
-    let fitted = "its print layouts' map grids fitted to the page, or spaced on it in a coordinate system other than their map's, given a step of RustGIS's to fit (1)";
+    let fitted = "its print layouts' map grids fitted to the page, or spaced on it in a coordinate system other than their map's, given a step of MappaGIS's to fit (1)";
     let utm = r#"<spatialrefsys><authid>EPSG:32632</authid></spatialrefsys>"#;
     for g in
         [plain(r#"unit="3""#), grid(r#"unit="1" intervalX="10" intervalY="10""#, &format!("{}{TEXT}{utm}", line("0.3", "MM", "solid")))]
@@ -214,7 +214,7 @@ fn a_grid_of_no_step_keeps_its_frame_said() {
 /// always written: all said; decimals with a suffix are written alike.
 #[test]
 fn degree_formats_written_otherwise_are_said() {
-    let formats = "its print layouts' map grids' annotations by an expression, in plain decimals or in degrees and minutes (and seconds), which QGIS writes otherwise, or in degrees on a measured grid, in RustGIS's nearest format (1)";
+    let formats = "its print layouts' map grids' annotations by an expression, in plain decimals or in degrees and minutes (and seconds), which QGIS writes otherwise, or in degrees on a measured grid, in MappaGIS's nearest format (1)";
     for (format, step, said) in
         [("0", "0.5", true), ("2", "0.5", true), ("6", "1", true), ("2", "0.0125", true), ("7", "0.0125", true), ("3", "0.5", false)]
     {
@@ -229,10 +229,10 @@ fn degree_formats_written_otherwise_are_said() {
     }
 }
 
-/// Steps finer than RustGIS draws are said; those it draws aren't.
+/// Steps finer than MappaGIS draws are said; those it draws aren't.
 #[test]
 fn steps_finer_than_rustgis_draws_are_said() {
-    let fine = "map grids finer than RustGIS draws";
+    let fine = "map grids finer than MappaGIS draws";
     for (crs, extent, step, said) in [
         ("EPSG:2056", [2696300.0, 1261200.0, 2698000.0, 1262475.0], "10", true),
         ("EPSG:2056", [2696300.0, 1261200.0, 2698000.0, 1262475.0], "20", false),
@@ -372,7 +372,7 @@ fn a_frame_only_grid_draws_ticks_in_its_pen() {
     assert_eq!(texts(&report), ["its print layouts' map grids' ticks in a colour or width of their own, drawn as their lines (1)"]);
 }
 
-/// What RustGIS's grid can't draw is said, each kind once a grid.
+/// What MappaGIS's grid can't draw is said, each kind once a grid.
 #[test]
 fn what_a_grid_draws_differently_is_said() {
     let attrs = r#"gridStyle="1" gridFrameStyle="1" intervalY="400" offsetX="5" blendMode="6" rotatedTicksEnabled="1""#;
@@ -428,7 +428,7 @@ fn ticks_outside_or_on_some_sides_are_said() {
     );
 }
 
-/// Hostile numbers are brought within RustGIS's, said, and never panic.
+/// Hostile numbers are brought within MappaGIS's, said, and never panic.
 #[test]
 fn hostile_grid_numbers_are_brought_within_range() {
     let attrs = r#"intervalX="1e300" intervalY="1e300" gridFrameWidth="1e9" annotationFormat="99" unit="-7" leftAnnotationDisplay="NaN" gridFrameSideFlags="x""#;
@@ -441,7 +441,7 @@ fn hostile_grid_numbers_are_brought_within_range() {
     assert_eq!(g.width, crate::layout::MAX_GRID_WIDTH);
     assert_eq!(g.label_size, 100.0);
     let said = texts(&report);
-    assert!(said.iter().any(|t| t.contains("brought within RustGIS's (1 m to 10,000 km")), "{said:?}");
+    assert!(said.iter().any(|t| t.contains("brought within MappaGIS's (1 m to 10,000 km")), "{said:?}");
     assert!(said.iter().any(|t| t.contains("annotation sizes outside 4 to 100 pt")), "{said:?}");
     // A step in map units past the widest is brought down to it.
     let mut report = Report::default();
@@ -493,18 +493,18 @@ fn the_corpus_grids_come_in() {
             "its print layouts' map grids past the first one shown on a map item, which a frame draws (1)",
             "its print layouts' map grids' zebra, line border and nautical frames (1)",
             "its print layouts' map grids of crosses or markers, drawn as lines (1)",
-            "its print layouts' map grids' annotations by an expression, in plain decimals or in degrees and minutes (and seconds), which QGIS writes otherwise, or in degrees on a measured grid, in RustGIS's nearest format (1)",
+            "its print layouts' map grids' annotations by an expression, in plain decimals or in degrees and minutes (and seconds), which QGIS writes otherwise, or in degrees on a measured grid, in MappaGIS's nearest format (1)",
             "its print layouts' map grids' annotations' decimals, as many as the step needs (1)",
-            "its print layouts' map grids' annotations in a font, colour or style of their own, in RustGIS's grid labels' font and colour (2)",
+            "its print layouts' map grids' annotations in a font, colour or style of their own, in MappaGIS's grid labels' font and colour (2)",
         ]
     );
 }
 
-/// Finer than RustGIS draws is said for a grid in a system of its own too, over its map's extent
+/// Finer than MappaGIS draws is said for a grid in a system of its own too, over its map's extent
 /// in that system.
 #[test]
 fn steps_finer_than_rustgis_draws_are_said_across_systems() {
-    let fine = "map grids finer than RustGIS draws";
+    let fine = "map grids finer than MappaGIS draws";
     let wgs84 = r#"<spatialrefsys><authid>EPSG:4326</authid></spatialrefsys>"#;
     let utm = r#"<spatialrefsys><authid>EPSG:32632</authid></spatialrefsys>"#;
     // The 1,700 m map is about 0.022° across: 0.0001° is 220 lines, 0.0005° 45; under 0.001° is
@@ -576,7 +576,7 @@ fn a_step_one_way_only_is_read() {
 /// says it went unchecked.
 #[test]
 fn fineness_with_a_system_that_doesnt_read() {
-    let fine = "map grids finer than RustGIS draws";
+    let fine = "map grids finer than MappaGIS draws";
     let unchecked = "map grids whose map's extent doesn't convert to their coordinate system, how fine they draw unchecked";
     for (step, said) in [("10", true), ("20", false)] {
         let mut report = Report::default();
@@ -756,7 +756,7 @@ fn a_missing_step_up_and_odd_settings_are_said_once() {
     assert_eq!(texts(&report), [STEPS]);
     let mut report = Report::default();
     read(&project("EPSG:2056", &plain(r#"leftAnnotationPosition="5" topAnnotationDirection="40""#)), &mut report);
-    assert_eq!(texts(&report), ["its print layouts' map grids' settings that don't read, drawn as RustGIS's (1)"]);
+    assert_eq!(texts(&report), ["its print layouts' map grids' settings that don't read, drawn as MappaGIS's (1)"]);
     let mut report = Report::default();
     read(&project("EPSG:2056", &plain(r#"showAnnotation="0" leftAnnotationPosition="5""#)), &mut report);
     assert!(texts(&report).is_empty(), "{:?}", texts(&report));

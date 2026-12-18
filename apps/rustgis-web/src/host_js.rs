@@ -292,7 +292,7 @@ pub fn ready(queue: &Queue, ctx: &egui::Context, notes: &Notes) -> Vec<(String, 
             queue
                 .borrow_mut()
                 .push(command.resolved(resolve))
-                .map_err(|_| js_sys::Error::new(&format!("RustGIS already holds {} host commands; try again shortly", host::MAX_QUEUE)))?;
+                .map_err(|_| js_sys::Error::new(&format!("MappaGIS already holds {} host commands; try again shortly", host::MAX_QUEUE)))?;
             ctx.request_repaint();
             Ok(())
         });

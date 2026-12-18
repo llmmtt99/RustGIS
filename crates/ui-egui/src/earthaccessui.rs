@@ -106,7 +106,7 @@ impl Default for State {
     }
 }
 
-/// Fetches a search RustGIS names off the frame, landing with the reach it was read at.
+/// Fetches a search MappaGIS names off the frame, landing with the reach it was read at.
 fn fetch(url: &str) -> Answer {
     crate::fetch_within(url, cache::MAX_DOWNLOAD, None, Reach::Local)
 }
@@ -467,7 +467,7 @@ fn auth(app: &mut RustGisApp, ui: &mut egui::Ui, w: f32) {
         if cfg!(target_arch = "wasm32") {
             ui.label(egui::RichText::new(tl!("The token is kept until this page closes, not in the page's storage nor in the project, and sent only to NASA's Earthdata data servers.")).small().weak());
         } else {
-            ui.label(egui::RichText::new(tl!("Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.")).small().weak());
+            ui.label(egui::RichText::new(tl!("Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.")).small().weak());
         }
         ui.horizontal(|ui| {
             ui.add(egui::TextEdit::singleline(&mut app.ui.earthaccess.token).password(true).hint_text(tl!("Paste a token")).desired_width(w - 80.0));
@@ -480,7 +480,7 @@ fn auth(app: &mut RustGisApp, ui: &mut egui::Ui, w: f32) {
         });
         if app.services.secrets.is_some() {
             ui.checkbox(&mut app.ui.earthaccess.remember, tl!("Remember on this computer")).on_hover_text(tl!(
-                "Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another."
+                "Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another."
             ));
         }
         // In a new tab: in the web app, leaving the page would lose the token and the project.
@@ -752,7 +752,7 @@ mod tests {
             h.get_by_label("Add").click();
             h.run_steps(2);
             let asked = asked.lock().unwrap().clone();
-            assert_eq!(asked.first().map(|(_, c)| *c), Some(Reach::Local), "CMR, which RustGIS names: {asked:?}");
+            assert_eq!(asked.first().map(|(_, c)| *c), Some(Reach::Local), "CMR, which MappaGIS names: {asked:?}");
             assert!(
                 asked.iter().any(|(u, c)| u.starts_with(&tif) && *c == observed),
                 "the GeoTIFF, its answer read {observed:?}: {asked:?}"

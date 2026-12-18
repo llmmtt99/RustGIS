@@ -20,7 +20,7 @@ pub const OVER_BUDGET: &str = "more than one read takes";
 /// The format a [`ParquetTable`]'s [`SourceInfo`] gives, which tells it from a GeoParquet.
 pub const TABLE_FORMAT: &str = "Parquet";
 
-/// The least a read may hold of a table's rows, however much RustGIS holds already.
+/// The least a read may hold of a table's rows, however much MappaGIS holds already.
 const READ_FLOOR: usize = 256 << 20;
 
 /// Most bytes a table's read may hold now: what [`crate::memory::planned`] leaves of
@@ -53,7 +53,7 @@ pub struct ParquetTable {
     /// Leaf column index of each field, in `info.fields` order.
     field_cols: Vec<usize>,
     /// Most bytes the rows read may hold, across all row groups: [`MAX_READ_BYTES`], lowered by tests.
-    /// A read holds less once RustGIS holds much of the memory ([`planned_read_bytes`]).
+    /// A read holds less once MappaGIS holds much of the memory ([`planned_read_bytes`]).
     read_bytes: u64,
     /// A file by its web address: a read fetches the chunks of the columns kept, and no others.
     remote: Option<Arc<Remote>>,
@@ -96,7 +96,7 @@ impl ParquetTable {
         };
         info.note_columns(
             &left_out,
-            ["of a type RustGIS has no field for was left out", "of types RustGIS has no field for were left out"],
+            ["of a type MappaGIS has no field for was left out", "of types MappaGIS has no field for were left out"],
         );
         if let Some(note) = rounded_decimals_note(md, &info.fields, &field_cols) {
             info.notes.push(note);
@@ -126,7 +126,7 @@ impl FeatureSource for ParquetTable {
                 let schema = self.reader.metadata().file_metadata().schema_descr();
                 if let Some(t) = schema.root_schema().get_fields().iter().find(|t| t.name() == name) {
                     let kind = column_kind(t);
-                    return Err(DataError::Format(format!("{name_of}: column '{name}' is of a type RustGIS has no field for ({kind})")));
+                    return Err(DataError::Format(format!("{name_of}: column '{name}' is of a type MappaGIS has no field for ({kind})")));
                 }
                 return Err(DataError::Format(format!("{name_of}: no column '{name}' to read; its columns are {}", have.join(", "))));
             };
@@ -366,11 +366,11 @@ mod tests {
         let reader = SerializedFileReader::new(bytes::Bytes::from(w.into_inner().unwrap())).unwrap();
         let t = ParquetTable::new(Arc::new(reader), "t", None);
         let notes: Vec<&str> = t.info().notes.iter().map(|n| n.text.as_str()).collect();
-        assert_eq!(notes, ["1 column of a type RustGIS has no field for was left out: blob (binary)"]);
+        assert_eq!(notes, ["1 column of a type MappaGIS has no field for was left out: blob (binary)"]);
         assert_eq!(t.info().fields, [Field::new("n", FieldType::Integer)]);
         // Asked for by name, it is said to be left out for its type, not missing.
         let error = ParquetTable::new(t.reader.clone(), "t", None).keep_fields(&["blob".into()]).unwrap_err().to_string();
-        assert_eq!(error, "t: column 'blob' is of a type RustGIS has no field for (binary)");
+        assert_eq!(error, "t: column 'blob' is of a type MappaGIS has no field for (binary)");
         assert!(abc().info().notes.is_empty(), "{:?}", abc().info().notes);
     }
 

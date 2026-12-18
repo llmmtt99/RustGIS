@@ -1,6 +1,6 @@
-//! Python bindings to the RustGIS engine: the native half of the `rustgis` package on PyPI.
+//! Python bindings to the MappaGIS engine: the native half of the `rustgis` package on PyPI.
 //!
-//! The surface is deliberately small. Everything RustGIS does is a command with an id and JSON
+//! The surface is deliberately small. Everything MappaGIS does is a command with an id and JSON
 //! parameters, so the module exposes `run(id, params_json) -> result_json` and leaves the Pythonic
 //! API (keyword arguments, `geopandas`, Jupyter display) to `python/rustgis/__init__.py`. The few
 //! things that aren't commands are here too: the map as PNG bytes, a layer as GeoJSON, and the
@@ -20,7 +20,7 @@ use std::sync::{Arc, Mutex};
 #[cfg(feature = "test-stores")]
 mod test_support;
 
-create_exception!(_rustgis, RustGISError, PyException, "A RustGIS command or file operation failed.");
+create_exception!(_rustgis, MappaGISError, PyException, "A MappaGIS command or file operation failed.");
 
 /// A layer as Python names it: by id (a `Layer` keeps its id), or by name.
 #[derive(FromPyObject)]
@@ -72,7 +72,7 @@ fn report(py: Python<'_>, messages: Vec<String>) {
     }
 }
 
-/// One RustGIS session: a project with its maps, layers, undo history and selection.
+/// One MappaGIS session: a project with its maps, layers, undo history and selection.
 ///
 /// Usable from any thread (Jupyter delivers a widget's messages on one of its own). Native calls
 /// take turns across all sessions because connection activations are process-global. The work
@@ -175,7 +175,7 @@ impl Engine {
         let result =
             self.with_session(py, |session| session.run(id, &params).map(|value| value.to_string()).map_err(|e| format!("{id}: {e}")));
         self.flush(py);
-        result.map_err(RustGISError::new_err)
+        result.map_err(MappaGISError::new_err)
     }
 
     /// Writes a startup setting, optionally conditioned on the generation of its last write.
@@ -192,10 +192,10 @@ impl Engine {
         let command = match key {
             "threads" => "gp.threads",
             "mib" => "gp.readBudget",
-            _ => return Err(RustGISError::new_err("unknown process setting")),
+            _ => return Err(MappaGISError::new_err("unknown process setting")),
         };
         let written = with_native(py, || rustgis_engine::cmd::workflows::write_process_setting(command, value, expected))
-            .map_err(|e| RustGISError::new_err(format!("{command}: {e}")))?;
+            .map_err(|e| MappaGISError::new_err(format!("{command}: {e}")))?;
         // As `gp.readBudget` itself does, a cap the memory can't give in full goes in the notices.
         if command == "gp.readBudget"
             && let Some(note) = rustgis_engine::data::source::read_budget::lowered_note()
@@ -214,7 +214,7 @@ impl Engine {
             rustgis_engine::cmd::share::map_png(session, width, height, dpi)
         });
         self.flush(py);
-        result.map(|png| PyBytes::new(py, &png)).map_err(RustGISError::new_err)
+        result.map(|png| PyBytes::new(py, &png)).map_err(MappaGISError::new_err)
     }
 
     /// Layer `layer` of the active map as GeoJSON text: an id, or a name (a name that is a number
@@ -327,7 +327,7 @@ impl Engine {
             Ok::<String, String>(text)
         });
         self.flush(py);
-        result.map_err(RustGISError::new_err)
+        result.map_err(MappaGISError::new_err)
     }
 
     /// The project as `.rgis` JSON text, as `project.saveAs` writes it (what `project.openText`
@@ -342,7 +342,7 @@ impl Engine {
             Ok::<_, String>(text)
         });
         self.flush(py);
-        result.map_err(RustGISError::new_err)
+        result.map_err(MappaGISError::new_err)
     }
 
     /// Private bridge output: never remembered, and never includes keys in widget state.
@@ -354,7 +354,7 @@ impl Engine {
             Ok::<_, String>((text, addresses, notices))
         });
         self.flush(py);
-        result.map_err(RustGISError::new_err)
+        result.map_err(MappaGISError::new_err)
     }
 
     /// Private bridge ingress bypasses the saved-text cache and creates no User authority.
@@ -367,7 +367,7 @@ impl Engine {
             Ok::<_, String>(())
         });
         self.flush(py);
-        result.map_err(RustGISError::new_err)
+        result.map_err(MappaGISError::new_err)
     }
 
     /// The classified losses this thread's calls reported since it last asked, as
@@ -409,10 +409,10 @@ fn load_plugins(py: Python<'_>) -> Vec<String> {
 
 #[pymodule]
 fn _rustgis(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    // Datum grids: RustGIS's own folder, then those PROJ uses on this computer (#2032 A4).
+    // Datum grids: MappaGIS's own folder, then those PROJ uses on this computer (#2032 A4).
     rustgis_engine::data::raster::crs::use_grid_folders();
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
-    m.add("RustGISError", m.py().get_type::<RustGISError>())?;
+    m.add("MappaGISError", m.py().get_type::<MappaGISError>())?;
     m.add_class::<Engine>()?;
     m.add_function(wrap_pyfunction!(load_plugins, m)?)?;
     #[cfg(feature = "test-stores")]

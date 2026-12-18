@@ -346,9 +346,9 @@ fn way_out(k: &Kind) -> (&'static str, &'static str) {
         }
     }
     match principal(k) {
-        Kind::Agent { users_project: false, .. } => ("run it in the RustGIS app or with rustgis-cli run", "--access full"),
-        Kind::Agent { .. } => ("run it yourself in RustGIS", "Connected agent access at Full access"),
-        _ => ("run it yourself in RustGIS", "the assistant's Full access"),
+        Kind::Agent { users_project: false, .. } => ("run it in the MappaGIS app or with rustgis-cli run", "--access full"),
+        Kind::Agent { .. } => ("run it yourself in MappaGIS", "Connected agent access at Full access"),
+        _ => ("run it yourself in MappaGIS", "the assistant's Full access"),
     }
 }
 
@@ -375,18 +375,18 @@ fn why_text(why: Why<'_>, (yourself, full_level): (&str, &str)) -> String {
             format!("{} already exists and isn't the open project's file; save to a new file, or {yourself}", path.display())
         }
         Why::Files(Held::Unlisted(Unlisted::Unchecked(path))) => {
-            format!("RustGIS couldn't check {} against the open project's file; save to another file, or {yourself}", path.display())
+            format!("MappaGIS couldn't check {} against the open project's file; save to another file, or {yourself}", path.display())
         }
         Why::Files(Held::Unlisted(Unlisted::Refused(refused))) => refused.clone(),
         Why::Files(Held::Unlisted(Unlisted::LargeFolder(dir))) => format!(
-            "{} has too many entries for RustGIS to list a raster's companion files (world file, .aux.xml, .prj) before it runs; move the raster and its companion files to a smaller folder, or {yourself}",
+            "{} has too many entries for MappaGIS to list a raster's companion files (world file, .aux.xml, .prj) before it runs; move the raster and its companion files to a smaller folder, or {yourself}",
             dir.display()
         ),
         Why::Files(Held::No | Held::Unlisted(Unlisted::Unknown | Unlisted::Style { .. })) => {
-            format!("RustGIS can't list every file it would read or write before it runs; {yourself}")
+            format!("MappaGIS can't list every file it would read or write before it runs; {yourself}")
         }
         Why::Files(Held::UnknownRoots) => {
-            format!("RustGIS couldn't list its own settings and plugin folders to check the files against; {yourself}")
+            format!("MappaGIS couldn't list its own settings and plugin folders to check the files against; {yourself}")
         }
         // A file opened later is refused in the same words ([`open_guard`]).
         Why::Files(Held::Protected { path, with }) => rustgis_data::open_guard::protected(path, with, yourself),
@@ -525,9 +525,9 @@ mod tests {
             (Why::Files(Held::Unlisted(&replaces)), "dem.tif already exists and isn't the open project's file"),
             (Why::Files(Held::Unlisted(&unchecked)), "couldn't check C:/data/dem.tif against the open project's file"),
             (Why::Files(Held::Unlisted(&refused)), "this project hasn't been saved yet; use Save As (project.saveAs with a path)"),
-            (Why::Files(Held::Unlisted(&large)), "C:/data has too many entries for RustGIS to list a raster's companion files"),
+            (Why::Files(Held::Unlisted(&large)), "C:/data has too many entries for MappaGIS to list a raster's companion files"),
             (Why::Files(Held::UnknownRoots), "couldn't list its own settings and plugin folders"),
-            (Why::Files(Held::Protected { path, with: false }), "C:/data/dem.tif is in, or links into, RustGIS's own settings"),
+            (Why::Files(Held::Protected { path, with: false }), "C:/data/dem.tif is in, or links into, MappaGIS's own settings"),
             (Why::Files(Held::Protected { path, with: true }), "a file it reads or writes with C:/data/dem.tif is in, or links into"),
             (Why::Files(Held::Unresolved { path, with: false }), "couldn't resolve C:/data/dem.tif to check it"),
             (Why::Files(Held::Unresolved { path, with: true }), "couldn't resolve a file it reads or writes with C:/data/dem.tif"),
@@ -553,7 +553,7 @@ mod tests {
     }
 
     /// The guard comes from the decision's own look at the files: a folder swapped for a link into
-    /// RustGIS's own folders after the decision, but before the guard is fixed, is still refused
+    /// MappaGIS's own folders after the decision, but before the guard is fixed, is still refused
     /// as the file is opened (#4005).
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
@@ -567,7 +567,7 @@ mod tests {
         let scope = assistant(AssistantAccess::Full);
         let node = s.call_node(&scope, &swap.add()).unwrap();
         let context = DecisionContext::default();
-        assert!(decide(&s, &scope, &node, &context) == Ok(Decision::Allow), "the file is outside RustGIS's folders");
+        assert!(decide(&s, &scope, &node, &context) == Ok(Decision::Allow), "the file is outside MappaGIS's folders");
         swap.swap();
         let guard = open_guard(&context, &scope, &node, None).expect("the decision let the file through");
         let error = rustgis_data::open_guard::with_guard(Some(guard), || rustgis_data::provenance::read(&swap.file)).unwrap_err();

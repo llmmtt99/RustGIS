@@ -180,7 +180,7 @@ pub(crate) fn encoding(cpg: Option<&[u8]>, ldid: u8, notes: &mut crate::loss::No
         return encoding;
     }
     // A `.cpg` that can't be used: the file's own language driver gives the encoding, and then
-    // nothing is assumed; without one it is UTF-8, assumed. One that names a code page RustGIS
+    // nothing is assumed; without one it is UTF-8, assumed. One that names a code page MappaGIS
     // can't read is said below, as assumed, on its own.
     let page = (ldid != 0).then(|| ldid_code_page(ldid)).flatten();
     let resolved = page.and_then(DbfEncoding::from_number);
@@ -210,7 +210,7 @@ pub(crate) fn encoding(cpg: Option<&[u8]>, ldid: u8, notes: &mut crate::loss::No
     DbfEncoding::Utf8
 }
 
-/// The name of a code page a language driver may name and RustGIS can't decode, for the note.
+/// The name of a code page a language driver may name and MappaGIS can't decode, for the note.
 fn page_name(page: u16) -> Option<&'static str> {
     Some(match page {
         620 => "DOS Polish (Mazovia)",
@@ -540,7 +540,7 @@ pub(crate) fn date(field: &[u8]) -> std::result::Result<Option<crate::date::Date
 /// CST is a filename hint, never a decoder input or an observed source part.
 pub(crate) fn unused_cst(cpg: Option<&[u8]>, ldid: u8, present: impl FnOnce() -> bool, notes: &mut crate::loss::Notes) {
     if cpg_encoding(cpg).is_none() && ldid_code_page(ldid).and_then(DbfEncoding::from_number).is_none() && present() {
-        notes.push(crate::loss::Note::plain("an unused .cst sidecar exists; RustGIS does not read .cst encoding declarations. If its encoding label is trusted, write that label to a same-basename .cpg (replacing an unusable declaration if present) and reopen the data; otherwise confirm the encoding with the provider"));
+        notes.push(crate::loss::Note::plain("an unused .cst sidecar exists; MappaGIS does not read .cst encoding declarations. If its encoding label is trusted, write that label to a same-basename .cpg (replacing an unusable declaration if present) and reopen the data; otherwise confirm the encoding with the provider"));
     }
 }
 
@@ -603,7 +603,7 @@ fn cpg_result(result: std::io::Result<Option<Vec<u8>>>, ldid: u8, notes: &mut cr
         // One the run's guard refuses stops the read, saying why (#4005).
         Err(crate::DataError::Io(e)) if crate::open_guard::refusal(&e) => Err(crate::DataError::Io(e)),
         Err(crate::DataError::Io(e)) => {
-            let text = format!("could not read the .cpg ({e}); using the .dbf code page if RustGIS reads it, otherwise UTF-8");
+            let text = format!("could not read the .cpg ({e}); using the .dbf code page if MappaGIS reads it, otherwise UTF-8");
             notes.push(if ldid == 0 {
                 crate::loss::Note::loss(crate::loss::LossCode::AssumedEncoding, text)
             } else {
@@ -740,7 +740,7 @@ mod tests {
         assert_eq!(notes.len(), 1);
         assert_eq!(
             notes[0].text,
-            "could not read the .cpg (permission denied); using the .dbf code page if RustGIS reads it, otherwise UTF-8"
+            "could not read the .cpg (permission denied); using the .dbf code page if MappaGIS reads it, otherwise UTF-8"
         );
         notes.clear();
         assert_eq!(cpg_result(Ok(None), 0, &mut notes).unwrap(), None);
@@ -913,7 +913,7 @@ mod tests {
         assert_eq!(short, [3, 0, 0]);
     }
 
-    /// Every language driver dbase's own table names and RustGIS read before keeps its code page:
+    /// Every language driver dbase's own table names and MappaGIS read before keeps its code page:
     /// the table replaced dbase's, and must not lose or change one of its entries.
     #[test]
     fn every_language_driver_dbase_names_keeps_its_code_page() {
@@ -938,7 +938,7 @@ mod tests {
                 CodePageMark::CP1255 => 1255,
                 CodePageMark::CP1256 => 1256,
                 CodePageMark::Utf8 => 65001,
-                // Pages dbase names that RustGIS can't decode: the table names them too.
+                // Pages dbase names that MappaGIS can't decode: the table names them too.
                 CodePageMark::CP620 => 620,
                 CodePageMark::CP737 => 737,
                 CodePageMark::CP857 => 857,

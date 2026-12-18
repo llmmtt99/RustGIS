@@ -132,12 +132,12 @@ A mosaic takes at least one panel.	একটি মোজাইকে অন্�
 A mosaic takes at most {max} panels.	একটি মোজাইকে সর্বোচ্চ {max}টি প্যানেল থাকে।
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	একটি নাম বা EPSG কোড, WKT বা একটি PROJ স্ট্রিং; খালি রাখলে: মানচিত্র প্রক্ষিপ্ত হলে তার নিজস্বটি, নইলে দৃশ্যের কেন্দ্রের UTM জোন
 a name, or owner/name such as giswqs/geospatial	একটি নাম, অথবা giswqs/geospatial-এর মতো owner/name
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	পুনরায় ব্যবহারযোগ্য একটি নামযুক্ত endpoint। এই কম্পিউটারে মনে রাখতে না বললে key RustGIS বন্ধ হওয়া পর্যন্ত রাখা হয়; সংযোগ নিজে কখনো সেগুলো রাখে না।
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	পুনরায় ব্যবহারযোগ্য একটি নামযুক্ত endpoint। এই কম্পিউটারে মনে রাখতে না বললে key MappaGIS বন্ধ হওয়া পর্যন্ত রাখা হয়; সংযোগ নিজে কখনো সেগুলো রাখে না।
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	একটি নামযুক্ত endpoint যা আবার ব্যবহার করা যায়। পাসওয়ার্ড ও key এই সেশন পর্যন্ত থাকে, যদি না আপনি এগুলো এই কম্পিউটারে মনে রাখা বেছে নেন; সংযোগ নিজে কখনো এগুলো রাখে না।
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	পুনরায় ব্যবহারযোগ্য একটি নামযুক্ত endpoint। এই কম্পিউটারের password store-এ মনে রাখতে না বললে পাসওয়ার্ড শুধু এই সেশনের জন্য থাকে।
 A new GeoPackage	একটি নতুন GeoPackage
 A new table in a GeoPackage	একটি GeoPackage-এ নতুন টেবিল
-a newer RustGIS saved them in a form this version can't read	নতুনতর একটি RustGIS এগুলো এমন রূপে সংরক্ষণ করেছে যা এই সংস্করণ পড়তে পারে না
+a newer MappaGIS saved them in a form this version can't read	নতুনতর একটি MappaGIS এগুলো এমন রূপে সংরক্ষণ করেছে যা এই সংস্করণ পড়তে পারে না
 A node cannot connect to itself.	একটি node নিজেই নিজের সঙ্গে সংযুক্ত হতে পারে না।
 A notebook of text and command cells.	টেক্সট ও কমান্ড সেলসহ একটি notebook।
 a number	একটি সংখ্যা
@@ -203,8 +203,8 @@ A zone is a polygon layer's name or id.	একটি জোন হলো এক�
 A5 Grid	A5 গ্রিড
 About	সম্পর্কে
 About plugins	প্লাগইন সম্পর্কে
-About RustGIS	RustGIS সম্পর্কে
-About RustGIS.	RustGIS সম্পর্কে।
+About MappaGIS	MappaGIS সম্পর্কে
+About MappaGIS.	MappaGIS সম্পর্কে।
 Above	উপরে
 Above Left	ওপরে বামে
 Above Right	ওপরে ডানে
@@ -434,8 +434,8 @@ Agent threads	Agent thread-সমূহ
 Agent threads stopped: {n}.	বন্ধ করা agent থ্রেড: {n}।
 Agent work	Agent-এর কাজ
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	Agent-গুলোর পূর্ণ অ্যাক্সেস আছে: তারা script, task, model ও plugin চালাতে পারে। MCP relay বন্ধ করতে ক্লিক করুন
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	এই কম্পিউটারের agent এখনও RustGIS নিয়ন্ত্রণ করতে পারে: সেটি এই এক্সটেনশনের অংশ নয়। বন্ধ করতে status bar-এ এর অবস্থায় ক্লিক করুন।
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	এই কম্পিউটারে সংযুক্ত হওয়া agent-গুলো (Claude Code, Codex, Cursor এবং অন্যান্য) এখানে খোলা মানচিত্রে RustGIS-এর টুল ব্যবহার করে কাজ করে: তারা ফাইল খুলতে ও সংরক্ষণ করতে পারে এবং web ব্যবহার করতে পারে। Script ও plugin management বন্ধ থাকে।
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	এই কম্পিউটারের agent এখনও MappaGIS নিয়ন্ত্রণ করতে পারে: সেটি এই এক্সটেনশনের অংশ নয়। বন্ধ করতে status bar-এ এর অবস্থায় ক্লিক করুন।
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	এই কম্পিউটারে সংযুক্ত হওয়া agent-গুলো (Claude Code, Codex, Cursor এবং অন্যান্য) এখানে খোলা মানচিত্রে MappaGIS-এর টুল ব্যবহার করে কাজ করে: তারা ফাইল খুলতে ও সংরক্ষণ করতে পারে এবং web ব্যবহার করতে পারে। Script ও plugin management বন্ধ থাকে।
 Agents then run commands, change files and use the web on this computer without asking you.	এরপর agent-গুলো আপনার অনুমতি না নিয়েই এই কম্পিউটারে command চালায়, ফাইল পরিবর্তন করে এবং web ব্যবহার করে।
 Agents without MCP can write a script (one command per line) to:	MCP ছাড়া এজেন্টরা একটি স্ক্রিপ্ট (প্রতি লাইনে একটি কমান্ড) লিখতে পারে, যাতে:
 Aggregate Points to A5	বিন্দু A5-এ aggregate করুন
@@ -467,12 +467,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	Feature নির্বাচন করার অনুমতি দিন
 Allow only certain combinations of values across fields.	field-গুলোর মানের মধ্যে শুধু নির্দিষ্ট সমন্বয় অনুমোদন করুন।
 Allow this action?	এই কাজের অনুমতি দেবেন?
-Allow this agent's RustGIS action?	এই agent-এর RustGIS action অনুমোদন করবেন?
+Allow this agent's MappaGIS action?	এই agent-এর MappaGIS action অনুমোদন করবেন?
 Along lines	রেখা বরাবর
 Along Selected Line	নির্বাচিত লাইন বরাবর
 Alpine	আল্পাইন
 Also opens supported files and creates new exports in the saved project's folder.	সংরক্ষিত প্রজেক্টের ফোল্ডারে সমর্থিত ফাইলও খোলে এবং নতুন export তৈরি করে।
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	RustGIS বন্ধ না হওয়া পর্যন্ত ফাইল, ইন্টারনেট, script ও ইনস্টল করা plugin-ও ব্যবহার করে। সুরক্ষিত ফাইল, SQL ও অ্যাপ সেটিংসের পরিবর্তন এখনও জিজ্ঞেস করে।
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	MappaGIS বন্ধ না হওয়া পর্যন্ত ফাইল, ইন্টারনেট, script ও ইনস্টল করা plugin-ও ব্যবহার করে। সুরক্ষিত ফাইল, SQL ও অ্যাপ সেটিংসের পরিবর্তন এখনও জিজ্ঞেস করে।
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -485,11 +485,11 @@ Always	সবসময়
 Always allow	সব সময় অনুমতি দিন
 Always on a box	সবসময় একটি বাক্সে
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	endpoint-এর মাধ্যমে Amazon S3 বা S3-সামঞ্জস্যপূর্ণ সার্ভিস (MinIO, Cloudflare R2, Wasabi…)। RustGIS বন্ধ হওয়া পর্যন্ত key রাখা হয়; সংরক্ষিত connection-এ নাম, endpoint ও region থাকে, গোপন key নয়।
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	endpoint-এর মাধ্যমে Amazon S3 বা S3-সামঞ্জস্যপূর্ণ সার্ভিস (MinIO, Cloudflare R2, Wasabi…)। MappaGIS বন্ধ হওয়া পর্যন্ত key রাখা হয়; সংরক্ষিত connection-এ নাম, endpoint ও region থাকে, গোপন key নয়।
 Ambient	পরিবেষ্টিত আলো
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	একটি কাজ আপনার অনুমোদনের অপেক্ষায় আছে।
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	RustGIS যোগ করার পর একটি এজেন্ট চালু হওয়ার সময় সংযুক্ত হয়। HTTP ব্যবহারকারী এজেন্ট সংযুক্ত থাকে না: শুধু এর কলগুলো এখানে দেখায়।
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	MappaGIS যোগ করার পর একটি এজেন্ট চালু হওয়ার সময় সংযুক্ত হয়। HTTP ব্যবহারকারী এজেন্ট সংযুক্ত থাকে না: শুধু এর কলগুলো এখানে দেখায়।
 An agent on this computer asks to:	এই কম্পিউটারের একজন agent অনুমতি চাইছে:
 An agent's own shell, files and web access follow that agent's permissions.	একটি agent-এর নিজস্ব shell, ফাইল ও ওয়েব অ্যাক্সেস সেই agent-এর অনুমতি মেনে চলে।
 An API key in the URL path is saved as typed, not in the credential store.	API key URL path-এ থাকলে যেমন লেখা তেমনই সংরক্ষিত হয়, credential store-এ নয়।
@@ -522,7 +522,7 @@ Annotate	টীকা
 Annotation export uses GeoJSON.	টীকা এক্সপোর্টে GeoJSON ব্যবহৃত হয়।
 Annotations	টীকা
 Another AI…	অন্য AI…
-another copy of RustGIS kept its preferences busy	RustGIS-এর আরেকটি কপি তার পছন্দগুলো ব্যস্ত রেখেছিল
+another copy of MappaGIS kept its preferences busy	MappaGIS-এর আরেকটি কপি তার পছন্দগুলো ব্যস্ত রেখেছিল
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	ছেড়ে দেওয়া আরেকটি ফাইল খোলা হয়নি: অসংরক্ষিত পরিবর্তন সম্পর্কে উত্তর দেওয়ার পর সেটি আবার ছাড়ুন।
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	অন্য একটি ফাইল খোলা হয়নি: সংরক্ষণ না করা পরিবর্তনের প্রশ্নের উত্তর দেওয়ার পর এটি আবার খুলুন।
 Another layer has a listed layer's name: rename one of them	অন্য একটি লেয়ারের নাম তালিকাভুক্ত একটি লেয়ারের নামের সমান: এদের একটির নাম বদলান
@@ -593,9 +593,9 @@ As listed	তালিকার ক্রমে
 As percentages	শতাংশ হিসেবে
 As the provider counts them, under the last reply. Some servers don't say.	provider যেভাবে গোনে, শেষ উত্তরের নিচে। কিছু server তা জানায় না।
 Ask	জিজ্ঞাসা
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	আপনার ডেটা সম্পর্কে প্রশ্ন করুন, অথবা মানচিত্রে কী করতে হবে তা বলুন। Assistant আপনার হয়ে RustGIS কমান্ড চালায়। প্রজেক্টের পরিবর্তন ফিরিয়ে নেওয়া যায়; এর লেখা ফাইল নয়।
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	আপনার ডেটা সম্পর্কে প্রশ্ন করুন, অথবা মানচিত্রে কী করতে হবে তা বলুন। Assistant আপনার হয়ে MappaGIS কমান্ড চালায়। প্রজেক্টের পরিবর্তন ফিরিয়ে নেওয়া যায়; এর লেখা ফাইল নয়।
 Ask about the map, or tell it what to do…	মানচিত্র সম্পর্কে জিজ্ঞেস করুন, অথবা কী করতে হবে বলুন…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	মানচিত্র সম্পর্কে জিজ্ঞাসা করুন, অথবা Assistant-কে বলুন এটি দিয়ে কী করতে হবে। এটি আপনার হয়ে RustGIS-এর কমান্ড চালায়। প্রজেক্টের পরিবর্তন পূর্বাবস্থায় ফেরানো যায়; এটি যে ফাইল লেখে তা ফেরানো যায় না।
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	মানচিত্র সম্পর্কে জিজ্ঞাসা করুন, অথবা Assistant-কে বলুন এটি দিয়ে কী করতে হবে। এটি আপনার হয়ে MappaGIS-এর কমান্ড চালায়। প্রজেক্টের পরিবর্তন পূর্বাবস্থায় ফেরানো যায়; এটি যে ফাইল লেখে তা ফেরানো যায় না।
 Ask about your data, or tell the assistant what to do with the map.	আপনার ডেটা সম্পর্কে জিজ্ঞেস করুন, অথবা মানচিত্রে কী করতে হবে assistant-কে বলুন।
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	যে endpoint অনুরোধের ডেটা সংগ্রহ করে সেগুলো বাদ দিতে OpenRouter-কে বলুন। এটি বন্ধ করলে আরও endpoint অনুমোদিত হয়, আপনার OpenRouter অ্যাকাউন্টের সেটিং সাপেক্ষে।
 Ask Which Layers to Add	কোন layer যোগ হবে জিজ্ঞাসা করুন
@@ -1145,7 +1145,7 @@ Colormap	রঙের মানচিত্র
 Colors from the raster's own color table.	raster-এর নিজস্ব color table থেকে রং।
 Colour	রং
 Colour ramps	রঙের র‍্যাম্প
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	রঙের র‍্যাম্প (RustGIS, QGIS, GDAL, GMT)
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	রঙের র‍্যাম্প (MappaGIS, QGIS, GDAL, GMT)
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	আপনার নিজের বেছে নেওয়া ঘনত্ব পর্যন্ত রং করুন, যাতে কয়েকটি স্থানের মানচিত্র তুলনা করা যায়। বন্ধ: দৃশ্যের সবচেয়ে ঘন স্থান পর্যন্ত।
 Coloured light	রঙিন আলো
 Colours	রং
@@ -1192,7 +1192,7 @@ Connect to S3	S3-তে সংযুক্ত করুন
 Connect, or pick a layer	সংযুক্ত করুন, অথবা একটি layer বেছে নিন
 Connected agent access	সংযুক্ত এজেন্টের প্রবেশাধিকার
 Connected agent approval	সংযুক্ত এজেন্টের অনুমোদন
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	সংযুক্ত এজেন্ট এবং ফাইল ব্রিজের মাধ্যমে পাঠানো স্ক্রিপ্ট খোলা মানচিত্রে কাজ করতে পারে। পছন্দটি প্রতিবার চালুর সময় মনে রাখা হয়; পূর্ণ প্রবেশাধিকার RustGIS বন্ধ হওয়া পর্যন্ত থাকে।
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	সংযুক্ত এজেন্ট এবং ফাইল ব্রিজের মাধ্যমে পাঠানো স্ক্রিপ্ট খোলা মানচিত্রে কাজ করতে পারে। পছন্দটি প্রতিবার চালুর সময় মনে রাখা হয়; পূর্ণ প্রবেশাধিকার MappaGIS বন্ধ হওয়া পর্যন্ত থাকে।
 Connected agents: {n}	সংযুক্ত এজেন্ট: {n}
 Connected agents: {n} ({names})	সংযুক্ত এজেন্ট: {n} ({names})
 Connected for editing: {db}	সম্পাদনার জন্য সংযুক্ত: {db}
@@ -1520,7 +1520,7 @@ Delete Task	Task মুছুন
 Delete Task Step	Task step মুছুন
 Delete the certificate option from Options and tick Trust the server's certificate instead	'বিকল্প' থেকে certificate বিকল্পটি মুছুন এবং তার বদলে 'সার্ভারের সার্টিফিকেট বিশ্বাস করুন' টিক দিন
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	'বিকল্প' থেকে certificate বিকল্পটি মুছুন: 'সার্ভারের সার্টিফিকেট বিশ্বাস করুন' টিক না দিলেও একই কাজ হয়
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	RustGIS যে GeoLibre runner ইনস্টল করেছে তা মুছে ফেলুন। যেকোনো সময় আবার ইনস্টল করা যাবে।
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	MappaGIS যে GeoLibre runner ইনস্টল করেছে তা মুছে ফেলুন। যেকোনো সময় আবার ইনস্টল করা যাবে।
 Delete the layout {name}?	{name} layout মুছে ফেলবেন?
 Delete the map {name}?	{name} মানচিত্র মুছে ফেলবেন?
 Delete the selected features.	নির্বাচিত feature মুছুন।
@@ -1844,7 +1844,7 @@ Elevation model	উচ্চতা মডেল
 Elevation profile	উচ্চতার প্রোফাইল
 Elevation profiles along lines, cross sections and more.	লাইন বরাবর elevation profile, cross-section এবং আরও অনেক কিছু।
 Elevation Raster	উচ্চতা রাস্টার
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	RustGIS-এ যোগ্য request-গুলো আপনার ChatGPT প্ল্যান ব্যবহার করে। ChatGPT সেটিংসে ব্যবহার পরিচালনা করতে পারেন।
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	MappaGIS-এ যোগ্য request-গুলো আপনার ChatGPT প্ল্যান ব্যবহার করে। ChatGPT সেটিংসে ব্যবহার পরিচালনা করতে পারেন।
 Ellipse	উপবৃত্ত
 Embedded sessions open peer project JSON only	Embedded সেশন শুধু peer প্রজেক্ট JSON খোলে
 Embedded sessions receive projects from the host page	Embedded সেশন host পেজ থেকে প্রজেক্ট পায়
@@ -1997,7 +1997,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	একট�
 Export…	রপ্তানি…
 Expression	এক্সপ্রেশন
 Extensions	এক্সটেনশন
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	এক্সটেনশন RustGIS-এর ঐচ্ছিক অংশ: ডাউনলোড করার কিছু নেই। একটি বন্ধ করলে তার বোতাম ও কমান্ড লুকিয়ে যাবে।
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	এক্সটেনশন MappaGIS-এর ঐচ্ছিক অংশ: ডাউনলোড করার কিছু নেই। একটি বন্ধ করলে তার বোতাম ও কমান্ড লুকিয়ে যাবে।
 Extensions…	এক্সটেনশন…
 Extent	ভৌগোলিক বিস্তার
 Extent in	বিস্তারের একক
@@ -2120,7 +2120,7 @@ Find any command by name (Ctrl+K).	নাম দিয়ে যেকোনো 
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	প্রতিটি বছরের প্রতিটি টাইলের ফাইল খুঁজুন; বছর যোগ করুন সেগুলোকে একটি লেয়ার হিসেবে দেখায়, যা টাইম স্লাইডার অনুসরণ করে
 Find Items	Item খুঁজুন
 Find Place	স্থান খুঁজুন
-Find plugins in the RustGIS plugin registry.	RustGIS plugin registry-তে plugin খুঁজুন।
+Find plugins in the MappaGIS plugin registry.	MappaGIS plugin registry-তে plugin খুঁজুন।
 Find Similar	সদৃশ খুঁজুন
 Find Tools	Tool খুঁজুন
 Finding routes…	Route খোঁজা হচ্ছে…
@@ -2177,7 +2177,7 @@ Font	ফন্ট
 font URL has no file name	ফন্টের URL-এ কোনো ফাইলের নাম নেই
 Footprint	ফুটপ্রিন্ট
 for a store that doesn't say	যে store এটি উল্লেখ করে না তার জন্য
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ArcGIS Online-এর জন্য client ID হলো RustGIS-এর নিজস্ব app। ArcGIS Enterprise পোর্টালের জন্য সেখানে একটি OAuth app নিবন্ধন করুন (Content › New item › Developer credentials), যার redirect URL হবে {redirect}, এবং তার client ID দিন।
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ArcGIS Online-এর জন্য client ID হলো MappaGIS-এর নিজস্ব app। ArcGIS Enterprise পোর্টালের জন্য সেখানে একটি OAuth app নিবন্ধন করুন (Content › New item › Developer credentials), যার redirect URL হবে {redirect}, এবং তার client ID দিন।
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	img1.tiff-এর জন্য img1.geojson প্রস্তাব করুন। সংরক্ষণ ডায়ালগে অবস্থান বেছে নিন।
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	এই প্যানের Assistant-এর জন্য। সংযুক্ত agent ও agent window নিজেদের সেটিংস রাখে।
 for the layers that change with time, as they list their times (2024-06-01, 1995)	সময়ের সঙ্গে বদলানো layer-এর জন্য, যেভাবে তারা তাদের সময় তালিকাভুক্ত করে (2024-06-01, 1995)
@@ -2197,8 +2197,8 @@ format is pdf, png or svg	format হলো pdf, png বা svg
 Formatted	সাজানো
 Formula	সূত্র
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	এই কম্পিউটারে পাওয়া গেছে: {names}। এখানকার Assistant-এর পাশাপাশি, নিজস্ব সাইন-ইন দিয়ে এই মানচিত্রে কাজ করতে আপনি একটি সংযুক্ত করতে পারেন।
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	পাওয়া গেছে: {names}। Agent-এর কাজ Documents › RustGIS › Agent work-এ রাখা হয়।
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	পাওয়া গেছে: {names}। একটি agent RustGIS-এর tool ব্যবহার করে এই মানচিত্রে কাজ করে এবং নিজের web, script ও file নিজস্ব folder-এ রাখে, যা Documents › RustGIS › Agent work-এ থাকে। প্রতিটি action-এর আগে এটি আপনাকে জিজ্ঞেস করে।
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	পাওয়া গেছে: {names}। Agent-এর কাজ Documents › MappaGIS › Agent work-এ রাখা হয়।
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	পাওয়া গেছে: {names}। একটি agent MappaGIS-এর tool ব্যবহার করে এই মানচিত্রে কাজ করে এবং নিজের web, script ও file নিজস্ব folder-এ রাখে, যা Documents › MappaGIS › Agent work-এ থাকে। প্রতিটি action-এর আগে এটি আপনাকে জিজ্ঞেস করে।
 Fr	শু
 fraction dropped	ভগ্নাংশ বাদ দেওয়া হয়েছে
 Frame	ফ্রেম
@@ -2475,7 +2475,7 @@ How near on the page a point must lie to be drawn apart.	আলাদা কর�
 How near on the page a point must lie to join a cluster.	ক্লাস্টারে যোগ দিতে হলে পেজে একটি বিন্দু কতটা কাছে থাকতে হবে।
 How near points are drawn apart, and how.	কাছাকাছি বিন্দুগুলো কতটা এবং কীভাবে আলাদা করে আঁকা হবে।
 How near points join, and the clusters' symbol.	কাছাকাছি বিন্দু কীভাবে একত্র হবে এবং ক্লাস্টারের প্রতীক।
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	Crash-এর পরে ফেরত দিতে RustGIS কত ঘন ঘন অসংরক্ষিত কাজের একটি কপি রাখবে।
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	Crash-এর পরে ফেরত দিতে MappaGIS কত ঘন ঘন অসংরক্ষিত কাজের একটি কপি রাখবে।
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	পড়া ছায়ার প্রান্ত কতটা কোমল: সূর্যের আপাত আকারের অর্ধেক, 0.5° (তীক্ষ্ণ) থেকে 15°
 How tall the line and polygon patches are, in points at the default text size	রেখা ও বহুভুজের নমুনা কত উঁচু, ডিফল্ট টেক্সট আকারে পয়েন্টে
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	পর্যবেক্ষক ও একটি সেলের মাঝের ভূমি কীভাবে পড়া হয়: প্রতিটি বিন্দু যে সেলে পড়ে সেটি, অথবা সেলগুলোর কেন্দ্রের মাঝে। সেলগুলোর মাঝেও একটি অনুমান, তবে ফুলে ওঠা ভূমিতে বেশি কাছাকাছি, যেমন চূড়া থেকে দেখা একটি পাহাড়, যেখানে নিকটতম সেল দিগন্তের ঠিক ভেতরের সেলগুলো আড়াল করতে পারে।
@@ -2572,7 +2572,7 @@ In place, holding a {w} × {h} overview	নিজস্ব স্থানে, �
 In Progress	চলমান
 in progress	চলমান
 In project	প্রজেক্টে
-In RustGIS, it can:	RustGIS-এ এটি পারে:
+In MappaGIS, it can:	MappaGIS-এ এটি পারে:
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	Browser-এ .shp ও .dbf একসাথে, সঙ্গের sidecar file-সহ বেছে নিন, অথবা একটি ZIP বেছে নিন। এই override ZIP-এর প্রতিটি Shapefile-এ প্রযোজ্য।
 In the coordinate system's units, or degrees without one	স্থানাঙ্ক ব্যবস্থার একক-এ, বা না থাকলে ডিগ্রিতে
 In the coordinate system's units: metres for UTM.	স্থানাঙ্ক ব্যবস্থার এককে: UTM-এর জন্য মিটার।
@@ -2705,7 +2705,7 @@ its default	এর ডিফল্ট
 Its default: {default}. Its times: {times}	এর ডিফল্ট: {default}। এর সময়: {times}
 its drawing thread ended unexpectedly	এর অঙ্কন থ্রেড অপ্রত্যাশিতভাবে শেষ হয়েছে
 Its file isn't open.	এর ফাইল খোলা নেই।
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	এর firewall ({firewall}) RustGIS-কে আটকেছে। service হয়তো শুধু কিছু application অনুমোদন করে: administrator-এর সঙ্গে যোগাযোগ করে নিচের বিবরণ পাঠান।
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	এর firewall ({firewall}) MappaGIS-কে আটকেছে। service হয়তো শুধু কিছু application অনুমোদন করে: administrator-এর সঙ্গে যোগাযোগ করে নিচের বিবরণ পাঠান।
 its layer was removed	এর লেয়ার সরানো হয়েছে
 Its own colour for its text and lines; off, the default dark grey	টেক্সট ও লাইনের জন্য এর নিজস্ব রং; বন্ধ থাকলে ডিফল্ট গাঢ় ধূসর
 Its place is not shown in the frame	এর স্থান ফ্রেমে দেখানো হয় না
@@ -2755,12 +2755,12 @@ Keep Them	এগুলো রাখুন
 Keep this endpoint under Data Sources › Connections, without its password or keys	এই endpoint-টি Data Sources › Connections-এ রাখুন, পাসওয়ার্ড বা key ছাড়া
 Keep this result	এই ফলাফল রাখুন
 Keep Tool	Tool রাখুন
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	Claude Code, Codex, Cursor বা অন্য এজেন্ট তার নিজস্ব টার্মিনাল বা অ্যাপে, নিজস্ব সাইন-ইন দিয়ে ব্যবহার করতে থাকুন। এটি RustGIS-এর টুল দিয়ে এখানে খোলা মানচিত্রে কাজ করে।
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	Claude Code, Codex, Cursor বা অন্য এজেন্ট তার নিজস্ব টার্মিনাল বা অ্যাপে, নিজস্ব সাইন-ইন দিয়ে ব্যবহার করতে থাকুন। এটি MappaGIS-এর টুল দিয়ে এখানে খোলা মানচিত্রে কাজ করে।
 Keep value	মান রাখুন
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	Access key ID ও গোপন access key এই কম্পিউটারের credential store-এ রাখে, কখনো সংযোগ বা প্রজেক্টে নয়।
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	দুটি polygon layer-এর যে অংশ শুধু একটি ঢাকে সেগুলো রাখে, সেই layer-এর attribute সহ।
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	Token সিস্টেমের credential store-এ রাখে, যাতে RustGIS আবার শুরু হলে এটি থাকে। টিক না দিলে, আগে মনে রাখা token অন্যটি সংরক্ষণ করলে মুছে যায়।
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	ব্যবহারকারীর নাম ও পাসওয়ার্ড সিস্টেমের credential store-এ রাখে, যাতে RustGIS আবার চালু হলে নিজেই সাইন ইন করে। দুই-ধাপ যাচাইকরণসহ অ্যাকাউন্টের জন্য নয়। টিক না দিলে, সাইন ইন করার সময় আগে মনে রাখা সাইন ইন মুছে যায়।
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	Token সিস্টেমের credential store-এ রাখে, যাতে MappaGIS আবার শুরু হলে এটি থাকে। টিক না দিলে, আগে মনে রাখা token অন্যটি সংরক্ষণ করলে মুছে যায়।
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	ব্যবহারকারীর নাম ও পাসওয়ার্ড সিস্টেমের credential store-এ রাখে, যাতে MappaGIS আবার চালু হলে নিজেই সাইন ইন করে। দুই-ধাপ যাচাইকরণসহ অ্যাকাউন্টের জন্য নয়। টিক না দিলে, সাইন ইন করার সময় আগে মনে রাখা সাইন ইন মুছে যায়।
 Kept in the order you give them, with ▲ and ▼	▲ ও ▼ দিয়ে আপনার দেওয়া ক্রমে রাখা হয়
 Kernel Density	কার্নেল ঘনত্ব
 Kernel Type	কার্নেলের ধরন
@@ -2906,7 +2906,7 @@ Length {length} · gain {gain} · loss {loss}	দৈর্ঘ্য {length} · 
 Less	কম
 Let the assistant hand tasks to agents on this computer	এই কম্পিউটারের agent-দের assistant দিয়ে task দেওয়ার অনুমতি দিন
 Let the legend share its rows out among its columns again	লেজেন্ডকে আবার তার সারিগুলো কলামগুলোর মধ্যে ভাগ করে দিতে দিন
-Let your Agents Control RustGIS	আপনার agent-দের RustGIS নিয়ন্ত্রণ করতে দিন
+Let your Agents Control MappaGIS	আপনার agent-দের MappaGIS নিয়ন্ত্রণ করতে দিন
 Letter spacing	অক্ষরের মধ্যবর্তী ফাঁক
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	4°-এর চেয়ে সমতল ভূমিতে বাঁধ, ধাপ ও অগভীর খাল, চারপাশের ভূমির উপরে তাদের উচ্চতা অনুযায়ী আলোকিত, 0 (কিছুই না) থেকে 1
 Level	স্তর
@@ -2983,7 +2983,7 @@ List this class in the legend	লেজেন্ডে এই শ্রেণি
 List this layer in the legend	Legend-এ এই layer দেখান
 List what it holds	এর ভেতরের বিষয়বস্তু তালিকাভুক্ত করুন
 List {class} of {name}	{name}-এর {class} তালিকাভুক্ত করুন
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	আবিষ্কারের জন্য তালিকাভুক্ত: RustGIS এখনো এই dataset পড়ে না। এর data ও গবেষণাপত্রের লিংক উপরে আছে।
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	আবিষ্কারের জন্য তালিকাভুক্ত: MappaGIS এখনো এই dataset পড়ে না। এর data ও গবেষণাপত্রের লিংক উপরে আছে।
 Listing datasets…	Dataset তালিকাভুক্ত হচ্ছে…
 Listing…	তালিকা তৈরি হচ্ছে…
 Lit	আলোকিত
@@ -3058,8 +3058,8 @@ Low Percentile	নিম্ন পার্সেন্টাইল
 Lower Priority	অগ্রাধিকার কমান
 Lowest Elevation	সর্বনিম্ন উচ্চতা
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	RustGIS-এ তৈরি: নমুনা, অঙ্কন ও tool-এর output
-Made with RustGIS · {date}	RustGIS দিয়ে তৈরি · {date}
+Made in MappaGIS: samples, drawings and tool outputs	MappaGIS-এ তৈরি: নমুনা, অঙ্কন ও tool-এর output
+Made with MappaGIS · {date}	MappaGIS দিয়ে তৈরি · {date}
 Magnifier	বিবর্ধক
 Major Lakes	প্রধান হ্রদ
 Major Rivers	প্রধান নদী
@@ -3169,7 +3169,7 @@ Measurement units must be metric or imperial	পরিমাপের একক 
 Measurements so far.	এ পর্যন্ত পরিমাপ।
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	10-85 অংশ এবং অববাহিকাসহ প্রতিটি দীর্ঘতম প্রবাহপথের সেন্ট্রয়ডাল অংশ মাপে: দৈর্ঘ্য, উজানের ও ভাটির উচ্চতা এবং গড় ঢাল, উচ্চতা মডেল থেকে পড়া।
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	একটি লাইন নেটওয়ার্ক বরাবর প্রতিটি উৎস থেকে প্রতিটি গন্তব্যে সবচেয়ে সস্তা পথের খরচ ও দৈর্ঘ্য মাপে।
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	যে উৎস খণ্ড খণ্ড করে পড়া যায় তা থেকে সব ফিচার পড়ার মেমরি সীমা; RustGIS যা ধরে রেখেছে তা বাদে মেমরির তিন-চতুর্থাংশ পর্যন্ত দেওয়া হয়।
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	যে উৎস খণ্ড খণ্ড করে পড়া যায় তা থেকে সব ফিচার পড়ার মেমরি সীমা; MappaGIS যা ধরে রেখেছে তা বাদে মেমরির তিন-চতুর্থাংশ পর্যন্ত দেওয়া হয়।
 Mensuration	মাপজোক
 Mensuration Tools	মাপজোকের tool
 Merge	একত্র করুন
@@ -3260,7 +3260,7 @@ More room between the middle and the ring, or between a grid's places.	মাঝ
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	একাধিক সংরক্ষিত সংযোগ এই বাকেটগুলো পড়তে পারে। প্রতিটি কোনটি পড়বে তা বেছে নিন; আপনি না বাছা পর্যন্ত প্রজেক্টের যে source সেটি পড়ে তা বন্ধ থাকবে।
 more than {bound}	{bound}-এর বেশি
 more than {n}	{n}-এর বেশি
-More unsaved changes will be offered next time RustGIS starts.	RustGIS পরের বার চালু হলে আরও অসংরক্ষিত পরিবর্তন পুনরুদ্ধারের জন্য দেওয়া হবে।
+More unsaved changes will be offered next time MappaGIS starts.	MappaGIS পরের বার চালু হলে আরও অসংরক্ষিত পরিবর্তন পুনরুদ্ধারের জন্য দেওয়া হবে।
 Morocco	মরক্কো
 Mosaic	মোজাইক
 Mosaic images into an orthomosaic	ছবি একত্র করে orthomosaic তৈরি করুন
@@ -3347,7 +3347,7 @@ Nearest cell	নিকটতম সেল
 Nearest Neighbor	নিকটতম প্রতিবেশী
 Neatline	মানচিত্রের সীমানার রেখা
 Needed to make a token from a password	পাসওয়ার্ড থেকে টোকেন তৈরি করতে দরকার
-Needs RustGIS {min}	RustGIS {min} দরকার
+Needs MappaGIS {min}	MappaGIS {min} দরকার
 Needs three or more bands.	তিন বা তার বেশি band দরকার।
 Needs two or more numeric fields.	দুই বা ততোধিক সংখ্যাসূচক ফিল্ড প্রয়োজন।
 Needs {what}, which isn't given: {place}.	{what} দরকার, যা দেওয়া হয়নি: {place}।
@@ -3442,7 +3442,7 @@ no data	কোনো ডেটা নেই
 No data at the points picked.	নির্বাচিত বিন্দুগুলোতে কোনো ডেটা নেই।
 No data cube matches	কোনো data cube মেলে না
 No datasets match.	কোনো dataset মেলেনি।
-No datasets with data RustGIS can add	RustGIS যোগ করতে পারে এমন ডেটাসহ কোনো dataset নেই
+No datasets with data MappaGIS can add	MappaGIS যোগ করতে পারে এমন ডেটাসহ কোনো dataset নেই
 no date in the name	নামে কোনো তারিখ নেই
 No diagnostic entries match this filter.	এই ফিল্টারে কোনো ডায়াগনস্টিক এন্ট্রি মেলেনি।
 no document	কোনো ডকুমেন্ট নেই
@@ -3561,9 +3561,9 @@ Not a GeoLibre project	GeoLibre প্রজেক্ট নয়
 not a number	সংখ্যা নয়
 Not a number: {fields}	সংখ্যা নয়: {fields}
 not a picture	ছবি নয়
-not a RustGIS layout	RustGIS layout নয়
-Not a RustGIS project	RustGIS প্রজেক্ট নয়
-not a RustGIS project	RustGIS project নয়
+not a MappaGIS layout	MappaGIS layout নয়
+Not a MappaGIS project	MappaGIS প্রজেক্ট নয়
+not a MappaGIS project	MappaGIS project নয়
 not a UTM or MGRS grid reference	UTM বা MGRS গ্রিড রেফারেন্স নয়
 not a valid request address	বৈধ অনুরোধের ঠিকানা নয়
 not a value the field holds	ফিল্ড ধারণ করে এমন মান নয়
@@ -3587,7 +3587,7 @@ not needed	প্রয়োজন নেই
 Not Now	এখন নয়
 Not now	এখন নয়
 Not numbers	সংখ্যা নয়
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	ফোনে নয়: এই টুলগুলো নিজস্ব একটি প্রোগ্রাম হিসেবে চলে, যা ফোন চালাতে পারে না। কম্পিউটারে RustGIS-এ এগুলো ব্যবহার করুন।
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	ফোনে নয়: এই টুলগুলো নিজস্ব একটি প্রোগ্রাম হিসেবে চলে, যা ফোন চালাতে পারে না। কম্পিউটারে MappaGIS-এ এগুলো ব্যবহার করুন।
 Not opened: answer about the unsaved changes first, then open it again.	খোলা হয়নি: আগে সংরক্ষণ না করা পরিবর্তনের প্রশ্নের উত্তর দিন, তারপর আবার খুলুন।
 Not run, because another project opened: {commands}.	চালানো হয়নি, কারণ অন্য একটি প্রজেক্ট খোলা হয়েছে: {commands}।
 Not sandboxed	Sandbox-এর বাইরে
@@ -3681,9 +3681,9 @@ One per line: code=name	প্রতি লাইনে একটি: code=name
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	View-এর একটি ছবি: প্রতীক ও লেবেল tile-এর ধারে কাটা পড়ে না, এবং প্রতিটি view-এ service-কে একবার জিজ্ঞাসা করা হয়। গ্লোবে, হেলানো মানচিত্রে, বা service যে অভিক্ষেপ দেয় না তাতে tile হিসেবে আঁকা হয়।
 One row	একটি সারি
 One set of unsaved changes is damaged.	এক সেট অসংরক্ষিত পরিবর্তন ক্ষতিগ্রস্ত।
-One set of unsaved changes needs a newer version of RustGIS.	এক সেট অসংরক্ষিত পরিবর্তনের জন্য RustGIS-এর নতুন সংস্করণ দরকার।
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	এক সেট অসংরক্ষিত পরিবর্তনের জন্য RustGIS-এর নতুন সংস্করণ দরকার। এক সেট অসংরক্ষিত পরিবর্তন ক্ষতিগ্রস্ত।
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	এক সেট অসংরক্ষিত পরিবর্তনের জন্য RustGIS-এর নতুন সংস্করণ দরকার। {damaged} সেট অসংরক্ষিত পরিবর্তন ক্ষতিগ্রস্ত।
+One set of unsaved changes needs a newer version of MappaGIS.	এক সেট অসংরক্ষিত পরিবর্তনের জন্য MappaGIS-এর নতুন সংস্করণ দরকার।
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	এক সেট অসংরক্ষিত পরিবর্তনের জন্য MappaGIS-এর নতুন সংস্করণ দরকার। এক সেট অসংরক্ষিত পরিবর্তন ক্ষতিগ্রস্ত।
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	এক সেট অসংরক্ষিত পরিবর্তনের জন্য MappaGIS-এর নতুন সংস্করণ দরকার। {damaged} সেট অসংরক্ষিত পরিবর্তন ক্ষতিগ্রস্ত।
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	প্রতীক থেকে একটি stroke। casing, parallel line ও offset-এর জন্য stroke যোগ করুন।
 One-time code	এককালীন কোড
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	শুধু ফাইল থেকে পড়া tile archive (PMTiles বা MBTiles) মেরামত করা যায়।
@@ -3712,7 +3712,7 @@ open a layout first	আগে একটি layout খুলুন
 Open a layout first.	আগে একটি লেআউট খুলুন।
 Open a model file (*.model.json)	একটি model file (*.model.json) খুলুন
 Open a model of this project	এই project-এর একটি model খুলুন
-Open a RustGIS or Jupyter notebook.	RustGIS বা Jupyter notebook খুলুন।
+Open a MappaGIS or Jupyter notebook.	MappaGIS বা Jupyter notebook খুলুন।
 open a standalone table first	আগে একটি স্বতন্ত্র টেবিল খুলুন
 Open an attribute table first.	আগে একটি অ্যাট্রিবিউট টেবিল খুলুন।
 Open an offline area to edit.	সম্পাদনার জন্য offline area খুলুন।
@@ -3743,7 +3743,7 @@ Open the layer's attribute table.	Layer-এর attribute table খুলুন�
 Open the layer's table.	Layer-এর table খুলুন।
 Open the plugin's panel.	Plugin-এর panel খুলুন।
 Open the Release Page	Release page খুলুন
-Open the RustGIS user guide.	RustGIS ব্যবহারকারী নির্দেশিকা খুলুন।
+Open the MappaGIS user guide.	MappaGIS ব্যবহারকারী নির্দেশিকা খুলুন।
 Open the selected layer's table.	নির্বাচিত layer-এর table খুলুন।
 Open the Symbology pane.	Symbology pane খুলুন।
 Open the task's steps	Task-এর ধাপগুলো খুলুন
@@ -4001,9 +4001,9 @@ Plugin Panel State	Plugin panel-এর অবস্থা
 Plugin registry	প্লাগইন রেজিস্ট্রি
 Plugins	Plugin-সমূহ
 Plugins are .rgplugin files. Install only plugins from people you trust.	Plugin হলো .rgplugin file। শুধু বিশ্বাসযোগ্য ব্যক্তির plugin ইনস্টল করুন।
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	iOS-এ plugin ইনস্টল করা যায় না: Apple কোনো অ্যাপকে এমন কোড ডাউনলোড করতে দেয় না যা তার কাজ বাড়ায়। কম্পিউটারে বা ব্রাউজারে RustGIS-এ এগুলো ব্যবহার করুন।
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	iOS-এ plugin ইনস্টল করা যায় না: Apple কোনো অ্যাপকে এমন কোড ডাউনলোড করতে দেয় না যা তার কাজ বাড়ায়। কম্পিউটারে বা ব্রাউজারে MappaGIS-এ এগুলো ব্যবহার করুন।
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	Not sandboxed হিসেবে চিহ্নিত plugin আপনার কম্পিউটারে সাধারণ program হিসেবে চলে এবং আপনার মতোই সবকিছু করতে পারে।
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	Plugin sandbox-এ চলে: তারা আপনার file বা network-এ পৌঁছাতে পারে না এবং আপনার অনুমোদিত সীমার মধ্যে শুধু RustGIS-এর নিজস্ব command দিয়েই project বদলায়।
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	Plugin sandbox-এ চলে: তারা আপনার file বা network-এ পৌঁছাতে পারে না এবং আপনার অনুমোদিত সীমার মধ্যে শুধু MappaGIS-এর নিজস্ব command দিয়েই project বদলায়।
 Plugins › Extensions	প্লাগইন › এক্সটেনশন
 PMTiles archive	PMTiles আর্কাইভ
 PNG	PNG
@@ -4116,7 +4116,7 @@ projected system (EPSG:32616), or degrees	প্রজেক্টেড ব্�
 Projected, on a map projection	প্রক্ষিপ্ত, একটি মানচিত্র অভিক্ষেপে
 Projection	অভিক্ষেপ
 Projections	Projection-সমূহ
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	প্রজেক্ট ও JSON ডেটা (RustGIS, QGIS, GeoLibre)
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	প্রজেক্ট ও JSON ডেটা (MappaGIS, QGIS, GeoLibre)
 Properties	বৈশিষ্ট্য
 Properties…	বৈশিষ্ট্য…
 Property	বৈশিষ্ট্য
@@ -4214,7 +4214,7 @@ Read the picture from a PNG or JPEG file, and remember the file	একটি PNG
 Read the points in the view, coloured by their principal components	view-এর বিন্দুগুলো তাদের principal component অনুযায়ী রঙ করে পড়ুন
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	নির্বাচিত লেয়ারের স্থানীয় উৎস আবার পড়ুন। ফোল্ডার শুধু আপনি ডেটা পুনরায় লোড বেছে নিলেই পুনরায় লোড হয়; সেগুলোর ওপর নজর রাখা হয় না। Undo মেমোরির ডেটা ও কনফিগারেশন ফিরিয়ে আনে, ওভাররাইট হওয়া ফাইল বা ঐতিহাসিক স্ট্রিম করা বিষয়বস্তু নয়।
 Read the user guide	ব্যবহারকারী নির্দেশিকা পড়েছে
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	granule-এর file পড়তে Earthdata Login token দরকার, যা NASA-র সব DAAC-এ কাজ করে। মনে রাখুন-এ টিক না দিলে RustGIS বন্ধ হওয়া পর্যন্ত এটি রাখা হয়, project-এ নয়, এবং শুধু NASA Earthdata data server-এ পাঠানো হয়।
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	granule-এর file পড়তে Earthdata Login token দরকার, যা NASA-র সব DAAC-এ কাজ করে। মনে রাখুন-এ টিক না দিলে MappaGIS বন্ধ হওয়া পর্যন্ত এটি রাখা হয়, project-এ নয়, এবং শুধু NASA Earthdata data server-এ পাঠানো হয়।
 Reading dates…	তারিখ পড়া হচ্ছে…
 Reading for {command}…	{command}-এর জন্য পড়া হচ্ছে…
 Reading full-resolution pixel…	পূর্ণ রেজোলিউশনের পিক্সেল পড়া হচ্ছে…
@@ -4507,44 +4507,44 @@ Running…	চলছে…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	এই provider-এর রান আর ধাপ অনুযায়ী থামে না। সেটিংস থেকে এটি আবার চালু করা যায়।
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	এই কম্পিউটারে {agent} চালায়। এর নিজস্ব সাইন-ইন, সীমা ও খরচ প্রযোজ্য। এর শেল, ফাইল ও ওয়েব প্রবেশাধিকার এর অনুমতি অনুসরণ করে।
 Russia	রাশিয়া
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	RustGIS কার্যক্রম: {access} এজেন্টের নিজস্ব শেল, ফাইল ও ওয়েব প্রবেশাধিকার এর অনুমতি অনুসরণ করে।
-RustGIS bookmarks	RustGIS বুকমার্ক
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	আগে সংরক্ষিত কোনো key system keychain থেকে মুছে ফেলা হয়েছে কিনা RustGIS তা নিশ্চিত করতে পারেনি।
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS GeoLibre টুলের তালিকা রাখতে পারেনি; পরের বার এটি আবার তালিকাভুক্ত হবে
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS {file} খুলতে পারেনি, তাই সর্বশেষ স্বয়ংক্রিয় সংরক্ষণ পর্যন্ত আপনার পরিবর্তনগুলো আলাদা কপি হিসেবে খুলবে।
-RustGIS couldn't reach the server.	RustGIS server-এ পৌঁছাতে পারেনি।
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS কিছু পরিবর্তন রেকর্ড করতে পারেনি, তাই এটি একটি নতুন পুনরুদ্ধার কপি রাখছে।
-RustGIS couldn't record which changes are missing. {error}	কোন পরিবর্তনগুলো অনুপস্থিত তা RustGIS রেকর্ড করতে পারেনি। {error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS আপনার পরিবর্তনের মূল রেকর্ড আলাদা করে রাখতে পারেনি।
-RustGIS deep learning package	RustGIS ডিপ লার্নিং প্যাকেজ
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	গতবার RustGIS সঠিকভাবে বন্ধ হয়নি, তাই আপনার startup project-এর বদলে World Atlas দিয়ে শুরু হয়েছে। প্রস্তুত হলে Project menu থেকে project খুলুন।
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS-এর কাছে এই tool নেই। যে package থেকে এটি এসেছে তার tool ইনস্টল করুন, অথবা node মুছুন।
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS পরিবর্তন রেকর্ড করতে পিছিয়ে পড়েছে, তাই এটি একটি নতুন পুনরুদ্ধার কপি রাখছে।
-RustGIS field package	RustGIS ফিল্ড প্যাকেজ
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS হলো Rust-এ লেখা একটি মুক্ত ও open-source GIS। এটি desktop ও browser-এ চলে, এবং প্রতিটি action এমন command যা command line থেকেও চালানো যায়।
-RustGIS is closing	RustGIS বন্ধ হচ্ছে
-RustGIS items	RustGIS আইটেম
-RustGIS layer file	RustGIS লেয়ার ফাইল
-RustGIS layers, maps and projects	RustGIS layer, মানচিত্র ও project
-RustGIS layout	RustGIS লেআউট
-RustGIS maps and projects	RustGIS মানচিত্র ও project
-RustGIS model	RustGIS মডেল
-RustGIS or Jupyter notebook	RustGIS বা Jupyter notebook
-RustGIS plugin	RustGIS প্লাগইন
-RustGIS presentation	RustGIS প্রেজেন্টেশন
-RustGIS project	RustGIS প্রকল্প
-RustGIS project template	RustGIS প্রকল্প টেমপ্লেট
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	গতবার RustGIS একটি অভ্যন্তরীণ ত্রুটিতে পড়েছিল। বিবরণ {path}-এ আছে; bug report-এ যুক্ত করুন।
-RustGIS report or report template	RustGIS report বা report template
-RustGIS runs it and writes the outcome to:	RustGIS এটি চালায় এবং ফলাফল লেখে এখানে:
-RustGIS styles	RustGIS স্টাইল
-RustGIS task	RustGIS টাস্ক
-RustGIS was updated to {version}.	RustGIS {version}-এ আপডেট হয়েছে।
-RustGIS {latest} is available.	RustGIS {latest} পাওয়া যাচ্ছে।
-RustGIS {version} installs when RustGIS closes.	RustGIS বন্ধ হলে RustGIS {version} ইনস্টল হবে।
-RustGIS {version} is the latest version.	RustGIS {version} সর্বশেষ version।
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version} ইনস্টল হয়নি: সহায়তা › আপডেট পরীক্ষা করুন থেকে আবার চেষ্টা করুন, অথবা release page থেকে ইনস্টল করুন।
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	MappaGIS কার্যক্রম: {access} এজেন্টের নিজস্ব শেল, ফাইল ও ওয়েব প্রবেশাধিকার এর অনুমতি অনুসরণ করে।
+MappaGIS bookmarks	MappaGIS বুকমার্ক
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	আগে সংরক্ষিত কোনো key system keychain থেকে মুছে ফেলা হয়েছে কিনা MappaGIS তা নিশ্চিত করতে পারেনি।
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS GeoLibre টুলের তালিকা রাখতে পারেনি; পরের বার এটি আবার তালিকাভুক্ত হবে
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS {file} খুলতে পারেনি, তাই সর্বশেষ স্বয়ংক্রিয় সংরক্ষণ পর্যন্ত আপনার পরিবর্তনগুলো আলাদা কপি হিসেবে খুলবে।
+MappaGIS couldn't reach the server.	MappaGIS server-এ পৌঁছাতে পারেনি।
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS কিছু পরিবর্তন রেকর্ড করতে পারেনি, তাই এটি একটি নতুন পুনরুদ্ধার কপি রাখছে।
+MappaGIS couldn't record which changes are missing. {error}	কোন পরিবর্তনগুলো অনুপস্থিত তা MappaGIS রেকর্ড করতে পারেনি। {error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS আপনার পরিবর্তনের মূল রেকর্ড আলাদা করে রাখতে পারেনি।
+MappaGIS deep learning package	MappaGIS ডিপ লার্নিং প্যাকেজ
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	গতবার MappaGIS সঠিকভাবে বন্ধ হয়নি, তাই আপনার startup project-এর বদলে World Atlas দিয়ে শুরু হয়েছে। প্রস্তুত হলে Project menu থেকে project খুলুন।
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS-এর কাছে এই tool নেই। যে package থেকে এটি এসেছে তার tool ইনস্টল করুন, অথবা node মুছুন।
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS পরিবর্তন রেকর্ড করতে পিছিয়ে পড়েছে, তাই এটি একটি নতুন পুনরুদ্ধার কপি রাখছে।
+MappaGIS field package	MappaGIS ফিল্ড প্যাকেজ
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS হলো Rust-এ লেখা একটি মুক্ত ও open-source GIS। এটি desktop ও browser-এ চলে, এবং প্রতিটি action এমন command যা command line থেকেও চালানো যায়।
+MappaGIS is closing	MappaGIS বন্ধ হচ্ছে
+MappaGIS items	MappaGIS আইটেম
+MappaGIS layer file	MappaGIS লেয়ার ফাইল
+MappaGIS layers, maps and projects	MappaGIS layer, মানচিত্র ও project
+MappaGIS layout	MappaGIS লেআউট
+MappaGIS maps and projects	MappaGIS মানচিত্র ও project
+MappaGIS model	MappaGIS মডেল
+MappaGIS or Jupyter notebook	MappaGIS বা Jupyter notebook
+MappaGIS plugin	MappaGIS প্লাগইন
+MappaGIS presentation	MappaGIS প্রেজেন্টেশন
+MappaGIS project	MappaGIS প্রকল্প
+MappaGIS project template	MappaGIS প্রকল্প টেমপ্লেট
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	গতবার MappaGIS একটি অভ্যন্তরীণ ত্রুটিতে পড়েছিল। বিবরণ {path}-এ আছে; bug report-এ যুক্ত করুন।
+MappaGIS report or report template	MappaGIS report বা report template
+MappaGIS runs it and writes the outcome to:	MappaGIS এটি চালায় এবং ফলাফল লেখে এখানে:
+MappaGIS styles	MappaGIS স্টাইল
+MappaGIS task	MappaGIS টাস্ক
+MappaGIS was updated to {version}.	MappaGIS {version}-এ আপডেট হয়েছে।
+MappaGIS {latest} is available.	MappaGIS {latest} পাওয়া যাচ্ছে।
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS বন্ধ হলে MappaGIS {version} ইনস্টল হবে।
+MappaGIS {version} is the latest version.	MappaGIS {version} সর্বশেষ version।
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version} ইনস্টল হয়নি: সহায়তা › আপডেট পরীক্ষা করুন থেকে আবার চেষ্টা করুন, অথবা release page থেকে ইনস্টল করুন।
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4560,7 +4560,7 @@ S3…	S3…
 Sa	শ
 Same	একই রকম
 Sample data (Natural Earth)	নমুনা ডেটা (Natural Earth)
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	নমুনা ডেটা © Natural Earth (public domain)। RustGIS Apache-2.0 লাইসেন্সে প্রকাশিত।
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	নমুনা ডেটা © Natural Earth (public domain)। MappaGIS Apache-2.0 লাইসেন্সে প্রকাশিত।
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	নমুনা ডেটা: Natural Earth (public domain)। Apache-2.0 লাইসেন্সপ্রাপ্ত।
 Sans-serif	স্যান্স-সেরিফ
 Satellite Embedding Change	স্যাটেলাইট এমবেডিং পরিবর্তন
@@ -4761,7 +4761,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	bug report-এর জন্য দরকারি ডায়াগনস্টিক দেখুন, তারপর সেগুলো কপি করুন বা GitHub-এ একটি bug report খুলুন।
 See the map as people with colour vision deficiencies do.	রঙ-দৃষ্টির ঘাটতি থাকা ব্যক্তি যেভাবে দেখেন, সেভাবে মানচিত্র দেখুন।
 See the tools you've run.	আপনি যে tool চালিয়েছেন সেগুলো দেখুন।
-See whether a newer RustGIS has been released.	RustGIS-এর নতুন version প্রকাশিত হয়েছে কি না দেখুন।
+See whether a newer MappaGIS has been released.	MappaGIS-এর নতুন version প্রকাশিত হয়েছে কি না দেখুন।
 SELECT	SELECT
 Select	নির্বাচন
 Select (click)	নির্বাচন (ক্লিক)
@@ -4873,7 +4873,7 @@ Set the pixels inside a polygon	একটি polygon-এর ভেতরের p
 Set the pixels inside a polygon.	একটি polygon-এর ভেতরের pixel নির্ধারণ করুন।
 Set Up the Assistant	Assistant সেট আপ করুন
 Settings	সেটিংস
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	সেটিংস ব্যস্ত। এই রানের জন্য পুরো-পড়ার মেমরি সীমা বদলেছে। RustGIS আবার সংরক্ষণ করার চেষ্টা করবে।
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	সেটিংস ব্যস্ত। এই রানের জন্য পুরো-পড়ার মেমরি সীমা বদলেছে। MappaGIS আবার সংরক্ষণ করার চেষ্টা করবে।
 Settings › Customize	সেটিংস › কাস্টমাইজ করুন
 Settings › Customize › Keyboard Shortcuts	সেটিংস › কাস্টমাইজ করুন › কীবোর্ড শর্টকাট
 Settings › Datum Grids	সেটিংস › ডেটাম গ্রিড
@@ -5044,8 +5044,8 @@ signed in	সাইন ইন করা
 Signed in as {name}.	{name} হিসেবে সাইন ইন করা।
 Signed in to {portal}	{portal}-এ সাইন ইন করা
 Signed in to {portal} as {user}	{portal}-এ {user} হিসেবে সাইন ইন করা
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	এই কম্পিউটারে সাইন আউট হয়েছে, কিন্তু OpenAI নিশ্চিত করেনি। ChatGPT-এর setting থেকে RustGIS সংযোগ বিচ্ছিন্ন করতে পারেন।
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	এই কম্পিউটারে সাইন আউট হয়েছে, কিন্তু system keychain পড়া যায়নি, তাই OpenAI-কে সেশন শেষ করতে বলা হয়নি। ChatGPT-এর setting থেকে RustGIS সংযোগ বিচ্ছিন্ন করতে পারেন।
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	এই কম্পিউটারে সাইন আউট হয়েছে, কিন্তু OpenAI নিশ্চিত করেনি। ChatGPT-এর setting থেকে MappaGIS সংযোগ বিচ্ছিন্ন করতে পারেন।
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	এই কম্পিউটারে সাইন আউট হয়েছে, কিন্তু system keychain পড়া যায়নি, তাই OpenAI-কে সেশন শেষ করতে বলা হয়নি। ChatGPT-এর setting থেকে MappaGIS সংযোগ বিচ্ছিন্ন করতে পারেন।
 Significance level	তাৎপর্য স্তর
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	ChatGPT দিয়ে সাইন ইন ডেস্কটপ ইন্টারফেসে সেট আপ করা হয়: আরও › ডেস্কটপ ইন্টারফেস ব্যবহার করুন।
 Signing in with ChatGPT works in the desktop app.	ChatGPT দিয়ে সাইন ইন desktop app-এ কাজ করে।
@@ -5106,7 +5106,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	কিছু বিষয়বস্তু এখনো লোড হচ্ছিল: আবার আঁকতে “প্রিভিউ” চাপুন।
 Some images aren't shown: the notebook's images use all the memory set aside for them.	কিছু ছবি দেখানো হচ্ছে না: নোটবুকের ছবিগুলো তাদের জন্য রাখা সব মেমরি ব্যবহার করেছে।
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	প্রজেক্টের কিছু S3 source সেগুলো পড়ার সংরক্ষিত সংযোগ বেছে নেওয়ার জন্য অপেক্ষা করছে
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	এই সেশনে বদলানো কিছু সেটিংস RustGIS বন্ধ হওয়ার সময় সংরক্ষিত হয়নি: {why}।
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	এই সেশনে বদলানো কিছু সেটিংস MappaGIS বন্ধ হওয়ার সময় সংরক্ষিত হয়নি: {why}।
 something assumed	কিছু ধরে নেওয়া হয়েছে
 Sort	সাজান
 Sort by	সাজানোর ভিত্তি
@@ -5423,10 +5423,10 @@ The agent exited. Send a message to start a new session.	এজেন্ট ব�
 The agent session closed after being idle. Send a message to start a new session.	নিষ্ক্রিয় থাকার পর এজেন্ট সেশন বন্ধ হয়ে গেছে। নতুন সেশন শুরু করতে একটি বার্তা পাঠান।
 The agent session closed.	Agent সেশন বন্ধ হয়েছে।
 The agent stopped before it could start.	Agent শুরু হওয়ার আগেই থেমে গেছে।
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	এজেন্টের নিজস্ব শেল, ফাইল ও ওয়েব প্রবেশাধিকার সেই এজেন্টের অনুমতি অনুসরণ করে। RustGIS শুধু RustGIS-এর মাধ্যমে এটি যা করে তা নিয়ন্ত্রণ করে।
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	এজেন্টের নিজস্ব শেল, ফাইল ও ওয়েব প্রবেশাধিকার সেই এজেন্টের অনুমতি অনুসরণ করে। MappaGIS শুধু MappaGIS-এর মাধ্যমে এটি যা করে তা নিয়ন্ত্রণ করে।
 The agent's requests that offer a one-time approval are allowed automatically.	Agent-এর যেসব অনুরোধ এককালীন অনুমোদনের প্রস্তাব দেয় সেগুলো স্বয়ংক্রিয়ভাবে অনুমতি পায়।
 The AI Assistant is off. Pictures not attached: {n}.	AI সহকারী বন্ধ। যুক্ত না করা ছবি: {n}।
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	RustGIS বন্ধ না হওয়া পর্যন্ত AI সহকারীর কথোপকথন রাখা হয়: দেখতে এক্সটেনশনটি আবার চালু করুন।
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	MappaGIS বন্ধ না হওয়া পর্যন্ত AI সহকারীর কথোপকথন রাখা হয়: দেখতে এক্সটেনশনটি আবার চালু করুন।
 The AI Assistant's full access ended.	AI সহকারীর পূর্ণ অ্যাক্সেস শেষ হয়েছে।
 The AI Assistant's running request was stopped; what it had already done stays.	AI সহকারীর চলমান অনুরোধ বন্ধ করা হয়েছে; যা আগেই করা হয়েছে তা থেকে যায়।
 The angles run counterclockwise, as in mathematics	কোণগুলো ঘড়ির কাঁটার বিপরীতে চলে, গণিতের মতো
@@ -5442,7 +5442,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	টাইপ করা এলাকা ±180° অতিক্রম করে: সেখানে এটি কাটা হয়।
 The arrangement picked is no longer saved: pick the placement again.	বাছা বিন্যাসটি আর সংরক্ষিত নেই: আবার স্থান নির্ধারণ বাছুন।
 The arrangement that moves the surrounds least off their corners and covers the map least.	যে বিন্যাস চারপাশের উপাদানগুলোকে তাদের কোণ থেকে সবচেয়ে কম সরায় এবং মানচিত্র সবচেয়ে কম ঢাকে।
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	Assistant জিজ্ঞেস না করেই ফাইল, ইন্টারনেট, script ও ইনস্টল করা plugin ব্যবহার করতে পারে। সুরক্ষিত বা অচেনা ফাইল path, SQL query, plugin ইনস্টল, সংযোগ, সাইন-ইন, সংরক্ষিত credential, অ্যাপ সেটিংস এবং প্রজেক্ট প্রতিস্থাপন নিয়ে এটি এখনও জিজ্ঞেস করে। RustGIS বন্ধ না হওয়া পর্যন্ত এটি থাকে।
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	Assistant জিজ্ঞেস না করেই ফাইল, ইন্টারনেট, script ও ইনস্টল করা plugin ব্যবহার করতে পারে। সুরক্ষিত বা অচেনা ফাইল path, SQL query, plugin ইনস্টল, সংযোগ, সাইন-ইন, সংরক্ষিত credential, অ্যাপ সেটিংস এবং প্রজেক্ট প্রতিস্থাপন নিয়ে এটি এখনও জিজ্ঞেস করে। MappaGIS বন্ধ না হওয়া পর্যন্ত এটি থাকে।
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	Assistant কোনো skill ব্যবহার করলে তার নির্দেশনা অনুসরণ করে। নির্দেশনায় যা-ই থাকুক, অনুমোদন দরকার এমন command তবুও অনুমতি চাইবে।
 The assistant is busy; stop it or wait for it to finish.	Assistant ব্যস্ত; থামান অথবা শেষ হওয়া পর্যন্ত অপেক্ষা করুন।
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	Assistant জিজ্ঞেস না করেই ফাইল, ইন্টারনেট, script ও plugin চালায়। 'জিজ্ঞাসা'-তে ফিরতে ক্লিক করুন
@@ -5463,7 +5463,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	ব্রাউজার একটি টাইমার নির্ধারণ করতে পারেনি
 the browser could not schedule the next part of the read	ব্রাউজার পড়ার পরের অংশ নির্ধারণ করতে পারেনি
 the browser couldn't process the authenticated request	ব্রাউজার প্রমাণীকৃত অনুরোধ প্রক্রিয়া করতে পারেনি
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	Browser RustGIS-কে ক্লিপবোর্ড দেয়নি ({why}): {keys} দিয়ে পেস্ট করুন।
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	Browser MappaGIS-কে ক্লিপবোর্ড দেয়নি ({why}): {keys} দিয়ে পেস্ট করুন।
 the browser kept neither a copy of it nor where to download it	ব্রাউজার এর কোনো কপিও রাখেনি, কোথা থেকে ডাউনলোড করতে হবে তাও রাখেনি
 the browser refused the read	ব্রাউজার পড়া প্রত্যাখ্যান করেছে
 the browser refused the removal	ব্রাউজার অপসারণ প্রত্যাখ্যান করেছে
@@ -5495,17 +5495,17 @@ The cross is off the map: move the map under it.	ক্রস মানচিত
 the CSV being imported	ইমপোর্ট করা হচ্ছে এমন CSV
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	input সম্পাদনা করার সময় বর্তমান elevation কার্যকর থাকে। মান ও একক প্রয়োগ করতে Apply elevation-এ ক্লিক করুন।
 The cursor's line and column, and how many characters are selected	কার্সরের লাইন ও কলাম, এবং কতগুলো অক্ষর নির্বাচিত
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	Data source-সমূহ এখনও সংরক্ষিত হয়নি: RustGIS-এর আরেকটি কপি তার পছন্দগুলো ব্যস্ত রাখছে। আবার চেষ্টা করা হচ্ছে।
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	Data source-সমূহ সংরক্ষিত হয়নি: নতুনতর একটি RustGIS এগুলো এমন রূপে সংরক্ষণ করেছে যা এই সংস্করণ পড়তে পারে না, তাই এগুলো যেমন আছে তেমনই রাখা হয়েছে।
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	এই সেশনে বদলানো Data source-সমূহ RustGIS বন্ধ হওয়ার সময় সংরক্ষিত হয়নি: {why}।
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	Data source-সমূহ এখনও সংরক্ষিত হয়নি: MappaGIS-এর আরেকটি কপি তার পছন্দগুলো ব্যস্ত রাখছে। আবার চেষ্টা করা হচ্ছে।
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	Data source-সমূহ সংরক্ষিত হয়নি: নতুনতর একটি MappaGIS এগুলো এমন রূপে সংরক্ষণ করেছে যা এই সংস্করণ পড়তে পারে না, তাই এগুলো যেমন আছে তেমনই রাখা হয়েছে।
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	এই সেশনে বদলানো Data source-সমূহ MappaGIS বন্ধ হওয়ার সময় সংরক্ষিত হয়নি: {why}।
 The database's table names for completion couldn't be read: {reason}	সম্পূর্ণ করার জন্য ডেটাবেসের টেবিলের নাম পড়া যায়নি: {reason}
-The dataset has nothing RustGIS can add	Dataset-এ RustGIS যোগ করতে পারে এমন কিছু নেই
+The dataset has nothing MappaGIS can add	Dataset-এ MappaGIS যোগ করতে পারে এমন কিছু নেই
 The default: projection and datum, filled in on the sheet	ডিফল্ট: অভিক্ষেপ ও ডেটাম, শিটে পূরণ করা
 The default: projection, datum and graticule, filled in on the sheet	ডিফল্ট: অভিক্ষেপ, ডেটাম ও গ্র্যাটিকিউল, শিটে পূরণ করা
 the deletion	মুছে ফেলা
 The desktop app adds data cubes	Desktop app data cube যোগ করে
 The desktop interface is on. View › Touch Interface brings this one back.	ডেস্কটপ ইন্টারফেস চালু আছে। দেখুন › টাচ ইন্টারফেস এটিকে ফিরিয়ে আনে।
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	ডিভাইসে মেমরি কম: দ্রুত আঁকার জন্য রাখা মানচিত্র টাইল ও অঙ্কন RustGIS বাদ দিয়েছে। প্রয়োজন হলে এগুলো আবার তৈরি বা ডাউনলোড করা হয়।
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	ডিভাইসে মেমরি কম: দ্রুত আঁকার জন্য রাখা মানচিত্র টাইল ও অঙ্কন MappaGIS বাদ দিয়েছে। প্রয়োজন হলে এগুলো আবার তৈরি বা ডাউনলোড করা হয়।
 The distance between lines, as a multiple of the usual	লাইনের মধ্যে দূরত্ব, স্বাভাবিকের গুণিতক হিসেবে
 The distance between two marks along the line	রেখা বরাবর দুটি মার্কের মধ্যে দূরত্ব
 The distance to widen by is a number, 0 or more	যতটা প্রশস্ত করা হবে সেই দূরত্ব একটি সংখ্যা, 0 বা তার বেশি
@@ -5565,13 +5565,13 @@ The image context changed. Select the image again before drawing.	ছবির �
 the images' projected system, else degrees	ছবিগুলোর projected ব্যবস্থা, নইলে ডিগ্রি
 The index was started, but the formula was not remembered: {why}	ইনডেক্স শুরু হয়েছে, কিন্তু সূত্রটি মনে রাখা হয়নি: {why}
 The installed GeoLibre runner lists no tools.	ইনস্টল করা GeoLibre runner কোনো tool তালিকাভুক্ত করেনি।
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	ইনস্টলার ডাউনলোড ও যাচাই করা হয়েছে। RustGIS বন্ধ হবে, আপডেট ইনস্টল করবে এবং আবার খুলবে।
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	ইনস্টলার ডাউনলোড ও যাচাই করা হয়েছে। MappaGIS বন্ধ হবে, আপডেট ইনস্টল করবে এবং আবার খুলবে।
 The instance after the backslash is empty: name it, or take the backslash out	backslash-এর পরের instance ফাঁকা: এর নাম দিন, অথবা backslash সরিয়ে দিন
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	ইন্টারফেসের রং, ফাঁকা জায়গা ও টেক্সটের আকার: একটি বিল্ট-ইন থিম বা themes ফোল্ডারের একটি ফাইল।
 The interface thread was held {held}, over {limit}: {steps}	ইন্টারফেস থ্রেড {held} আটকে ছিল, সীমা {limit}: {steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	ইন্টারনেট, export করা ফাইলের ডাউনলোড, script ও ইনস্টল করা plugin জিজ্ঞেস না করেই চলে। plugin ইনস্টল, সংযোগ, সাইন-ইন, সংরক্ষিত credential বা অ্যাপ সেটিংস বদলানো এবং প্রজেক্ট প্রতিস্থাপনের আগে এটি এখনও জিজ্ঞেস করে। আপনি এই পৃষ্ঠা বন্ধ বা পুনরায় লোড না করা পর্যন্ত এটি থাকে।
 the item's id or collection is too long to check against its document	আইটেমের id বা সংগ্রহ এর নথির সাথে মিলিয়ে দেখার জন্য খুব দীর্ঘ
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	আইটেমের নিজস্ব নথি পড়া হয়নি: {e}। এর বদলে RustGIS এর যা পড়েছে তা এই: প্রথম 100টি সাধারণ বৈশিষ্ট্য, দীর্ঘ লেখা ছেঁটে।
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	আইটেমের নিজস্ব নথি পড়া হয়নি: {e}। এর বদলে MappaGIS এর যা পড়েছে তা এই: প্রথম 100টি সাধারণ বৈশিষ্ট্য, দীর্ঘ লেখা ছেঁটে।
 The job covers the map view	Job map view জুড়ে রয়েছে
 The kept tool translations can't be read: {error}	রাখা টুলের অনুবাদ পড়া যায় না: {error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	এই ঠিকানায় প্রতিটি অনুরোধে key-টি এই parameter হিসেবে যোগ করা হয়। এটি কখনো সংযোগ বা প্রজেক্টে সংরক্ষিত হয় না।
@@ -5602,7 +5602,7 @@ the layout export	লেআউট রপ্তানি
 The legend couldn't be loaded.	লেজেন্ড লোড করা যায়নি।
 The level every feature's outline draws at, over that level's fills	প্রতিটি ফিচারের আউটলাইন যে স্তরে আঁকা হয়, সেই স্তরের পূরণের উপরে
 The link doesn't say its STAC API: Find Items searches {api}	link-এ STAC API উল্লেখ নেই: Find Items {api}-তে অনুসন্ধান করে
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	ব্রাউজ করার plugin-এর তালিকা। RustGIS plugin registry ব্যবহার করতে ফাঁকা রাখুন।
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	ব্রাউজ করার plugin-এর তালিকা। MappaGIS plugin registry ব্যবহার করতে ফাঁকা রাখুন।
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	লোকেটর ও লেজেন্ড এই স্টাইলের কলামে থাকে: শুধু উত্তর তীর ও স্কেল বার এই কোণগুলো নেয়।
 The log cut it short or took its secrets out: it would run only in part	লগ এটি ছেঁটে ফেলেছে বা এর গোপন তথ্য সরিয়ে দিয়েছে: এটি শুধু আংশিকভাবে চলবে
 The login is available for this session but was not remembered on this computer.	লগইনটি এই সেশনের জন্য উপলব্ধ, কিন্তু এই কম্পিউটারে মনে রাখা হয়নি।
@@ -5622,7 +5622,7 @@ The map has no raster with a colour scale.	মানচিত্রে রঙে
 The map has no tile archive read from a file.	মানচিত্রে ফাইল থেকে পড়া কোনো tile archive নেই।
 The map is drawn in this system already	মানচিত্র ইতিমধ্যে এই ব্যবস্থায় আঁকা হয়েছে
 The map is tilted. Circle and box editing requires zero pitch.	মানচিত্র কাত করা আছে। বৃত্ত ও বাক্স সম্পাদনার জন্য শূন্য pitch দরকার।
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	মানচিত্রটি RustGIS-এর পর্দায় নেই (layout বা catalog দেখা যাচ্ছে), তাই এটি পর্দার বাইরে আঁকা হয়েছে
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	মানচিত্রটি MappaGIS-এর পর্দায় নেই (layout বা catalog দেখা যাচ্ছে), তাই এটি পর্দার বাইরে আঁকা হয়েছে
 the map it was asked for isn't open	যে মানচিত্রের জন্য অনুরোধ করা হয়েছিল সেটি খোলা নেই
 The map view as it is now	এখনকার মানচিত্রের view
 The map was switched or renamed since the bookmark was picked: pick it again.	বুকমার্ক বাছার পর মানচিত্র বদলানো বা নাম বদলানো হয়েছে: আবার বাছুন।
@@ -5752,11 +5752,11 @@ The same size on the screen at every zoom.	প্রতিটি জুমে �
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	নমুনা টাইল সংযোগের origin বদলে দেয়। সংরক্ষিত লগইন দিয়ে পরীক্ষা করতে একটি নির্দিষ্ট hostname ব্যবহার করুন।
 The saved area coordinates are invalid	সংরক্ষিত এলাকার স্থানাঙ্ক অবৈধ
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	প্রকাশনা লেআউটের সংরক্ষিত বিন্যাস পড়া যাচ্ছে না: এগুলো যেমন আছে তেমন রাখা হয়েছে, এবং এখন সংরক্ষিত বিন্যাস শুধু অ্যাপ বন্ধ হওয়া পর্যন্ত থাকবে।
-The saved changes were modified while RustGIS was restoring them.	RustGIS পুনরুদ্ধার করার সময় সংরক্ষিত পরিবর্তনগুলো পরিবর্তিত হয়েছে।
+The saved changes were modified while MappaGIS was restoring them.	MappaGIS পুনরুদ্ধার করার সময় সংরক্ষিত পরিবর্তনগুলো পরিবর্তিত হয়েছে।
 The saved coordinate format isn't known to this version, so map coordinates are shown.	সংরক্ষিত স্থানাঙ্ক বিন্যাস এই সংস্করণের অজানা, তাই মানচিত্রের স্থানাঙ্ক দেখানো হয়।
 The saved copy of your changes is damaged.	আপনার পরিবর্তনের সংরক্ষিত কপি ক্ষতিগ্রস্ত।
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	প্রকাশনা লেআউটের সংরক্ষিত প্রিয় বিন্যাস ব্যবহার করা যাচ্ছে না ({why}), তাই "classic" ব্যবহার করা হচ্ছে।
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	সংরক্ষিত সূত্রগুলো পড়া যায় না (ক্ষতিগ্রস্ত, বা RustGIS-এর নতুন সংস্করণের), তাই সেগুলো যেমন আছে তেমন রাখা হলো
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	সংরক্ষিত সূত্রগুলো পড়া যায় না (ক্ষতিগ্রস্ত, বা MappaGIS-এর নতুন সংস্করণের), তাই সেগুলো যেমন আছে তেমন রাখা হলো
 The saved login could not be forgotten. The connection was not changed.	সংরক্ষিত লগইন ভোলা যায়নি। সংযোগ পরিবর্তন করা হয়নি।
 The saved login could not be used. Enter it again.	সংরক্ষিত লগইন ব্যবহার করা যায়নি। আবার লিখুন।
 The saved login is unavailable. Enter it for this session.	সংরক্ষিত লগইন উপলব্ধ নয়। এই সেশনের জন্য লিখুন।
@@ -5769,7 +5769,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	অ্যাপ চালুর সময় সংরক্ষিত relief প্রিসেটগুলো পড়া যায়নি, তাই এই পরিবর্তন পছন্দসমূহের সাথে রাখা হয় না: এটি অ্যাপ বন্ধ হওয়া পর্যন্ত থাকে।
 The saved S3 connection no longer matches this source.	সংরক্ষিত S3 সংযোগ আর এই source-এর সাথে মেলে না।
 The saved sign-in changed. Select your account again.	সংরক্ষিত সাইন-ইন বদলেছে। আবার account বেছে নিন।
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	সংরক্ষিত থ্রেড সেটিং “{value}” 1 থেকে 1024-এর মধ্যে কোনো সংখ্যা নয়; RustGIS ডিফল্ট ব্যবহার করছে।
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	সংরক্ষিত থ্রেড সেটিং “{value}” 1 থেকে 1024-এর মধ্যে কোনো সংখ্যা নয়; MappaGIS ডিফল্ট ব্যবহার করছে।
 The saved whole-read memory cap couldn't be read. Using Automatic.	সংরক্ষিত পুরো-পড়ার মেমরি সীমা পড়া যায়নি। স্বয়ংক্রিয় ব্যবহার করা হচ্ছে।
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	এই সংস্করণ সংরক্ষিত পুরো-পড়ার মেমরি সীমা সমর্থন করে না। স্বয়ংক্রিয় ব্যবহার করা হচ্ছে।
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	সংরক্ষিত ওয়ার্ল্ডভিউ '{code}' এই সংস্করণের জানা নয়, তাই আপনি একটি বেছে নেওয়া পর্যন্ত এটি উপেক্ষিত
@@ -5825,7 +5825,7 @@ The slider's span, step and playback are on View › Time.	স্লাইডা
 The smallest size the label shrinks to.	লেবেল যে ন্যূনতম আকারে ছোট হয়।
 The source changed. Preview the conversion again.	উৎস বদলে গেছে। রূপান্তরের প্রিভিউ আবার দেখুন।
 The start-up project {path} didn't open: {error}	Startup project {path} খোলা যায়নি: {error}
-The start-up project {path} isn't a RustGIS project file.	Startup project {path} RustGIS project file নয়।
+The start-up project {path} isn't a MappaGIS project file.	Startup project {path} MappaGIS project file নয়।
 the start-up projection	চালুর সময়ের অভিক্ষেপ
 The statistic wasn't added: each field takes at most {limit} characters.	পরিসংখ্যান যোগ করা হয়নি: প্রতিটি ফিল্ডে সর্বোচ্চ {limit}টি অক্ষর থাকে।
 The step's layer {name} isn't in the map.	ধাপের layer {name} মানচিত্রে নেই।
@@ -5839,7 +5839,7 @@ The summary failed unexpectedly	Summary অপ্রত্যাশিতভা�
 The summary finished after another project was opened, so it wasn't added	অন্য project খোলার পর summary শেষ হয়েছে, তাই এটি যোগ করা হয়নি
 The system keychain could not complete the request.	System keychain অনুরোধটি সম্পন্ন করতে পারেনি।
 The system keychain is locked or access was refused.	System keychain লক করা আছে অথবা অ্যাক্সেস প্রত্যাখ্যাত হয়েছে।
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	System keychain উপলব্ধ নেই, তাই এই সাইন-ইন মনে রাখা হবে না: এটি RustGIS বন্ধ হওয়া পর্যন্ত থাকবে।
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	System keychain উপলব্ধ নেই, তাই এই সাইন-ইন মনে রাখা হবে না: এটি MappaGIS বন্ধ হওয়া পর্যন্ত থাকবে।
 The system keychain is unavailable.	System keychain পাওয়া যাচ্ছে না।
 The system refused a thread to do this on ({error}); try again	এটি করার জন্য সিস্টেম একটি থ্রেড দিতে অস্বীকার করেছে ({error}); আবার চেষ্টা করুন
 the system refused a thread to read them on ({error})	এগুলো পড়ার জন্য সিস্টেম একটি থ্রেড দিতে অস্বীকার করেছে ({error})
@@ -5921,8 +5921,8 @@ There is nothing to frame there: pick another map extent.	সেখানে ফ
 Thermal	তাপীয়
 These changes can't be restored because {file} can't be opened.	এই পরিবর্তনগুলো পুনরুদ্ধার করা যাবে না, কারণ {file} খোলা যায় না।
 These changes can't be restored because {file} was changed since.	এই পরিবর্তনগুলো পুনরুদ্ধার করা যাবে না, কারণ {file} এরপর বদলে গেছে।
-These changes need a newer version of RustGIS.	এই পরিবর্তনগুলোর জন্য RustGIS-এর নতুন সংস্করণ দরকার।
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	এই ডায়াগনস্টিক কাউকে খুঁজে পেতে সাহায্য করে কী ভুল হয়েছে: এই RustGIS ও কম্পিউটার, যে bug দেখা দিয়েছে, শেষ কমান্ডগুলো সেগুলো আবার চালানোর একটি স্ক্রিপ্ট হিসেবে, এবং বার্তা। RustGIS যে লগইন ও গোপন তথ্য চেনে সেগুলো সরিয়ে ফেলা হয়, কিন্তু প্রতিটি পাসওয়ার্ড অন্য টেক্সট থেকে আলাদা করা যায় না, এবং ফাইলের পথ ও লেয়ারের নাম থেকে যায়। আগে এগুলো পড়ুন, এবং যা শেয়ার করতে চান না তা মুছে দিন: কপি ও GitHub-এ জানান আপনি যেভাবে রেখে দেন সেই টেক্সট ব্যবহার করে।
+These changes need a newer version of MappaGIS.	এই পরিবর্তনগুলোর জন্য MappaGIS-এর নতুন সংস্করণ দরকার।
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	এই ডায়াগনস্টিক কাউকে খুঁজে পেতে সাহায্য করে কী ভুল হয়েছে: এই MappaGIS ও কম্পিউটার, যে bug দেখা দিয়েছে, শেষ কমান্ডগুলো সেগুলো আবার চালানোর একটি স্ক্রিপ্ট হিসেবে, এবং বার্তা। MappaGIS যে লগইন ও গোপন তথ্য চেনে সেগুলো সরিয়ে ফেলা হয়, কিন্তু প্রতিটি পাসওয়ার্ড অন্য টেক্সট থেকে আলাদা করা যায় না, এবং ফাইলের পথ ও লেয়ারের নাম থেকে যায়। আগে এগুলো পড়ুন, এবং যা শেয়ার করতে চান না তা মুছে দিন: কপি ও GitHub-এ জানান আপনি যেভাবে রেখে দেন সেই টেক্সট ব্যবহার করে।
 These layers share no numeric field.	এই লেয়ারগুলোর কোনো সাধারণ সংখ্যা ফিল্ড নেই।
 Thesis figure, full page (160 × 225 mm)	থিসিসের চিত্র, পুরো পৃষ্ঠা (160 × 225 mm)
 Thesis figure, half page (160 × 110 mm)	থিসিসের চিত্র, অর্ধেক পৃষ্ঠা (160 × 110 mm)
@@ -5963,22 +5963,22 @@ This font isn't installed here, so the text is drawn in the serif	এই font �
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	এই ছবি মার্কার হতে পারে না: এতে {side} × {side}-এর চেয়ে বেশি পিক্সেল আছে; ছোট করুন
 This image can't be a marker: it is an SVG that isn't UTF-8 text	এই ছবি মার্কার হতে পারে না: এটি এমন একটি SVG যা UTF-8 টেক্সট নয়
 This image can't be a marker: it is an SVG too small to draw	এই ছবি মার্কার হতে পারে না: এটি আঁকার পক্ষে খুব ছোট একটি SVG
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	এই ছবি মার্কার হতে পারে না: এটি এমন একটি SVG যার style sheet, element attribute, namespace বা entity পড়তে RustGIS-এর অনুমতির চেয়ে বেশি লাগে
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	এই ছবি মার্কার হতে পারে না: এটি এমন একটি SVG যার একটি ব্যাসার্ধের আকার RustGIS জানতে পারে না (em বা ex-এ, অথবা em বা ex-এ থাকা কোনো আকারের %-এ, অথবা 100%-এর বেশি %-এ থাকা কোনো নেস্টেড আকারের %-এ)
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	এই ছবি মার্কার হতে পারে না: এটি filter, টেক্সট, ছবি, অ্যানিমেশন বা অন্য ফাইলের লিংকসহ একটি SVG, যা RustGIS মার্কার ছবিতে আঁকে না
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	এই ছবি মার্কার হতে পারে না: এটি এমন একটি SVG যার style sheet, element attribute, namespace বা entity পড়তে MappaGIS-এর অনুমতির চেয়ে বেশি লাগে
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	এই ছবি মার্কার হতে পারে না: এটি এমন একটি SVG যার একটি ব্যাসার্ধের আকার MappaGIS জানতে পারে না (em বা ex-এ, অথবা em বা ex-এ থাকা কোনো আকারের %-এ, অথবা 100%-এর বেশি %-এ থাকা কোনো নেস্টেড আকারের %-এ)
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	এই ছবি মার্কার হতে পারে না: এটি filter, টেক্সট, ছবি, অ্যানিমেশন বা অন্য ফাইলের লিংকসহ একটি SVG, যা MappaGIS মার্কার ছবিতে আঁকে না
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	এই ছবি মার্কার হতে পারে না: এটি 40,000-এর বেশি XML node বা 64 স্তরের চেয়ে গভীরে নেস্টেড একটি SVG
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	এই ছবি মার্কার হতে পারে না: এটি এমন একটি SVG যাতে {side} × {side} ছবির চেয়ে বেশি আঁকার আছে
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	এই ছবি মার্কার হতে পারে না: base64 হিসেবে এটি {mib} MiB-এর চেয়ে বড়; ছোট করুন
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	এই ছবি মার্কার হতে পারে না: এটি পাঠযোগ্য PNG, JPEG বা SVG নয়
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	এই ছবি মার্কার হতে পারে না: পুনরায় চালু না হওয়া পর্যন্ত RustGIS যত মার্কার ছবি ডিকোড করে, তত ইতিমধ্যে করেছে; অন্য ছবি ব্যবহার করতে এটি পুনরায় চালু করুন
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	এই ছবি মার্কার হতে পারে না: পুনরায় চালু না হওয়া পর্যন্ত MappaGIS যত মার্কার ছবি ডিকোড করে, তত ইতিমধ্যে করেছে; অন্য ছবি ব্যবহার করতে এটি পুনরায় চালু করুন
 This image is too large for a marker: at most about 1.5 MiB	এই ছবি মার্কারের জন্য খুব বড়: সর্বোচ্চ প্রায় 1.5 MiB
 This image is unavailable. Choose another image or No image.	এই ছবি পাওয়া যাচ্ছে না। অন্য একটি ছবি বা কোনো ছবি নেই বেছে নিন।
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	এটি একটি পুল রিকোয়েস্ট প্রিভিউ। প্রিভিউগুলো একে অপরের সাথে ব্রাউজারের স্টোরেজ ভাগ করে, তাই এটি সেখানে কিছুই সংরক্ষণ করে না: সেটিংস, AI প্রদানকারীর কী ও ঠিকানা, এবং প্লাগইন সেটিংস পেজ বন্ধ হওয়া পর্যন্ত থাকে।
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	এটি একটি সাধারণ বহুভুজ। একে সঠিক আকৃতি হিসেবে সম্পাদনা করতে রাইট-ক্লিক করে 'আকৃতিতে রূপান্তর…' বেছে নিন; নইলে 'Vertex-গুলো সম্পাদনা' ব্যবহার করুন।
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	এই আইটেমের পড়ার মতো নিজস্ব কোনো ঠিকানা নেই, তাই RustGIS এর যা পড়েছে তা এই: প্রথম 100টি সাধারণ বৈশিষ্ট্য, দীর্ঘ লেখা ছেঁটে।
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	এই আইটেমের পড়ার মতো নিজস্ব কোনো ঠিকানা নেই, তাই MappaGIS এর যা পড়েছে তা এই: প্রথম 100টি সাধারণ বৈশিষ্ট্য, দীর্ঘ লেখা ছেঁটে।
 This item has no band {names}	এই আইটেমে {names} ব্যান্ড নেই
 This item is from a local or private network, whose files Bands and Index don't read yet	এই আইটেম একটি লোকাল বা প্রাইভেট নেটওয়ার্কের, যার ফাইল ব্যান্ড ও ইনডেক্স এখনো পড়ে না
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	এই আইটেমের নিজস্ব ঠিকানা পড়ার জন্য খুব দীর্ঘ (2,000 অক্ষরের বেশি), তাই RustGIS এর যা পড়েছে তা এই: প্রথম 100টি সাধারণ বৈশিষ্ট্য, দীর্ঘ লেখা ছেঁটে।
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	এই আইটেমের নিজস্ব ঠিকানা পড়ার জন্য খুব দীর্ঘ (2,000 অক্ষরের বেশি), তাই MappaGIS এর যা পড়েছে তা এই: প্রথম 100টি সাধারণ বৈশিষ্ট্য, দীর্ঘ লেখা ছেঁটে।
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	এই লেয়ারে এমন সম্পাদনা আছে যা এর ফাইলে এখনো নেই। উৎসে প্রকাশ করুন সেগুলো ফাইলে লেখে।
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	এই লেয়ারে এমন সম্পাদনা আছে যা এর ফাইলে নেই, এবং পড়ার পর ফাইলটি ডিস্কে পরিবর্তিত হয়েছে। উৎসে প্রকাশ করুন সেই পরিবর্তন মুছে লেখার বদলে প্রত্যাখ্যান করে; ফিচার রপ্তানি সম্পাদনাগুলো একটি নতুন ফাইলে রাখে।
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	এই লেয়ারে এমন সম্পাদনা আছে যা এর ফাইলে নেই। ফাইলটি পড়ার সময়ের অবস্থায় না ফেরা পর্যন্ত উৎসে প্রকাশ করুন সেগুলো লিখতে পারে না; ফিচার রপ্তানি সেগুলো একটি নতুন ফাইলে রাখে।
@@ -5997,7 +5997,7 @@ This map's thumbnail, from an image.	ছবি থেকে নেওয়া �
 This map's thumbnail, from the view.	view থেকে নেওয়া এই মানচিত্রের thumbnail।
 This platform does not report the system theme	এই প্ল্যাটফর্ম সিস্টেম থিম জানায় না
 This plugin can:	এই plugin পারে:
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	এই plugin RustGIS sandbox-এর বাইরে আপনার কম্পিউটারে program হিসেবে চলে। এটি আপনার মতোই সব করতে পারে: file পড়া ও বদলানো, network ব্যবহার এবং অন্য program চালানো। শুধু লেখককে বিশ্বাস করলেই ইনস্টল করুন।
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	এই plugin MappaGIS sandbox-এর বাইরে আপনার কম্পিউটারে program হিসেবে চলে। এটি আপনার মতোই সব করতে পারে: file পড়া ও বদলানো, network ব্যবহার এবং অন্য program চালানো। শুধু লেখককে বিশ্বাস করলেই ইনস্টল করুন।
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	এই বহুভুজটি “সম্পাদনা”-তে শুরু হয়েছিল। সক্রিয় শ্রেণি প্রয়োগ করতে “নির্বাচিত টীকায় নির্ধারণ করুন” বেছে নিন।
 This project	এই project
 This project uses a connection for {origin} that is not saved on this computer.	এই প্রজেক্ট {origin}-এর জন্য এমন একটি সংযোগ ব্যবহার করে যা এই কম্পিউটারে সংরক্ষিত নেই।
@@ -6016,8 +6016,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	এই ধাপ
 This step names no tool to show.	এই ধাপে দেখানোর জন্য কোনো tool-এর নাম নেই।
 This value cannot be shown as a list. Edit its JSON below.	এই মান তালিকা হিসেবে দেখানো যায় না। নিচে এর JSON সম্পাদনা করুন।
-This version of RustGIS can't check {file} to restore these changes.	RustGIS-এর এই সংস্করণ এই পরিবর্তনগুলো পুনরুদ্ধারের জন্য {file} যাচাই করতে পারে না।
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS-এর এই সংস্করণ {file} যাচাই করতে পারে না, তাই সর্বশেষ স্বয়ংক্রিয় সংরক্ষণ পর্যন্ত আপনার পরিবর্তনগুলো আলাদা কপি হিসেবে খুলবে।
+This version of MappaGIS can't check {file} to restore these changes.	MappaGIS-এর এই সংস্করণ এই পরিবর্তনগুলো পুনরুদ্ধারের জন্য {file} যাচাই করতে পারে না।
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS-এর এই সংস্করণ {file} যাচাই করতে পারে না, তাই সর্বশেষ স্বয়ংক্রিয় সংরক্ষণ পর্যন্ত আপনার পরিবর্তনগুলো আলাদা কপি হিসেবে খুলবে।
 Threads	থ্রেড
 Thumbnail	থাম্বনেইল
 Tick length	Tick-এর দৈর্ঘ্য
@@ -6157,7 +6157,7 @@ Turn Labels Off	Label বন্ধ করুন
 Turn labels on or off.	Label চালু বা বন্ধ করুন।
 Turn Off	বন্ধ করুন
 Turn off for collections without eo:cloud_cover	eo:cloud_cover ছাড়া collection-এর জন্য বন্ধ করুন
-Turn on or off the optional parts of RustGIS, such as Imagery.	RustGIS-এর ঐচ্ছিক অংশ, যেমন Imagery, চালু বা বন্ধ করুন।
+Turn on or off the optional parts of MappaGIS, such as Imagery.	MappaGIS-এর ঐচ্ছিক অংশ, যেমন Imagery, চালু বা বন্ধ করুন।
 Turn on the Basemaps plugin	Basemaps plugin চালু করুন
 Turn the mark by the layer's rotation field, its offset with it	মার্ককে layer-এর ঘূর্ণন field অনুসারে ঘোরান, তার অফসেটসহ
 Turn the time slider off: every feature shows again.	Time slider বন্ধ করুন: সব feature আবার দেখা যাবে।
@@ -6232,7 +6232,7 @@ Unknown shortcut binding field.	অজানা শর্টকাট বাই�
 Unknown shortcut command.	অজানা শর্টকাট কমান্ড।
 unknown tab: give general, source, display, query or time	অজানা ট্যাব: general, source, display, query বা time দিন
 UNKNOWN TOOL	অজানা টুল
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	GeoLibre tool memory থেকে সরিয়ে দিন এবং RustGIS চালুর সময় সেগুলো লোড হওয়া বন্ধ করুন।
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	GeoLibre tool memory থেকে সরিয়ে দিন এবং MappaGIS চালুর সময় সেগুলো লোড হওয়া বন্ধ করুন।
 Unsaved changes	অসংরক্ষিত পরিবর্তন
 Unsplit Line	রেখা জোড়া লাগান
 Unsplit Lines	লাইন আলাদা করুন
@@ -6438,7 +6438,7 @@ Weekly usage	সাপ্তাহিক ব্যবহার
 Weight	ওজন
 Weight Statistics	ওজনযুক্ত পরিসংখ্যান
 Weights	ওজন
-Welcome to RustGIS	RustGIS-এ স্বাগতম
+Welcome to MappaGIS	MappaGIS-এ স্বাগতম
 West	পশ্চিম
 West must be less than East, and South less than North.	পশ্চিম অবশ্যই পূর্বের চেয়ে কম, এবং দক্ষিণ উত্তরের চেয়ে কম হতে হবে।
 West {west}, South {south}, East {east}, North {north}	পশ্চিম {west}, দক্ষিণ {south}, পূর্ব {east}, উত্তর {north}
@@ -6449,8 +6449,8 @@ WGS 84 / Web Mercator	WGS 84 / Web Mercator
 What each slice or bar says beside it: its value, its share in percent, or both	প্রতিটি স্লাইস বা বারের পাশে কী লেখা থাকবে: এর মান, শতাংশে এর অংশ, অথবা দুটোই
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	সারিগুলো বাক্সে না আঁটলে কী ছাড় দেয়: টেক্সটের আকার, কলাম, অথবা কিছুই না, শেষ সারিগুলো বাদ দিয়ে
 What happened	কী ঘটেছে
-What RustGIS opens with: the World Atlas sample or a blank map.	RustGIS কী দিয়ে খুলবে: World Atlas sample অথবা ফাঁকা মানচিত্র।
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	RustGIS কী দিয়ে খুলবে: World Atlas sample, ফাঁকা মানচিত্র, আপনার বেছে নেওয়া project, অথবা সর্বশেষ খোলা বা সংরক্ষিত project।
+What MappaGIS opens with: the World Atlas sample or a blank map.	MappaGIS কী দিয়ে খুলবে: World Atlas sample অথবা ফাঁকা মানচিত্র।
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	MappaGIS কী দিয়ে খুলবে: World Atlas sample, ফাঁকা মানচিত্র, আপনার বেছে নেওয়া project, অথবা সর্বশেষ খোলা বা সংরক্ষিত project।
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	গ্র্যাটিকিউল যা আঁকে: অক্ষাংশ ও দ্রাঘিমাংশ, একটি পরিমাপকৃত গ্রিড, UTM জোন বা MGRS গ্রিড।
 What the map view shows.	মানচিত্র দৃশ্য যা দেখায়।
 What the walls stand on: the ground, a field or the constant Base (m).	দেয়াল কিসের ওপর দাঁড়িয়ে: ভূমি, একটি ফিল্ড বা ধ্রুবক ভিত্তি (m)।
@@ -6465,8 +6465,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	টাইপ করা লেখা রাখা হয়নি: টাইপ করার সময় বার্তাটি পাঠানো হয়েছিল।
 What's near a point	একটি বিন্দুর কাছে কী আছে
 What's new	নতুন কী
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	কোনো স্থানাঙ্ক ব্যবস্থার সবচেয়ে নির্ভুল ডেটাম রূপান্তরের জন্য RustGIS-এর কাছে নেই এমন গ্রিড দরকার হলে, সেটি PROJ-এর গ্রিড সার্ভার (cdn.proj.org) থেকে ডাউনলোড করুন। এটি বন্ধ থাকলেও ইতিমধ্যে ডাউনলোড করা গ্রিড এই সেশনে ব্যবহৃত হতে থাকে।
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	কোনো স্থানাঙ্ক ব্যবস্থার সবচেয়ে নির্ভুল ডেটাম রূপান্তরের জন্য RustGIS-এর কাছে নেই এমন গ্রিড দরকার হলে, সেটি PROJ-এর গ্রিড সার্ভার (cdn.proj.org) থেকে ডাউনলোড করুন। এটি বন্ধ থাকলেও ইতিমধ্যে ডাউনলোড করা গ্রিড ব্যবহৃত হতে থাকে: সেগুলো বন্ধ করতে RustGIS-এর app data-র datum-grids ফোল্ডার মুছে RustGIS আবার চালু করুন (PROJ-এর জন্য ইনস্টল করা গ্রিড তবুও ব্যবহৃত হয়)।
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	কোনো স্থানাঙ্ক ব্যবস্থার সবচেয়ে নির্ভুল ডেটাম রূপান্তরের জন্য MappaGIS-এর কাছে নেই এমন গ্রিড দরকার হলে, সেটি PROJ-এর গ্রিড সার্ভার (cdn.proj.org) থেকে ডাউনলোড করুন। এটি বন্ধ থাকলেও ইতিমধ্যে ডাউনলোড করা গ্রিড এই সেশনে ব্যবহৃত হতে থাকে।
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	কোনো স্থানাঙ্ক ব্যবস্থার সবচেয়ে নির্ভুল ডেটাম রূপান্তরের জন্য MappaGIS-এর কাছে নেই এমন গ্রিড দরকার হলে, সেটি PROJ-এর গ্রিড সার্ভার (cdn.proj.org) থেকে ডাউনলোড করুন। এটি বন্ধ থাকলেও ইতিমধ্যে ডাউনলোড করা গ্রিড ব্যবহৃত হতে থাকে: সেগুলো বন্ধ করতে MappaGIS-এর app data-র datum-grids ফোল্ডার মুছে MappaGIS আবার চালু করুন (PROJ-এর জন্য ইনস্টল করা গ্রিড তবুও ব্যবহৃত হয়)।
 When a file holds several layers, choose the ones to add instead of adding them all.	একটি ফাইলে একাধিক layer থাকলে, সব যোগ না করে কোনগুলো যোগ হবে বেছে নিন।
 When its place is taken, the label tries the other places round the point, corners first.	জায়গা না পেলে লেবেল বিন্দুর চারপাশের অন্য স্থান চেষ্টা করে, আগে কোণগুলো।
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	লেবেল তার আকারে কোথাও না ধরলে, এই আকার পর্যন্ত আরও তিনটি ছোট আকারে সব জায়গা আবার চেষ্টা করে। হাতে সরানো লেবেল বা সব লেবেল দেখানো ক্লাসের জন্য নয়; লাইনের সঙ্গে সমকোণী বা গাইড বরাবর লেবেল যেখানে তা পায়, সেখানেও নয়।

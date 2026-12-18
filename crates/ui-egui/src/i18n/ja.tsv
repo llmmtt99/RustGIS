@@ -132,12 +132,12 @@ A mosaic takes at least one panel.	モザイクには少なくとも 1 つのパ
 A mosaic takes at most {max} panels.	モザイクのパネルは最大 {max} 個です。
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	名前、EPSG コード、WKT または PROJ 文字列。空の場合: マップが投影されていればマップ自身の座標系、そうでなければビュー中心の UTM ゾーン
 a name, or owner/name such as giswqs/geospatial	名前、または giswqs/geospatial のような所有者/名前
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	再利用できる名前付きエンドポイントです。このコンピューターに保存することを選ばない限り、キーは RustGIS を閉じるまで保持されます。接続自体がキーを保持することはありません。
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	再利用できる名前付きエンドポイントです。このコンピューターに保存することを選ばない限り、キーは MappaGIS を閉じるまで保持されます。接続自体がキーを保持することはありません。
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	再利用できる名前付きのエンドポイントです。パスワードとキーは、このコンピューターに保存することを選ばない限り、このセッションの間だけ有効です。接続自体には保持されません。
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	再利用できる名前付きエンドポイントです。このコンピューターのパスワード ストアに保存することを選ばない限り、パスワードはこのセッションの間だけ有効です。
 A new GeoPackage	新しい GeoPackage
 A new table in a GeoPackage	GeoPackage 内の新しいテーブル
-a newer RustGIS saved them in a form this version can't read	新しい RustGIS が、このバージョンでは読み取れない形式で保存しました
+a newer MappaGIS saved them in a form this version can't read	新しい MappaGIS が、このバージョンでは読み取れない形式で保存しました
 A node cannot connect to itself.	ノードを自分自身に接続することはできません。
 A notebook of text and command cells.	テキスト セルとコマンド セルからなるノートブック。
 a number	数値
@@ -203,8 +203,8 @@ A zone is a polygon layer's name or id.	ゾーンはポリゴン レイヤーの
 A5 Grid	A5 グリッド
 About	バージョン情報
 About plugins	プラグインについて
-About RustGIS	RustGIS について
-About RustGIS.	RustGIS について。
+About MappaGIS	MappaGIS について
+About MappaGIS.	MappaGIS について。
 Above	上
 Above Left	左上
 Above Right	右上
@@ -434,8 +434,8 @@ Agent threads	エージェントのスレッド
 Agent threads stopped: {n}.	停止したエージェントのスレッド: {n}。
 Agent work	Agent work
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	エージェントはフル アクセス権を持ち、スクリプト、タスク、モデル、プラグインを実行できます。クリックすると MCP リレーを停止します
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	このコンピューターのエージェントは引き続き RustGIS を操作できます: それはこの拡張機能には含まれません。停止するには、ステータス バーのその状態をクリックしてください。
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	接続したこのコンピューターのエージェント (Claude Code、Codex、Cursor など) は、RustGIS のツールでここで開いている地図を操作し、ファイルを開いて保存したり Web を使ったりできます。スクリプトとプラグイン管理はオフのままです。
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	このコンピューターのエージェントは引き続き MappaGIS を操作できます: それはこの拡張機能には含まれません。停止するには、ステータス バーのその状態をクリックしてください。
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	接続したこのコンピューターのエージェント (Claude Code、Codex、Cursor など) は、MappaGIS のツールでここで開いている地図を操作し、ファイルを開いて保存したり Web を使ったりできます。スクリプトとプラグイン管理はオフのままです。
 Agents then run commands, change files and use the web on this computer without asking you.	エージェントは確認なしで、このコンピューター上でコマンドを実行し、ファイルを変更し、Web を使用します。
 Agents without MCP can write a script (one command per line) to:	MCP を使用しないエージェントは、スクリプト (1 行に 1 コマンド) を次の場所に書き込めます:
 Aggregate Points to A5	ポイントを A5 に集約
@@ -467,12 +467,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	フィーチャの選択を許可
 Allow only certain combinations of values across fields.	フィールド間で特定の値の組み合わせのみを許可します。
 Allow this action?	この操作を許可しますか？
-Allow this agent's RustGIS action?	このエージェントの RustGIS 操作を許可しますか？
+Allow this agent's MappaGIS action?	このエージェントの MappaGIS 操作を許可しますか？
 Along lines	線に沿う
 Along Selected Line	選択したラインに沿って
 Alpine	高山
 Also opens supported files and creates new exports in the saved project's folder.	保存されたプロジェクトのフォルダーにある対応ファイルを開き、新しいエクスポートを作成することもできます。
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	RustGIS を閉じるまで、ファイル、インターネット、スクリプト、インストール済みプラグインも使用します。保護されたファイル、SQL、アプリ設定の変更については引き続き確認を求めます。
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	MappaGIS を閉じるまで、ファイル、インターネット、スクリプト、インストール済みプラグインも使用します。保護されたファイル、SQL、アプリ設定の変更については引き続き確認を求めます。
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -485,11 +485,11 @@ Always	常に
 Always allow	常に許可
 Always on a box	常にボックス上
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3、またはエンドポイントで指定する S3 互換サービス (MinIO、Cloudflare R2、Wasabi…)。キーは RustGIS を閉じるまで保持されます。保存した接続には名前、エンドポイント、リージョンが保持され、シークレットは保持されません。
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3、またはエンドポイントで指定する S3 互換サービス (MinIO、Cloudflare R2、Wasabi…)。キーは MappaGIS を閉じるまで保持されます。保存した接続には名前、エンドポイント、リージョンが保持され、シークレットは保持されません。
 Ambient	環境光
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	操作があなたの承認を待っています。
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	RustGIS を追加すると、エージェントは起動時に接続します。HTTP を使用するエージェントは接続を維持しないため、その呼び出しのみがここに表示されます。
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	MappaGIS を追加すると、エージェントは起動時に接続します。HTTP を使用するエージェントは接続を維持しないため、その呼び出しのみがここに表示されます。
 An agent on this computer asks to:	このコンピューターのエージェントが次の操作を求めています:
 An agent's own shell, files and web access follow that agent's permissions.	エージェント自身のシェル、ファイル、Web アクセスは、そのエージェントの権限に従います。
 An API key in the URL path is saved as typed, not in the credential store.	URL パス内の API キーは、資格情報ストアではなく入力どおりに保存されます。
@@ -522,7 +522,7 @@ Annotate	注記
 Annotation export uses GeoJSON.	注記のエクスポートには GeoJSON を使用します。
 Annotations	注記
 Another AI…	別の AI…
-another copy of RustGIS kept its preferences busy	別の RustGIS が設定を使用中でした
+another copy of MappaGIS kept its preferences busy	別の MappaGIS が設定を使用中でした
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	ドロップされた別のファイルは開かれませんでした: 未保存の変更に回答してから、もう一度ドロップしてください。
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	別のファイルは開かれませんでした: 未保存の変更について回答した後で、もう一度開いてください。
 Another layer has a listed layer's name: rename one of them	別のレイヤーが一覧のレイヤーと同じ名前です: どちらかの名前を変更してください
@@ -593,9 +593,9 @@ As listed	一覧の順
 As percentages	パーセンテージで表示
 As the provider counts them, under the last reply. Some servers don't say.	プロバイダーが数えた値で、最後の返信の下に表示されます。一部のサーバーは報告しません。
 Ask	確認
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	データについて質問するか、マップで行いたいことを説明してください。アシスタントが RustGIS のコマンドを代わりに実行します。プロジェクトへの変更は元に戻せますが、書き出したファイルは元に戻せません。
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	データについて質問するか、マップで行いたいことを説明してください。アシスタントが MappaGIS のコマンドを代わりに実行します。プロジェクトへの変更は元に戻せますが、書き出したファイルは元に戻せません。
 Ask about the map, or tell it what to do…	マップについて質問するか、操作を指示してください…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	マップについて質問するか、マップで行う操作をアシスタントに指示してください。アシスタントが RustGIS のコマンドを代わりに実行します。プロジェクトへの変更は元に戻せますが、書き込まれたファイルは元に戻せません。
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	マップについて質問するか、マップで行う操作をアシスタントに指示してください。アシスタントが MappaGIS のコマンドを代わりに実行します。プロジェクトへの変更は元に戻せますが、書き込まれたファイルは元に戻せません。
 Ask about your data, or tell the assistant what to do with the map.	データについて質問するか、マップで行うことをアシスタントに指示してください。
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	リクエスト データを収集するエンドポイントを除外するよう OpenRouter に求めます。オフにすると、OpenRouter アカウントの設定に従って、より多くのエンドポイントが使用可能になります。
 Ask Which Layers to Add	追加するレイヤーを確認
@@ -1145,7 +1145,7 @@ Colormap	カラーマップ
 Colors from the raster's own color table.	ラスター自身のカラー テーブルの色。
 Colour	色
 Colour ramps	カラー ランプ
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	カラー ランプ (RustGIS、QGIS、GDAL、GMT)
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	カラー ランプ (MappaGIS、QGIS、GDAL、GMT)
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	独自の密度を上限として色付けし、複数の場所のマップを比較できるようにします。オフ: 表示範囲内で最も密な場所を上限とします。
 Coloured light	色付きの光
 Colours	色
@@ -1192,7 +1192,7 @@ Connect to S3	S3 に接続
 Connect, or pick a layer	接続するか、レイヤーを選択
 Connected agent access	接続されたエージェントのアクセス
 Connected agent approval	接続されたエージェントの承認
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	接続されたエージェントとファイル ブリッジ経由で送信されたスクリプトは、開いているマップを操作できます。この選択は起動をまたいで記憶されます。フル アクセスは RustGIS を閉じるまで有効です。
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	接続されたエージェントとファイル ブリッジ経由で送信されたスクリプトは、開いているマップを操作できます。この選択は起動をまたいで記憶されます。フル アクセスは MappaGIS を閉じるまで有効です。
 Connected agents: {n}	接続されたエージェント: {n}
 Connected agents: {n} ({names})	接続されたエージェント: {n} ({names})
 Connected for editing: {db}	編集用に接続しました: {db}
@@ -1520,7 +1520,7 @@ Delete Task	タスクの削除
 Delete Task Step	タスク ステップの削除
 Delete the certificate option from Options and tick Trust the server's certificate instead	「オプション」から証明書のオプションを削除し、代わりに「サーバーの証明書を信頼する」をオンにしてください
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	「オプション」から証明書のオプションを削除してください。「サーバーの証明書を信頼する」をオフのままにしても同じ結果になります
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	RustGIS がインストールした GeoLibre ランナーを削除します。いつでも再インストールできます。
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	MappaGIS がインストールした GeoLibre ランナーを削除します。いつでも再インストールできます。
 Delete the layout {name}?	レイアウト {name} を削除しますか?
 Delete the map {name}?	マップ {name} を削除しますか?
 Delete the selected features.	選択したフィーチャを削除します。
@@ -1844,7 +1844,7 @@ Elevation model	標高モデル
 Elevation profile	標高プロファイル
 Elevation profiles along lines, cross sections and more.	ラインに沿った標高プロファイル、断面など。
 Elevation Raster	標高ラスター
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	RustGIS の対象となるリクエストには ChatGPT プランが使われます。使用量は ChatGPT の設定で管理できます。
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	MappaGIS の対象となるリクエストには ChatGPT プランが使われます。使用量は ChatGPT の設定で管理できます。
 Ellipse	楕円
 Embedded sessions open peer project JSON only	埋め込みセッションではピア プロジェクトの JSON のみ開けます
 Embedded sessions receive projects from the host page	埋め込みセッションはホスト ページからプロジェクトを受け取ります
@@ -1997,7 +1997,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	ベクタ�
 Export…	エクスポート…
 Expression	式
 Extensions	拡張機能
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	拡張機能は RustGIS のオプション部分です: ダウンロードは不要です。オフにすると、そのボタンとコマンドが非表示になります。
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	拡張機能は MappaGIS のオプション部分です: ダウンロードは不要です。オフにすると、そのボタンとコマンドが非表示になります。
 Extensions…	拡張機能…
 Extent	範囲
 Extent in	範囲の単位
@@ -2120,7 +2120,7 @@ Find any command by name (Ctrl+K).	名前で任意のコマンドを検索しま
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	各タイルの全年分のファイルを探します。年を追加すると、タイム スライダーに追従する 1 つのレイヤーとして表示されます
 Find Items	アイテムを検索
 Find Place	場所の検索
-Find plugins in the RustGIS plugin registry.	RustGIS プラグイン レジストリでプラグインを探します。
+Find plugins in the MappaGIS plugin registry.	MappaGIS プラグイン レジストリでプラグインを探します。
 Find Similar	類似の検索
 Find Tools	ツールの検索
 Finding routes…	ルートを検索しています…
@@ -2177,7 +2177,7 @@ Font	フォント
 font URL has no file name	フォントの URL にファイル名がありません
 Footprint	フットプリント
 for a store that doesn't say	指定のないストアの場合
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ArcGIS Online の場合、クライアント ID は RustGIS 独自のアプリです。ArcGIS Enterprise ポータルの場合は、ポータルに OAuth アプリを登録し (コンテンツ › 新しいアイテム › 開発者資格情報)、リダイレクト URL を {redirect} にして、そのクライアント ID を入力してください。
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	ArcGIS Online の場合、クライアント ID は MappaGIS 独自のアプリです。ArcGIS Enterprise ポータルの場合は、ポータルに OAuth アプリを登録し (コンテンツ › 新しいアイテム › 開発者資格情報)、リダイレクト URL を {redirect} にして、そのクライアント ID を入力してください。
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	img1.tiff の場合、img1.geojson を提案します。保存先は保存ダイアログで選択してください。
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	このペインのアシスタント用です。接続されたエージェントとエージェント ウィンドウはそれぞれ独自の設定を保持します。
 for the layers that change with time, as they list their times (2024-06-01, 1995)	時間とともに変化するレイヤーで、時刻の一覧形式に合わせて (2024-06-01、1995)
@@ -2197,8 +2197,8 @@ format is pdf, png or svg	形式は pdf、png、svg のいずれかです
 Formatted	整形
 Formula	数式
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	このコンピューターで見つかりました: {names}。いずれかを接続すると、ここのアシスタントと並行して、それ自身のサインインでこのマップを操作できます。
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	見つかりました: {names}。エージェントの作業は Documents › RustGIS › Agent work に保存されます。
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	見つかったエージェント: {names}。エージェントは RustGIS のツールと自身のツール (Web、スクリプト、ファイル) を使ってこの地図を操作し、専用フォルダー (ドキュメント › RustGIS › Agent work に保存) で作業します。操作のたびに確認を求めます。
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	見つかりました: {names}。エージェントの作業は Documents › MappaGIS › Agent work に保存されます。
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	見つかったエージェント: {names}。エージェントは MappaGIS のツールと自身のツール (Web、スクリプト、ファイル) を使ってこの地図を操作し、専用フォルダー (ドキュメント › MappaGIS › Agent work に保存) で作業します。操作のたびに確認を求めます。
 Fr	金
 fraction dropped	小数部を削除
 Frame	フレーム
@@ -2475,7 +2475,7 @@ How near on the page a point must lie to be drawn apart.	点を離して描画�
 How near on the page a point must lie to join a cluster.	点がクラスターに加わるために、ページ上でどれだけ近接している必要があるか。
 How near points are drawn apart, and how.	点をどれだけ近接で離して描画するか、およびその方法。
 How near points join, and the clusters' symbol.	点がどれだけ近接でまとまるか、およびクラスターのシンボル。
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	RustGIS が未保存の作業のコピーを保持する頻度です。クラッシュ後に復元を提案します。
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	MappaGIS が未保存の作業のコピーを保持する頻度です。クラッシュ後に復元を提案します。
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	投影する影の輪郭の柔らかさ: 太陽の視直径の半分で、0.5° (くっきり) ～ 15°
 How tall the line and polygon patches are, in points at the default text size	ラインとポリゴンのパッチの高さ (既定のテキスト サイズでのポイント単位)
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	観測点とセルの間の地面をどう読み取るか: 各点が含まれるセルを使うか、セルの中心の間で補間します。[セル間] も推定値ですが、山頂から山を見るときのように地面が盛り上がっている場所ではより正確です。そのような場所では、最寄りのセルが地平線のすぐ内側のセルを隠すことがあります。
@@ -2572,7 +2572,7 @@ In place, holding a {w} × {h} overview	インプレース ({w} × {h} のオー
 In Progress	進行中
 in progress	進行中
 In project	プロジェクト内
-In RustGIS, it can:	RustGIS 内でできること:
+In MappaGIS, it can:	MappaGIS 内でできること:
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	ブラウザーでは、.shp と .dbf を付随ファイルと一緒に選択するか、ZIP を選択してください。指定は ZIP 内のすべての Shapefile に適用されます。
 In the coordinate system's units, or degrees without one	座標系の単位。座標系がない場合は度
 In the coordinate system's units: metres for UTM.	座標系の単位: UTM ではメートル。
@@ -2705,7 +2705,7 @@ its default	既定値
 Its default: {default}. Its times: {times}	既定値: {default}。時刻: {times}
 its drawing thread ended unexpectedly	描画スレッドが予期せず終了しました
 Its file isn't open.	そのファイルは開かれていません。
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	ファイアウォール ({firewall}) が RustGIS をブロックしました。このサービスは一部のアプリケーションのみを許可している可能性があります: 管理者に連絡し、以下の詳細を送ってください。
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	ファイアウォール ({firewall}) が MappaGIS をブロックしました。このサービスは一部のアプリケーションのみを許可している可能性があります: 管理者に連絡し、以下の詳細を送ってください。
 its layer was removed	レイヤーが削除されました
 Its own colour for its text and lines; off, the default dark grey	テキストとラインに独自の色を使用します。オフ: 既定の濃い灰色
 Its place is not shown in the frame	その場所はフレームに表示されていません
@@ -2755,12 +2755,12 @@ Keep Them	保持する
 Keep this endpoint under Data Sources › Connections, without its password or keys	このエンドポイントを、パスワードやキーを除いて [データ ソース] › [接続] に保持します
 Keep this result	この結果を残す
 Keep Tool	ツールを保持
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	Claude Code、Codex、Cursor などのエージェントを、それぞれのターミナルやアプリで、それぞれのサインインのまま使い続けられます。エージェントは RustGIS のツールを使って、ここで開いているマップを操作します。
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	Claude Code、Codex、Cursor などのエージェントを、それぞれのターミナルやアプリで、それぞれのサインインのまま使い続けられます。エージェントは MappaGIS のツールを使って、ここで開いているマップを操作します。
 Keep value	値を残す
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	アクセス キー ID とシークレット アクセス キーを、接続やプロジェクトではなく、このコンピューターの資格情報ストアに保持します。
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	2 つのポリゴン レイヤーのうち一方のみが覆う部分を、そのレイヤーの属性とともに保持します。
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	トークンをシステムの資格情報ストアに保持し、RustGIS の次回起動時にも使えるようにします。チェックを外すと、以前に保存したトークンは別のトークンの保存時に削除されます。
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	ユーザー名とパスワードをシステムの資格情報ストアに保持し、RustGIS の次回起動時に自動でサインインします。2 要素認証のアカウントには使用できません。オフにすると、以前に保存したサインインはサインイン時に削除されます。
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	トークンをシステムの資格情報ストアに保持し、MappaGIS の次回起動時にも使えるようにします。チェックを外すと、以前に保存したトークンは別のトークンの保存時に削除されます。
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	ユーザー名とパスワードをシステムの資格情報ストアに保持し、MappaGIS の次回起動時に自動でサインインします。2 要素認証のアカウントには使用できません。オフにすると、以前に保存したサインインはサインイン時に削除されます。
 Kept in the order you give them, with ▲ and ▼	▲ と ▼ で指定した順序を保持します
 Kernel Density	カーネル密度
 Kernel Type	カーネルの種類
@@ -2906,7 +2906,7 @@ Length {length} · gain {gain} · loss {loss}	長さ {length} · 上昇 {gain} �
 Less	表示を減らす
 Let the assistant hand tasks to agents on this computer	このコンピューターのエージェントにアシスタントがタスクを任せられるようにする
 Let the legend share its rows out among its columns again	凡例の行を再び列に振り分ける
-Let your Agents Control RustGIS	エージェントに RustGIS を操作させる
+Let your Agents Control MappaGIS	エージェントに MappaGIS を操作させる
 Letter spacing	文字間隔
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	傾斜 4° 未満の地面にある堤防、段丘、浅い水路を、周囲の地面からの高さで照らします。0 (なし) ～ 1
 Level	レベル
@@ -2983,7 +2983,7 @@ List this class in the legend	このクラスを凡例に一覧表示
 List this layer in the legend	このレイヤーを凡例に表示
 List what it holds	内容を一覧表示
 List {class} of {name}	{name} の {class} を一覧表示
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	検索用に掲載: RustGIS はまだこのデータセットを読み込めません。データと論文へのリンクは上にあります。
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	検索用に掲載: MappaGIS はまだこのデータセットを読み込めません。データと論文へのリンクは上にあります。
 Listing datasets…	データセットを一覧表示しています…
 Listing…	一覧を取得しています…
 Lit	明部
@@ -3058,8 +3058,8 @@ Low Percentile	下位パーセンタイル
 Lower Priority	優先度を下げる
 Lowest Elevation	最低標高
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	RustGIS で作成: サンプル、描画、ツールの出力
-Made with RustGIS · {date}	RustGIS で作成 · {date}
+Made in MappaGIS: samples, drawings and tool outputs	MappaGIS で作成: サンプル、描画、ツールの出力
+Made with MappaGIS · {date}	MappaGIS で作成 · {date}
 Magnifier	拡大鏡
 Major Lakes	主要な湖沼
 Major Rivers	主要な河川
@@ -3169,7 +3169,7 @@ Measurement units must be metric or imperial	計測単位は metric または im
 Measurements so far.	これまでの計測値。
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	10-85 セグメントと、流域を使って各最長流路の重心セグメントを計測します。長さ、上流側と下流側の標高、平均勾配を標高モデルから読み取ります。
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	ライン ネットワークに沿って、各出発地から各目的地までの最小コスト経路のコストと長さを計測します。
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	チャンクで読み取れるソースからすべてのフィーチャを読み取る際のメモリ上限です。搭載メモリから RustGIS が保持する分を除いた最大 4 分の 3 まで使えます。
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	チャンクで読み取れるソースからすべてのフィーチャを読み取る際のメモリ上限です。搭載メモリから MappaGIS が保持する分を除いた最大 4 分の 3 まで使えます。
 Mensuration	計測
 Mensuration Tools	計測ツール
 Merge	マージ
@@ -3260,7 +3260,7 @@ More room between the middle and the ring, or between a grid's places.	中心と
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	これらのバケットを読み取れる保存済み接続が複数あります。それぞれを読み取る接続を選択してください。選択するまで、それを読み取るプロジェクトのソースは閉じたままです。
 more than {bound}	{bound} より大きい
 more than {n}	{n} より多い
-More unsaved changes will be offered next time RustGIS starts.	未保存の変更がさらにある場合は、次回 RustGIS を起動したときに復元を案内します。
+More unsaved changes will be offered next time MappaGIS starts.	未保存の変更がさらにある場合は、次回 MappaGIS を起動したときに復元を案内します。
 Morocco	モロッコ
 Mosaic	モザイク
 Mosaic images into an orthomosaic	画像をモザイクしてオルソモザイクを作成
@@ -3347,7 +3347,7 @@ Nearest cell	最寄りのセル
 Nearest Neighbor	最近隣内挿
 Neatline	ネットライン
 Needed to make a token from a password	パスワードからトークンを作成するのに必要です
-Needs RustGIS {min}	RustGIS {min} が必要
+Needs MappaGIS {min}	MappaGIS {min} が必要
 Needs three or more bands.	3 つ以上のバンドが必要です。
 Needs two or more numeric fields.	2 つ以上の数値フィールドが必要です。
 Needs {what}, which isn't given: {place}.	{what} が必要ですが、指定されていません: {place}。
@@ -3442,7 +3442,7 @@ no data	データなし
 No data at the points picked.	選択したポイントにデータがありません。
 No data cube matches	一致するデータ キューブがありません
 No datasets match.	一致するデータセットがありません。
-No datasets with data RustGIS can add	RustGIS が追加できるデータを含むデータセットはありません
+No datasets with data MappaGIS can add	MappaGIS が追加できるデータを含むデータセットはありません
 no date in the name	名前に日付なし
 No diagnostic entries match this filter.	このフィルターに一致する診断エントリはありません。
 no document	ドキュメントがありません
@@ -3561,9 +3561,9 @@ Not a GeoLibre project	GeoLibre プロジェクトではありません
 not a number	数値ではありません
 Not a number: {fields}	数値ではありません: {fields}
 not a picture	画像ではありません
-not a RustGIS layout	RustGIS レイアウトではありません
-Not a RustGIS project	RustGIS プロジェクトではありません
-not a RustGIS project	RustGIS プロジェクトではありません
+not a MappaGIS layout	MappaGIS レイアウトではありません
+Not a MappaGIS project	MappaGIS プロジェクトではありません
+not a MappaGIS project	MappaGIS プロジェクトではありません
 not a UTM or MGRS grid reference	UTM または MGRS のグリッド参照ではありません
 not a valid request address	有効な要求アドレスではありません
 not a value the field holds	フィールドが保持する値ではありません
@@ -3587,7 +3587,7 @@ not needed	不要
 Not Now	後で
 Not now	後で
 Not numbers	数値ではありません
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	スマートフォンでは使えません: これらのツールは独立したプログラムとして動作し、スマートフォンでは実行できません。コンピューター上の RustGIS で使用してください。
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	スマートフォンでは使えません: これらのツールは独立したプログラムとして動作し、スマートフォンでは実行できません。コンピューター上の MappaGIS で使用してください。
 Not opened: answer about the unsaved changes first, then open it again.	開かれませんでした: 先に未保存の変更について回答してから、もう一度開いてください。
 Not run, because another project opened: {commands}.	別のプロジェクトが開かれたため、実行されませんでした: {commands}。
 Not sandboxed	サンドボックス外
@@ -3681,9 +3681,9 @@ One per line: code=name	1 行に 1 つ: コード=名前
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	ビューを 1 枚の画像で取得: シンボルとラベルがタイルの端で切れず、サービスへの要求はビューごとに 1 回です。地球儀、傾けたマップ、サービスが提供しない投影法ではタイルで描画されます。
 One row	1 行
 One set of unsaved changes is damaged.	未保存の変更の 1 セットが破損しています。
-One set of unsaved changes needs a newer version of RustGIS.	未保存の変更の 1 セットには、新しいバージョンの RustGIS が必要です。
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	未保存の変更の 1 セットには、新しいバージョンの RustGIS が必要です。未保存の変更の 1 セットが破損しています。
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	未保存の変更の 1 セットには、新しいバージョンの RustGIS が必要です。未保存の変更の {damaged} セットが破損しています。
+One set of unsaved changes needs a newer version of MappaGIS.	未保存の変更の 1 セットには、新しいバージョンの MappaGIS が必要です。
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	未保存の変更の 1 セットには、新しいバージョンの MappaGIS が必要です。未保存の変更の 1 セットが破損しています。
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	未保存の変更の 1 セットには、新しいバージョンの MappaGIS が必要です。未保存の変更の {damaged} セットが破損しています。
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	シンボルからの 1 本のストローク。ケーシング、平行線、オフセットにはストロークを追加してください。
 One-time code	ワンタイム コード
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	修復できるのは、ファイルから読み込んだタイル アーカイブ (PMTiles または MBTiles) のみです。
@@ -3712,7 +3712,7 @@ open a layout first	先にレイアウトを開いてください
 Open a layout first.	先にレイアウトを開いてください。
 Open a model file (*.model.json)	モデル ファイル (*.model.json) を開く
 Open a model of this project	このプロジェクトのモデルを開く
-Open a RustGIS or Jupyter notebook.	RustGIS または Jupyter のノートブックを開きます。
+Open a MappaGIS or Jupyter notebook.	MappaGIS または Jupyter のノートブックを開きます。
 open a standalone table first	先にスタンドアロン テーブルを開いてください
 Open an attribute table first.	先に属性テーブルを開いてください。
 Open an offline area to edit.	編集するオフライン エリアを開きます。
@@ -3743,7 +3743,7 @@ Open the layer's attribute table.	レイヤーの属性テーブルを開きま�
 Open the layer's table.	レイヤーのテーブルを開きます。
 Open the plugin's panel.	プラグインのパネルを開きます。
 Open the Release Page	リリース ページを開く
-Open the RustGIS user guide.	RustGIS ユーザー ガイドを開きます。
+Open the MappaGIS user guide.	MappaGIS ユーザー ガイドを開きます。
 Open the selected layer's table.	選択したレイヤーのテーブルを開きます。
 Open the Symbology pane.	シンボル ウィンドウを開きます。
 Open the task's steps	タスクのステップを開く
@@ -4001,9 +4001,9 @@ Plugin Panel State	プラグイン パネルの状態
 Plugin registry	プラグイン レジストリ
 Plugins	プラグイン
 Plugins are .rgplugin files. Install only plugins from people you trust.	プラグインは .rgplugin ファイルです。信頼できる相手のプラグインのみインストールしてください。
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	iOS ではプラグインをインストールできません: Apple はアプリの機能を追加するコードのダウンロードを認めていません。コンピューターまたはブラウザーの RustGIS で使用してください。
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	iOS ではプラグインをインストールできません: Apple はアプリの機能を追加するコードのダウンロードを認めていません。コンピューターまたはブラウザーの MappaGIS で使用してください。
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	「サンドボックス外」と表示されたプラグインは、コンピューター上のプログラムとして実行され、あなたができることは何でもできます。
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	プラグインはサンドボックス内で実行されます。ファイルやネットワークにはアクセスできず、プロジェクトの変更は、許可した権限の範囲内で RustGIS 自身のコマンドを通じてのみ行います。
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	プラグインはサンドボックス内で実行されます。ファイルやネットワークにはアクセスできず、プロジェクトの変更は、許可した権限の範囲内で MappaGIS 自身のコマンドを通じてのみ行います。
 Plugins › Extensions	プラグイン › 拡張機能
 PMTiles archive	PMTiles アーカイブ
 PNG	PNG
@@ -4116,7 +4116,7 @@ projected system (EPSG:32616), or degrees	投影座標系 (EPSG:32616) または
 Projected, on a map projection	投影座標 (地図投影法)
 Projection	投影法
 Projections	投影法
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	プロジェクトと JSON データ (RustGIS、QGIS、GeoLibre)
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	プロジェクトと JSON データ (MappaGIS、QGIS、GeoLibre)
 Properties	プロパティ
 Properties…	プロパティ…
 Property	プロパティ
@@ -4214,7 +4214,7 @@ Read the picture from a PNG or JPEG file, and remember the file	PNG または JP
 Read the points in the view, coloured by their principal components	ビュー内のポイントを読み込み、主成分で色分けします
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	選択したレイヤーのローカル ソースを再読み込みします。フォルダーは、データの再読み込みを選んだときだけ再読み込みされ、監視はされません。元に戻すでメモリ内のデータと設定は復元されますが、上書きされたファイルや過去のストリーミング内容は復元されません。
 Read the user guide	ユーザー ガイドを読みました
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	グラニュールのファイルを読み込むには Earthdata Login トークンが必要です。これはすべての NASA DAAC で使えます。トークンは「保存する」にチェックを入れない限り RustGIS を閉じるまで保持され、プロジェクトには保存されず、NASA の Earthdata データ サーバーにのみ送信されます。
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	グラニュールのファイルを読み込むには Earthdata Login トークンが必要です。これはすべての NASA DAAC で使えます。トークンは「保存する」にチェックを入れない限り MappaGIS を閉じるまで保持され、プロジェクトには保存されず、NASA の Earthdata データ サーバーにのみ送信されます。
 Reading dates…	日付を読み込んでいます…
 Reading for {command}…	{command} のために読み込んでいます…
 Reading full-resolution pixel…	フル解像度のピクセルを読み込んでいます…
@@ -4507,44 +4507,44 @@ Running…	実行中…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	このプロバイダーでの実行は、ステップ数で一時停止しなくなりました。設定で再びオンにできます。
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	このコンピューターで {agent} を実行します。そのエージェント自身のサインイン、制限、費用が適用されます。シェル、ファイル、Web へのアクセスはそのエージェントの権限に従います。
 Russia	ロシア
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	RustGIS の操作: {access} エージェント自身のシェル、ファイル、Web へのアクセスは、そのエージェントの権限に従います。
-RustGIS bookmarks	RustGIS ブックマーク
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	RustGIS は、以前に保存したキーがシステム キーチェーンから削除されたことを確認できませんでした。
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS は GeoLibre のツール一覧を保持できませんでした。次回のアクセス時に再度一覧表示されます
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS で {file} を開けなかったため、最後の自動保存までの変更は別のコピーとして開きます。
-RustGIS couldn't reach the server.	RustGIS はサーバーに接続できませんでした。
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS は一部の変更を記録できなかったため、新しい復元用コピーを保持しています。
-RustGIS couldn't record which changes are missing. {error}	RustGIS は、どの変更が欠けているかを記録できませんでした。{error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS は変更の元の記録を退避できませんでした。
-RustGIS deep learning package	RustGIS ディープ ラーニング パッケージ
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	前回 RustGIS が正しく終了しなかったため、起動時のプロジェクトの代わりに World Atlas で起動しました。準備ができたら、プロジェクト メニューからプロジェクトを開いてください。
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS にはこのツールがありません。提供元のツールをインストールするか、ノードを削除してください。
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS は変更の記録が追いつかなかったため、新しい復元用コピーを保持しています。
-RustGIS field package	RustGIS フィールド パッケージ
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS は純粋な Rust で書かれた無料のオープンソース GIS です。デスクトップとブラウザーで動作し、すべての操作はコマンドであり、コマンド ラインからも実行できます。
-RustGIS is closing	RustGIS を終了しています
-RustGIS items	RustGIS の項目
-RustGIS layer file	RustGIS レイヤー ファイル
-RustGIS layers, maps and projects	RustGIS のレイヤー、マップ、プロジェクト
-RustGIS layout	RustGIS レイアウト
-RustGIS maps and projects	RustGIS のマップとプロジェクト
-RustGIS model	RustGIS モデル
-RustGIS or Jupyter notebook	RustGIS または Jupyter のノートブック
-RustGIS plugin	RustGIS プラグイン
-RustGIS presentation	RustGIS プレゼンテーション
-RustGIS project	RustGIS プロジェクト
-RustGIS project template	RustGIS プロジェクト テンプレート
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	前回、RustGIS で内部エラーが発生しました。詳細は {path} にあります。バグ報告に添付してください。
-RustGIS report or report template	RustGIS レポートまたはレポート テンプレート
-RustGIS runs it and writes the outcome to:	RustGIS がそれを実行し、結果を次の場所に書き込みます:
-RustGIS styles	RustGIS スタイル
-RustGIS task	RustGIS タスク
-RustGIS was updated to {version}.	RustGIS を {version} に更新しました。
-RustGIS {latest} is available.	RustGIS {latest} が利用できます。
-RustGIS {version} installs when RustGIS closes.	RustGIS {version} は RustGIS の終了時にインストールされます。
-RustGIS {version} is the latest version.	RustGIS {version} が最新バージョンです。
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version} はインストールされませんでした: 「ヘルプ › 更新の確認」から再試行するか、リリース ページからインストールしてください。
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	MappaGIS の操作: {access} エージェント自身のシェル、ファイル、Web へのアクセスは、そのエージェントの権限に従います。
+MappaGIS bookmarks	MappaGIS ブックマーク
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	MappaGIS は、以前に保存したキーがシステム キーチェーンから削除されたことを確認できませんでした。
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS は GeoLibre のツール一覧を保持できませんでした。次回のアクセス時に再度一覧表示されます
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS で {file} を開けなかったため、最後の自動保存までの変更は別のコピーとして開きます。
+MappaGIS couldn't reach the server.	MappaGIS はサーバーに接続できませんでした。
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS は一部の変更を記録できなかったため、新しい復元用コピーを保持しています。
+MappaGIS couldn't record which changes are missing. {error}	MappaGIS は、どの変更が欠けているかを記録できませんでした。{error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS は変更の元の記録を退避できませんでした。
+MappaGIS deep learning package	MappaGIS ディープ ラーニング パッケージ
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	前回 MappaGIS が正しく終了しなかったため、起動時のプロジェクトの代わりに World Atlas で起動しました。準備ができたら、プロジェクト メニューからプロジェクトを開いてください。
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS にはこのツールがありません。提供元のツールをインストールするか、ノードを削除してください。
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS は変更の記録が追いつかなかったため、新しい復元用コピーを保持しています。
+MappaGIS field package	MappaGIS フィールド パッケージ
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS は純粋な Rust で書かれた無料のオープンソース GIS です。デスクトップとブラウザーで動作し、すべての操作はコマンドであり、コマンド ラインからも実行できます。
+MappaGIS is closing	MappaGIS を終了しています
+MappaGIS items	MappaGIS の項目
+MappaGIS layer file	MappaGIS レイヤー ファイル
+MappaGIS layers, maps and projects	MappaGIS のレイヤー、マップ、プロジェクト
+MappaGIS layout	MappaGIS レイアウト
+MappaGIS maps and projects	MappaGIS のマップとプロジェクト
+MappaGIS model	MappaGIS モデル
+MappaGIS or Jupyter notebook	MappaGIS または Jupyter のノートブック
+MappaGIS plugin	MappaGIS プラグイン
+MappaGIS presentation	MappaGIS プレゼンテーション
+MappaGIS project	MappaGIS プロジェクト
+MappaGIS project template	MappaGIS プロジェクト テンプレート
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	前回、MappaGIS で内部エラーが発生しました。詳細は {path} にあります。バグ報告に添付してください。
+MappaGIS report or report template	MappaGIS レポートまたはレポート テンプレート
+MappaGIS runs it and writes the outcome to:	MappaGIS がそれを実行し、結果を次の場所に書き込みます:
+MappaGIS styles	MappaGIS スタイル
+MappaGIS task	MappaGIS タスク
+MappaGIS was updated to {version}.	MappaGIS を {version} に更新しました。
+MappaGIS {latest} is available.	MappaGIS {latest} が利用できます。
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS {version} は MappaGIS の終了時にインストールされます。
+MappaGIS {version} is the latest version.	MappaGIS {version} が最新バージョンです。
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version} はインストールされませんでした: 「ヘルプ › 更新の確認」から再試行するか、リリース ページからインストールしてください。
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4560,7 +4560,7 @@ S3…	S3…
 Sa	土
 Same	同じ
 Sample data (Natural Earth)	サンプル データ（Natural Earth）
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	サンプル データ © Natural Earth（パブリック ドメイン）。RustGIS は Apache-2.0 ライセンスで提供されています。
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	サンプル データ © Natural Earth（パブリック ドメイン）。MappaGIS は Apache-2.0 ライセンスで提供されています。
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	サンプル データ：Natural Earth（パブリック ドメイン）。Apache-2.0 ライセンス。
 Sans-serif	サンセリフ
 Satellite Embedding Change	衛星埋め込みの変化
@@ -4761,7 +4761,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	バグ報告に必要な診断情報を確認し、コピーするか GitHub でバグ報告を開きます。
 See the map as people with colour vision deficiencies do.	色覚特性を持つ人の見え方でマップを表示します。
 See the tools you've run.	実行したツールを表示します。
-See whether a newer RustGIS has been released.	新しい RustGIS がリリースされているか確認します。
+See whether a newer MappaGIS has been released.	新しい MappaGIS がリリースされているか確認します。
 SELECT	SELECT
 Select	選択
 Select (click)	選択（クリック）
@@ -4873,7 +4873,7 @@ Set the pixels inside a polygon	ポリゴン内のピクセルを設定
 Set the pixels inside a polygon.	ポリゴン内のピクセルを設定します。
 Set Up the Assistant	アシスタントの設定
 Settings	設定
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	設定は使用中です。全読み取りメモリ上限はこの実行中のみ変更されました。RustGIS は保存を再試行します。
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	設定は使用中です。全読み取りメモリ上限はこの実行中のみ変更されました。MappaGIS は保存を再試行します。
 Settings › Customize	設定 › カスタマイズ
 Settings › Customize › Keyboard Shortcuts	設定 › カスタマイズ › キーボード ショートカット
 Settings › Datum Grids	設定 › 測地系変換グリッド
@@ -5044,8 +5044,8 @@ signed in	サインイン済み
 Signed in as {name}.	{name} としてサインインしています。
 Signed in to {portal}	{portal} にサインイン済み
 Signed in to {portal} as {user}	{portal} に {user} としてサインイン済み
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	このコンピューターではサインアウトしましたが、OpenAI による確認は取れませんでした。ChatGPT の設定で RustGIS の接続を解除できます。
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	このコンピューターではサインアウトしましたが、システムのキーチェーンを読み取れなかったため、OpenAI にセッションの終了を要求していません。ChatGPT の設定で RustGIS の接続を解除できます。
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	このコンピューターではサインアウトしましたが、OpenAI による確認は取れませんでした。ChatGPT の設定で MappaGIS の接続を解除できます。
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	このコンピューターではサインアウトしましたが、システムのキーチェーンを読み取れなかったため、OpenAI にセッションの終了を要求していません。ChatGPT の設定で MappaGIS の接続を解除できます。
 Significance level	有意水準
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	ChatGPT でのサインインはデスクトップ インターフェイスで設定します: [その他] › [デスクトップ インターフェイスを使用]。
 Signing in with ChatGPT works in the desktop app.	ChatGPT でのサインインはデスクトップアプリで使えます。
@@ -5106,7 +5106,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	一部のコンテンツがまだ読み込み中でした: [プレビュー] を押して再描画してください。
 Some images aren't shown: the notebook's images use all the memory set aside for them.	一部の画像は表示されません: ノートブックの画像が割り当てられたメモリをすべて使用しています。
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	プロジェクトの一部の S3 ソースは、それを読み取る保存済み接続の選択を待っています
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	RustGIS の終了時、このセッションで変更した一部の設定が保存されませんでした: {why}。
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	MappaGIS の終了時、このセッションで変更した一部の設定が保存されませんでした: {why}。
 something assumed	何かを仮定
 Sort	並べ替え
 Sort by	並べ替え
@@ -5423,10 +5423,10 @@ The agent exited. Send a message to start a new session.	エージェントが�
 The agent session closed after being idle. Send a message to start a new session.	エージェントのセッションはアイドル状態の後に閉じられました。新しいセッションを開始するには、メッセージを送信してください。
 The agent session closed.	エージェントのセッションが閉じました。
 The agent stopped before it could start.	エージェントは開始する前に停止しました。
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	エージェント自身のシェル、ファイル、Web へのアクセスは、そのエージェントの権限に従います。RustGIS が制御するのは、RustGIS を通じて行う操作のみです。
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	エージェント自身のシェル、ファイル、Web へのアクセスは、そのエージェントの権限に従います。MappaGIS が制御するのは、MappaGIS を通じて行う操作のみです。
 The agent's requests that offer a one-time approval are allowed automatically.	1 回限りの承認を求めるエージェントの要求は自動的に許可されます。
 The AI Assistant is off. Pictures not attached: {n}.	AI アシスタントはオフです。添付されなかった画像: {n}。
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	AI アシスタントの会話は RustGIS を閉じるまで保持されます: 拡張機能を再びオンにすると表示されます。
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	AI アシスタントの会話は MappaGIS を閉じるまで保持されます: 拡張機能を再びオンにすると表示されます。
 The AI Assistant's full access ended.	AI アシスタントのフル アクセスが終了しました。
 The AI Assistant's running request was stopped; what it had already done stays.	AI アシスタントの実行中のリクエストを停止しました。すでに行った処理はそのまま残ります。
 The angles run counterclockwise, as in mathematics	角度は数学と同様に反時計回りです
@@ -5442,7 +5442,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	入力した範囲が ±180° をまたいでいます: そこで切断されます。
 The arrangement picked is no longer saved: pick the placement again.	選択した配置はもう保存されていません: 配置をもう一度選択してください。
 The arrangement that moves the surrounds least off their corners and covers the map least.	周辺要素を隅から動かす量が最も少なく、マップを覆う量が最も少ない配置。
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	アシスタントは確認なしでファイル、インターネット、スクリプト、インストール済みプラグインを使用できます。保護されたファイル パスや特定できないファイル パス、SQL クエリ、プラグインのインストール、接続、サインイン、保存された資格情報、アプリ設定、プロジェクトの置き換えについては引き続き確認を求めます。RustGIS を閉じるまで有効です。
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	アシスタントは確認なしでファイル、インターネット、スクリプト、インストール済みプラグインを使用できます。保護されたファイル パスや特定できないファイル パス、SQL クエリ、プラグインのインストール、接続、サインイン、保存された資格情報、アプリ設定、プロジェクトの置き換えについては引き続き確認を求めます。MappaGIS を閉じるまで有効です。
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	アシスタントはスキルを使うとき、その指示に従います。指示の内容にかかわらず、承認が必要なコマンドは引き続き確認を求めます。
 The assistant is busy; stop it or wait for it to finish.	アシスタントは処理中です。停止するか、完了するまでお待ちください。
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	アシスタントは確認なしでファイル、インターネット、スクリプト、プラグインを実行します。クリックすると「確認」に戻ります
@@ -5463,7 +5463,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	ブラウザーがタイマーをスケジュールできませんでした
 the browser could not schedule the next part of the read	ブラウザーが読み込みの次の部分をスケジュールできませんでした
 the browser couldn't process the authenticated request	ブラウザーが認証付きの要求を処理できませんでした
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	ブラウザーが RustGIS にクリップボードを渡しませんでした ({why}): {keys} で貼り付けてください。
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	ブラウザーが MappaGIS にクリップボードを渡しませんでした ({why}): {keys} で貼り付けてください。
 the browser kept neither a copy of it nor where to download it	ブラウザーにはそのコピーもダウンロード元も保存されていません
 the browser refused the read	ブラウザーが読み込みを拒否しました
 the browser refused the removal	ブラウザーが削除を拒否しました
@@ -5495,17 +5495,17 @@ The cross is off the map: move the map under it.	十字がマップの外にあ�
 the CSV being imported	インポート中の CSV
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	入力を編集している間は現在の標高が有効なままです。値と単位を適用するには [標高を適用] をクリックしてください。
 The cursor's line and column, and how many characters are selected	カーソルの行と列、および選択されている文字数
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	データ ソースはまだ保存されていません: 別の RustGIS が設定を使用中です。再試行しています。
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	データ ソースは保存されていません: 新しい RustGIS がこのバージョンでは読み取れない形式で保存したため、そのまま保持されます。
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	RustGIS の終了時、このセッションで変更したデータ ソースが保存されませんでした: {why}。
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	データ ソースはまだ保存されていません: 別の MappaGIS が設定を使用中です。再試行しています。
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	データ ソースは保存されていません: 新しい MappaGIS がこのバージョンでは読み取れない形式で保存したため、そのまま保持されます。
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	MappaGIS の終了時、このセッションで変更したデータ ソースが保存されませんでした: {why}。
 The database's table names for completion couldn't be read: {reason}	補完用のデータベースのテーブル名を読み取れませんでした: {reason}
-The dataset has nothing RustGIS can add	このデータセットには RustGIS が追加できるものがありません
+The dataset has nothing MappaGIS can add	このデータセットには MappaGIS が追加できるものがありません
 The default: projection and datum, filled in on the sheet	既定: 投影法と測地系をシートに記入
 The default: projection, datum and graticule, filled in on the sheet	既定: 投影法、測地系、経緯線をシートに記入
 the deletion	削除
 The desktop app adds data cubes	データ キューブはデスクトップ アプリで追加します
 The desktop interface is on. View › Touch Interface brings this one back.	デスクトップ インターフェイスがオンです。[表示] › [タッチ インターフェイス] でこちらに戻ります。
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	デバイスのメモリが不足しています: RustGIS は高速描画のために保持していたマップ タイルと描画を破棄しました。必要に応じて再作成または再ダウンロードされます。
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	デバイスのメモリが不足しています: MappaGIS は高速描画のために保持していたマップ タイルと描画を破棄しました。必要に応じて再作成または再ダウンロードされます。
 The distance between lines, as a multiple of the usual	行の間隔 (通常の何倍か)
 The distance between two marks along the line	ライン上の 2 つのマークの間隔
 The distance to widen by is a number, 0 or more	広げる距離は 0 以上の数値です
@@ -5565,13 +5565,13 @@ The image context changed. Select the image again before drawing.	画像のコ�
 the images' projected system, else degrees	画像の投影座標系。それ以外は度
 The index was started, but the formula was not remembered: {why}	指数は開始されましたが、数式は記憶されませんでした: {why}
 The installed GeoLibre runner lists no tools.	インストール済みの GeoLibre ランナーにツールがありません。
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	インストーラーをダウンロードして検証しました。RustGIS が終了して更新をインストールし、再度起動します。
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	インストーラーをダウンロードして検証しました。MappaGIS が終了して更新をインストールし、再度起動します。
 The instance after the backslash is empty: name it, or take the backslash out	円記号 (バックスラッシュ) の後のインスタンスが空です: 名前を入力するか、円記号を削除してください
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	インターフェイスの色、間隔、文字サイズ: 組み込みテーマまたは themes フォルダーのファイル。
 The interface thread was held {held}, over {limit}: {steps}	インターフェイス スレッドが {held} 停止しました (上限 {limit}): {steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	インターネット、エクスポートしたファイルのダウンロード、スクリプト、インストール済みプラグインは確認なしで実行されます。プラグインのインストール、接続の変更、サインイン、保存された資格情報、アプリ設定の変更、プロジェクトの置き換えについては引き続き確認を求めます。このページを閉じるか再読み込みするまで有効です。
 the item's id or collection is too long to check against its document	アイテムの id またはコレクションが長すぎて、ドキュメントと照合できません
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	アイテム自身のドキュメントは読み込まれませんでした: {e}。代わりに RustGIS が読み込んだ内容です: 最初の 100 個の通常のプロパティ (長いテキストは切り詰め)。
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	アイテム自身のドキュメントは読み込まれませんでした: {e}。代わりに MappaGIS が読み込んだ内容です: 最初の 100 個の通常のプロパティ (長いテキストは切り詰め)。
 The job covers the map view	ジョブはマップ ビューを対象とします
 The kept tool translations can't be read: {error}	保持されているツールの翻訳を読み込めません: {error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	キーは、このアドレスへの各リクエストにこのパラメーターとして追加されます。接続やプロジェクトには保存されません。
@@ -5602,7 +5602,7 @@ the layout export	レイアウトのエクスポート
 The legend couldn't be loaded.	凡例を読み込めませんでした。
 The level every feature's outline draws at, over that level's fills	すべてのフィーチャのアウトラインを描画するレベル。そのレベルの塗りつぶしの上に描画されます
 The link doesn't say its STAC API: Find Items searches {api}	リンクに STAC API が示されていません: [アイテムを検索] は {api} を検索します
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	参照するプラグインの一覧です。空欄にすると RustGIS プラグイン レジストリを使用します。
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	参照するプラグインの一覧です。空欄にすると MappaGIS プラグイン レジストリを使用します。
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	このスタイルではロケーターと凡例が列に配置されます: これらの隅を使用するのは方位記号と縮尺記号のみです。
 The log cut it short or took its secrets out: it would run only in part	ログで省略されたかシークレットが取り除かれています: 一部しか実行されません
 The login is available for this session but was not remembered on this computer.	ログイン情報はこのセッションでは使用できますが、このコンピューターには保存されていません。
@@ -5622,7 +5622,7 @@ The map has no raster with a colour scale.	マップにカラー スケールを
 The map has no tile archive read from a file.	マップにファイルから読み込んだタイル アーカイブがありません。
 The map is drawn in this system already	マップは既にこの座標系で描画されています
 The map is tilted. Circle and box editing requires zero pitch.	マップが傾いています。円とボックスの編集には傾きがゼロである必要があります。
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	RustGIS でマップが画面に表示されていない (レイアウトまたはカタログが表示されている) ため、オフスクリーンで描画しました
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	MappaGIS でマップが画面に表示されていない (レイアウトまたはカタログが表示されている) ため、オフスクリーンで描画しました
 the map it was asked for isn't open	要求されたマップが開いていません
 The map view as it is now	現在のマップ ビュー
 The map was switched or renamed since the bookmark was picked: pick it again.	ブックマークを選択した後にマップが切り替えられたか名前が変更されました: もう一度選択してください。
@@ -5752,11 +5752,11 @@ The same size on the screen at every zoom.	どのズームでも画面上で同�
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	サンプル タイルにより接続のオリジンが変わります。保存されたログインでテストするには具体的なホスト名を使用してください。
 The saved area coordinates are invalid	保存されたエリアの座標が無効です
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	出版用レイアウトの保存済み配置を読み取れません: そのまま残し、今保存した配置はアプリを閉じるまでしか保持されません。
-The saved changes were modified while RustGIS was restoring them.	RustGIS が復元している間に、保存された変更が変更されました。
+The saved changes were modified while MappaGIS was restoring them.	MappaGIS が復元している間に、保存された変更が変更されました。
 The saved coordinate format isn't known to this version, so map coordinates are shown.	保存された座標の形式はこのバージョンでは不明なため、マップ座標を表示します。
 The saved copy of your changes is damaged.	保存された変更のコピーが破損しています。
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	保存された出版用レイアウトのお気に入りの配置は使用できないため ({why})、「classic」を使用します。
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	保存した数式を読み取れない (破損しているか、新しいバージョンの RustGIS のもの) ため、そのまま保持されます
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	保存した数式を読み取れない (破損しているか、新しいバージョンの MappaGIS のもの) ため、そのまま保持されます
 The saved login could not be forgotten. The connection was not changed.	保存済みのログイン情報を削除できませんでした。接続は変更されていません。
 The saved login could not be used. Enter it again.	保存済みのログイン情報を使用できませんでした。もう一度入力してください。
 The saved login is unavailable. Enter it for this session.	保存済みのログイン情報を利用できません。このセッション用に入力してください。
@@ -5769,7 +5769,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	アプリの起動時に保存された起伏プリセットを読み取れなかったため、この変更は設定に保持されません: アプリを閉じるまで有効です。
 The saved S3 connection no longer matches this source.	保存された S3 接続はこのソースと一致しなくなりました。
 The saved sign-in changed. Select your account again.	保存されたサインイン情報が変更されました。アカウントを再度選択してください。
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	保存されたスレッド設定「{value}」は 1 から 1024 の数値ではないため、RustGIS は既定値を使用します。
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	保存されたスレッド設定「{value}」は 1 から 1024 の数値ではないため、MappaGIS は既定値を使用します。
 The saved whole-read memory cap couldn't be read. Using Automatic.	保存した全読み取りメモリ上限を読み取れませんでした。自動を使用します。
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	保存した全読み取りメモリ上限はこのバージョンでは未対応です。自動を使用します。
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	保存された国境設定 '{code}' はこのバージョンでは不明なため、新しく選ぶまで無視されます
@@ -5825,7 +5825,7 @@ The slider's span, step and playback are on View › Time.	スライダーの期
 The smallest size the label shrinks to.	ラベルが縮小する最小サイズ。
 The source changed. Preview the conversion again.	ソースが変更されました。変換を再度プレビューしてください。
 The start-up project {path} didn't open: {error}	起動時のプロジェクト {path} を開けませんでした: {error}
-The start-up project {path} isn't a RustGIS project file.	起動時のプロジェクト {path} は RustGIS のプロジェクト ファイルではありません。
+The start-up project {path} isn't a MappaGIS project file.	起動時のプロジェクト {path} は MappaGIS のプロジェクト ファイルではありません。
 the start-up projection	起動時の投影法
 The statistic wasn't added: each field takes at most {limit} characters.	統計は追加されませんでした: 各フィールドは最大 {limit} 文字です。
 The step's layer {name} isn't in the map.	ステップのレイヤー {name} がマップにありません。
@@ -5839,7 +5839,7 @@ The summary failed unexpectedly	集計が予期せず失敗しました
 The summary finished after another project was opened, so it wasn't added	別のプロジェクトを開いた後に集計が完了したため、追加されませんでした
 The system keychain could not complete the request.	システム キーチェーンは要求を完了できませんでした。
 The system keychain is locked or access was refused.	システム キーチェーンがロックされているか、アクセスが拒否されました。
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	システムのキーチェーンを利用できないため、このサインインは記憶されません: RustGIS を閉じるまで有効です。
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	システムのキーチェーンを利用できないため、このサインインは記憶されません: MappaGIS を閉じるまで有効です。
 The system keychain is unavailable.	システム キーチェーンを利用できません。
 The system refused a thread to do this on ({error}); try again	システムがこの処理用のスレッドを拒否しました ({error})。もう一度お試しください
 the system refused a thread to read them on ({error})	システムがそれらを読み込むスレッドを拒否しました ({error})
@@ -5921,8 +5921,8 @@ There is nothing to frame there: pick another map extent.	そこには表示す�
 Thermal	サーマル
 These changes can't be restored because {file} can't be opened.	{file} を開けないため、これらの変更を復元できません。
 These changes can't be restored because {file} was changed since.	{file} がその後変更されたため、これらの変更を復元できません。
-These changes need a newer version of RustGIS.	これらの変更には、新しいバージョンの RustGIS が必要です。
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	この診断情報は、問題の原因を突き止める手がかりになります: この RustGIS とコンピューター、発生したバグ、直近のコマンド (再実行できるスクリプトとして)、メッセージ。RustGIS が認識したログイン情報やシークレットは除去されますが、すべてのパスワードを他のテキストと区別できるわけではなく、ファイル パスとレイヤー名は残ります。先に内容を確認し、共有したくないものは削除してください: [コピー] と [GitHub で報告] は、残したとおりのテキストを使用します。
+These changes need a newer version of MappaGIS.	これらの変更には、新しいバージョンの MappaGIS が必要です。
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	この診断情報は、問題の原因を突き止める手がかりになります: この MappaGIS とコンピューター、発生したバグ、直近のコマンド (再実行できるスクリプトとして)、メッセージ。MappaGIS が認識したログイン情報やシークレットは除去されますが、すべてのパスワードを他のテキストと区別できるわけではなく、ファイル パスとレイヤー名は残ります。先に内容を確認し、共有したくないものは削除してください: [コピー] と [GitHub で報告] は、残したとおりのテキストを使用します。
 These layers share no numeric field.	これらのレイヤーには共通の数値フィールドがありません。
 Thesis figure, full page (160 × 225 mm)	学位論文の図、1 ページ (160 × 225 mm)
 Thesis figure, half page (160 × 110 mm)	学位論文の図、半ページ (160 × 110 mm)
@@ -5963,22 +5963,22 @@ This font isn't installed here, so the text is drawn in the serif	このフォ�
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	この画像はマーカーにできません: ピクセル数が {side} × {side} を超えています。小さくしてください
 This image can't be a marker: it is an SVG that isn't UTF-8 text	この画像はマーカーにできません: UTF-8 テキストでない SVG です
 This image can't be a marker: it is an SVG too small to draw	この画像はマーカーにできません: 描画するには小さすぎる SVG です
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	この画像はマーカーにできません: スタイル シート、要素の属性、名前空間またはエンティティの読み込みに、RustGIS が許容する以上の負荷がかかる SVG です
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	この画像はマーカーにできません: RustGIS がサイズを判断できない半径 (em や ex 単位、em や ex 単位のサイズに対する %、または 100% を超えるネストされたサイズに対する %) を持つ SVG です
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	この画像はマーカーにできません: フィルター、テキスト、画像、アニメーション、または他のファイルへのリンクを含む SVG です。RustGIS はマーカー画像でこれらを描画しません
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	この画像はマーカーにできません: スタイル シート、要素の属性、名前空間またはエンティティの読み込みに、MappaGIS が許容する以上の負荷がかかる SVG です
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	この画像はマーカーにできません: MappaGIS がサイズを判断できない半径 (em や ex 単位、em や ex 単位のサイズに対する %、または 100% を超えるネストされたサイズに対する %) を持つ SVG です
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	この画像はマーカーにできません: フィルター、テキスト、画像、アニメーション、または他のファイルへのリンクを含む SVG です。MappaGIS はマーカー画像でこれらを描画しません
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	この画像はマーカーにできません: XML ノードが 40,000 を超えるか、ネストが 64 レベルより深い SVG です
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	この画像はマーカーにできません: {side} × {side} の画像より描画量の多い SVG です
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	この画像はマーカーにできません: base64 で {mib} MiB を超えています。小さくしてください
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	この画像はマーカーにできません: 読み取り可能な PNG、JPEG、SVG ではありません
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	この画像はマーカーにできません: RustGIS は再起動までにデコードできる上限数のマーカー画像をデコード済みです。別の画像を使うには再起動してください
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	この画像はマーカーにできません: MappaGIS は再起動までにデコードできる上限数のマーカー画像をデコード済みです。別の画像を使うには再起動してください
 This image is too large for a marker: at most about 1.5 MiB	この画像はマーカーには大きすぎます: 最大約 1.5 MiB
 This image is unavailable. Choose another image or No image.	この画像は使用できません。別の画像または [画像なし] を選択してください。
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	これはプル リクエストのプレビューです。プレビューはブラウザーのストレージを互いに共有するため、このプレビューはそこに何も保存しません: 設定、AI プロバイダーのキーとアドレス、プラグインの設定はページを閉じるまでしか保持されません。
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	これは通常のポリゴンです。正確な図形として編集するには、右クリックして「図形に変換…」を選択してください。それ以外の場合は「頂点の編集」を使用してください。
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	このアイテムには読み込むための自身のアドレスがないため、RustGIS が読み込んだ内容を表示しています: 最初の 100 個の通常のプロパティ (長いテキストは切り詰め)。
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	このアイテムには読み込むための自身のアドレスがないため、MappaGIS が読み込んだ内容を表示しています: 最初の 100 個の通常のプロパティ (長いテキストは切り詰め)。
 This item has no band {names}	この項目にはバンド {names} がありません
 This item is from a local or private network, whose files Bands and Index don't read yet	このアイテムはローカルまたはプライベート ネットワークのもので、そのファイルはまだ [バンド] と [指数] で読み込めません
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	このアイテム自身のアドレスが長すぎて読み込めないため (2,000 文字超)、RustGIS が読み込んだ内容を表示しています: 最初の 100 個の通常のプロパティ (長いテキストは切り詰め)。
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	このアイテム自身のアドレスが長すぎて読み込めないため (2,000 文字超)、MappaGIS が読み込んだ内容を表示しています: 最初の 100 個の通常のプロパティ (長いテキストは切り詰め)。
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	このレイヤーには、ファイルにまだない編集があります。[ソースに公開] でファイルに書き込みます。
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	このレイヤーにはファイルにない編集があり、ファイルは読み込み後にディスク上で変更されています。[ソースに公開] はその変更を上書きせずに拒否します。[フィーチャのエクスポート] では編集を新しいファイルに保持できます。
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	このレイヤーにはファイルにない編集があります。ファイルが読み込み時の状態に戻るまで [ソースに公開] では書き込めません。[フィーチャのエクスポート] では新しいファイルに保持できます。
@@ -5997,7 +5997,7 @@ This map's thumbnail, from an image.	画像から作成するこのマップの�
 This map's thumbnail, from the view.	ビューから作成するこのマップのサムネイル。
 This platform does not report the system theme	このプラットフォームはシステムのテーマを報告しません
 This plugin can:	このプラグインでできること:
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	このプラグインは RustGIS のサンドボックスの外で、コンピューター上のプログラムとして実行されます。ファイルの読み取りや変更、ネットワークの使用、他のプログラムの実行など、あなたができることは何でもできます。作者を信頼できる場合にのみインストールしてください。
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	このプラグインは MappaGIS のサンドボックスの外で、コンピューター上のプログラムとして実行されます。ファイルの読み取りや変更、ネットワークの使用、他のプログラムの実行など、あなたができることは何でもできます。作者を信頼できる場合にのみインストールしてください。
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	このポリゴンは編集で開始されました。アクティブ クラスを適用するには、[選択した注記に割り当て] を選択してください。
 This project	このプロジェクト
 This project uses a connection for {origin} that is not saved on this computer.	このプロジェクトは、このコンピューターに保存されていない {origin} の接続を使用しています。
@@ -6016,8 +6016,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	このステップ
 This step names no tool to show.	このステップには表示するツールが指定されていません。
 This value cannot be shown as a list. Edit its JSON below.	この値は一覧として表示できません。下の JSON を編集してください。
-This version of RustGIS can't check {file} to restore these changes.	このバージョンの RustGIS では {file} を確認できないため、これらの変更を復元できません。
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	このバージョンの RustGIS では {file} を確認できないため、最後の自動保存までの変更は別のコピーとして開きます。
+This version of MappaGIS can't check {file} to restore these changes.	このバージョンの MappaGIS では {file} を確認できないため、これらの変更を復元できません。
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	このバージョンの MappaGIS では {file} を確認できないため、最後の自動保存までの変更は別のコピーとして開きます。
 Threads	スレッド
 Thumbnail	サムネイル
 Tick length	目盛りの長さ
@@ -6157,7 +6157,7 @@ Turn Labels Off	ラベルをオフ
 Turn labels on or off.	ラベルのオン/オフを切り替えます。
 Turn Off	オフにする
 Turn off for collections without eo:cloud_cover	eo:cloud_cover のないコレクションではオフにします
-Turn on or off the optional parts of RustGIS, such as Imagery.	画像など、RustGIS のオプション部分をオン/オフにします。
+Turn on or off the optional parts of MappaGIS, such as Imagery.	画像など、MappaGIS のオプション部分をオン/オフにします。
 Turn on the Basemaps plugin	ベースマップ プラグインを有効にする
 Turn the mark by the layer's rotation field, its offset with it	マークをレイヤーの回転フィールドで回転し、オフセットも一緒に回転
 Turn the time slider off: every feature shows again.	タイム スライダーをオフにします: すべてのフィーチャが再び表示されます。
@@ -6232,7 +6232,7 @@ Unknown shortcut binding field.	ショートカットの割り当てに不明な
 Unknown shortcut command.	不明なショートカット コマンドです。
 unknown tab: give general, source, display, query or time	不明なタブ: general、source、display、query、time のいずれかを指定してください
 UNKNOWN TOOL	不明なツール
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	GeoLibre ツールをアンロードし、RustGIS の起動時に読み込まないようにします。
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	GeoLibre ツールをアンロードし、MappaGIS の起動時に読み込まないようにします。
 Unsaved changes	未保存の変更
 Unsplit Line	ラインの分割を解除
 Unsplit Lines	ラインの分割解除
@@ -6438,7 +6438,7 @@ Weekly usage	週間使用量
 Weight	重み
 Weight Statistics	統計の重み付け
 Weights	重み
-Welcome to RustGIS	RustGIS へようこそ
+Welcome to MappaGIS	MappaGIS へようこそ
 West	西
 West must be less than East, and South less than North.	西は東より小さく、南は北より小さくなければなりません。
 West {west}, South {south}, East {east}, North {north}	西 {west}、南 {south}、東 {east}、北 {north}
@@ -6449,8 +6449,8 @@ WGS 84 / Web Mercator	WGS 84 / Web Mercator
 What each slice or bar says beside it: its value, its share in percent, or both	各スライスまたはバーの横に表示する内容: 値、割合 (パーセント)、またはその両方
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	行がボックスに収まらないときに調整するもの: テキストのサイズ、列、またはなし (最後の行を除外)
 What happened	発生した内容
-What RustGIS opens with: the World Atlas sample or a blank map.	RustGIS の起動時に開くもの: World Atlas サンプルまたは空白のマップ。
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	RustGIS の起動時に開くもの: World Atlas サンプル、空白のマップ、選択したプロジェクト、または最後に開いたか保存したプロジェクト。
+What MappaGIS opens with: the World Atlas sample or a blank map.	MappaGIS の起動時に開くもの: World Atlas サンプルまたは空白のマップ。
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	MappaGIS の起動時に開くもの: World Atlas サンプル、空白のマップ、選択したプロジェクト、または最後に開いたか保存したプロジェクト。
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	経緯線で描画する内容: 緯線と経線、計測グリッド、UTM ゾーンまたは MGRS グリッド。
 What the map view shows.	マップ ビューに表示されているもの。
 What the walls stand on: the ground, a field or the constant Base (m).	壁の土台: 地面、フィールド、または定数の [ベース (m)]。
@@ -6465,8 +6465,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	入力した内容は保持されませんでした: 入力中にメッセージが送信されました。
 What's near a point	ポイントの近くにあるもの
 What's new	新機能
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	座標系の最も高精度な測地系変換に RustGIS にないグリッドが必要な場合、PROJ のグリッド サーバー (cdn.proj.org) からダウンロードします。オフにしても、ダウンロード済みのグリッドはこのセッション中は引き続き使用されます。
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	座標系の最も高精度な測地系変換に RustGIS にないグリッドが必要な場合、PROJ のグリッド サーバー (cdn.proj.org) からダウンロードします。オフにしても、ダウンロード済みのグリッドは引き続き使用されます: 使用をやめるには、RustGIS のアプリ データ内の datum-grids フォルダーを削除して RustGIS を再起動してください (PROJ 用にインストールされたグリッドは引き続き使用されます)。
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	座標系の最も高精度な測地系変換に MappaGIS にないグリッドが必要な場合、PROJ のグリッド サーバー (cdn.proj.org) からダウンロードします。オフにしても、ダウンロード済みのグリッドはこのセッション中は引き続き使用されます。
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	座標系の最も高精度な測地系変換に MappaGIS にないグリッドが必要な場合、PROJ のグリッド サーバー (cdn.proj.org) からダウンロードします。オフにしても、ダウンロード済みのグリッドは引き続き使用されます: 使用をやめるには、MappaGIS のアプリ データ内の datum-grids フォルダーを削除して MappaGIS を再起動してください (PROJ 用にインストールされたグリッドは引き続き使用されます)。
 When a file holds several layers, choose the ones to add instead of adding them all.	ファイルに複数のレイヤーがある場合、すべて追加せず、追加するレイヤーを選択します。
 When its place is taken, the label tries the other places round the point, corners first.	その場所が使われている場合、ラベルはポイントの周囲の他の場所を角から順に試します。
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	ラベルが元のサイズでどこにも収まらないときは、最大 3 段階小さいサイズで、この値まで、すべての位置を試し直します。手動で移動したラベル、すべてのラベルを表示するクラス、線に直角なラベル、ガイドがある場合のガイドに沿ったラベルには適用されません。

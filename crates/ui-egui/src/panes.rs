@@ -1340,7 +1340,7 @@ fn source_groups(
     for (src, items) in groups {
         match &src {
             Some(s) => group_header(ui, &s.label, Some(&s.hover), t),
-            None => group_header(ui, tl!("In memory"), Some(tl!("Made in RustGIS: samples, drawings and tool outputs")), t),
+            None => group_header(ui, tl!("In memory"), Some(tl!("Made in MappaGIS: samples, drawings and tool outputs")), t),
         }
         for item in items {
             match item {
@@ -3755,7 +3755,7 @@ fn no_geolibre_here(ui: &mut Ui, t: &Tokens) {
             ui.label(egui::RichText::new(tl!("Whitebox and GeoLibre tools")).font(semibold(13.0)));
             ui.label(
                 egui::RichText::new(tl!(
-                    "Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer."
+                    "Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer."
                 ))
                 .size(11.5)
                 .color(t.text_dim),
@@ -3946,7 +3946,7 @@ fn start_geolibre_install(app: &mut RustGisApp, ctx: &egui::Context) {
     }
 }
 
-/// That the GeoLibre runner in use is older than the release this RustGIS was built for (#4076),
+/// That the GeoLibre runner in use is older than the release this MappaGIS was built for (#4076),
 /// under the tools' heading, with Update, which installs the pinned release (the install's
 /// progress while it runs; a failure is said in a notice, by `poll_geolibre_install`). Update waits while a
 /// tool, a model, a script or the Assistant runs ([`geolibre_runs_under_way`]).
@@ -3986,7 +3986,7 @@ fn waits_for_geolibre_install(app: &RustGisApp, spec: &rustgis_engine::analysis:
 }
 
 /// Why a GeoLibre runner that was found (or remembered from Locate…) isn't used, its version
-/// being outside the range this RustGIS works with: which one and how to fix it, shown on the card
+/// being outside the range this MappaGIS works with: which one and how to fix it, shown on the card
 /// and, while another runner is in use, under the tools' heading. Once: on the card
 /// (`shown_below`), not when the Locate… error drawn below it already says it.
 fn geolibre_passed_over(app: &RustGisApp, ui: &mut Ui, t: &Tokens, shown_below: bool) {
@@ -4018,9 +4018,9 @@ fn geolibre_uninstall(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
         (false, false) => tl!("Uninstall"),
     };
     let tip = if web {
-        tl!("Unload the GeoLibre tools and stop loading them when RustGIS starts.")
+        tl!("Unload the GeoLibre tools and stop loading them when MappaGIS starts.")
     } else {
-        tl!("Delete the GeoLibre runner that RustGIS installed. Install it again at any time.")
+        tl!("Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.")
     };
     let text = egui::RichText::new(label).size(11.0);
     let resp = ui.small_button(if app.gp.confirm_uninstall { text.color(t.red) } else { text }).on_hover_text(tip);
@@ -4455,7 +4455,7 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
         if q.is_empty() {
             // Browsing: one collapsible toolbox per top-level group, like the GeoLibre ones
             // (open: there are only a few built-in tools).
-            ui.label(egui::RichText::new(tl!("RustGIS")).size(11.0).color(t.text_dim));
+            ui.label(egui::RichText::new(tl!("MappaGIS")).size(11.0).color(t.text_dim));
             let mut tops: Vec<&str> = builtin.iter().map(|t| t.toolbox.split(" › ").next().unwrap_or(t.toolbox)).collect();
             tops.sort();
             tops.dedup();

@@ -5,7 +5,7 @@
 //! data and the map's purpose, the light to the terrain, so one preset serves many maps. A few come
 //! built in ([`BUILT_IN`]); those the user saves are kept with the app's preferences
 //! (`Session::relief_presets`), not the project, which holds only the values applied. A preset is
-//! `raster.symbology`'s keys for a Shaded Relief, so a setting a later RustGIS adds joins them
+//! `raster.symbology`'s keys for a Shaded Relief, so a setting a later MappaGIS adds joins them
 //! without a new format; one this version doesn't know is kept, and said when applied.
 
 use serde_json::{Map, Value, json};
@@ -126,7 +126,7 @@ pub fn read_saved(text: &str) -> Option<(Map<String, Value>, Map<String, Value>)
     Some((kept, passed))
 }
 
-/// The settings of a saved preset this version doesn't apply (a newer RustGIS saved them), top
+/// The settings of a saved preset this version doesn't apply (a newer MappaGIS saved them), top
 /// level or within `flats` and `rock` (`"flats.mode"`): keys it doesn't know, and keys it knows
 /// holding a value of a kind it can't read (`"balanced": "auto"`, `"rock": {"from": "30deg"}`).
 fn foreign_keys(settings: Option<&Value>) -> Vec<String> {
@@ -255,9 +255,9 @@ fn apply(s: &mut Session, p: &Value) -> CmdResult {
         None => settings_of(s, name).ok_or_else(|| match s.relief_presets.keys().find(|k| same(k, name)) {
             Some(key) => format!("the relief preset \"{key}\" holds no settings"),
             None => match s.relief_presets_unread.keys().find(|k| same(k, name)) {
-                // Saved, but by a newer RustGIS or past what this version reads: said as such.
+                // Saved, but by a newer MappaGIS or past what this version reads: said as such.
                 Some(held) => format!(
-                    "the relief preset \"{held}\" is saved, but this version can't use it (a newer RustGIS may have saved it, or it is past the limit of {MAX_SAVED})"
+                    "the relief preset \"{held}\" is saved, but this version can't use it (a newer MappaGIS may have saved it, or it is past the limit of {MAX_SAVED})"
                 ),
                 None => format!("no relief preset \"{name}\": the built-in ones are {}", builtin_ids()),
             },
@@ -447,7 +447,7 @@ fn save(s: &mut Session, p: &Value) -> CmdResult {
         }
         let key = saved.keys().find(|k| same(k, gone)).cloned().ok_or_else(|| match unread.keys().find(|k| same(k, gone)) {
             Some(held) => format!(
-                "\"{held}\" is a saved relief preset this version can't use (a newer RustGIS may have saved it), so it is kept as it is and can't be removed here"
+                "\"{held}\" is a saved relief preset this version can't use (a newer MappaGIS may have saved it), so it is kept as it is and can't be removed here"
             ),
             None => format!("no relief preset is saved as \"{gone}\""),
         })?;
@@ -455,7 +455,7 @@ fn save(s: &mut Session, p: &Value) -> CmdResult {
         let foreign = foreign_keys(saved.get(&key));
         if !foreign.is_empty() {
             let said = format!(
-                "the relief preset \"{key}\" is removed with settings this version doesn't apply: {} (a newer RustGIS saved them)",
+                "the relief preset \"{key}\" is removed with settings this version doesn't apply: {} (a newer MappaGIS saved them)",
                 foreign.join(", ")
             );
             removed_with = Some(said.clone());
@@ -482,14 +482,14 @@ fn save(s: &mut Session, p: &Value) -> CmdResult {
             .and_then(|r| preset_of(&r.style.renderer))
             .ok_or_else(|| format!("{} isn't drawn as a Shaded Relief: a preset is a relief's light", l.name))?;
         // An entry this version passes over keeps its name: replacing it would lose what a newer
-        // RustGIS saved there.
+        // MappaGIS saved there.
         // Only where no kept preset holds the name: saving over one's own preset replaces it, and
         // the entry passed over stays as it was either way.
         if !saved.keys().any(|k| same(k, &name))
             && let Some(held) = unread.keys().find(|k| same(k, &name))
         {
             return Err(format!(
-                "\"{held}\" is the name of a saved relief preset this version can't use (a newer RustGIS may have saved it): it is kept as it is, so pick another name"
+                "\"{held}\" is the name of a saved relief preset this version can't use (a newer MappaGIS may have saved it): it is kept as it is, so pick another name"
             ));
         }
         // A preset replaced keeps the name it was saved under, case and all: which of two names
@@ -498,12 +498,12 @@ fn save(s: &mut Session, p: &Value) -> CmdResult {
         let mut name = name;
         match saved.keys().find(|k| same(k, &name)).cloned() {
             Some(old) => {
-                // A preset holding settings this version doesn't apply (a newer RustGIS saved
+                // A preset holding settings this version doesn't apply (a newer MappaGIS saved
                 // them) isn't saved over: they would be lost from the preferences.
                 let foreign = foreign_keys(saved.get(&old));
                 if !foreign.is_empty() {
                     return Err(format!(
-                        "the relief preset \"{old}\" holds settings this version can't keep ({}; a newer RustGIS saved them): it is kept as it is, so save under another name",
+                        "the relief preset \"{old}\" holds settings this version can't keep ({}; a newer MappaGIS saved them): it is kept as it is, so save under another name",
                         foreign.join(", ")
                     ));
                 }

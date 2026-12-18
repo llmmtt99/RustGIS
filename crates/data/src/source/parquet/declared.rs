@@ -165,7 +165,7 @@ impl Column {
     /// The notice for coordinates read as longitude/latitude that aren't, as a Shapefile's: the
     /// file says they are, or it says nothing (no native type and no `geo` metadata).
     pub(super) fn beyond_note(&self) -> Note {
-        let text = "coordinates are not longitude/latitude; RustGIS reads them as WGS 84 and they may draw out of place: load the layer and give its system with Define Projection";
+        let text = "coordinates are not longitude/latitude; MappaGIS reads them as WGS 84 and they may draw out of place: load the layer and give its system with Define Projection";
         if self.native.is_some() || self.meta().is_some() { Note::plain(text) } else { Note::loss(LossCode::AssumedCrs, text) }
     }
 
@@ -181,7 +181,7 @@ impl Column {
 
     /// The coordinate system declared: the native type's when it has one, else the `geo`
     /// metadata's. A system the type only names, which the metadata gives in full, is read from the
-    /// metadata; a type naming one RustGIS can't resolve is too. Says when they disagree.
+    /// metadata; a type naming one MappaGIS can't resolve is too. Says when they disagree.
     fn crs(&mut self, md: &ParquetMetaData) -> Said {
         let geo = self.meta().map(|meta| match meta.get("crs") {
             None => Said::Default,
@@ -203,7 +203,7 @@ impl Column {
         }
         if matches!((&native, &geo), (Said::Unresolved(_), Said::System(_) | Said::Unknown)) {
             self.notes.push(format!(
-                "its geometry column's type gives the coordinate system {}, which RustGIS can't read, and its 'geo' metadata {}: the metadata's is used",
+                "its geometry column's type gives the coordinate system {}, which MappaGIS can't read, and its 'geo' metadata {}: the metadata's is used",
                 native.name(),
                 geo.name()
             ));
@@ -236,7 +236,7 @@ impl Column {
             Said::Unresolved(text) => {
                 notes.push(Note::loss(
                     LossCode::AssumedCrs,
-                    format!("its geometry column's coordinate system '{text}' isn't one RustGIS can read; read as longitude/latitude"),
+                    format!("its geometry column's coordinate system '{text}' isn't one MappaGIS can read; read as longitude/latitude"),
                 ));
                 return Ok(Reproject::from_crs(Crs::LonLat, notes));
             }
@@ -311,7 +311,7 @@ impl Column {
 /// (`extent`, as the file holds them, empty when none are known) can't be degrees.
 pub(super) fn unknown_note(extent: &rustgis_geom::Extent) -> Note {
     let what = if extent.beyond_lonlat() {
-        "the file says its coordinate system is unknown, and its coordinates are not longitude/latitude; RustGIS reads them as WGS 84 and they may draw out of place: load the layer and give its system with Define Projection"
+        "the file says its coordinate system is unknown, and its coordinates are not longitude/latitude; MappaGIS reads them as WGS 84 and they may draw out of place: load the layer and give its system with Define Projection"
     } else if extent.is_empty() {
         "the file says its coordinate system is unknown; read as longitude/latitude, though its coordinates couldn't be checked: if they aren't, load the layer and give its system with Define Projection"
     } else {
@@ -329,7 +329,7 @@ enum Said {
     Unknown,
     /// PROJJSON, or its `id` alone for a system given by authority and code.
     System(Value),
-    /// A native type's text that isn't any form RustGIS reads, or names nothing in the file.
+    /// A native type's text that isn't any form MappaGIS reads, or names nothing in the file.
     Unresolved(String),
 }
 
@@ -430,7 +430,7 @@ impl Said {
         Some((system.name()?.to_ascii_lowercase(), system.to_proj4()?))
     }
 
-    /// The system RustGIS reads it in, `None` for one it can't use.
+    /// The system MappaGIS reads it in, `None` for one it can't use.
     fn usable(&self) -> Option<Crs> {
         match self {
             Said::System(v) => match crs_code(Some(v)) {
@@ -480,7 +480,7 @@ fn key<'a>(md: &'a ParquetMetaData, key: &str) -> Option<&'a str> {
     md.file_metadata().key_value_metadata()?.iter().find(|k| k.key == key)?.value.as_deref()
 }
 
-/// Refuses `geo` metadata of a major version RustGIS doesn't know, whose fields may mean
+/// Refuses `geo` metadata of a major version MappaGIS doesn't know, whose fields may mean
 /// something else. One without a version is read.
 fn check_version(geo: &Value) -> Result<()> {
     let (version, text) = match geo.get("version") {
@@ -788,7 +788,7 @@ mod tests {
             let all = notes(&open(&[("geometry", geometry(Some("IGNF:ATI")))], at, &[]));
             assert!(all.len() == 1 && all[0].0 == Some(LossCode::AssumedCrs) && all[0].1.contains("Define Projection") == said, "{all:?}");
         }
-        // One that names another system, though RustGIS can't use it, doesn't.
+        // One that names another system, though MappaGIS can't use it, doesn't.
         for crs in ["IGNF:ATI", "EPSG:4979999"] {
             let s = open(&[("geometry", geometry(Some(crs)))], DEGREES, &[geo("2.0.0", json!({"crs": utm16()}))]);
             let all = notes(&s);
@@ -803,7 +803,7 @@ mod tests {
     #[test]
     fn the_geometry_column_is_the_primary_then_a_native_then_a_usual_name() {
         let utm = || geometry(Some("EPSG:26916"));
-        let left = |n: &str, kind: &str| format!("1 column of a type RustGIS has no field for was left out: {n} ({kind})");
+        let left = |n: &str, kind: &str| format!("1 column of a type MappaGIS has no field for was left out: {n} ({kind})");
         // A native type over a usual name without one.
         let s = open(&[("geom", None), ("shape", utm())], UTM, &[]);
         assert_eq!(s.coord_crs(), Crs::from_epsg(26916).unwrap());

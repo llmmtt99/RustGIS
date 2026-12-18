@@ -38,7 +38,7 @@ pub const PUBLICATION_LANGUAGES: [SheetLanguage; 3] = [
         datum: "Datum: {datum}",
         datum_graticule: "Datum: {datum} · Graticule: {grid}",
         utm_zone: "UTM zone",
-        credit: "Made with RustGIS · {date}",
+        credit: "Made with MappaGIS · {date}",
         comma: false,
         day_first: false,
     },
@@ -50,7 +50,7 @@ pub const PUBLICATION_LANGUAGES: [SheetLanguage; 3] = [
         datum: "Datum: {datum}",
         datum_graticule: "Datum: {datum} · Gratícula: {grid}",
         utm_zone: "UTM fuso",
-        credit: "Feito com o RustGIS · {date}",
+        credit: "Feito com o MappaGIS · {date}",
         comma: true,
         day_first: true,
     },
@@ -62,7 +62,7 @@ pub const PUBLICATION_LANGUAGES: [SheetLanguage; 3] = [
         datum: "Datum: {datum}",
         datum_graticule: "Datum: {datum} · Retícula: {grid}",
         utm_zone: "UTM huso",
-        credit: "Hecho con RustGIS · {date}",
+        credit: "Hecho con MappaGIS · {date}",
         comma: true,
         day_first: true,
     },
@@ -124,7 +124,7 @@ mod tests {
     fn english_is_the_sheet_as_it_was() {
         let en = SheetLanguage::ENGLISH;
         assert_eq!(en.headings, ["Sources", "Cartographic reference"]);
-        assert_eq!(en.credit, "Made with RustGIS · {date}");
+        assert_eq!(en.credit, "Made with MappaGIS · {date}");
         assert_eq!(en.reference(true), ["Projection: {projection}", "Datum: {datum} · Graticule: {grid}"]);
         assert_eq!(en.reference(false), ["Projection: {projection}", "Datum: {datum}"]);
         assert_eq!(en.projection_name("UTM zone 24S"), "UTM zone 24S");

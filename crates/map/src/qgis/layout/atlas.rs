@@ -1,4 +1,4 @@
-//! A QGIS layout's atlas as a RustGIS map series (piece 12c of #882, second part): on each page
+//! A QGIS layout's atlas as a MappaGIS map series (piece 12c of #882, second part): on each page
 //! with a map item following the atlas, the series steps the first such map's frame through the
 //! coverage layer's features, a page each, named by the field its page name expression names
 //! (the engine finds it among the layer's fields). Its `@atlas_pagename`, `@atlas_featurenumber`

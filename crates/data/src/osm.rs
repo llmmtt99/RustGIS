@@ -1048,7 +1048,7 @@ fn read_with_limits(file_name: &str, bytes: &[u8], text_limit: usize, min_ref_co
     if osm.capped {
         report
             .messages
-            .push(crate::loss::Note::loss(crate::loss::LossCode::DroppedOverLimit, "the extract is larger than RustGIS reads at once: the rest is left out (use a smaller extract; on the desktop, files over 256 MB open through GDAL when it is installed)"));
+            .push(crate::loss::Note::loss(crate::loss::LossCode::DroppedOverLimit, "the extract is larger than MappaGIS reads at once: the rest is left out (use a smaller extract; on the desktop, files over 256 MB open through GDAL when it is installed)"));
     }
     if osm.text_capped_nodes > 0 || osm.text_capped_ways > 0 || osm.text_capped_relations > 0 {
         let mut parts = Vec::new();

@@ -26,7 +26,7 @@ fn record(l: &rustgis_map::Layer) -> Result<(&rustgis_data::sync::Synced, &str),
     let (Some(synced), Some(path)) = (&l.synced, &l.dataset.source) else {
         if l.dataset.source.as_deref().is_some_and(rustgis_data::sync::is_syncable) && !l.is_streamed() {
             return Err(format!(
-                "{} has no record of its file as it was read (it was added before RustGIS kept one, a part of the file couldn't be read, or an older RustGIS saved the project): add the file again to compare it",
+                "{} has no record of its file as it was read (it was added before MappaGIS kept one, a part of the file couldn't be read, or an older MappaGIS saved the project): add the file again to compare it",
                 l.name
             ));
         }
@@ -124,7 +124,7 @@ pub(crate) fn publish_work(s: &Session, p: &Value) -> Result<super::exports::Wor
                         field.alias = was.alias.clone();
                     }
                 }
-                // In the system the file is read in, which a layer a project saved before RustGIS
+                // In the system the file is read in, which a layer a project saved before MappaGIS
                 // kept a file's own coordinates (held in longitude/latitude) takes with them.
                 read.held_in = read.coord_crs();
                 read

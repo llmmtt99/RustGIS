@@ -67,7 +67,7 @@ pub struct ArcgisSource {
     page: std::sync::atomic::AtomicUsize,
     /// Whether the layer's queries take standardized SQL (`MOD`), to sample a view.
     sample: bool,
-    /// The system its features are asked for and held in: the layer's own when RustGIS reads it
+    /// The system its features are asked for and held in: the layer's own when MappaGIS reads it
     /// ([`own_system`]), else longitude/latitude, as before.
     held: crate::raster::Crs,
     /// What places them in longitude/latitude, to test them against a view (none when held so).
@@ -217,7 +217,7 @@ pub fn open_now(remote: Arc<Remote>) -> Result<ArcgisSource> {
 
 /// The layer's own coordinate system, from its description's extent (`latestWkid`, else `wkid`),
 /// with what places it in longitude/latitude and the code read: `None` when it is
-/// longitude/latitude or one RustGIS can't read, which is asked for in longitude/latitude instead.
+/// longitude/latitude or one MappaGIS can't read, which is asked for in longitude/latitude instead.
 fn own_system(description: &serde_json::Value) -> Option<(crate::raster::Crs, crate::raster::Transformer, u32)> {
     let reference = description.pointer("/extent/spatialReference").or_else(|| description.get("sourceSpatialReference"))?;
     let (crs, code) = crate::filegdb::arcgis_code(reference)?;
@@ -236,7 +236,7 @@ fn shortfall(short: u64) -> Option<String> {
     })
 }
 
-/// The geometry a layer's description names (`geometryType`); none for a table or a kind RustGIS
+/// The geometry a layer's description names (`geometryType`); none for a table or a kind MappaGIS
 /// doesn't read.
 fn geometry_of(description: &serde_json::Value) -> Option<crate::GeometryType> {
     Some(match description.get("geometryType")?.as_str()? {
@@ -670,7 +670,7 @@ impl FeatureSource for ArcgisSource {
         &self.info
     }
 
-    /// The layer's own system when RustGIS reads it, else longitude/latitude.
+    /// The layer's own system when MappaGIS reads it, else longitude/latitude.
     fn coord_crs(&self) -> crate::raster::Crs {
         self.held
     }

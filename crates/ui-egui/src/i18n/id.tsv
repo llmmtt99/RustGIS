@@ -132,12 +132,12 @@ A mosaic takes at least one panel.	Mosaik memerlukan setidaknya satu panel.
 A mosaic takes at most {max} panels.	Mosaik memuat paling banyak {max} panel.
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	Nama atau kode EPSG, WKT, atau string PROJ; kosong: milik peta jika terproyeksi, jika tidak zona UTM di pusat tampilan
 a name, or owner/name such as giswqs/geospatial	nama, atau pemilik/nama seperti giswqs/geospatial
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	Endpoint bernama yang dapat Anda gunakan kembali. Kunci disimpan sampai RustGIS ditutup kecuali Anda memilih untuk mengingatnya di komputer ini; koneksi itu sendiri tidak pernah menyimpannya.
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	Endpoint bernama yang dapat Anda gunakan kembali. Kunci disimpan sampai MappaGIS ditutup kecuali Anda memilih untuk mengingatnya di komputer ini; koneksi itu sendiri tidak pernah menyimpannya.
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	Endpoint bernama yang dapat Anda gunakan kembali. Kata sandi dan kunci berlaku untuk sesi ini kecuali Anda memilih untuk mengingatnya di komputer ini; koneksi itu sendiri tidak pernah menyimpannya.
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	Endpoint bernama yang dapat Anda gunakan kembali. Kata sandi berlaku untuk sesi ini kecuali Anda memilih untuk mengingatnya di penyimpanan kata sandi komputer ini.
 A new GeoPackage	GeoPackage baru
 A new table in a GeoPackage	Tabel baru dalam GeoPackage
-a newer RustGIS saved them in a form this version can't read	RustGIS yang lebih baru menyimpannya dalam bentuk yang tidak dapat dibaca versi ini
+a newer MappaGIS saved them in a form this version can't read	MappaGIS yang lebih baru menyimpannya dalam bentuk yang tidak dapat dibaca versi ini
 A node cannot connect to itself.	Node tidak dapat terhubung ke dirinya sendiri.
 A notebook of text and command cells.	Buku catatan berisi sel teks dan sel perintah.
 a number	angka
@@ -203,8 +203,8 @@ A zone is a polygon layer's name or id.	Zona adalah nama atau id layer poligon.
 A5 Grid	Grid A5
 About	Tentang
 About plugins	Tentang plugin
-About RustGIS	Tentang RustGIS
-About RustGIS.	Tentang RustGIS.
+About MappaGIS	Tentang MappaGIS
+About MappaGIS.	Tentang MappaGIS.
 Above	Atas
 Above Left	Kiri Atas
 Above Right	Kanan Atas
@@ -434,8 +434,8 @@ Agent threads	Utas agen
 Agent threads stopped: {n}.	Utas agen dihentikan: {n}.
 Agent work	Agent work
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	Agen memiliki akses penuh: mereka dapat menjalankan skrip, tugas, model, dan plugin. Klik untuk menghentikan relay MCP
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	Agen di komputer ini masih dapat mengendalikan RustGIS: itu bukan bagian dari ekstensi. Klik statusnya di bilah status untuk menghentikannya.
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	Agen di komputer ini yang terhubung (Claude Code, Codex, Cursor, dan lainnya) bekerja pada peta yang terbuka di sini dengan alat RustGIS: mereka dapat membuka dan menyimpan file serta menggunakan web. Skrip dan pengelolaan plugin tetap nonaktif.
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	Agen di komputer ini masih dapat mengendalikan MappaGIS: itu bukan bagian dari ekstensi. Klik statusnya di bilah status untuk menghentikannya.
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	Agen di komputer ini yang terhubung (Claude Code, Codex, Cursor, dan lainnya) bekerja pada peta yang terbuka di sini dengan alat MappaGIS: mereka dapat membuka dan menyimpan file serta menggunakan web. Skrip dan pengelolaan plugin tetap nonaktif.
 Agents then run commands, change files and use the web on this computer without asking you.	Agen akan menjalankan perintah, mengubah file, dan menggunakan web di komputer ini tanpa bertanya kepada Anda.
 Agents without MCP can write a script (one command per line) to:	Agen tanpa MCP dapat menulis skrip (satu perintah per baris) untuk:
 Aggregate Points to A5	Agregasi Titik ke A5
@@ -467,12 +467,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	Izinkan Seleksi Fitur
 Allow only certain combinations of values across fields.	Izinkan hanya kombinasi nilai tertentu di antara kolom.
 Allow this action?	Izinkan tindakan ini?
-Allow this agent's RustGIS action?	Izinkan tindakan RustGIS dari agen ini?
+Allow this agent's MappaGIS action?	Izinkan tindakan MappaGIS dari agen ini?
 Along lines	Sepanjang garis
 Along Selected Line	Sepanjang Garis Terpilih
 Alpine	Alpen
 Also opens supported files and creates new exports in the saved project's folder.	Juga membuka berkas yang didukung dan membuat ekspor baru di folder proyek yang disimpan.
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	Juga menggunakan berkas, internet, skrip, dan plugin terpasang hingga RustGIS ditutup. Berkas yang dilindungi, SQL, dan perubahan pengaturan aplikasi tetap meminta izin.
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	Juga menggunakan berkas, internet, skrip, dan plugin terpasang hingga MappaGIS ditutup. Berkas yang dilindungi, SQL, dan perubahan pengaturan aplikasi tetap meminta izin.
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -485,11 +485,11 @@ Always	Selalu
 Always allow	Selalu izinkan
 Always on a box	Selalu pada kotak
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3, atau layanan yang kompatibel dengan S3 (MinIO, Cloudflare R2, Wasabi…) melalui endpoint-nya. Kunci disimpan hingga RustGIS ditutup; koneksi tersimpan menyimpan nama, endpoint, dan wilayahnya, tidak pernah rahasianya.
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3, atau layanan yang kompatibel dengan S3 (MinIO, Cloudflare R2, Wasabi…) melalui endpoint-nya. Kunci disimpan hingga MappaGIS ditutup; koneksi tersimpan menyimpan nama, endpoint, dan wilayahnya, tidak pernah rahasianya.
 Ambient	Cahaya sekitar
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	Sebuah tindakan menunggu persetujuan Anda.
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	Agen terhubung saat dimulai, setelah RustGIS ditambahkan ke dalamnya. Agen yang menggunakan HTTP tidak tetap terhubung: hanya panggilannya yang tampil di sini.
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	Agen terhubung saat dimulai, setelah MappaGIS ditambahkan ke dalamnya. Agen yang menggunakan HTTP tidak tetap terhubung: hanya panggilannya yang tampil di sini.
 An agent on this computer asks to:	Agen di komputer ini meminta untuk:
 An agent's own shell, files and web access follow that agent's permissions.	Shell, berkas, dan akses web milik agen sendiri mengikuti izin agen tersebut.
 An API key in the URL path is saved as typed, not in the credential store.	Kunci API di jalur URL disimpan seperti yang diketik, bukan di penyimpanan kredensial.
@@ -522,7 +522,7 @@ Annotate	Anotasi
 Annotation export uses GeoJSON.	Ekspor anotasi menggunakan GeoJSON.
 Annotations	Anotasi
 Another AI…	AI lain…
-another copy of RustGIS kept its preferences busy	salinan RustGIS lain sedang memakai preferensinya
+another copy of MappaGIS kept its preferences busy	salinan MappaGIS lain sedang memakai preferensinya
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	File lain yang dijatuhkan tidak dibuka: jatuhkan lagi setelah Anda menjawab soal perubahan yang belum disimpan.
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	File lain tidak dibuka: buka lagi setelah Anda menjawab soal perubahan yang belum disimpan.
 Another layer has a listed layer's name: rename one of them	Layer lain memiliki nama layer yang tercantum: ganti nama salah satunya
@@ -593,9 +593,9 @@ As listed	Sesuai daftar
 As percentages	Sebagai persentase
 As the provider counts them, under the last reply. Some servers don't say.	Sesuai hitungan penyedia, di bawah balasan terakhir. Beberapa server tidak memberitahukannya.
 Ask	Tanya
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	Ajukan pertanyaan tentang data Anda, atau jelaskan apa yang harus dilakukan pada peta. Asisten menjalankan perintah RustGIS untuk Anda. Perubahan pada proyek dapat diurungkan; berkas yang ditulisnya tidak.
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	Ajukan pertanyaan tentang data Anda, atau jelaskan apa yang harus dilakukan pada peta. Asisten menjalankan perintah MappaGIS untuk Anda. Perubahan pada proyek dapat diurungkan; berkas yang ditulisnya tidak.
 Ask about the map, or tell it what to do…	Tanyakan tentang peta, atau beri tahu apa yang harus dilakukan…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	Tanyakan tentang peta, atau beri tahu Asisten apa yang harus dilakukan dengannya. Asisten menjalankan perintah RustGIS untuk Anda. Perubahan pada proyek dapat diurungkan; file yang ditulisnya tidak.
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	Tanyakan tentang peta, atau beri tahu Asisten apa yang harus dilakukan dengannya. Asisten menjalankan perintah MappaGIS untuk Anda. Perubahan pada proyek dapat diurungkan; file yang ditulisnya tidak.
 Ask about your data, or tell the assistant what to do with the map.	Tanyakan tentang data Anda, atau beri tahu asisten apa yang harus dilakukan pada peta.
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	Minta OpenRouter mengecualikan endpoint yang mengumpulkan data permintaan. Menonaktifkan ini mengizinkan lebih banyak endpoint, sesuai pengaturan akun OpenRouter Anda.
 Ask Which Layers to Add	Tanyakan Layer yang Ditambahkan
@@ -1145,7 +1145,7 @@ Colormap	Peta Warna
 Colors from the raster's own color table.	Warna dari tabel warna raster itu sendiri.
 Colour	Warna
 Colour ramps	Ramp warna
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	Ramp warna (RustGIS, QGIS, GDAL, GMT)
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	Ramp warna (MappaGIS, QGIS, GDAL, GMT)
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	Warnai hingga kepadatan pilihan Anda, agar peta beberapa tempat dapat dibandingkan. Mati: hingga tempat terpadat di tampilan.
 Coloured light	Cahaya berwarna
 Colours	Warna
@@ -1192,7 +1192,7 @@ Connect to S3	Hubungkan ke S3
 Connect, or pick a layer	Hubungkan, atau pilih layer
 Connected agent access	Akses agen terhubung
 Connected agent approval	Persetujuan agen terhubung
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	Agen terhubung dan skrip yang dikirim melalui jembatan file dapat bekerja pada peta yang terbuka. Pilihan diingat di setiap peluncuran; Akses penuh berlaku sampai RustGIS ditutup.
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	Agen terhubung dan skrip yang dikirim melalui jembatan file dapat bekerja pada peta yang terbuka. Pilihan diingat di setiap peluncuran; Akses penuh berlaku sampai MappaGIS ditutup.
 Connected agents: {n}	Agen terhubung: {n}
 Connected agents: {n} ({names})	Agen terhubung: {n} ({names})
 Connected for editing: {db}	Terhubung untuk penyuntingan: {db}
@@ -1520,7 +1520,7 @@ Delete Task	Hapus Tugas
 Delete Task Step	Hapus Langkah Tugas
 Delete the certificate option from Options and tick Trust the server's certificate instead	Hapus opsi sertifikat dari Opsi dan centang Percayai sertifikat server sebagai gantinya
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	Hapus opsi sertifikat dari Opsi: membiarkan Percayai sertifikat server tidak dicentang memberikan hasil yang sama
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	Hapus runner GeoLibre yang dipasang RustGIS. Pasang lagi kapan saja.
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	Hapus runner GeoLibre yang dipasang MappaGIS. Pasang lagi kapan saja.
 Delete the layout {name}?	Hapus tata letak {name}?
 Delete the map {name}?	Hapus peta {name}?
 Delete the selected features.	Hapus fitur terpilih.
@@ -1844,7 +1844,7 @@ Elevation model	Model elevasi
 Elevation profile	Profil elevasi
 Elevation profiles along lines, cross sections and more.	Profil elevasi di sepanjang garis, penampang melintang, dan lainnya.
 Elevation Raster	Raster Elevasi
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	Permintaan yang memenuhi syarat di RustGIS menggunakan paket ChatGPT Anda. Anda dapat mengelola penggunaan di pengaturan ChatGPT.
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	Permintaan yang memenuhi syarat di MappaGIS menggunakan paket ChatGPT Anda. Anda dapat mengelola penggunaan di pengaturan ChatGPT.
 Ellipse	Elips
 Embedded sessions open peer project JSON only	Sesi tertanam hanya membuka JSON proyek peer
 Embedded sessions receive projects from the host page	Sesi tertanam menerima proyek dari halaman host
@@ -1997,7 +1997,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	Mengekspor
 Export…	Ekspor…
 Expression	Ekspresi
 Extensions	Ekstensi
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	Ekstensi adalah bagian opsional RustGIS: tidak ada yang perlu diunduh. Nonaktifkan salah satunya untuk menyembunyikan tombol dan perintahnya.
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	Ekstensi adalah bagian opsional MappaGIS: tidak ada yang perlu diunduh. Nonaktifkan salah satunya untuk menyembunyikan tombol dan perintahnya.
 Extensions…	Ekstensi…
 Extent	Cakupan
 Extent in	Cakupan dalam
@@ -2120,7 +2120,7 @@ Find any command by name (Ctrl+K).	Temukan perintah apa pun berdasarkan nama (Ct
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	Temukan file setiap ubin untuk semua tahun; Tambah tahun menampilkannya sebagai satu layer yang mengikuti penggeser waktu
 Find Items	Cari Item
 Find Place	Cari Tempat
-Find plugins in the RustGIS plugin registry.	Temukan plugin di registri plugin RustGIS.
+Find plugins in the MappaGIS plugin registry.	Temukan plugin di registri plugin MappaGIS.
 Find Similar	Cari yang Mirip
 Find Tools	Cari Alat
 Finding routes…	Mencari rute…
@@ -2177,7 +2177,7 @@ Font	Fon
 font URL has no file name	URL font tidak memiliki nama file
 Footprint	Jejak
 for a store that doesn't say	untuk penyimpanan yang tidak menyebutkannya
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	Untuk ArcGIS Online, ID klien adalah aplikasi milik RustGIS. Untuk portal ArcGIS Enterprise, daftarkan aplikasi OAuth di portal tersebut (Content › New item › Developer credentials) dengan URL pengalihan {redirect}, lalu berikan ID kliennya.
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	Untuk ArcGIS Online, ID klien adalah aplikasi milik MappaGIS. Untuk portal ArcGIS Enterprise, daftarkan aplikasi OAuth di portal tersebut (Content › New item › Developer credentials) dengan URL pengalihan {redirect}, lalu berikan ID kliennya.
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	Untuk img1.tiff, sarankan img1.geojson. Pilih lokasinya di dialog simpan.
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	Untuk asisten di panel ini. Agen yang terhubung dan jendela agen mempertahankan pengaturannya sendiri.
 for the layers that change with time, as they list their times (2024-06-01, 1995)	untuk layer yang berubah menurut waktu, sesuai waktu yang didaftarkannya (2024-06-01, 1995)
@@ -2197,8 +2197,8 @@ format is pdf, png or svg	format adalah pdf, png, atau svg
 Formatted	Terformat
 Formula	Rumus
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	Ditemukan di komputer ini: {names}. Anda dapat menghubungkan salah satunya untuk bekerja pada peta ini dengan proses masuknya sendiri, berdampingan dengan asisten di sini.
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	Ditemukan: {names}. Pekerjaan agen disimpan di Documents › RustGIS › Agent work.
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	Ditemukan: {names}. Agen bekerja pada peta ini dengan alat RustGIS dan alatnya sendiri (web, skrip, file), di folder miliknya yang disimpan di Dokumen › RustGIS › Agent work. Agen meminta izin Anda sebelum setiap tindakan.
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	Ditemukan: {names}. Pekerjaan agen disimpan di Documents › MappaGIS › Agent work.
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	Ditemukan: {names}. Agen bekerja pada peta ini dengan alat MappaGIS dan alatnya sendiri (web, skrip, file), di folder miliknya yang disimpan di Dokumen › MappaGIS › Agent work. Agen meminta izin Anda sebelum setiap tindakan.
 Fr	Jm
 fraction dropped	pecahan dibuang
 Frame	Bingkai
@@ -2475,7 +2475,7 @@ How near on the page a point must lie to be drawn apart.	Seberapa dekat sebuah t
 How near on the page a point must lie to join a cluster.	Seberapa dekat sebuah titik di halaman agar bergabung ke klaster.
 How near points are drawn apart, and how.	Seberapa dekat titik digeser terpisah, dan caranya.
 How near points join, and the clusters' symbol.	Seberapa dekat titik bergabung, dan simbol klaster.
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	Seberapa sering RustGIS menyimpan salinan pekerjaan yang belum disimpan, untuk ditawarkan kembali setelah crash.
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	Seberapa sering MappaGIS menyimpan salinan pekerjaan yang belum disimpan, untuk ditawarkan kembali setelah crash.
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	Seberapa lembut tepi bayangan yang dihasilkan: setengah ukuran tampak matahari, dari 0,5° (tajam) hingga 15°
 How tall the line and polygon patches are, in points at the default text size	Tinggi patch garis dan poligon, dalam poin pada ukuran teks bawaan
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	Cara membaca permukaan tanah antara pengamat dan sel: sel tempat setiap titik berada, atau di antara pusat-pusat sel. Di antara sel juga merupakan perkiraan, tetapi lebih dekat pada permukaan yang menggembung, seperti bukit yang dilihat dari puncaknya, di mana sel terdekat dapat menyembunyikan sel tepat di dalam cakrawala.
@@ -2572,7 +2572,7 @@ In place, holding a {w} × {h} overview	Di tempat, dengan ikhtisar {w} × {h}
 In Progress	Sedang Berjalan
 in progress	sedang berjalan
 In project	Dalam proyek
-In RustGIS, it can:	Di RustGIS, plugin ini dapat:
+In MappaGIS, it can:	Di MappaGIS, plugin ini dapat:
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	Di browser, pilih .shp dan .dbf sekaligus beserta file pendampingnya, atau pilih ZIP. Penggantian berlaku untuk setiap Shapefile di dalam ZIP.
 In the coordinate system's units, or degrees without one	Dalam satuan sistem koordinat, atau derajat jika tidak ada
 In the coordinate system's units: metres for UTM.	Dalam satuan sistem koordinat: meter untuk UTM.
@@ -2705,7 +2705,7 @@ its default	nilai bawaannya
 Its default: {default}. Its times: {times}	Bawaannya: {default}. Waktunya: {times}
 its drawing thread ended unexpectedly	thread penggambarannya berakhir secara tak terduga
 Its file isn't open.	File-nya tidak terbuka.
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	Firewall-nya ({firewall}) memblokir RustGIS. Layanan ini mungkin hanya mengizinkan beberapa aplikasi: hubungi administratornya dan kirimkan detail di bawah.
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	Firewall-nya ({firewall}) memblokir MappaGIS. Layanan ini mungkin hanya mengizinkan beberapa aplikasi: hubungi administratornya dan kirimkan detail di bawah.
 its layer was removed	layernya dihapus
 Its own colour for its text and lines; off, the default dark grey	Warna sendiri untuk teks dan garisnya; nonaktif, abu-abu gelap bawaan
 Its place is not shown in the frame	Tempatnya tidak ditampilkan di bingkai
@@ -2755,12 +2755,12 @@ Keep Them	Pertahankan
 Keep this endpoint under Data Sources › Connections, without its password or keys	Simpan endpoint ini di Sumber Data › Koneksi, tanpa kata sandi atau kuncinya
 Keep this result	Simpan hasil ini
 Keep Tool	Pertahankan Alat
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	Tetap gunakan Claude Code, Codex, Cursor, atau agen lain di terminal atau aplikasinya sendiri, dengan proses masuknya sendiri. Agen bekerja pada peta yang terbuka di sini dengan alat RustGIS.
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	Tetap gunakan Claude Code, Codex, Cursor, atau agen lain di terminal atau aplikasinya sendiri, dengan proses masuknya sendiri. Agen bekerja pada peta yang terbuka di sini dengan alat MappaGIS.
 Keep value	Simpan nilai
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	Menyimpan ID kunci akses dan kunci akses rahasia di penyimpanan kredensial komputer ini, tidak pernah di koneksi atau proyek.
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	Menyimpan bagian dua layer poligon yang hanya dicakup salah satunya, dengan atribut layer tersebut.
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	Menyimpan token di penyimpanan kredensial sistem, sehingga tetap ada saat RustGIS dimulai lagi. Jika tidak dicentang, token yang diingat sebelumnya dihapus saat Anda menyimpan token lain.
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	Menyimpan nama pengguna dan kata sandi di penyimpanan kredensial sistem, sehingga RustGIS otomatis masuk saat dijalankan lagi. Bukan untuk akun dengan autentikasi dua faktor. Jika tidak dicentang, proses masuk yang diingat sebelumnya dihapus saat Anda masuk.
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	Menyimpan token di penyimpanan kredensial sistem, sehingga tetap ada saat MappaGIS dimulai lagi. Jika tidak dicentang, token yang diingat sebelumnya dihapus saat Anda menyimpan token lain.
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	Menyimpan nama pengguna dan kata sandi di penyimpanan kredensial sistem, sehingga MappaGIS otomatis masuk saat dijalankan lagi. Bukan untuk akun dengan autentikasi dua faktor. Jika tidak dicentang, proses masuk yang diingat sebelumnya dihapus saat Anda masuk.
 Kept in the order you give them, with ▲ and ▼	Disimpan dalam urutan yang Anda berikan, dengan ▲ dan ▼
 Kernel Density	Kepadatan Kernel
 Kernel Type	Jenis Kernel
@@ -2906,7 +2906,7 @@ Length {length} · gain {gain} · loss {loss}	Panjang {length} · naik {gain} ·
 Less	Lebih sedikit
 Let the assistant hand tasks to agents on this computer	Izinkan asisten menyerahkan tugas ke agen di komputer ini
 Let the legend share its rows out among its columns again	Biarkan legenda membagi lagi barisnya ke kolom-kolomnya
-Let your Agents Control RustGIS	Biarkan agen Anda mengendalikan RustGIS
+Let your Agents Control MappaGIS	Biarkan agen Anda mengendalikan MappaGIS
 Letter spacing	Spasi huruf
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	Tanggul, teras, dan saluran dangkal pada lahan yang lebih datar dari 4°, diterangi menurut tingginya di atas lahan sekitarnya, dari 0 (tidak ada) hingga 1
 Level	Tingkat
@@ -2983,7 +2983,7 @@ List this class in the legend	Cantumkan kelas ini di legenda
 List this layer in the legend	Cantumkan layer ini di legenda
 List what it holds	Daftar isinya
 List {class} of {name}	Cantumkan {class} dari {name}
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	Dicantumkan untuk penemuan: RustGIS belum dapat membaca dataset ini. Data dan makalahnya ditautkan di atas.
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	Dicantumkan untuk penemuan: MappaGIS belum dapat membaca dataset ini. Data dan makalahnya ditautkan di atas.
 Listing datasets…	Mendaftar dataset…
 Listing…	Membuat daftar…
 Lit	Terang
@@ -3058,8 +3058,8 @@ Low Percentile	Persentil Rendah
 Lower Priority	Prioritas Lebih Rendah
 Lowest Elevation	Elevasi Terendah
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	Dibuat di RustGIS: sampel, gambar, dan keluaran alat
-Made with RustGIS · {date}	Dibuat dengan RustGIS · {date}
+Made in MappaGIS: samples, drawings and tool outputs	Dibuat di MappaGIS: sampel, gambar, dan keluaran alat
+Made with MappaGIS · {date}	Dibuat dengan MappaGIS · {date}
 Magnifier	Kaca Pembesar
 Major Lakes	Danau Utama
 Major Rivers	Sungai Utama
@@ -3169,7 +3169,7 @@ Measurement units must be metric or imperial	Satuan pengukuran harus metrik atau
 Measurements so far.	Pengukuran sejauh ini.
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	Mengukur segmen 10-85 dan, bersama basin, segmen sentroid dari setiap alur aliran terpanjang: panjang, ketinggian hulu dan hilir, serta kemiringan rata-rata, dibaca dari model elevasi.
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	Mengukur biaya dan panjang jalur termurah menyusuri jaringan garis dari setiap asal ke setiap tujuan.
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	Batas memori untuk membaca semua fitur dari sumber yang dapat dibaca per bagian, hingga tiga perempat memori dikurangi yang digunakan RustGIS.
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	Batas memori untuk membaca semua fitur dari sumber yang dapat dibaca per bagian, hingga tiga perempat memori dikurangi yang digunakan MappaGIS.
 Mensuration	Mensurasi
 Mensuration Tools	Alat Mensurasi
 Merge	Gabungkan
@@ -3260,7 +3260,7 @@ More room between the middle and the ring, or between a grid's places.	Lebih leg
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	Lebih dari satu koneksi tersimpan dapat membaca bucket ini. Pilih koneksi yang membaca masing-masing; sumber proyek yang membacanya tetap tertutup sampai Anda memilih.
 more than {bound}	lebih dari {bound}
 more than {n}	lebih dari {n}
-More unsaved changes will be offered next time RustGIS starts.	Perubahan belum disimpan lainnya akan ditawarkan saat RustGIS dimulai berikutnya.
+More unsaved changes will be offered next time MappaGIS starts.	Perubahan belum disimpan lainnya akan ditawarkan saat MappaGIS dimulai berikutnya.
 Morocco	Maroko
 Mosaic	Mosaik
 Mosaic images into an orthomosaic	Mosaikkan citra menjadi ortomosaik
@@ -3347,7 +3347,7 @@ Nearest cell	Sel terdekat
 Nearest Neighbor	Tetangga Terdekat
 Neatline	Garis Batas (Neatline)
 Needed to make a token from a password	Diperlukan untuk membuat token dari kata sandi
-Needs RustGIS {min}	Memerlukan RustGIS {min}
+Needs MappaGIS {min}	Memerlukan MappaGIS {min}
 Needs three or more bands.	Memerlukan tiga band atau lebih.
 Needs two or more numeric fields.	Memerlukan dua kolom numerik atau lebih.
 Needs {what}, which isn't given: {place}.	Memerlukan {what}, yang tidak diberikan: {place}.
@@ -3442,7 +3442,7 @@ no data	tidak ada data
 No data at the points picked.	Tidak ada data di titik yang dipilih.
 No data cube matches	Tidak ada kubus data yang cocok
 No datasets match.	Tidak ada dataset yang cocok.
-No datasets with data RustGIS can add	Tidak ada dataset dengan data yang dapat ditambahkan RustGIS
+No datasets with data MappaGIS can add	Tidak ada dataset dengan data yang dapat ditambahkan MappaGIS
 no date in the name	tidak ada tanggal di nama
 No diagnostic entries match this filter.	Tidak ada entri diagnostik yang cocok dengan filter ini.
 no document	tidak ada dokumen
@@ -3561,9 +3561,9 @@ Not a GeoLibre project	Bukan proyek GeoLibre
 not a number	bukan angka
 Not a number: {fields}	Bukan angka: {fields}
 not a picture	bukan gambar
-not a RustGIS layout	bukan tata letak RustGIS
-Not a RustGIS project	Bukan proyek RustGIS
-not a RustGIS project	bukan proyek RustGIS
+not a MappaGIS layout	bukan tata letak MappaGIS
+Not a MappaGIS project	Bukan proyek MappaGIS
+not a MappaGIS project	bukan proyek MappaGIS
 not a UTM or MGRS grid reference	bukan referensi grid UTM atau MGRS
 not a valid request address	bukan alamat permintaan yang valid
 not a value the field holds	bukan nilai yang dimuat kolom
@@ -3587,7 +3587,7 @@ not needed	tidak diperlukan
 Not Now	Nanti Saja
 Not now	Nanti saja
 Not numbers	Bukan angka
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	Tidak di ponsel: alat-alat ini berjalan sebagai program tersendiri, yang tidak dapat dijalankan ponsel. Gunakan di RustGIS pada komputer.
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	Tidak di ponsel: alat-alat ini berjalan sebagai program tersendiri, yang tidak dapat dijalankan ponsel. Gunakan di MappaGIS pada komputer.
 Not opened: answer about the unsaved changes first, then open it again.	Tidak dibuka: jawab soal perubahan yang belum disimpan terlebih dahulu, lalu buka lagi.
 Not run, because another project opened: {commands}.	Tidak dijalankan, karena proyek lain dibuka: {commands}.
 Not sandboxed	Tanpa sandbox
@@ -3681,9 +3681,9 @@ One per line: code=name	Satu per baris: kode=nama
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	Satu gambar tampilan: simbol dan label tidak terpotong di tepi ubin, dan layanan ditanya sekali per tampilan. Digambar dalam ubin di globe, pada peta miring, atau dalam proyeksi yang tidak ditawarkan layanan.
 One row	Satu baris
 One set of unsaved changes is damaged.	Satu set perubahan belum disimpan rusak.
-One set of unsaved changes needs a newer version of RustGIS.	Satu set perubahan belum disimpan memerlukan RustGIS versi lebih baru.
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	Satu set perubahan belum disimpan memerlukan RustGIS versi lebih baru. Satu set perubahan belum disimpan rusak.
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	Satu set perubahan belum disimpan memerlukan RustGIS versi lebih baru. {damaged} set perubahan belum disimpan rusak.
+One set of unsaved changes needs a newer version of MappaGIS.	Satu set perubahan belum disimpan memerlukan MappaGIS versi lebih baru.
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	Satu set perubahan belum disimpan memerlukan MappaGIS versi lebih baru. Satu set perubahan belum disimpan rusak.
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	Satu set perubahan belum disimpan memerlukan MappaGIS versi lebih baru. {damaged} set perubahan belum disimpan rusak.
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	Satu goresan, dari simbol. Tambahkan goresan untuk casing, garis paralel, dan offset.
 One-time code	Kode sekali pakai
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	Hanya arsip ubin yang dibaca dari file (PMTiles atau MBTiles) yang dapat diperbaiki.
@@ -3712,7 +3712,7 @@ open a layout first	buka tata letak terlebih dahulu
 Open a layout first.	Buka tata letak terlebih dahulu.
 Open a model file (*.model.json)	Buka file model (*.model.json)
 Open a model of this project	Buka model dari proyek ini
-Open a RustGIS or Jupyter notebook.	Buka notebook RustGIS atau Jupyter.
+Open a MappaGIS or Jupyter notebook.	Buka notebook MappaGIS atau Jupyter.
 open a standalone table first	buka tabel mandiri terlebih dahulu
 Open an attribute table first.	Buka tabel atribut terlebih dahulu.
 Open an offline area to edit.	Buka area offline untuk disunting.
@@ -3743,7 +3743,7 @@ Open the layer's attribute table.	Buka tabel atribut layer.
 Open the layer's table.	Buka tabel layer.
 Open the plugin's panel.	Buka panel plugin.
 Open the Release Page	Buka Halaman Rilis
-Open the RustGIS user guide.	Buka panduan pengguna RustGIS.
+Open the MappaGIS user guide.	Buka panduan pengguna MappaGIS.
 Open the selected layer's table.	Buka tabel layer terpilih.
 Open the Symbology pane.	Buka panel Simbologi.
 Open the task's steps	Buka langkah-langkah tugas
@@ -4001,9 +4001,9 @@ Plugin Panel State	Status Panel Plugin
 Plugin registry	Registri plugin
 Plugins	Plugin
 Plugins are .rgplugin files. Install only plugins from people you trust.	Plugin adalah file .rgplugin. Pasang hanya plugin dari orang yang Anda percaya.
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	Plugin tidak dapat dipasang di iOS: Apple tidak mengizinkan aplikasi mengunduh kode yang menambah fungsinya. Gunakan di RustGIS pada komputer atau di browser.
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	Plugin tidak dapat dipasang di iOS: Apple tidak mengizinkan aplikasi mengunduh kode yang menambah fungsinya. Gunakan di MappaGIS pada komputer atau di browser.
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	Plugin bertanda "Tanpa sandbox" berjalan sebagai program di komputer Anda dan dapat melakukan apa pun yang dapat Anda lakukan.
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	Plugin berjalan di sandbox: plugin tidak dapat mengakses file Anda atau jaringan, dan hanya mengubah proyek melalui perintah RustGIS sendiri, dalam batas izin yang Anda setujui.
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	Plugin berjalan di sandbox: plugin tidak dapat mengakses file Anda atau jaringan, dan hanya mengubah proyek melalui perintah MappaGIS sendiri, dalam batas izin yang Anda setujui.
 Plugins › Extensions	Plugin › Ekstensi
 PMTiles archive	Arsip PMTiles
 PNG	PNG
@@ -4116,7 +4116,7 @@ projected system (EPSG:32616), or degrees	sistem terproyeksi (EPSG:32616), atau 
 Projected, on a map projection	Terproyeksi, pada proyeksi peta
 Projection	Proyeksi
 Projections	Proyeksi
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	Proyek dan data JSON (RustGIS, QGIS, GeoLibre)
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	Proyek dan data JSON (MappaGIS, QGIS, GeoLibre)
 Properties	Properti
 Properties…	Properti…
 Property	Properti
@@ -4214,7 +4214,7 @@ Read the picture from a PNG or JPEG file, and remember the file	Baca gambar dari
 Read the points in the view, coloured by their principal components	Baca titik di tampilan, diwarnai menurut komponen utamanya
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	Baca ulang sumber lokal layer yang dipilih. Folder dimuat ulang hanya saat Anda memilih Muat Ulang Data; folder tidak dipantau. Urungkan memulihkan data dan konfigurasi dalam memori, bukan file yang tertimpa atau isi streaming historis.
 Read the user guide	Membaca panduan pengguna
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	Membaca file granule memerlukan token Earthdata Login, yang berlaku untuk setiap DAAC NASA. Token disimpan hingga RustGIS ditutup kecuali Anda mencentang Ingat, tidak pernah di dalam proyek, dan hanya dikirim ke server data Earthdata NASA.
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	Membaca file granule memerlukan token Earthdata Login, yang berlaku untuk setiap DAAC NASA. Token disimpan hingga MappaGIS ditutup kecuali Anda mencentang Ingat, tidak pernah di dalam proyek, dan hanya dikirim ke server data Earthdata NASA.
 Reading dates…	Membaca tanggal…
 Reading for {command}…	Membaca untuk {command}…
 Reading full-resolution pixel…	Membaca piksel resolusi penuh…
@@ -4507,44 +4507,44 @@ Running…	Berjalan…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	Proses dengan penyedia ini tidak lagi dijeda berdasarkan langkahnya. Pengaturan dapat mengaktifkannya kembali.
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	Menjalankan {agent} di komputer ini. Proses masuk, batas, dan biayanya sendiri berlaku. Akses shell, file, dan web-nya mengikuti izinnya.
 Russia	Rusia
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	Tindakan RustGIS: {access} Akses shell, file, dan web milik agen sendiri mengikuti izinnya.
-RustGIS bookmarks	Penanda RustGIS
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	RustGIS tidak dapat memastikan bahwa kunci yang disimpan sebelumnya telah dihapus dari keychain sistem.
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS tidak dapat menyimpan daftar alat GeoLibre; daftar akan dibuat lagi pada kunjungan berikutnya
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS tidak dapat membuka {file}, sehingga perubahan Anda hingga simpan otomatis terakhir akan dibuka sebagai salinan terpisah.
-RustGIS couldn't reach the server.	RustGIS tidak dapat menjangkau server.
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS tidak dapat mencatat beberapa perubahan, jadi menyimpan salinan pemulihan baru.
-RustGIS couldn't record which changes are missing. {error}	RustGIS tidak dapat mencatat perubahan mana yang hilang. {error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS tidak dapat menyisihkan catatan asli perubahan Anda.
-RustGIS deep learning package	Paket deep learning RustGIS
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	RustGIS tidak ditutup dengan benar terakhir kali, jadi RustGIS dimulai dengan World Atlas, bukan proyek awal Anda. Buka proyek dari menu Proyek saat Anda siap.
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS tidak memiliki alat ini. Instal alat asalnya, atau hapus node ini.
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS tertinggal dalam mencatat perubahan, jadi menyimpan salinan pemulihan baru.
-RustGIS field package	Paket lapangan RustGIS
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS adalah SIG bebas dan sumber terbuka yang ditulis dalam Rust murni. Aplikasi ini berjalan di desktop dan di peramban, dan setiap tindakan adalah perintah yang juga dapat Anda jalankan dari baris perintah.
-RustGIS is closing	RustGIS sedang ditutup
-RustGIS items	Item RustGIS
-RustGIS layer file	File layer RustGIS
-RustGIS layers, maps and projects	Layer, peta, dan proyek RustGIS
-RustGIS layout	Tata letak RustGIS
-RustGIS maps and projects	Peta dan proyek RustGIS
-RustGIS model	Model RustGIS
-RustGIS or Jupyter notebook	Notebook RustGIS atau Jupyter
-RustGIS plugin	Plugin RustGIS
-RustGIS presentation	Presentasi RustGIS
-RustGIS project	Proyek RustGIS
-RustGIS project template	Templat proyek RustGIS
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	RustGIS mengalami kesalahan internal terakhir kali. Detailnya ada di {path}; lampirkan ke laporan bug.
-RustGIS report or report template	Laporan atau templat laporan RustGIS
-RustGIS runs it and writes the outcome to:	RustGIS menjalankannya dan menulis hasilnya ke:
-RustGIS styles	Gaya RustGIS
-RustGIS task	Tugas RustGIS
-RustGIS was updated to {version}.	RustGIS telah diperbarui ke {version}.
-RustGIS {latest} is available.	RustGIS {latest} tersedia.
-RustGIS {version} installs when RustGIS closes.	RustGIS {version} dipasang saat RustGIS ditutup.
-RustGIS {version} is the latest version.	RustGIS {version} adalah versi terbaru.
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version} tidak terpasang: coba lagi dari Bantuan › Periksa Pembaruan, atau pasang dari halaman rilis.
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	Tindakan MappaGIS: {access} Akses shell, file, dan web milik agen sendiri mengikuti izinnya.
+MappaGIS bookmarks	Penanda MappaGIS
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	MappaGIS tidak dapat memastikan bahwa kunci yang disimpan sebelumnya telah dihapus dari keychain sistem.
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS tidak dapat menyimpan daftar alat GeoLibre; daftar akan dibuat lagi pada kunjungan berikutnya
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS tidak dapat membuka {file}, sehingga perubahan Anda hingga simpan otomatis terakhir akan dibuka sebagai salinan terpisah.
+MappaGIS couldn't reach the server.	MappaGIS tidak dapat menjangkau server.
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS tidak dapat mencatat beberapa perubahan, jadi menyimpan salinan pemulihan baru.
+MappaGIS couldn't record which changes are missing. {error}	MappaGIS tidak dapat mencatat perubahan mana yang hilang. {error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS tidak dapat menyisihkan catatan asli perubahan Anda.
+MappaGIS deep learning package	Paket deep learning MappaGIS
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	MappaGIS tidak ditutup dengan benar terakhir kali, jadi MappaGIS dimulai dengan World Atlas, bukan proyek awal Anda. Buka proyek dari menu Proyek saat Anda siap.
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS tidak memiliki alat ini. Instal alat asalnya, atau hapus node ini.
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS tertinggal dalam mencatat perubahan, jadi menyimpan salinan pemulihan baru.
+MappaGIS field package	Paket lapangan MappaGIS
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS adalah SIG bebas dan sumber terbuka yang ditulis dalam Rust murni. Aplikasi ini berjalan di desktop dan di peramban, dan setiap tindakan adalah perintah yang juga dapat Anda jalankan dari baris perintah.
+MappaGIS is closing	MappaGIS sedang ditutup
+MappaGIS items	Item MappaGIS
+MappaGIS layer file	File layer MappaGIS
+MappaGIS layers, maps and projects	Layer, peta, dan proyek MappaGIS
+MappaGIS layout	Tata letak MappaGIS
+MappaGIS maps and projects	Peta dan proyek MappaGIS
+MappaGIS model	Model MappaGIS
+MappaGIS or Jupyter notebook	Notebook MappaGIS atau Jupyter
+MappaGIS plugin	Plugin MappaGIS
+MappaGIS presentation	Presentasi MappaGIS
+MappaGIS project	Proyek MappaGIS
+MappaGIS project template	Templat proyek MappaGIS
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	MappaGIS mengalami kesalahan internal terakhir kali. Detailnya ada di {path}; lampirkan ke laporan bug.
+MappaGIS report or report template	Laporan atau templat laporan MappaGIS
+MappaGIS runs it and writes the outcome to:	MappaGIS menjalankannya dan menulis hasilnya ke:
+MappaGIS styles	Gaya MappaGIS
+MappaGIS task	Tugas MappaGIS
+MappaGIS was updated to {version}.	MappaGIS telah diperbarui ke {version}.
+MappaGIS {latest} is available.	MappaGIS {latest} tersedia.
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS {version} dipasang saat MappaGIS ditutup.
+MappaGIS {version} is the latest version.	MappaGIS {version} adalah versi terbaru.
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version} tidak terpasang: coba lagi dari Bantuan › Periksa Pembaruan, atau pasang dari halaman rilis.
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4560,7 +4560,7 @@ S3…	S3…
 Sa	Sb
 Same	Sama
 Sample data (Natural Earth)	Data contoh (Natural Earth)
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	Data contoh © Natural Earth (domain publik). RustGIS dilisensikan di bawah Apache-2.0.
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	Data contoh © Natural Earth (domain publik). MappaGIS dilisensikan di bawah Apache-2.0.
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	Data contoh: Natural Earth (domain publik). Dilisensikan di bawah Apache-2.0.
 Sans-serif	Sans-serif
 Satellite Embedding Change	Perubahan Embedding Satelit
@@ -4761,7 +4761,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	Lihat diagnostik yang diperlukan laporan bug, lalu salin atau buka laporan bug di GitHub.
 See the map as people with colour vision deficiencies do.	Lihat peta seperti yang dilihat penyandang gangguan penglihatan warna.
 See the tools you've run.	Lihat alat yang telah Anda jalankan.
-See whether a newer RustGIS has been released.	Periksa apakah RustGIS yang lebih baru telah dirilis.
+See whether a newer MappaGIS has been released.	Periksa apakah MappaGIS yang lebih baru telah dirilis.
 SELECT	SELECT
 Select	Pilih
 Select (click)	Pilih (klik)
@@ -4873,7 +4873,7 @@ Set the pixels inside a polygon	Atur piksel di dalam poligon
 Set the pixels inside a polygon.	Atur piksel di dalam poligon.
 Set Up the Assistant	Siapkan Asisten
 Settings	Pengaturan
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	Pengaturan sedang sibuk. Batas memori baca penuh berubah untuk sesi ini. RustGIS akan mencoba menyimpannya lagi.
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	Pengaturan sedang sibuk. Batas memori baca penuh berubah untuk sesi ini. MappaGIS akan mencoba menyimpannya lagi.
 Settings › Customize	Pengaturan › Sesuaikan
 Settings › Customize › Keyboard Shortcuts	Pengaturan › Sesuaikan › Pintasan Keyboard
 Settings › Datum Grids	Pengaturan › Grid Datum
@@ -5044,8 +5044,8 @@ signed in	sudah masuk
 Signed in as {name}.	Masuk sebagai {name}.
 Signed in to {portal}	Sudah masuk ke {portal}
 Signed in to {portal} as {user}	Sudah masuk ke {portal} sebagai {user}
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	Keluar di komputer ini, tetapi OpenAI tidak mengonfirmasinya. Anda dapat memutus RustGIS di pengaturan ChatGPT.
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	Keluar di komputer ini, tetapi gantungan kunci sistem tidak dapat dibaca, jadi OpenAI tidak diminta mengakhiri sesi. Anda dapat memutus RustGIS di pengaturan ChatGPT.
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	Keluar di komputer ini, tetapi OpenAI tidak mengonfirmasinya. Anda dapat memutus MappaGIS di pengaturan ChatGPT.
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	Keluar di komputer ini, tetapi gantungan kunci sistem tidak dapat dibaca, jadi OpenAI tidak diminta mengakhiri sesi. Anda dapat memutus MappaGIS di pengaturan ChatGPT.
 Significance level	Tingkat signifikansi
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	Masuk dengan ChatGPT diatur di antarmuka desktop: Lainnya › Gunakan Antarmuka Desktop.
 Signing in with ChatGPT works in the desktop app.	Masuk dengan ChatGPT berfungsi di aplikasi desktop.
@@ -5106,7 +5106,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	Sebagian konten masih dimuat: tekan Pratinjau untuk menggambarnya lagi.
 Some images aren't shown: the notebook's images use all the memory set aside for them.	Beberapa gambar tidak ditampilkan: gambar notebook memakai semua memori yang disediakan untuknya.
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	Beberapa sumber S3 proyek menunggu Anda memilih koneksi tersimpan yang membacanya
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	Beberapa pengaturan yang diubah di sesi ini tidak tersimpan saat RustGIS ditutup: {why}.
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	Beberapa pengaturan yang diubah di sesi ini tidak tersimpan saat MappaGIS ditutup: {why}.
 something assumed	sesuatu diasumsikan
 Sort	Urutkan
 Sort by	Urutkan menurut
@@ -5423,10 +5423,10 @@ The agent exited. Send a message to start a new session.	Agen telah keluar. Kiri
 The agent session closed after being idle. Send a message to start a new session.	Sesi agen ditutup setelah menganggur. Kirim pesan untuk memulai sesi baru.
 The agent session closed.	Sesi agen ditutup.
 The agent stopped before it could start.	Agen berhenti sebelum dapat dimulai.
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	Akses shell, file, dan web milik agen sendiri mengikuti izin agen tersebut. RustGIS hanya mengendalikan apa yang dilakukannya melalui RustGIS.
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	Akses shell, file, dan web milik agen sendiri mengikuti izin agen tersebut. MappaGIS hanya mengendalikan apa yang dilakukannya melalui MappaGIS.
 The agent's requests that offer a one-time approval are allowed automatically.	Permintaan agen yang menawarkan persetujuan sekali pakai diizinkan secara otomatis.
 The AI Assistant is off. Pictures not attached: {n}.	Asisten AI nonaktif. Gambar yang tidak dilampirkan: {n}.
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	Percakapan Asisten AI disimpan sampai RustGIS ditutup: aktifkan kembali ekstensinya untuk melihatnya.
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	Percakapan Asisten AI disimpan sampai MappaGIS ditutup: aktifkan kembali ekstensinya untuk melihatnya.
 The AI Assistant's full access ended.	Akses penuh Asisten AI telah berakhir.
 The AI Assistant's running request was stopped; what it had already done stays.	Permintaan Asisten AI yang sedang berjalan dihentikan; apa yang sudah dikerjakannya tetap ada.
 The angles run counterclockwise, as in mathematics	Sudut berjalan berlawanan arah jarum jam, seperti dalam matematika
@@ -5442,7 +5442,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	Area yang diketik melintasi ±180°: area itu dipotong di sana.
 The arrangement picked is no longer saved: pick the placement again.	Susunan yang dipilih tidak lagi tersimpan: pilih penempatannya lagi.
 The arrangement that moves the surrounds least off their corners and covers the map least.	Susunan yang paling sedikit menggeser elemen sekitar dari sudutnya dan paling sedikit menutupi peta.
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	Asisten dapat menggunakan berkas, internet, skrip, dan plugin terpasang tanpa bertanya. Asisten tetap bertanya tentang jalur berkas yang dilindungi atau tidak dikenal, kueri SQL, pemasangan plugin, koneksi, proses masuk, kredensial tersimpan, pengaturan aplikasi, dan penggantian proyek. Ini berlaku hingga RustGIS ditutup.
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	Asisten dapat menggunakan berkas, internet, skrip, dan plugin terpasang tanpa bertanya. Asisten tetap bertanya tentang jalur berkas yang dilindungi atau tidak dikenal, kueri SQL, pemasangan plugin, koneksi, proses masuk, kredensial tersimpan, pengaturan aplikasi, dan penggantian proyek. Ini berlaku hingga MappaGIS ditutup.
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	Asisten mengikuti instruksi skill saat menggunakannya. Apa pun isinya, perintah yang memerlukan persetujuan Anda tetap meminta izin.
 The assistant is busy; stop it or wait for it to finish.	Asisten sedang sibuk; hentikan atau tunggu hingga selesai.
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	Asisten menjalankan berkas, internet, skrip, dan plugin tanpa bertanya. Klik untuk kembali ke Tanya
@@ -5463,7 +5463,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	browser tidak dapat menjadwalkan timer
 the browser could not schedule the next part of the read	browser tidak dapat menjadwalkan bagian pembacaan berikutnya
 the browser couldn't process the authenticated request	browser tidak dapat memproses permintaan terautentikasi
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	Peramban tidak memberikan papan klip kepada RustGIS ({why}): tempel dengan {keys}.
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	Peramban tidak memberikan papan klip kepada MappaGIS ({why}): tempel dengan {keys}.
 the browser kept neither a copy of it nor where to download it	browser tidak menyimpan salinannya maupun lokasi untuk mengunduhnya
 the browser refused the read	browser menolak pembacaan
 the browser refused the removal	browser menolak penghapusan
@@ -5495,17 +5495,17 @@ The cross is off the map: move the map under it.	Tanda silang berada di luar pet
 the CSV being imported	CSV yang sedang diimpor
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	Elevasi saat ini tetap berlaku selama Anda mengedit masukan. Klik Terapkan elevasi untuk menerapkan nilai dan satuannya.
 The cursor's line and column, and how many characters are selected	Baris dan kolom kursor, serta berapa banyak karakter yang dipilih
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	Sumber data belum disimpan: salinan RustGIS lain sedang memakai preferensinya. Mencoba lagi.
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	Sumber data tidak disimpan: RustGIS yang lebih baru menyimpannya dalam bentuk yang tidak dapat dibaca versi ini, jadi dibiarkan apa adanya.
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	Sumber data yang diubah di sesi ini tidak tersimpan saat RustGIS ditutup: {why}.
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	Sumber data belum disimpan: salinan MappaGIS lain sedang memakai preferensinya. Mencoba lagi.
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	Sumber data tidak disimpan: MappaGIS yang lebih baru menyimpannya dalam bentuk yang tidak dapat dibaca versi ini, jadi dibiarkan apa adanya.
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	Sumber data yang diubah di sesi ini tidak tersimpan saat MappaGIS ditutup: {why}.
 The database's table names for completion couldn't be read: {reason}	Nama tabel basis data untuk pelengkapan tidak dapat dibaca: {reason}
-The dataset has nothing RustGIS can add	Dataset ini tidak berisi apa pun yang dapat ditambahkan RustGIS
+The dataset has nothing MappaGIS can add	Dataset ini tidak berisi apa pun yang dapat ditambahkan MappaGIS
 The default: projection and datum, filled in on the sheet	Bawaan: proyeksi dan datum, diisi pada lembar
 The default: projection, datum and graticule, filled in on the sheet	Bawaan: proyeksi, datum, dan gratikul, diisi pada lembar
 the deletion	penghapusan
 The desktop app adds data cubes	Aplikasi desktop menambahkan kubus data
 The desktop interface is on. View › Touch Interface brings this one back.	Antarmuka desktop aktif. Tampilan › Antarmuka Sentuh mengembalikan antarmuka ini.
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	Memori perangkat hampir habis: RustGIS membuang ubin peta dan gambar yang disimpannya untuk menggambar lebih cepat. Semuanya dibuat atau diunduh lagi saat diperlukan.
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	Memori perangkat hampir habis: MappaGIS membuang ubin peta dan gambar yang disimpannya untuk menggambar lebih cepat. Semuanya dibuat atau diunduh lagi saat diperlukan.
 The distance between lines, as a multiple of the usual	Jarak antarbaris, sebagai kelipatan jarak biasa
 The distance between two marks along the line	Jarak antara dua tanda di sepanjang garis
 The distance to widen by is a number, 0 or more	Jarak pelebaran berupa angka, 0 atau lebih
@@ -5565,13 +5565,13 @@ The image context changed. Select the image again before drawing.	Konteks gambar
 the images' projected system, else degrees	sistem terproyeksi citra, jika tidak derajat
 The index was started, but the formula was not remembered: {why}	Indeks telah dimulai, tetapi rumusnya tidak diingat: {why}
 The installed GeoLibre runner lists no tools.	Runner GeoLibre yang terpasang tidak mencantumkan alat apa pun.
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	Penginstal diunduh dan diperiksa. RustGIS ditutup, memasang pembaruan, lalu terbuka lagi.
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	Penginstal diunduh dan diperiksa. MappaGIS ditutup, memasang pembaruan, lalu terbuka lagi.
 The instance after the backslash is empty: name it, or take the backslash out	Instans setelah garis miring terbalik kosong: beri nama, atau hapus garis miring terbaliknya
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	Warna, jarak, dan ukuran teks antarmuka: tema bawaan atau file dari folder tema.
 The interface thread was held {held}, over {limit}: {steps}	Thread antarmuka tertahan {held}, melebihi {limit}: {steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	Internet, unduhan berkas yang diekspor, skrip, dan plugin terpasang berjalan tanpa bertanya. Asisten tetap bertanya sebelum memasang plugin, mengubah koneksi, proses masuk, kredensial tersimpan, atau pengaturan aplikasi, dan mengganti proyek. Ini berlaku hingga Anda menutup atau memuat ulang halaman ini.
 the item's id or collection is too long to check against its document	id atau koleksi item terlalu panjang untuk dicocokkan dengan dokumennya
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	Dokumen milik item ini tidak dibaca: {e}. Sebagai gantinya, inilah yang dibaca RustGIS darinya: 100 properti biasa pertama, teks panjang dipotong.
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	Dokumen milik item ini tidak dibaca: {e}. Sebagai gantinya, inilah yang dibaca MappaGIS darinya: 100 properti biasa pertama, teks panjang dipotong.
 The job covers the map view	Pekerjaan mencakup tampilan peta
 The kept tool translations can't be read: {error}	Terjemahan alat yang disimpan tidak dapat dibaca: {error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	Kunci ditambahkan ke setiap permintaan ke alamat ini sebagai parameter ini. Kunci tidak pernah disimpan di koneksi atau proyek.
@@ -5602,7 +5602,7 @@ the layout export	ekspor tata letak
 The legend couldn't be loaded.	Legenda tidak dapat dimuat.
 The level every feature's outline draws at, over that level's fills	Level tempat garis tepi setiap fitur digambar, di atas isian level tersebut
 The link doesn't say its STAC API: Find Items searches {api}	Tautan tidak menyebutkan STAC API-nya: Cari Item mencari di {api}
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	Daftar plugin untuk dijelajahi. Biarkan kosong untuk registri plugin RustGIS.
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	Daftar plugin untuk dijelajahi. Biarkan kosong untuk registri plugin MappaGIS.
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	Lokator dan legenda berada di kolom gaya ini: hanya panah utara dan skala batang yang menempati sudut-sudut ini.
 The log cut it short or took its secrets out: it would run only in part	Log memotongnya atau menghapus rahasianya: hanya akan berjalan sebagian
 The login is available for this session but was not remembered on this computer.	Login tersedia untuk sesi ini tetapi tidak diingat di komputer ini.
@@ -5622,7 +5622,7 @@ The map has no raster with a colour scale.	Peta tidak memiliki raster dengan ska
 The map has no tile archive read from a file.	Peta tidak memiliki arsip ubin yang dibaca dari file.
 The map is drawn in this system already	Peta sudah digambar dalam sistem ini
 The map is tilted. Circle and box editing requires zero pitch.	Peta sedang miring. Pengeditan lingkaran dan kotak memerlukan kemiringan nol.
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	peta tidak tampil di layar RustGIS (tata letak atau katalog sedang ditampilkan), sehingga digambar di luar layar
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	peta tidak tampil di layar MappaGIS (tata letak atau katalog sedang ditampilkan), sehingga digambar di luar layar
 the map it was asked for isn't open	peta yang diminta tidak terbuka
 The map view as it is now	Tampilan peta seperti sekarang
 The map was switched or renamed since the bookmark was picked: pick it again.	Peta telah diganti atau diganti namanya sejak penanda dipilih: pilih lagi.
@@ -5752,11 +5752,11 @@ The same size on the screen at every zoom.	Ukuran yang sama di layar di setiap z
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	Ubin contoh mengubah origin koneksi. Gunakan nama host yang konkret untuk menguji dengan login tersimpan.
 The saved area coordinates are invalid	Koordinat area yang tersimpan tidak valid
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	Susunan tata letak publikasi yang tersimpan tidak dapat dibaca: dibiarkan apa adanya, dan susunan yang disimpan sekarang hanya bertahan sampai aplikasi ditutup.
-The saved changes were modified while RustGIS was restoring them.	Perubahan tersimpan diubah saat RustGIS sedang memulihkannya.
+The saved changes were modified while MappaGIS was restoring them.	Perubahan tersimpan diubah saat MappaGIS sedang memulihkannya.
 The saved coordinate format isn't known to this version, so map coordinates are shown.	Format koordinat tersimpan tidak dikenal versi ini, jadi koordinat peta yang ditampilkan.
 The saved copy of your changes is damaged.	Salinan tersimpan perubahan Anda rusak.
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	Susunan favorit tata letak publikasi yang tersimpan tidak dapat digunakan ({why}), jadi "classic" yang digunakan.
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	Rumus tersimpan tidak dapat dibaca (rusak, atau dari RustGIS yang lebih baru), jadi dipertahankan apa adanya
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	Rumus tersimpan tidak dapat dibaca (rusak, atau dari MappaGIS yang lebih baru), jadi dipertahankan apa adanya
 The saved login could not be forgotten. The connection was not changed.	Login tersimpan tidak dapat dilupakan. Koneksi tidak diubah.
 The saved login could not be used. Enter it again.	Login tersimpan tidak dapat digunakan. Masukkan lagi.
 The saved login is unavailable. Enter it for this session.	Login tersimpan tidak tersedia. Masukkan untuk sesi ini.
@@ -5769,7 +5769,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	Preset relief tersimpan tidak dapat dibaca saat aplikasi dimulai, jadi perubahan ini tidak disimpan bersama preferensi: hanya bertahan sampai aplikasi ditutup.
 The saved S3 connection no longer matches this source.	Koneksi S3 tersimpan tidak lagi cocok dengan sumber ini.
 The saved sign-in changed. Select your account again.	Sesi masuk yang disimpan berubah. Pilih akun Anda lagi.
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	Pengaturan utas tersimpan “{value}” bukan angka dari 1 sampai 1024; RustGIS memakai nilai bawaan.
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	Pengaturan utas tersimpan “{value}” bukan angka dari 1 sampai 1024; MappaGIS memakai nilai bawaan.
 The saved whole-read memory cap couldn't be read. Using Automatic.	Batas memori baca penuh yang tersimpan tidak dapat dibaca. Menggunakan Otomatis.
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	Batas memori baca penuh yang tersimpan tidak didukung versi ini. Menggunakan Otomatis.
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	Sudut pandang tersimpan '{code}' tidak dikenal versi ini, sehingga diabaikan sampai Anda memilih satu
@@ -5825,7 +5825,7 @@ The slider's span, step and playback are on View › Time.	Rentang, langkah, dan
 The smallest size the label shrinks to.	Ukuran terkecil yang dicapai label.
 The source changed. Preview the conversion again.	Sumber berubah. Pratinjau konversi lagi.
 The start-up project {path} didn't open: {error}	Proyek awal {path} tidak dapat dibuka: {error}
-The start-up project {path} isn't a RustGIS project file.	Proyek awal {path} bukan file proyek RustGIS.
+The start-up project {path} isn't a MappaGIS project file.	Proyek awal {path} bukan file proyek MappaGIS.
 the start-up projection	proyeksi saat memulai
 The statistic wasn't added: each field takes at most {limit} characters.	Statistik tidak ditambahkan: setiap kolom memuat paling banyak {limit} karakter.
 The step's layer {name} isn't in the map.	Layer langkah ini, {name}, tidak ada di peta.
@@ -5839,7 +5839,7 @@ The summary failed unexpectedly	Ringkasan gagal secara tak terduga
 The summary finished after another project was opened, so it wasn't added	Ringkasan selesai setelah proyek lain dibuka, sehingga tidak ditambahkan
 The system keychain could not complete the request.	Keychain sistem tidak dapat menyelesaikan permintaan.
 The system keychain is locked or access was refused.	Keychain sistem terkunci atau akses ditolak.
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	Gantungan kunci sistem tidak tersedia, jadi info masuk ini tidak akan diingat: berlaku hingga RustGIS ditutup.
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	Gantungan kunci sistem tidak tersedia, jadi info masuk ini tidak akan diingat: berlaku hingga MappaGIS ditutup.
 The system keychain is unavailable.	Keychain sistem tidak tersedia.
 The system refused a thread to do this on ({error}); try again	Sistem menolak menyediakan utas untuk menjalankan ini ({error}); coba lagi
 the system refused a thread to read them on ({error})	sistem menolak menyediakan utas untuk membacanya ({error})
@@ -5921,8 +5921,8 @@ There is nothing to frame there: pick another map extent.	Tidak ada yang dapat d
 Thermal	Termal
 These changes can't be restored because {file} can't be opened.	Perubahan ini tidak dapat dipulihkan karena {file} tidak dapat dibuka.
 These changes can't be restored because {file} was changed since.	Perubahan ini tidak dapat dipulihkan karena {file} telah diubah sejak itu.
-These changes need a newer version of RustGIS.	Perubahan ini memerlukan RustGIS versi lebih baru.
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	Diagnostik ini membantu orang menemukan apa yang salah: RustGIS dan komputer ini, bug yang ditemui, perintah terakhir sebagai skrip yang menjalankannya lagi, dan Pesan. Login dan rahasia yang dikenali RustGIS dihapus, tetapi tidak setiap kata sandi dapat dibedakan dari teks lain, dan path file serta nama layer tetap ada. Baca dulu, dan hapus apa pun yang tidak ingin Anda bagikan: Salin dan Laporkan di GitHub menggunakan teks seperti yang Anda tinggalkan.
+These changes need a newer version of MappaGIS.	Perubahan ini memerlukan MappaGIS versi lebih baru.
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	Diagnostik ini membantu orang menemukan apa yang salah: MappaGIS dan komputer ini, bug yang ditemui, perintah terakhir sebagai skrip yang menjalankannya lagi, dan Pesan. Login dan rahasia yang dikenali MappaGIS dihapus, tetapi tidak setiap kata sandi dapat dibedakan dari teks lain, dan path file serta nama layer tetap ada. Baca dulu, dan hapus apa pun yang tidak ingin Anda bagikan: Salin dan Laporkan di GitHub menggunakan teks seperti yang Anda tinggalkan.
 These layers share no numeric field.	Layer-layer ini tidak memiliki kolom numerik yang sama.
 Thesis figure, full page (160 × 225 mm)	Gambar tesis, satu halaman penuh (160 × 225 mm)
 Thesis figure, half page (160 × 110 mm)	Gambar tesis, setengah halaman (160 × 110 mm)
@@ -5963,22 +5963,22 @@ This font isn't installed here, so the text is drawn in the serif	Fon ini tidak 
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	Gambar ini tidak dapat menjadi marker: pikselnya lebih dari {side} × {side}; perkecil gambarnya
 This image can't be a marker: it is an SVG that isn't UTF-8 text	Gambar ini tidak dapat menjadi marker: ini adalah SVG yang bukan teks UTF-8
 This image can't be a marker: it is an SVG too small to draw	Gambar ini tidak dapat menjadi marker: ini adalah SVG yang terlalu kecil untuk digambar
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	Gambar ini tidak dapat menjadi marker: ini adalah SVG yang lembar gaya, atribut elemen, namespace, atau entitasnya memerlukan pembacaan lebih banyak dari yang diizinkan RustGIS
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	Gambar ini tidak dapat menjadi marker: ini adalah SVG dengan radius yang ukurannya tidak dapat diketahui RustGIS (dalam em atau ex, atau dalam % dari ukuran dalam em atau ex, atau dari ukuran bersarang dalam % di atas 100%)
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	Gambar ini tidak dapat menjadi marker: ini adalah SVG dengan filter, teks, gambar, animasi, atau tautan ke file lain, yang tidak digambar RustGIS dalam gambar marker
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	Gambar ini tidak dapat menjadi marker: ini adalah SVG yang lembar gaya, atribut elemen, namespace, atau entitasnya memerlukan pembacaan lebih banyak dari yang diizinkan MappaGIS
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	Gambar ini tidak dapat menjadi marker: ini adalah SVG dengan radius yang ukurannya tidak dapat diketahui MappaGIS (dalam em atau ex, atau dalam % dari ukuran dalam em atau ex, atau dari ukuran bersarang dalam % di atas 100%)
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	Gambar ini tidak dapat menjadi marker: ini adalah SVG dengan filter, teks, gambar, animasi, atau tautan ke file lain, yang tidak digambar MappaGIS dalam gambar marker
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	Gambar ini tidak dapat menjadi marker: ini adalah SVG dengan lebih dari 40.000 node XML atau bersarang lebih dalam dari 64 tingkat
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	Gambar ini tidak dapat menjadi marker: ini adalah SVG dengan isi gambar lebih banyak dari gambar {side} × {side}
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	Gambar ini tidak dapat menjadi marker: panjangnya lebih dari {mib} MiB sebagai base64; perkecil
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	Gambar ini tidak dapat menjadi marker: bukan PNG, JPEG, atau SVG yang dapat dibaca
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	Gambar ini tidak dapat menjadi marker: RustGIS sudah mendekode gambar marker sebanyak batasnya hingga dimulai ulang; mulai ulang RustGIS untuk memakai gambar lain
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	Gambar ini tidak dapat menjadi marker: MappaGIS sudah mendekode gambar marker sebanyak batasnya hingga dimulai ulang; mulai ulang MappaGIS untuk memakai gambar lain
 This image is too large for a marker: at most about 1.5 MiB	Gambar ini terlalu besar untuk marker: paling banyak sekitar 1,5 MiB
 This image is unavailable. Choose another image or No image.	Gambar ini tidak tersedia. Pilih gambar lain atau Tanpa gambar.
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	Ini adalah pratinjau pull request. Pratinjau berbagi penyimpanan browser satu sama lain, jadi pratinjau ini tidak menyimpan apa pun di sana: pengaturan, kunci dan alamat penyedia AI, serta pengaturan plugin hanya bertahan sampai halaman ditutup.
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	Ini adalah poligon biasa. Untuk mengeditnya sebagai bentuk persis, klik kanan dan pilih Konversi ke Bentuk…; jika tidak, gunakan Edit Verteks.
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	Item ini tidak memiliki alamat sendiri untuk dibaca, jadi inilah yang dibaca RustGIS darinya: 100 properti biasa pertama, teks panjang dipotong.
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	Item ini tidak memiliki alamat sendiri untuk dibaca, jadi inilah yang dibaca MappaGIS darinya: 100 properti biasa pertama, teks panjang dipotong.
 This item has no band {names}	Item ini tidak memiliki band {names}
 This item is from a local or private network, whose files Bands and Index don't read yet	Item ini berasal dari jaringan lokal atau privat, yang file-filenya belum dapat dibaca oleh Band dan Indeks
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	Alamat item ini terlalu panjang untuk dibaca (lebih dari 2.000 karakter), jadi inilah yang dibaca RustGIS darinya: 100 properti biasa pertama, teks panjang dipotong.
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	Alamat item ini terlalu panjang untuk dibaca (lebih dari 2.000 karakter), jadi inilah yang dibaca MappaGIS darinya: 100 properti biasa pertama, teks panjang dipotong.
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	Layer ini memiliki suntingan yang belum ada di filenya. Publikasi ke Sumber menuliskannya ke file.
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	Layer ini memiliki suntingan yang tidak ada di filenya, dan file berubah di disk sejak dibaca. Publikasi ke Sumber menolak alih-alih menimpa perubahan itu; Ekspor Fitur menyimpan suntingan di file baru.
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	Layer ini memiliki suntingan yang tidak ada di filenya. Publikasi ke Sumber tidak dapat menuliskannya sampai file kembali seperti saat dibaca; Ekspor Fitur menyimpannya di file baru.
@@ -5997,7 +5997,7 @@ This map's thumbnail, from an image.	Thumbnail peta ini, dari sebuah gambar.
 This map's thumbnail, from the view.	Thumbnail peta ini, dari tampilan.
 This platform does not report the system theme	Platform ini tidak melaporkan tema sistem
 This plugin can:	Plugin ini dapat:
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	Plugin ini berjalan sebagai program di komputer Anda, di luar sandbox RustGIS. Plugin ini dapat melakukan apa pun yang dapat Anda lakukan: membaca dan mengubah file Anda, menggunakan jaringan, dan menjalankan program lain. Pasang hanya jika Anda memercayai pembuatnya.
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	Plugin ini berjalan sebagai program di komputer Anda, di luar sandbox MappaGIS. Plugin ini dapat melakukan apa pun yang dapat Anda lakukan: membaca dan mengubah file Anda, menggunakan jaringan, dan menjalankan program lain. Pasang hanya jika Anda memercayai pembuatnya.
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	Poligon ini dimulai di Edit. Untuk menerapkan kelas aktif, pilih Tetapkan ke anotasi yang dipilih.
 This project	Proyek ini
 This project uses a connection for {origin} that is not saved on this computer.	Proyek ini menggunakan koneksi untuk {origin} yang tidak tersimpan di komputer ini.
@@ -6016,8 +6016,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	Langkah ini
 This step names no tool to show.	Langkah ini tidak menyebut alat untuk ditunjukkan.
 This value cannot be shown as a list. Edit its JSON below.	Nilai ini tidak dapat ditampilkan sebagai daftar. Edit JSON-nya di bawah.
-This version of RustGIS can't check {file} to restore these changes.	RustGIS versi ini tidak dapat memeriksa {file} untuk memulihkan perubahan ini.
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS versi ini tidak dapat memeriksa {file}, sehingga perubahan Anda hingga simpan otomatis terakhir akan dibuka sebagai salinan terpisah.
+This version of MappaGIS can't check {file} to restore these changes.	MappaGIS versi ini tidak dapat memeriksa {file} untuk memulihkan perubahan ini.
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS versi ini tidak dapat memeriksa {file}, sehingga perubahan Anda hingga simpan otomatis terakhir akan dibuka sebagai salinan terpisah.
 Threads	Utas
 Thumbnail	Thumbnail
 Tick length	Panjang tanda
@@ -6157,7 +6157,7 @@ Turn Labels Off	Matikan Label
 Turn labels on or off.	Aktifkan atau nonaktifkan label.
 Turn Off	Matikan
 Turn off for collections without eo:cloud_cover	Matikan untuk koleksi tanpa eo:cloud_cover
-Turn on or off the optional parts of RustGIS, such as Imagery.	Aktifkan atau nonaktifkan bagian opsional RustGIS, seperti Imagery.
+Turn on or off the optional parts of MappaGIS, such as Imagery.	Aktifkan atau nonaktifkan bagian opsional MappaGIS, seperti Imagery.
 Turn on the Basemaps plugin	Aktifkan plugin Peta dasar
 Turn the mark by the layer's rotation field, its offset with it	Putar tanda dengan kolom rotasi layer, beserta offset-nya
 Turn the time slider off: every feature shows again.	Matikan penggeser waktu: semua fitur tampil kembali.
@@ -6232,7 +6232,7 @@ Unknown shortcut binding field.	Bidang penetapan pintasan tidak dikenal.
 Unknown shortcut command.	Perintah pintasan tidak dikenal.
 unknown tab: give general, source, display, query or time	tab tidak dikenal: berikan general, source, display, query, atau time
 UNKNOWN TOOL	ALAT TIDAK DIKENAL
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	Lepas alat GeoLibre dan berhenti memuatnya saat RustGIS dimulai.
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	Lepas alat GeoLibre dan berhenti memuatnya saat MappaGIS dimulai.
 Unsaved changes	Perubahan belum disimpan
 Unsplit Line	Satukan Garis
 Unsplit Lines	Pisahkan Garis
@@ -6438,7 +6438,7 @@ Weekly usage	Penggunaan mingguan
 Weight	Bobot
 Weight Statistics	Statistik Berbobot
 Weights	Bobot
-Welcome to RustGIS	Selamat datang di RustGIS
+Welcome to MappaGIS	Selamat datang di MappaGIS
 West	Barat
 West must be less than East, and South less than North.	Barat harus lebih kecil dari Timur, dan Selatan lebih kecil dari Utara.
 West {west}, South {south}, East {east}, North {north}	Barat {west}, Selatan {south}, Timur {east}, Utara {north}
@@ -6449,8 +6449,8 @@ WGS 84 / Web Mercator	WGS 84 / Web Mercator
 What each slice or bar says beside it: its value, its share in percent, or both	Yang ditampilkan di samping setiap irisan atau batang: nilainya, porsinya dalam persen, atau keduanya
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	Apa yang mengalah bila baris tidak muat di kotak: ukuran teks, kolom, atau tidak ada, sehingga baris terakhir dihilangkan
 What happened	Apa yang terjadi
-What RustGIS opens with: the World Atlas sample or a blank map.	Apa yang dibuka RustGIS: contoh World Atlas atau peta kosong.
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	Apa yang dibuka RustGIS: contoh World Atlas, peta kosong, proyek yang Anda pilih, atau proyek terakhir yang dibuka atau disimpan.
+What MappaGIS opens with: the World Atlas sample or a blank map.	Apa yang dibuka MappaGIS: contoh World Atlas atau peta kosong.
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	Apa yang dibuka MappaGIS: contoh World Atlas, peta kosong, proyek yang Anda pilih, atau proyek terakhir yang dibuka atau disimpan.
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	Yang digambar gratikul: lintang dan bujur, grid terukur, zona UTM, atau grid MGRS.
 What the map view shows.	Yang ditampilkan tampilan peta.
 What the walls stand on: the ground, a field or the constant Base (m).	Tempat dinding berdiri: permukaan tanah, kolom, atau Dasar (m) konstan.
@@ -6465,8 +6465,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	Yang diketik tidak disimpan: pesan terkirim saat sedang diketik.
 What's near a point	Apa yang ada di dekat suatu titik
 What's new	Yang baru
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	Saat transformasi datum paling akurat suatu sistem koordinat memerlukan grid yang tidak dimiliki RustGIS, unduh dari server grid PROJ (cdn.proj.org). Jika ini nonaktif, grid yang sudah diunduh tetap digunakan selama sesi ini.
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	Saat transformasi datum paling akurat suatu sistem koordinat memerlukan grid yang tidak dimiliki RustGIS, unduh dari server grid PROJ (cdn.proj.org). Jika ini nonaktif, grid yang sudah diunduh tetap digunakan: untuk berhenti menggunakannya, hapus folder datum-grids di data aplikasi RustGIS lalu jalankan ulang RustGIS (grid yang dipasang untuk PROJ tetap digunakan).
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	Saat transformasi datum paling akurat suatu sistem koordinat memerlukan grid yang tidak dimiliki MappaGIS, unduh dari server grid PROJ (cdn.proj.org). Jika ini nonaktif, grid yang sudah diunduh tetap digunakan selama sesi ini.
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	Saat transformasi datum paling akurat suatu sistem koordinat memerlukan grid yang tidak dimiliki MappaGIS, unduh dari server grid PROJ (cdn.proj.org). Jika ini nonaktif, grid yang sudah diunduh tetap digunakan: untuk berhenti menggunakannya, hapus folder datum-grids di data aplikasi MappaGIS lalu jalankan ulang MappaGIS (grid yang dipasang untuk PROJ tetap digunakan).
 When a file holds several layers, choose the ones to add instead of adding them all.	Jika file berisi beberapa layer, pilih yang akan ditambahkan alih-alih menambahkan semuanya.
 When its place is taken, the label tries the other places round the point, corners first.	Jika tempatnya terpakai, label mencoba tempat lain di sekitar titik, dimulai dari sudut.
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	Jika label tidak muat di mana pun pada ukurannya, label mencoba setiap tempat lagi pada hingga tiga ukuran lebih kecil, sampai ukuran ini. Tidak berlaku untuk label yang dipindah manual atau kelas yang menampilkan semua label; juga tidak untuk label tegak lurus garis atau di sepanjang pemandu jika ditemukan.

@@ -42,7 +42,7 @@ struct ThreadRun {
     run: Run,
     chat: Chat,
     window: bool,
-    /// The newest of its RustGIS actions seen waiting (their ids only grow): the window opens when
+    /// The newest of its MappaGIS actions seen waiting (their ids only grow): the window opens when
     /// a newer one waits, so Hide still works while the same ones wait.
     map_seen: Option<u64>,
 }
@@ -306,9 +306,9 @@ fn launch_details(spec: &AgentSpec) -> Result<(Vec<String>, PathBuf, PathBuf), S
         crate::i18n::fmt(message, &[("agent", spec.label)])
     })?;
     let cli = cli().ok_or(if cfg!(target_os = "macos") {
-        tl!("rustgis-cli isn't beside RustGIS or where the macOS installs put it")
+        tl!("rustgis-cli isn't beside MappaGIS or where the macOS installs put it")
     } else {
-        tl!("rustgis-cli isn't beside RustGIS")
+        tl!("rustgis-cli isn't beside MappaGIS")
     })?;
     let work = crate::localagents::work_folder(spec.id)?;
     Ok((command, cli, work))
@@ -715,7 +715,7 @@ fn send_to_pane(app: &mut RustGisApp, ctx: &egui::Context) {
     }
 }
 
-/// The AI a provider set up in RustGIS runs, as people know it: a maker's AI, or a service that
+/// The AI a provider set up in MappaGIS runs, as people know it: a maker's AI, or a service that
 /// carries many makers' models, by its own name.
 fn builtin_brand(provider: &str) -> &'static str {
     match provider {
@@ -728,7 +728,7 @@ fn builtin_brand(provider: &str) -> &'static str {
     }
 }
 
-/// How a provider set up in RustGIS is reached, as the Using line says it: whose account or key
+/// How a provider set up in MappaGIS is reached, as the Using line says it: whose account or key
 /// pays, or where the model runs.
 fn builtin_route(provider: &str, base_url: &str) -> &'static str {
     let here = ["://localhost", "://127.", "://[::1]"].iter().any(|h| base_url.contains(h));
@@ -741,7 +741,7 @@ fn builtin_route(provider: &str, base_url: &str) -> &'static str {
     }
 }
 
-/// Who can answer here: the provider set up in RustGIS, and the agents on this computer the
+/// Who can answer here: the provider set up in MappaGIS, and the agents on this computer the
 /// Assistant pane offers ([`AgentSpec::chat`]).
 struct Responders {
     /// The provider's id, model and address.
@@ -785,7 +785,7 @@ pub(crate) fn offers_agents(app: &mut RustGisApp) -> bool {
     !Responders::of(app).agents.is_empty()
 }
 
-/// A choice in the menus: a provider set up in RustGIS, an agent, or the settings, to set up
+/// A choice in the menus: a provider set up in MappaGIS, an agent, or the settings, to set up
 /// another AI.
 enum Pick {
     Provider(&'static str),
@@ -852,7 +852,7 @@ pub(crate) fn responder_menu(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens, mode
         if who.agents.is_empty() {
             return false;
         }
-        // Nothing set up in RustGIS: the agents, and the way to set it up.
+        // Nothing set up in MappaGIS: the agents, and the way to set it up.
         return brand_menu(app, ui, t, &who, model);
     };
     brand_menu(app, ui, t, &who, tl!(shown))
@@ -898,7 +898,7 @@ fn brand_menu(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens, who: &Responders, s
 }
 
 /// Draws how the AI answering is reached, under [`responder_menu`]: whose account or key, and the
-/// model when it is set up in RustGIS. A menu when there is more than one way; nothing for an agent
+/// model when it is set up in MappaGIS. A menu when there is more than one way; nothing for an agent
 /// that runs the AI it is set up with, and with `menu_only` (a short pane), nothing unless it is a menu.
 /// `indent` lines it up with the AI line when something comes before that.
 pub(crate) fn route_line(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens, menu_only: bool, indent: f32) {
@@ -914,7 +914,7 @@ pub(crate) fn route_line(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens, menu_onl
         }
         job
     };
-    // The providers that run this AI, as RustGIS reaches them; the one set up shows its model.
+    // The providers that run this AI, as MappaGIS reaches them; the one set up shows its model.
     let (set_up, model, base) = who.builtin.clone().unwrap_or_default();
     let providers: Vec<_> = rustgis_assistant::PRESETS
         .iter()
@@ -994,7 +994,7 @@ fn agent_access_row(ui: &mut Ui, t: &Tokens, level: AssistantAccess) -> Option<A
             AssistantAccess::Full,
             tl!("Full access"),
             tl!(
-                "Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask."
+                "Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask."
             ),
         ),
     ];
@@ -1009,7 +1009,7 @@ fn agent_access_row(ui: &mut Ui, t: &Tokens, level: AssistantAccess) -> Option<A
                     if ui
                         .selectable_label(level == value, name)
                         .on_hover_text(crate::i18n::fmt(
-                            "RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.",
+                            "MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.",
                             &[("access", hint)],
                         ))
                         .clicked()
@@ -1022,7 +1022,7 @@ fn agent_access_row(ui: &mut Ui, t: &Tokens, level: AssistantAccess) -> Option<A
             .response
             .labelled_by(label.id)
             .on_hover_text(crate::i18n::fmt(
-                "RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.",
+                "MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.",
                 &[("access", hint)],
             ));
     });
@@ -1254,7 +1254,7 @@ mod tests {
         h.get_by_label("Who answers").click();
         h.run_steps(3);
         assert!(h.query_by_label("goose").is_none(), "the menu closed");
-        // ChatGPT through RustGIS: a key or the ChatGPT sign-in, not Codex.
+        // ChatGPT through MappaGIS: a key or the ChatGPT sign-in, not Codex.
         h.get_by_label("How it answers").click();
         h.run_steps(3);
         h.get_by_label("Your API key");
@@ -1265,7 +1265,7 @@ mod tests {
         assert!(h.state().assistant.threads.pane.is_none());
         // Opening the settings looks for agents again; the fixture stands in for them.
         h.state_mut().assistant.agents_found = Some((found.to_vec(), Vec::new()));
-        // Gemini: Antigravity with the Google account, or a Gemini key in RustGIS; not Gemini CLI.
+        // Gemini: Antigravity with the Google account, or a Gemini key in MappaGIS; not Gemini CLI.
         h.get_by_label("Who answers").click();
         h.run_steps(3);
         h.get_by_label("Gemini").click();

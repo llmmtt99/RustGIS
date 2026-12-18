@@ -44,7 +44,7 @@ pub fn commands() -> Vec<C> {
             r#"{"threads"?: the most threads one piece of work uses, 1–1024, for the whole process and not saved with the project (null: the default, the cores up to 16); without it, the setting is only said}"#,
         ),
         C::new("gp.readBudget", "Whole-Read Memory", "Settings › Performance", read_budget).roles(&[]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Reserved)).view().params(
-            r#"{"mib"?: whole-read cap in MiB for the process (null: Automatic, a quarter of the memory up to 4 GiB), given up to three-quarters of the memory less what RustGIS holds and no more than is free (a cap of 256 MiB or less in full), with a notice when less; without it, reports the setting and current budget in bytes}"#,
+            r#"{"mib"?: whole-read cap in MiB for the process (null: Automatic, a quarter of the memory up to 4 GiB), given up to three-quarters of the memory less what MappaGIS holds and no more than is free (a cap of 256 MiB or less in full), with a notice when less; without it, reports the setting and current budget in bytes}"#,
         ),
         C::new("gp.gallery", "Tool Gallery", "Analyze › Portal", gallery).roles(&[]).effects(crate::policy::Effects::NONE).view().params(r#"{"kind": "ready"|"feature"|"raster"}"#),
         C::new("model.new", "Model Designer", "Analyze › Geoprocessing", new_model).roles(&[crate::ParamRole { key: "steps", role: crate::Role::ModelSteps }, crate::ParamRole { key: "graph", role: crate::Role::ModelGraph }]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Reserved).with(crate::policy::Effect::Files)).params(

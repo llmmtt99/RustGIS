@@ -184,7 +184,7 @@ fn a_tiled_file_read_in_place_is_in_physical_units() {
 
 /// A cloud-optimised GeoTIFF read in place by its address is in physical units: its overview, the
 /// project it is saved in (with `scaled`, requiring `raster-scaled`), and its reopening. One saved
-/// before RustGIS scaled rasters read in place (no `scaled` key) opens with its values as stored.
+/// before MappaGIS scaled rasters read in place (no `scaled` key) opens with its values as stored.
 #[test]
 fn a_cog_read_in_place_by_its_address_is_in_physical_units() {
     let (base, _) = serve_ranges(example_with(&Example { size: 64, tile: 16, scaled: true, ..Example::default() }));

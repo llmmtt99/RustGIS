@@ -1,4 +1,4 @@
-//! Task files (`.rgistask`) are read with the project's header check, so an older RustGIS than the
+//! Task files (`.rgistask`) are read with the project's header check, so an older MappaGIS than the
 //! file refuses what it can't keep, naming it (#2818).
 
 use crate::{Project, Session};
@@ -39,7 +39,7 @@ fn a_task_file_needing_an_unknown_capability_is_refused_by_name() {
     let mut s = Session::new(Project::default());
     let text = with("requires", json!(["label-weight", "future-step-key", "future-step-key"]));
     let err = import(&mut s, &text).unwrap_err();
-    assert_eq!(err, "this task needs what this RustGIS can't read: future-step-key. Update RustGIS to open it.");
+    assert_eq!(err, "this task needs what this MappaGIS can't read: future-step-key. Update MappaGIS to open it.");
     assert_eq!(err, as_a_project_says(&text));
     assert!(s.project.tasks.is_empty(), "nothing imported");
 
@@ -66,7 +66,7 @@ fn a_task_file_of_a_newer_format_is_refused() {
     let mut s = Session::new(Project::default());
     let text = with("format", json!(crate::project::READ_FORMAT + 1));
     let err = import(&mut s, &text).unwrap_err();
-    assert_eq!(err, "this task was saved by a newer RustGIS (format 3). Update RustGIS to open it.");
+    assert_eq!(err, "this task was saved by a newer MappaGIS (format 3). Update MappaGIS to open it.");
     assert!(s.project.tasks.is_empty(), "nothing imported");
 }
 
@@ -93,20 +93,20 @@ fn a_task_file_with_a_hostile_requires_is_refused_as_a_project_is() {
     assert!(s.project.tasks.is_empty(), "nothing imported");
 }
 
-/// Not text at all, or a list, is still `not a RustGIS task`, as before.
+/// Not text at all, or a list, is still `not a MappaGIS task`, as before.
 #[test]
 fn a_task_file_that_is_no_task_is_still_said_so() {
     let mut s = Session::new(Project::default());
     for text in ["[]", "5", "{}", "{\"name\": \"x\"}", "not json"] {
         let err = import(&mut s, text).unwrap_err();
-        assert!(err.starts_with("not a RustGIS task"), "{text}: {err}");
+        assert!(err.starts_with("not a MappaGIS task"), "{text}: {err}");
     }
     // A `format` that isn't a whole number is read as the project reader reads it (it used to be
-    // ignored here, as a task file never had one): not a task this RustGIS can read.
+    // ignored here, as a task file never had one): not a task this MappaGIS can read.
     for format in [json!("2"), json!(2.5), json!(-1), json!(null), json!([2])] {
         let text = with("format", format.clone());
         let err = import(&mut s, &text).unwrap_err();
-        assert!(err.starts_with("not a RustGIS task"), "{format}: {err}");
+        assert!(err.starts_with("not a MappaGIS task"), "{format}: {err}");
         assert_eq!(err, crate::project::check_format(&text, "task").unwrap_err());
     }
     assert!(s.project.tasks.is_empty(), "nothing imported");
@@ -117,7 +117,7 @@ fn task_files_without_a_header_or_with_known_capabilities_import() {
     let mut s = Session::new(Project::default());
     // A file as every release so far writes it.
     import(&mut s, &bare().to_string()).unwrap();
-    // A header listing nothing, and one listing what this RustGIS knows.
+    // A header listing nothing, and one listing what this MappaGIS knows.
     import(&mut s, &with("requires", json!([]))).unwrap();
     import(&mut s, &with("requires", json!(["label-weight", "dggs-system", "table-export-order"]))).unwrap();
     import(&mut s, &with("format", json!(crate::project::READ_FORMAT))).unwrap();
@@ -153,7 +153,7 @@ fn a_recorded_task_import_keeps_the_check_when_its_text_is_cleaned() {
 }
 
 /// A recorded `task.import` whose step holds a credential is written again from the typed task,
-/// with the credential cleaned out; `format`, `requires` and the keys this RustGIS doesn't know
+/// with the credential cleaned out; `format`, `requires` and the keys this MappaGIS doesn't know
 /// (beside the steps and in a step) are put back. A stray key holding a credential withholds the
 /// whole text instead.
 #[test]
@@ -186,7 +186,7 @@ fn a_recorded_task_import_keeps_its_envelope_and_newer_keys_beside_the_typed_cle
 }
 
 /// A key the task doesn't have, in a document no step credential rewrites, is kept as written (a
-/// newer RustGIS may have added it), unless it holds a credential: a `token` beside the steps, or
+/// newer MappaGIS may have added it), unless it holds a credential: a `token` beside the steps, or
 /// inside one, withholds the whole text, which replays as no task. A document of only the task's
 /// keys and its header is kept byte for byte.
 #[test]
@@ -212,7 +212,7 @@ fn a_recorded_task_import_withholds_a_stray_key_holding_a_credential() {
         let mut s = Session::new(Project::default());
         assert!(import(&mut s, cleaned).is_err(), "{cleaned}");
     }
-    // A key a newer RustGIS added, holding no credential: kept as written.
+    // A key a newer MappaGIS added, holding no credential: kept as written.
     let mut newer = bare();
     newer["steps"][0]["icon"] = json!("zoom");
     newer["color"] = json!("#336699");
@@ -343,5 +343,5 @@ fn a_saved_task_is_read_back_and_refused_when_its_requires_is_edited() {
     assert_eq!(s.project.tasks[0].steps[0].command, "raster.function");
     file["requires"] = json!(["slope-percent", "future-step-key"]);
     let err = import(&mut s, &file.to_string()).unwrap_err();
-    assert_eq!(err, "this task needs what this RustGIS can't read: future-step-key. Update RustGIS to open it.");
+    assert_eq!(err, "this task needs what this MappaGIS can't read: future-step-key. Update MappaGIS to open it.");
 }

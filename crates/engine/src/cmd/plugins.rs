@@ -2,7 +2,7 @@
 //!
 //! A plugin command (`plugin:<plugin>/<command>`) runs through [`Session::run`] like any other:
 //! one undo step, restored if it fails. While it runs, the plugin reaches the project through
-//! the requests [`Bridge`] answers: RustGIS commands by id, and a few `host.*` requests for
+//! the requests [`Bridge`] answers: MappaGIS commands by id, and a few `host.*` requests for
 //! reading layers and fetching documents (`host.fetch`, see [`fetch`]). What it may run depends
 //! on the permissions it declared.
 
@@ -302,7 +302,7 @@ fn fetch_registry(s: &mut Session, url: &str) -> Result<Vec<rustgis_plugins::reg
 /// A registry entry with what's installed, for the Plugin Manager and the command line.
 pub fn entry_status(e: &rustgis_plugins::registry::Entry) -> Value {
     let installed = rustgis_plugins::get(&e.id).map(|p| p.manifest.version.clone());
-    // Not offered when it can't be installed here (a newer RustGIS needed, or no package for this
+    // Not offered when it can't be installed here (a newer MappaGIS needed, or no package for this
     // platform).
     let update = e.available() && installed.as_deref().is_some_and(|v| rustgis_plugins::manifest::version_cmp(&e.version, v).is_gt());
     let mut v = serde_json::to_value(e).unwrap_or(Value::Null);
@@ -313,7 +313,7 @@ pub fn entry_status(e: &rustgis_plugins::registry::Entry) -> Value {
         // Said for every plugin (the registry leaves it out for WebAssembly ones): a process
         // plugin isn't sandboxed.
         o.insert("runtime".into(), json!(e.runtime));
-        // Whether it can be installed here, and if not, why: it needs a newer RustGIS, or its
+        // Whether it can be installed here, and if not, why: it needs a newer MappaGIS, or its
         // packages are for other platforms.
         o.insert("available".into(), json!(e.available()));
         if !e.available() {
@@ -382,7 +382,7 @@ fn install_from_registry(s: &mut Session, p: &Value) -> CmdResult {
     {
         let entries = fetch_registry(s, url)?;
         let e = entries.iter().find(|e| e.id == id).ok_or_else(|| format!("the registry has no plugin '{id}'"))?;
-        // Not downloaded only to be refused: it needs a newer RustGIS, or its packages are for
+        // Not downloaded only to be refused: it needs a newer MappaGIS, or its packages are for
         // other platforms.
         if !e.available() {
             return Err(e.unavailable());
@@ -500,7 +500,7 @@ fn map_crs(m: &rustgis_map::Map) -> Result<rustgis_data::raster::Crs, String> {
                 .and_then(|n| n.parse::<u32>().ok())
                 .or_else(|| rustgis_data::raster::crs::vn2000_epsg(&label).map(u32::from))
                 .and_then(Crs::from_epsg);
-            epsg.ok_or_else(|| format!("{label} isn't a coordinate system RustGIS can name in GeoJSON; use an EPSG code"))
+            epsg.ok_or_else(|| format!("{label} isn't a coordinate system MappaGIS can name in GeoJSON; use an EPSG code"))
         }
     }
 }
@@ -628,7 +628,7 @@ impl Bridge<'_> {
         if let Some(crs) = target {
             // Only a system `host.addLayer` can read back is named, so a round trip works.
             if crs.epsg() == 0 {
-                return Err(format!("crs: {} isn't a coordinate system RustGIS can name in GeoJSON; use an EPSG code", crs.label()));
+                return Err(format!("crs: {} isn't a coordinate system MappaGIS can name in GeoJSON; use an EPSG code", crs.label()));
             }
             if crs.is_geocentric() {
                 return Err(format!(
@@ -702,7 +702,7 @@ impl Bridge<'_> {
         Ok(json!({"layer": id, "skipped": report.skipped}))
     }
 
-    /// Runs a command a plugin asked for, as the plugin may: a RustGIS command's bug is said as
+    /// Runs a command a plugin asked for, as the plugin may: a MappaGIS command's bug is said as
     /// one, with its incident reference.
     fn command(&mut self, id: &str, params: &Value) -> CmdResult {
         if id.starts_with(rustgis_plugins::PREFIX) {
@@ -761,7 +761,7 @@ impl Bridge<'_> {
             super::workflows::steps_of(s, |s| s.invoke(op, crate::policy::Txn::Shared))
         })
         .unwrap_or_else(|payload| {
-            // A RustGIS command the plugin ran hit a bug: said as ours, with its reference.
+            // A MappaGIS command the plugin ran hit a bug: said as ours, with its reference.
             let incident = rustgis_data::incident::caught(payload.as_ref());
             Err(rustgis_data::incident::message(label, false, &incident.id))
         });

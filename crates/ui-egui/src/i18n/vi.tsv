@@ -132,12 +132,12 @@ A mosaic takes at least one panel.	Khảm cần ít nhất một ô.
 A mosaic takes at most {max} panels.	Khảm nhận tối đa {max} ô.
 A name or EPSG code, WKT or a PROJ string; empty: the map's own when it is projected, else the UTM zone at the view's centre	Tên hoặc mã EPSG, WKT hoặc chuỗi PROJ; để trống: hệ của bản đồ nếu đã chiếu, nếu không là múi UTM tại tâm khung nhìn
 a name, or owner/name such as giswqs/geospatial	một tên, hoặc chủ sở hữu/tên như giswqs/geospatial
-A named endpoint you can reuse. Keys are kept until RustGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	Một điểm cuối có tên mà bạn có thể dùng lại. Khóa được giữ cho đến khi RustGIS đóng, trừ khi bạn chọn ghi nhớ chúng trên máy tính này; bản thân kết nối không bao giờ giữ chúng.
+A named endpoint you can reuse. Keys are kept until MappaGIS closes unless you choose to remember them on this computer; the connection itself never keeps them.	Một điểm cuối có tên mà bạn có thể dùng lại. Khóa được giữ cho đến khi MappaGIS đóng, trừ khi bạn chọn ghi nhớ chúng trên máy tính này; bản thân kết nối không bao giờ giữ chúng.
 A named endpoint you can reuse. Passwords and keys last for this session unless you choose to remember them on this computer; the connection itself never keeps them.	Một điểm cuối có tên mà bạn có thể dùng lại. Mật khẩu và khóa chỉ dùng trong phiên này, trừ khi bạn chọn ghi nhớ chúng trên máy tính này; bản thân kết nối không bao giờ giữ chúng.
 A named endpoint you can reuse. Passwords last for this session unless you choose to remember them in this computer's password store.	Một điểm cuối có tên mà bạn có thể dùng lại. Mật khẩu chỉ dùng trong phiên này, trừ khi bạn chọn ghi nhớ chúng trong kho mật khẩu của máy tính này.
 A new GeoPackage	GeoPackage mới
 A new table in a GeoPackage	Bảng mới trong GeoPackage
-a newer RustGIS saved them in a form this version can't read	một phiên bản RustGIS mới hơn đã lưu chúng ở dạng mà phiên bản này không đọc được
+a newer MappaGIS saved them in a form this version can't read	một phiên bản MappaGIS mới hơn đã lưu chúng ở dạng mà phiên bản này không đọc được
 A node cannot connect to itself.	Một nút không thể kết nối với chính nó.
 A notebook of text and command cells.	Sổ tay gồm các ô văn bản và ô lệnh.
 a number	một số
@@ -203,8 +203,8 @@ A zone is a polygon layer's name or id.	Vùng là tên hoặc id của một l�
 A5 Grid	Lưới A5
 About	Giới thiệu
 About plugins	Giới thiệu về plugin
-About RustGIS	Giới thiệu RustGIS
-About RustGIS.	Giới thiệu RustGIS.
+About MappaGIS	Giới thiệu MappaGIS
+About MappaGIS.	Giới thiệu MappaGIS.
 Above	Trên
 Above Left	Trên trái
 Above Right	Trên phải
@@ -434,8 +434,8 @@ Agent threads	Luồng tác tử
 Agent threads stopped: {n}.	Đã dừng luồng tác tử: {n}.
 Agent work	Agent work
 Agents have full access: they may run scripts, tasks, models and plugins. Click to stop the MCP relay	Các tác tử có toàn quyền truy cập: chúng có thể chạy script, nhiệm vụ, mô hình và plugin. Nhấp để dừng chuyển tiếp MCP
-Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.	Các tác tử trên máy tính này vẫn có thể điều khiển RustGIS: điều đó không thuộc tiện ích mở rộng. Nhấp vào trạng thái của nó trên thanh trạng thái để dừng.
-Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with RustGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	Các tác tử trên máy tính này đã kết nối (Claude Code, Codex, Cursor và các tác tử khác) làm việc trên bản đồ đang mở ở đây bằng công cụ của RustGIS: chúng có thể mở, lưu tệp và dùng web. Script và quản lý plugin vẫn tắt.
+Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.	Các tác tử trên máy tính này vẫn có thể điều khiển MappaGIS: điều đó không thuộc tiện ích mở rộng. Nhấp vào trạng thái của nó trên thanh trạng thái để dừng.
+Agents on this computer that connect (Claude Code, Codex, Cursor and others) work on the map open here, with MappaGIS's tools: they can open and save files and use the web. Scripts and plugin management stay off.	Các tác tử trên máy tính này đã kết nối (Claude Code, Codex, Cursor và các tác tử khác) làm việc trên bản đồ đang mở ở đây bằng công cụ của MappaGIS: chúng có thể mở, lưu tệp và dùng web. Script và quản lý plugin vẫn tắt.
 Agents then run commands, change files and use the web on this computer without asking you.	Khi đó tác tử sẽ chạy lệnh, thay đổi tệp và dùng web trên máy tính này mà không hỏi bạn.
 Agents without MCP can write a script (one command per line) to:	Tác tử không có MCP có thể viết một script (mỗi dòng một lệnh) để:
 Aggregate Points to A5	Gộp điểm vào A5
@@ -467,12 +467,12 @@ Allow ChatGPT plan use when signing in. If your workspace doesn't permit it, ask
 Allow Feature Selection	Cho phép chọn đối tượng
 Allow only certain combinations of values across fields.	Chỉ cho phép một số tổ hợp giá trị nhất định giữa các trường.
 Allow this action?	Cho phép thao tác này?
-Allow this agent's RustGIS action?	Cho phép thao tác RustGIS này của tác tử?
+Allow this agent's MappaGIS action?	Cho phép thao tác MappaGIS này của tác tử?
 Along lines	Dọc theo đường
 Along Selected Line	Dọc theo đường được chọn
 Alpine	Núi cao
 Also opens supported files and creates new exports in the saved project's folder.	Đồng thời mở các tệp được hỗ trợ và tạo bản xuất mới trong thư mục của dự án đã lưu.
-Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask.	Đồng thời dùng tệp, internet, script và plugin đã cài cho đến khi RustGIS đóng. Tệp được bảo vệ, SQL và thay đổi cài đặt ứng dụng vẫn hỏi.
+Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask.	Đồng thời dùng tệp, internet, script và plugin đã cài cho đến khi MappaGIS đóng. Tệp được bảo vệ, SQL và thay đổi cài đặt ứng dụng vẫn hỏi.
 Alt+	Alt+
 Alt+Shift+ArrowDown	Alt+Shift+ArrowDown
 Alt+Shift+ArrowLeft	Alt+Shift+ArrowLeft
@@ -485,11 +485,11 @@ Always	Luôn luôn
 Always allow	Luôn cho phép
 Always on a box	Luôn trên một hộp
 Amazon S3	Amazon S3
-Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until RustGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3, hoặc một dịch vụ tương thích S3 (MinIO, Cloudflare R2, Wasabi…) theo điểm cuối của nó. Khóa được giữ cho đến khi RustGIS đóng; kết nối đã lưu giữ tên, điểm cuối và khu vực, không bao giờ giữ khóa bí mật.
+Amazon S3, or an S3-compatible service (MinIO, Cloudflare R2, Wasabi…) by its endpoint. Keys are kept until MappaGIS closes; a saved connection keeps its name, endpoint and region, never its secret.	Amazon S3, hoặc một dịch vụ tương thích S3 (MinIO, Cloudflare R2, Wasabi…) theo điểm cuối của nó. Khóa được giữ cho đến khi MappaGIS đóng; kết nối đã lưu giữ tên, điểm cuối và khu vực, không bao giờ giữ khóa bí mật.
 Ambient	Ánh sáng môi trường
 amenity=cafe, shop	amenity=cafe, shop
 An action is waiting for your approval.	Một thao tác đang chờ bạn phê duyệt.
-An agent connects when it starts, once RustGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	Tác tử kết nối khi khởi động, sau khi RustGIS đã được thêm vào nó. Tác tử dùng HTTP không duy trì kết nối: chỉ các lệnh gọi của nó hiện ở đây.
+An agent connects when it starts, once MappaGIS is added to it. One that uses HTTP doesn't stay connected: only its calls show here.	Tác tử kết nối khi khởi động, sau khi MappaGIS đã được thêm vào nó. Tác tử dùng HTTP không duy trì kết nối: chỉ các lệnh gọi của nó hiện ở đây.
 An agent on this computer asks to:	Một tác tử trên máy tính này yêu cầu:
 An agent's own shell, files and web access follow that agent's permissions.	Shell, tệp và quyền truy cập web riêng của một tác tử tuân theo quyền của tác tử đó.
 An API key in the URL path is saved as typed, not in the credential store.	Khóa API trong đường dẫn URL được lưu như đã nhập, không lưu trong kho thông tin xác thực.
@@ -522,7 +522,7 @@ Annotate	Chú thích
 Annotation export uses GeoJSON.	Xuất chú thích dùng GeoJSON.
 Annotations	Chú thích
 Another AI…	AI khác…
-another copy of RustGIS kept its preferences busy	một bản RustGIS khác đang giữ tùy chọn của nó
+another copy of MappaGIS kept its preferences busy	một bản MappaGIS khác đang giữ tùy chọn của nó
 Another dropped file wasn't opened: drop it again once you've answered about the unsaved changes.	Một tệp được thả khác chưa được mở: hãy thả lại sau khi bạn trả lời về các thay đổi chưa lưu.
 Another file wasn't opened: open it again once you've answered about the unsaved changes.	Một tệp khác chưa được mở: hãy mở lại sau khi bạn đã trả lời về các thay đổi chưa lưu.
 Another layer has a listed layer's name: rename one of them	Một lớp khác có tên của một lớp trong danh sách: hãy đổi tên một trong hai
@@ -593,9 +593,9 @@ As listed	Như đã liệt kê
 As percentages	Theo phần trăm
 As the provider counts them, under the last reply. Some servers don't say.	Theo cách nhà cung cấp đếm, dưới câu trả lời cuối cùng. Một số máy chủ không cho biết.
 Ask	Hỏi
-Ask a question about your data, or describe what to do with the map. The assistant runs RustGIS commands for you. Changes to the project can be undone; files it writes can't.	Đặt câu hỏi về dữ liệu của bạn, hoặc mô tả việc cần làm với bản đồ. Trợ lý sẽ chạy các lệnh RustGIS cho bạn. Thay đổi trong dự án có thể hoàn tác; các tệp nó ghi thì không.
+Ask a question about your data, or describe what to do with the map. The assistant runs MappaGIS commands for you. Changes to the project can be undone; files it writes can't.	Đặt câu hỏi về dữ liệu của bạn, hoặc mô tả việc cần làm với bản đồ. Trợ lý sẽ chạy các lệnh MappaGIS cho bạn. Thay đổi trong dự án có thể hoàn tác; các tệp nó ghi thì không.
 Ask about the map, or tell it what to do…	Hỏi về bản đồ, hoặc bảo nó cần làm gì…
-Ask about the map, or tell the Assistant what to do with it. It runs RustGIS's commands for you. Changes to the project can be undone; files it writes can't.	Hãy hỏi về bản đồ, hoặc bảo Trợ lý cần làm gì với nó. Trợ lý chạy các lệnh của RustGIS cho bạn. Các thay đổi đối với dự án có thể hoàn tác; các tệp nó ghi thì không.
+Ask about the map, or tell the Assistant what to do with it. It runs MappaGIS's commands for you. Changes to the project can be undone; files it writes can't.	Hãy hỏi về bản đồ, hoặc bảo Trợ lý cần làm gì với nó. Trợ lý chạy các lệnh của MappaGIS cho bạn. Các thay đổi đối với dự án có thể hoàn tác; các tệp nó ghi thì không.
 Ask about your data, or tell the assistant what to do with the map.	Hỏi về dữ liệu của bạn, hoặc bảo trợ lý cần làm gì với bản đồ.
 Ask OpenRouter to exclude endpoints that collect request data. Turning this off permits more endpoints, subject to your OpenRouter account settings.	Yêu cầu OpenRouter loại trừ các endpoint thu thập dữ liệu yêu cầu. Tắt tùy chọn này sẽ cho phép nhiều endpoint hơn, tùy theo cài đặt tài khoản OpenRouter của bạn.
 Ask Which Layers to Add	Hỏi lớp nào cần thêm
@@ -1145,7 +1145,7 @@ Colormap	Bản đồ màu
 Colors from the raster's own color table.	Màu lấy từ bảng màu riêng của raster.
 Colour	Màu
 Colour ramps	Dải màu
-Colour ramps (RustGIS, QGIS, GDAL, GMT)	Dải màu (RustGIS, QGIS, GDAL, GMT)
+Colour ramps (MappaGIS, QGIS, GDAL, GMT)	Dải màu (MappaGIS, QGIS, GDAL, GMT)
 Colour up to a density of your own, so maps of several places compare. Off: up to the densest place in the view.	Tô màu đến mật độ do bạn chọn, để bản đồ của nhiều nơi có thể so sánh. Tắt: đến nơi dày đặc nhất trong khung nhìn.
 Coloured light	Ánh sáng màu
 Colours	Màu
@@ -1192,7 +1192,7 @@ Connect to S3	Kết nối tới S3
 Connect, or pick a layer	Kết nối, hoặc chọn một lớp
 Connected agent access	Quyền truy cập của tác tử đã kết nối
 Connected agent approval	Phê duyệt tác tử đã kết nối
-Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until RustGIS closes.	Các tác tử đã kết nối và script gửi qua cầu nối tệp có thể làm việc trên bản đồ đang mở. Lựa chọn được ghi nhớ qua các lần khởi chạy; Toàn quyền truy cập kéo dài đến khi RustGIS đóng.
+Connected agents and scripts sent through the file bridge can work on the open map. The choice is remembered across launches; Full access lasts until MappaGIS closes.	Các tác tử đã kết nối và script gửi qua cầu nối tệp có thể làm việc trên bản đồ đang mở. Lựa chọn được ghi nhớ qua các lần khởi chạy; Toàn quyền truy cập kéo dài đến khi MappaGIS đóng.
 Connected agents: {n}	Tác tử đã kết nối: {n}
 Connected agents: {n} ({names})	Tác tử đã kết nối: {n} ({names})
 Connected for editing: {db}	Đã kết nối để chỉnh sửa: {db}
@@ -1520,7 +1520,7 @@ Delete Task	Xóa nhiệm vụ
 Delete Task Step	Xóa bước nhiệm vụ
 Delete the certificate option from Options and tick Trust the server's certificate instead	Xóa tùy chọn chứng chỉ khỏi Tùy chọn và đánh dấu Tin cậy chứng chỉ của máy chủ thay vào đó
 Delete the certificate option from Options: leaving Trust the server's certificate unticked does the same	Xóa tùy chọn chứng chỉ khỏi Tùy chọn: để trống Tin cậy chứng chỉ của máy chủ cũng có tác dụng tương tự
-Delete the GeoLibre runner that RustGIS installed. Install it again at any time.	Xóa trình chạy GeoLibre mà RustGIS đã cài đặt. Có thể cài đặt lại bất cứ lúc nào.
+Delete the GeoLibre runner that MappaGIS installed. Install it again at any time.	Xóa trình chạy GeoLibre mà MappaGIS đã cài đặt. Có thể cài đặt lại bất cứ lúc nào.
 Delete the layout {name}?	Xóa bố cục {name}?
 Delete the map {name}?	Xóa bản đồ {name}?
 Delete the selected features.	Xóa các đối tượng được chọn.
@@ -1844,7 +1844,7 @@ Elevation model	Mô hình độ cao
 Elevation profile	Mặt cắt độ cao
 Elevation profiles along lines, cross sections and more.	Mặt cắt độ cao dọc theo đường, mặt cắt ngang và hơn thế.
 Elevation Raster	Raster độ cao
-Eligible requests in RustGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	Các yêu cầu đủ điều kiện trong RustGIS dùng gói ChatGPT của bạn. Bạn có thể quản lý mức sử dụng trong cài đặt ChatGPT.
+Eligible requests in MappaGIS use your ChatGPT plan. You can manage usage in ChatGPT settings.	Các yêu cầu đủ điều kiện trong MappaGIS dùng gói ChatGPT của bạn. Bạn có thể quản lý mức sử dụng trong cài đặt ChatGPT.
 Ellipse	Hình elip
 Embedded sessions open peer project JSON only	Phiên nhúng chỉ mở JSON dự án ngang hàng
 Embedded sessions receive projects from the host page	Phiên nhúng nhận dự án từ trang chủ
@@ -1997,7 +1997,7 @@ Exports a vector layer as a Web Mercator vector-tile PMTiles archive.	Xuất m�
 Export…	Xuất…
 Expression	Biểu thức
 Extensions	Tiện ích mở rộng
-Extensions are optional parts of RustGIS: nothing to download. Turn one off to hide its buttons and commands.	Tiện ích mở rộng là các phần tùy chọn của RustGIS: không cần tải xuống gì. Tắt một tiện ích để ẩn các nút và lệnh của nó.
+Extensions are optional parts of MappaGIS: nothing to download. Turn one off to hide its buttons and commands.	Tiện ích mở rộng là các phần tùy chọn của MappaGIS: không cần tải xuống gì. Tắt một tiện ích để ẩn các nút và lệnh của nó.
 Extensions…	Tiện ích mở rộng…
 Extent	Phạm vi
 Extent in	Phạm vi theo
@@ -2120,7 +2120,7 @@ Find any command by name (Ctrl+K).	Tìm bất kỳ lệnh nào theo tên (Ctrl+K
 Find each tile's file of every year; Add years shows them as one layer that follows the time slider	Tìm tệp của từng ô cho mọi năm; Thêm năm hiển thị chúng thành một lớp chạy theo thanh trượt thời gian
 Find Items	Tìm mục
 Find Place	Tìm địa điểm
-Find plugins in the RustGIS plugin registry.	Tìm plugin trong kho plugin RustGIS.
+Find plugins in the MappaGIS plugin registry.	Tìm plugin trong kho plugin MappaGIS.
 Find Similar	Tìm tương tự
 Find Tools	Tìm công cụ
 Finding routes…	Đang tìm tuyến đường…
@@ -2177,7 +2177,7 @@ Font	Phông chữ
 font URL has no file name	URL phông chữ không có tên tệp
 Footprint	Vùng phủ
 for a store that doesn't say	cho kho không ghi rõ
-For ArcGIS Online, the client ID is RustGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	Với ArcGIS Online, client ID là ứng dụng riêng của RustGIS. Với cổng ArcGIS Enterprise, hãy đăng ký trên đó một ứng dụng OAuth (Content › New item › Developer credentials) có URL chuyển hướng là {redirect}, rồi nhập client ID của nó.
+For ArcGIS Online, the client ID is MappaGIS's own app. For an ArcGIS Enterprise portal, register an OAuth app on it (Content › New item › Developer credentials) whose redirect URL is {redirect}, and give its client ID.	Với ArcGIS Online, client ID là ứng dụng riêng của MappaGIS. Với cổng ArcGIS Enterprise, hãy đăng ký trên đó một ứng dụng OAuth (Content › New item › Developer credentials) có URL chuyển hướng là {redirect}, rồi nhập client ID của nó.
 For img1.tiff, suggest img1.geojson. Choose the location in the save dialog.	Với img1.tiff, gợi ý img1.geojson. Chọn vị trí trong hộp thoại lưu.
 For the assistant in this pane. Connected agents and agent windows keep their own settings.	Dành cho trợ lý trong khung này. Các tác tử đã kết nối và cửa sổ tác tử giữ cài đặt riêng của chúng.
 for the layers that change with time, as they list their times (2024-06-01, 1995)	cho các lớp thay đổi theo thời gian, như chúng liệt kê thời gian của mình (2024-06-01, 1995)
@@ -2197,8 +2197,8 @@ format is pdf, png or svg	format là pdf, png hoặc svg
 Formatted	Đã định dạng
 Formula	Công thức
 Found on this computer: {names}. You can connect one to work on this map with its own sign-in, alongside the assistant here.	Tìm thấy trên máy tính này: {names}. Bạn có thể kết nối một trong số đó để làm việc trên bản đồ này bằng đăng nhập riêng của nó, song song với trợ lý ở đây.
-Found: {names}. Agent work is kept in Documents › RustGIS › Agent work.	Đã tìm thấy: {names}. Công việc của tác tử được lưu trong Documents › RustGIS › Agent work.
-Found: {names}. An agent works on this map through RustGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › RustGIS › Agent work. It asks you before each action.	Đã tìm thấy: {names}. Tác tử làm việc trên bản đồ này bằng công cụ của RustGIS và công cụ riêng (web, script, tệp), trong thư mục riêng được lưu ở Tài liệu › RustGIS › Agent work. Nó sẽ hỏi bạn trước mỗi thao tác.
+Found: {names}. Agent work is kept in Documents › MappaGIS › Agent work.	Đã tìm thấy: {names}. Công việc của tác tử được lưu trong Documents › MappaGIS › Agent work.
+Found: {names}. An agent works on this map through MappaGIS's tools and with its own (web, scripts, files) in a folder of its own, kept in Documents › MappaGIS › Agent work. It asks you before each action.	Đã tìm thấy: {names}. Tác tử làm việc trên bản đồ này bằng công cụ của MappaGIS và công cụ riêng (web, script, tệp), trong thư mục riêng được lưu ở Tài liệu › MappaGIS › Agent work. Nó sẽ hỏi bạn trước mỗi thao tác.
 Fr	T6
 fraction dropped	bỏ phần thập phân
 Frame	Khung
@@ -2475,7 +2475,7 @@ How near on the page a point must lie to be drawn apart.	Một điểm phải �
 How near on the page a point must lie to join a cluster.	Một điểm phải ở gần nhau thế nào trên trang để nhập vào cụm.
 How near points are drawn apart, and how.	Các điểm được vẽ tách ra gần nhau đến đâu, và theo cách nào.
 How near points join, and the clusters' symbol.	Các điểm nhập lại gần nhau đến đâu, và ký hiệu của cụm.
-How often RustGIS keeps a copy of unsaved work, to offer it back after a crash.	Tần suất RustGIS giữ một bản sao của công việc chưa lưu, để đề xuất lại sau khi gặp sự cố.
+How often MappaGIS keeps a copy of unsaved work, to offer it back after a crash.	Tần suất MappaGIS giữ một bản sao của công việc chưa lưu, để đề xuất lại sau khi gặp sự cố.
 How soft the edges of the cast shadows are: half the sun's apparent size, from 0.5° (crisp) to 15°	Độ mềm của mép bóng đổ: một nửa kích thước biểu kiến của mặt trời, từ 0,5° (sắc nét) đến 15°
 How tall the line and polygon patches are, in points at the default text size	Chiều cao của mẫu đường và mẫu vùng, tính bằng point ở cỡ chữ mặc định
 How the ground between the observer and a cell is read: the cell each point falls in, or between the cells' centres. Between cells is an estimate too, but closer on ground that bulges, a hill seen from its top, where the nearest cell can hide cells just inside the horizon.	Cách đọc mặt đất giữa người quan sát và một ô: ô mà mỗi điểm rơi vào, hoặc giữa tâm các ô. Giữa các ô cũng là ước lượng, nhưng sát hơn trên mặt đất lồi, như ngọn đồi nhìn từ đỉnh, nơi ô gần nhất có thể che các ô ngay bên trong đường chân trời.
@@ -2572,7 +2572,7 @@ In place, holding a {w} × {h} overview	Tại chỗ, kèm ảnh tổng quan {w} 
 In Progress	Đang thực hiện
 in progress	đang thực hiện
 In project	Trong dự án
-In RustGIS, it can:	Trong RustGIS, nó có thể:
+In MappaGIS, it can:	Trong MappaGIS, nó có thể:
 In the browser, pick the .shp and .dbf together, with any sidecars, or pick a ZIP. The override applies to every Shapefile in the ZIP.	Trong trình duyệt, hãy chọn cùng lúc tệp .shp và .dbf cùng các tệp đi kèm, hoặc chọn một tệp ZIP. Thiết lập thay thế áp dụng cho mọi Shapefile trong ZIP.
 In the coordinate system's units, or degrees without one	Theo đơn vị của hệ tọa độ, hoặc độ nếu không có
 In the coordinate system's units: metres for UTM.	Theo đơn vị của hệ tọa độ: mét với UTM.
@@ -2705,7 +2705,7 @@ its default	giá trị mặc định của nó
 Its default: {default}. Its times: {times}	Mặc định: {default}. Thời gian: {times}
 its drawing thread ended unexpectedly	luồng vẽ của nó đã kết thúc bất ngờ
 Its file isn't open.	Tệp của nó chưa được mở.
-Its firewall ({firewall}) blocked RustGIS. The service may only allow some applications: contact its administrator and send them the details below.	Tường lửa của nó ({firewall}) đã chặn RustGIS. Dịch vụ có thể chỉ cho phép một số ứng dụng: hãy liên hệ quản trị viên và gửi cho họ các chi tiết bên dưới.
+Its firewall ({firewall}) blocked MappaGIS. The service may only allow some applications: contact its administrator and send them the details below.	Tường lửa của nó ({firewall}) đã chặn MappaGIS. Dịch vụ có thể chỉ cho phép một số ứng dụng: hãy liên hệ quản trị viên và gửi cho họ các chi tiết bên dưới.
 its layer was removed	lớp của nó đã bị gỡ bỏ
 Its own colour for its text and lines; off, the default dark grey	Màu riêng cho chữ và đường của nó; tắt thì dùng màu xám đậm mặc định
 Its place is not shown in the frame	Vị trí của nó không hiển thị trong khung
@@ -2755,12 +2755,12 @@ Keep Them	Giữ lại
 Keep this endpoint under Data Sources › Connections, without its password or keys	Giữ điểm cuối này trong Nguồn dữ liệu › Kết nối, không kèm mật khẩu hay khóa
 Keep this result	Giữ kết quả này
 Keep Tool	Giữ công cụ
-Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with RustGIS's tools.	Tiếp tục dùng Claude Code, Codex, Cursor hoặc tác tử khác trong terminal hay ứng dụng riêng của nó, với đăng nhập riêng. Nó làm việc trên bản đồ đang mở ở đây bằng các công cụ của RustGIS.
+Keep using Claude Code, Codex, Cursor or another agent in its own terminal or app, with its own sign-in. It works on the map open here with MappaGIS's tools.	Tiếp tục dùng Claude Code, Codex, Cursor hoặc tác tử khác trong terminal hay ứng dụng riêng của nó, với đăng nhập riêng. Nó làm việc trên bản đồ đang mở ở đây bằng các công cụ của MappaGIS.
 Keep value	Giữ giá trị
 Keeps the access key ID and secret access key in this computer's credential store, never in the connection or the project.	Giữ ID khóa truy cập và khóa truy cập bí mật trong kho thông tin xác thực của máy tính này, không bao giờ trong kết nối hay dự án.
 Keeps the parts of two polygon layers that only one of them covers, with that layer's attributes.	Giữ các phần của hai lớp vùng mà chỉ một trong hai phủ, với thuộc tính của lớp đó.
-Keeps the token in the system's credential store, so it is there when RustGIS starts again. Unticked, a token remembered before is deleted when you save another.	Giữ token trong kho thông tin xác thực của hệ thống, để nó vẫn có khi RustGIS khởi động lại. Nếu bỏ chọn, token đã ghi nhớ trước đó sẽ bị xóa khi bạn lưu token khác.
-Keeps the username and password in the system's credential store, so RustGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	Giữ tên người dùng và mật khẩu trong kho thông tin xác thực của hệ thống, để RustGIS tự đăng nhập khi khởi động lại. Không dùng cho tài khoản có xác thực hai yếu tố. Khi bỏ chọn, lần đăng nhập đã ghi nhớ trước đó sẽ bị xóa khi bạn đăng nhập.
+Keeps the token in the system's credential store, so it is there when MappaGIS starts again. Unticked, a token remembered before is deleted when you save another.	Giữ token trong kho thông tin xác thực của hệ thống, để nó vẫn có khi MappaGIS khởi động lại. Nếu bỏ chọn, token đã ghi nhớ trước đó sẽ bị xóa khi bạn lưu token khác.
+Keeps the username and password in the system's credential store, so MappaGIS signs in by itself when it starts again. Not for an account with two-factor authentication. Unticked, a sign-in remembered before is deleted when you sign in.	Giữ tên người dùng và mật khẩu trong kho thông tin xác thực của hệ thống, để MappaGIS tự đăng nhập khi khởi động lại. Không dùng cho tài khoản có xác thực hai yếu tố. Khi bỏ chọn, lần đăng nhập đã ghi nhớ trước đó sẽ bị xóa khi bạn đăng nhập.
 Kept in the order you give them, with ▲ and ▼	Giữ theo thứ tự bạn đặt, bằng ▲ và ▼
 Kernel Density	Mật độ kernel
 Kernel Type	Loại kernel
@@ -2906,7 +2906,7 @@ Length {length} · gain {gain} · loss {loss}	Chiều dài {length} · lên {gai
 Less	Ít hơn
 Let the assistant hand tasks to agents on this computer	Cho phép trợ lý giao việc cho các tác tử trên máy tính này
 Let the legend share its rows out among its columns again	Để chú giải chia lại các hàng của nó cho các cột
-Let your Agents Control RustGIS	Cho phép tác tử của bạn điều khiển RustGIS
+Let your Agents Control MappaGIS	Cho phép tác tử của bạn điều khiển MappaGIS
 Letter spacing	Khoảng cách chữ
 Levees, terraces and shallow channels on ground flatter than 4°, lit by their height above the ground around them, from 0 (none) to 1	Đê, ruộng bậc thang và kênh nông trên địa hình thoải hơn 4°, được chiếu sáng theo độ cao so với mặt đất xung quanh, từ 0 (không có) đến 1
 Level	Cấp
@@ -2983,7 +2983,7 @@ List this class in the legend	Liệt kê lớp phân loại này trong chú gi�
 List this layer in the legend	Liệt kê lớp này trong chú giải
 List what it holds	Liệt kê nội dung
 List {class} of {name}	Liệt kê {class} của {name}
-Listed for discovery: RustGIS doesn't read this dataset yet. Its data and paper are linked above.	Liệt kê để khám phá: RustGIS chưa đọc được bộ dữ liệu này. Dữ liệu và bài báo của nó được liên kết ở trên.
+Listed for discovery: MappaGIS doesn't read this dataset yet. Its data and paper are linked above.	Liệt kê để khám phá: MappaGIS chưa đọc được bộ dữ liệu này. Dữ liệu và bài báo của nó được liên kết ở trên.
 Listing datasets…	Đang liệt kê bộ dữ liệu…
 Listing…	Đang liệt kê…
 Lit	Sáng
@@ -3058,8 +3058,8 @@ Low Percentile	Phân vị thấp
 Lower Priority	Giảm ưu tiên
 Lowest Elevation	Độ cao thấp nhất
 m / km	m / km
-Made in RustGIS: samples, drawings and tool outputs	Tạo trong RustGIS: dữ liệu mẫu, hình vẽ và kết quả công cụ
-Made with RustGIS · {date}	Làm bằng RustGIS · {date}
+Made in MappaGIS: samples, drawings and tool outputs	Tạo trong MappaGIS: dữ liệu mẫu, hình vẽ và kết quả công cụ
+Made with MappaGIS · {date}	Làm bằng MappaGIS · {date}
 Magnifier	Kính lúp
 Major Lakes	Hồ lớn
 Major Rivers	Sông lớn
@@ -3169,7 +3169,7 @@ Measurement units must be metric or imperial	Đơn vị đo phải là hệ mét
 Measurements so far.	Các số đo cho đến nay.
 Measures the 10-85 segment and, with the basins, the centroidal segment of each longest flowpath: length, upstream and downstream heights and average slope, read from an elevation model.	Đo đoạn 10-85 và, cùng với các lưu vực, đoạn trọng tâm của mỗi dòng chảy dài nhất: chiều dài, độ cao thượng lưu và hạ lưu và độ dốc trung bình, đọc từ mô hình độ cao.
 Measures the cost and length of the cheapest way along a line network from each origin to each destination.	Đo chi phí và chiều dài của đường đi rẻ nhất dọc theo mạng lưới đường từ mỗi điểm xuất phát đến mỗi điểm đến.
-Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what RustGIS holds.	Giới hạn bộ nhớ khi đọc toàn bộ đối tượng từ nguồn có thể đọc theo từng phần, tối đa ba phần tư bộ nhớ trừ phần RustGIS đang dùng.
+Memory cap for reading all features from a source that can be read in chunks, given up to three-quarters of the memory less what MappaGIS holds.	Giới hạn bộ nhớ khi đọc toàn bộ đối tượng từ nguồn có thể đọc theo từng phần, tối đa ba phần tư bộ nhớ trừ phần MappaGIS đang dùng.
 Mensuration	Trắc lượng
 Mensuration Tools	Công cụ trắc lượng
 Merge	Gộp
@@ -3260,7 +3260,7 @@ More room between the middle and the ring, or between a grid's places.	Thêm kho
 More than one saved connection could read these buckets. Choose the one that reads each; the project's sources that read it stay closed until you do.	Có nhiều kết nối đã lưu có thể đọc các bucket này. Hãy chọn kết nối đọc từng bucket; các nguồn của dự án đọc bucket đó sẽ đóng cho đến khi bạn chọn.
 more than {bound}	lớn hơn {bound}
 more than {n}	hơn {n}
-More unsaved changes will be offered next time RustGIS starts.	Lần khởi động RustGIS tới sẽ đề nghị thêm các thay đổi chưa lưu.
+More unsaved changes will be offered next time MappaGIS starts.	Lần khởi động MappaGIS tới sẽ đề nghị thêm các thay đổi chưa lưu.
 Morocco	Ma-rốc
 Mosaic	Khảm
 Mosaic images into an orthomosaic	Khảm ảnh thành ảnh trực giao
@@ -3347,7 +3347,7 @@ Nearest cell	Ô gần nhất
 Nearest Neighbor	Láng giềng gần nhất
 Neatline	Đường viền khung
 Needed to make a token from a password	Cần để tạo token từ mật khẩu
-Needs RustGIS {min}	Cần RustGIS {min}
+Needs MappaGIS {min}	Cần MappaGIS {min}
 Needs three or more bands.	Cần ba kênh trở lên.
 Needs two or more numeric fields.	Cần hai trường số trở lên.
 Needs {what}, which isn't given: {place}.	Cần {what}, nhưng không được cung cấp: {place}.
@@ -3442,7 +3442,7 @@ no data	không có dữ liệu
 No data at the points picked.	Không có dữ liệu tại các điểm đã chọn.
 No data cube matches	Không có khối dữ liệu nào khớp
 No datasets match.	Không có bộ dữ liệu nào khớp.
-No datasets with data RustGIS can add	Không có bộ dữ liệu nào chứa dữ liệu RustGIS có thể thêm
+No datasets with data MappaGIS can add	Không có bộ dữ liệu nào chứa dữ liệu MappaGIS có thể thêm
 no date in the name	không có ngày trong tên
 No diagnostic entries match this filter.	Không có mục chẩn đoán nào khớp bộ lọc này.
 no document	không có tài liệu
@@ -3561,9 +3561,9 @@ Not a GeoLibre project	Không phải dự án GeoLibre
 not a number	không phải số
 Not a number: {fields}	Không phải số: {fields}
 not a picture	không phải ảnh
-not a RustGIS layout	không phải bố cục RustGIS
-Not a RustGIS project	Không phải dự án RustGIS
-not a RustGIS project	không phải dự án RustGIS
+not a MappaGIS layout	không phải bố cục MappaGIS
+Not a MappaGIS project	Không phải dự án MappaGIS
+not a MappaGIS project	không phải dự án MappaGIS
 not a UTM or MGRS grid reference	không phải tham chiếu lưới UTM hoặc MGRS
 not a valid request address	không phải địa chỉ yêu cầu hợp lệ
 not a value the field holds	không phải giá trị trường chứa được
@@ -3587,7 +3587,7 @@ not needed	không cần
 Not Now	Để sau
 Not now	Để sau
 Not numbers	Không phải số
-Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in RustGIS on a computer.	Không có trên điện thoại: các công cụ này chạy như một chương trình riêng mà điện thoại không chạy được. Hãy dùng chúng trong RustGIS trên máy tính.
+Not on a phone: these tools run as a program of their own, which a phone can't run. Use them in MappaGIS on a computer.	Không có trên điện thoại: các công cụ này chạy như một chương trình riêng mà điện thoại không chạy được. Hãy dùng chúng trong MappaGIS trên máy tính.
 Not opened: answer about the unsaved changes first, then open it again.	Chưa mở: hãy trả lời về các thay đổi chưa lưu trước, rồi mở lại.
 Not run, because another project opened: {commands}.	Không chạy, vì một dự án khác đã mở: {commands}.
 Not sandboxed	Không có hộp cát
@@ -3681,9 +3681,9 @@ One per line: code=name	Mỗi dòng một mục: mã=tên
 One picture of the view: symbols and labels aren't cut at tile edges, and the service is asked once a view. Drawn in tiles on the globe, on a tilted map, or in a projection the service doesn't offer.	Một ảnh của khung nhìn: ký hiệu và nhãn không bị cắt ở cạnh ô bản đồ, và dịch vụ được hỏi một lần cho mỗi khung nhìn. Được vẽ theo ô trên quả địa cầu, trên bản đồ nghiêng, hoặc trong phép chiếu mà dịch vụ không cung cấp.
 One row	Một hàng
 One set of unsaved changes is damaged.	Một bộ thay đổi chưa lưu bị hỏng.
-One set of unsaved changes needs a newer version of RustGIS.	Một bộ thay đổi chưa lưu cần phiên bản RustGIS mới hơn.
-One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.	Một bộ thay đổi chưa lưu cần phiên bản RustGIS mới hơn. Một bộ thay đổi chưa lưu bị hỏng.
-One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.	Một bộ thay đổi chưa lưu cần phiên bản RustGIS mới hơn. {damaged} bộ thay đổi chưa lưu bị hỏng.
+One set of unsaved changes needs a newer version of MappaGIS.	Một bộ thay đổi chưa lưu cần phiên bản MappaGIS mới hơn.
+One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.	Một bộ thay đổi chưa lưu cần phiên bản MappaGIS mới hơn. Một bộ thay đổi chưa lưu bị hỏng.
+One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.	Một bộ thay đổi chưa lưu cần phiên bản MappaGIS mới hơn. {damaged} bộ thay đổi chưa lưu bị hỏng.
 One stroke, from the symbol. Add strokes for casings, parallel lines and offsets.	Một nét, từ ký hiệu. Thêm nét để tạo viền bọc, đường song song và độ lệch.
 One-time code	Mã dùng một lần
 Only a tile archive read from a file (PMTiles or MBTiles) can be repaired.	Chỉ có thể sửa kho ô bản đồ đọc từ tệp (PMTiles hoặc MBTiles).
@@ -3712,7 +3712,7 @@ open a layout first	hãy mở một bố cục trước
 Open a layout first.	Hãy mở một bố cục trước.
 Open a model file (*.model.json)	Mở tệp mô hình (*.model.json)
 Open a model of this project	Mở một mô hình của dự án này
-Open a RustGIS or Jupyter notebook.	Mở sổ tay RustGIS hoặc Jupyter.
+Open a MappaGIS or Jupyter notebook.	Mở sổ tay MappaGIS hoặc Jupyter.
 open a standalone table first	hãy mở một bảng độc lập trước
 Open an attribute table first.	Hãy mở một bảng thuộc tính trước.
 Open an offline area to edit.	Mở một khu vực ngoại tuyến để chỉnh sửa.
@@ -3743,7 +3743,7 @@ Open the layer's attribute table.	Mở bảng thuộc tính của lớp.
 Open the layer's table.	Mở bảng của lớp.
 Open the plugin's panel.	Mở bảng điều khiển của plugin.
 Open the Release Page	Mở trang phát hành
-Open the RustGIS user guide.	Mở hướng dẫn sử dụng RustGIS.
+Open the MappaGIS user guide.	Mở hướng dẫn sử dụng MappaGIS.
 Open the selected layer's table.	Mở bảng của lớp được chọn.
 Open the Symbology pane.	Mở ngăn Ký hiệu.
 Open the task's steps	Mở các bước của nhiệm vụ
@@ -4001,9 +4001,9 @@ Plugin Panel State	Trạng thái bảng điều khiển plugin
 Plugin registry	Kho plugin
 Plugins	Plugin
 Plugins are .rgplugin files. Install only plugins from people you trust.	Plugin là các tệp .rgplugin. Chỉ cài đặt plugin từ những người bạn tin tưởng.
-Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in RustGIS on a computer or in the browser.	Không thể cài plugin trên iOS: Apple không cho phép ứng dụng tải xuống mã bổ sung tính năng. Hãy dùng chúng trong RustGIS trên máy tính hoặc trong trình duyệt.
+Plugins can't be installed on iOS: Apple doesn't let an app download code that adds to what it does. Use them in MappaGIS on a computer or in the browser.	Không thể cài plugin trên iOS: Apple không cho phép ứng dụng tải xuống mã bổ sung tính năng. Hãy dùng chúng trong MappaGIS trên máy tính hoặc trong trình duyệt.
 Plugins marked Not sandboxed run as programs on your computer instead, and can do anything you can.	Các plugin được đánh dấu "Không có hộp cát" thì chạy như chương trình trên máy tính của bạn và có thể làm mọi việc bạn làm được.
-Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through RustGIS's own commands, within the permissions you accept.	Plugin chạy trong hộp cát: chúng không thể truy cập tệp của bạn hay mạng, và chỉ thay đổi dự án thông qua các lệnh của chính RustGIS, trong phạm vi quyền bạn chấp nhận.
+Plugins run in a sandbox: they can't reach your files or the network, and they change the project only through MappaGIS's own commands, within the permissions you accept.	Plugin chạy trong hộp cát: chúng không thể truy cập tệp của bạn hay mạng, và chỉ thay đổi dự án thông qua các lệnh của chính MappaGIS, trong phạm vi quyền bạn chấp nhận.
 Plugins › Extensions	Plugin › Tiện ích mở rộng
 PMTiles archive	Kho PMTiles
 PNG	PNG
@@ -4116,7 +4116,7 @@ projected system (EPSG:32616), or degrees	hệ tọa độ phẳng (EPSG:32616),
 Projected, on a map projection	Đã chiếu, trên một phép chiếu bản đồ
 Projection	Phép chiếu
 Projections	Các phép chiếu
-Projects and JSON data (RustGIS, QGIS, GeoLibre)	Dự án và dữ liệu JSON (RustGIS, QGIS, GeoLibre)
+Projects and JSON data (MappaGIS, QGIS, GeoLibre)	Dự án và dữ liệu JSON (MappaGIS, QGIS, GeoLibre)
 Properties	Thuộc tính
 Properties…	Thuộc tính…
 Property	Thuộc tính
@@ -4214,7 +4214,7 @@ Read the picture from a PNG or JPEG file, and remember the file	Đọc ảnh t�
 Read the points in the view, coloured by their principal components	Đọc các điểm trong khung nhìn, tô màu theo các thành phần chính của chúng
 Read the selected layer's local source again. Folders reload only when you choose Reload Data; they are not watched. Undo restores in-memory data and configuration, not overwritten files or historical streamed contents.	Đọc lại nguồn cục bộ của lớp đã chọn. Thư mục chỉ được tải lại khi bạn chọn Tải lại dữ liệu; chúng không được theo dõi. Hoàn tác khôi phục dữ liệu và cấu hình trong bộ nhớ, không khôi phục tệp bị ghi đè hay nội dung truyền phát trong quá khứ.
 Read the user guide	Đã đọc hướng dẫn sử dụng
-Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until RustGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	Đọc các tệp của một granule cần token Earthdata Login, dùng được cho mọi DAAC của NASA. Token được giữ cho tới khi RustGIS đóng trừ khi bạn chọn Ghi nhớ, không bao giờ lưu trong dự án, và chỉ gửi tới các máy chủ dữ liệu Earthdata của NASA.
+Reading a granule's files needs an Earthdata Login token, which works for every NASA DAAC. It is kept until MappaGIS closes unless you tick Remember, never in the project, and sent only to NASA's Earthdata data servers.	Đọc các tệp của một granule cần token Earthdata Login, dùng được cho mọi DAAC của NASA. Token được giữ cho tới khi MappaGIS đóng trừ khi bạn chọn Ghi nhớ, không bao giờ lưu trong dự án, và chỉ gửi tới các máy chủ dữ liệu Earthdata của NASA.
 Reading dates…	Đang đọc ngày…
 Reading for {command}…	Đang đọc cho {command}…
 Reading full-resolution pixel…	Đang đọc điểm ảnh ở độ phân giải đầy đủ…
@@ -4507,44 +4507,44 @@ Running…	Đang chạy…
 Runs with this provider no longer pause by their steps. The settings turn it back on.	Các lượt chạy với nhà cung cấp này không còn tạm dừng theo số bước. Có thể bật lại trong cài đặt.
 Runs {agent} on this computer. Its own sign-in, limits and costs apply. Its shell, files and web access follow its permissions.	Chạy {agent} trên máy tính này. Đăng nhập, giới hạn và chi phí riêng của nó được áp dụng. Quyền truy cập shell, tệp và web của nó tuân theo quyền hạn của nó.
 Russia	Nga
-RustGIS	RustGIS
-RustGIS actions: {access} The agent's own shell, files and web access follow its permissions.	Thao tác RustGIS: {access} Quyền truy cập shell, tệp và web của chính tác tử tuân theo quyền hạn của nó.
-RustGIS bookmarks	Dấu trang RustGIS
-RustGIS could not confirm that any previously saved key was deleted from the system keychain.	RustGIS không thể xác nhận rằng các khóa đã lưu trước đó đã bị xóa khỏi chuỗi khóa hệ thống.
-RustGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	RustGIS không thể giữ danh sách công cụ GeoLibre; nó sẽ được liệt kê lại vào lần truy cập sau
-RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	RustGIS không thể mở {file}, nên các thay đổi của bạn tới lần tự động lưu cuối sẽ được mở thành một bản sao riêng.
-RustGIS couldn't reach the server.	RustGIS không thể kết nối tới máy chủ.
-RustGIS couldn't record some changes, so it's keeping a new recovery copy.	RustGIS không thể ghi lại một số thay đổi, nên đang giữ một bản sao khôi phục mới.
-RustGIS couldn't record which changes are missing. {error}	RustGIS không thể ghi lại những thay đổi nào bị thiếu. {error}
-RustGIS couldn't set aside the original record of your changes.	RustGIS không thể cất riêng bản ghi gốc về các thay đổi của bạn.
-RustGIS deep learning package	Gói học sâu RustGIS
-RustGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	Lần trước RustGIS không đóng đúng cách, vì vậy nó đã khởi động với World Atlas thay vì dự án khởi động của bạn. Hãy mở dự án từ menu Dự án khi bạn sẵn sàng.
-RustGIS doesn't have this tool. Install the tools it comes from, or delete the node.	RustGIS không có công cụ này. Hãy cài đặt bộ công cụ chứa nó, hoặc xóa nút.
-RustGIS fell behind recording changes, so it's keeping a new recovery copy.	RustGIS bị chậm khi ghi lại thay đổi, nên đang giữ một bản sao khôi phục mới.
-RustGIS field package	Gói thực địa RustGIS
-RustGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	RustGIS là một GIS miễn phí và mã nguồn mở viết bằng Rust thuần. Nó chạy trên máy tính và trong trình duyệt, và mọi thao tác đều là một lệnh mà bạn cũng có thể chạy từ dòng lệnh.
-RustGIS is closing	RustGIS đang đóng
-RustGIS items	Mục RustGIS
-RustGIS layer file	Tệp lớp RustGIS
-RustGIS layers, maps and projects	Lớp, bản đồ và dự án RustGIS
-RustGIS layout	Bố cục RustGIS
-RustGIS maps and projects	Bản đồ và dự án RustGIS
-RustGIS model	Mô hình RustGIS
-RustGIS or Jupyter notebook	Sổ tay RustGIS hoặc Jupyter
-RustGIS plugin	Plugin RustGIS
-RustGIS presentation	Bản trình bày RustGIS
-RustGIS project	Dự án RustGIS
-RustGIS project template	Mẫu dự án RustGIS
-RustGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	Lần trước RustGIS gặp lỗi nội bộ. Chi tiết nằm trong {path}; hãy đính kèm vào báo cáo lỗi.
-RustGIS report or report template	Báo cáo hoặc mẫu báo cáo RustGIS
-RustGIS runs it and writes the outcome to:	RustGIS chạy nó và ghi kết quả vào:
-RustGIS styles	Kiểu RustGIS
-RustGIS task	Nhiệm vụ RustGIS
-RustGIS was updated to {version}.	RustGIS đã được cập nhật lên {version}.
-RustGIS {latest} is available.	Đã có RustGIS {latest}.
-RustGIS {version} installs when RustGIS closes.	RustGIS {version} sẽ được cài đặt khi RustGIS đóng.
-RustGIS {version} is the latest version.	RustGIS {version} là phiên bản mới nhất.
-RustGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	RustGIS {version} chưa được cài đặt: hãy thử lại từ Trợ giúp › Kiểm tra cập nhật, hoặc cài đặt từ trang phát hành.
+MappaGIS	MappaGIS
+MappaGIS actions: {access} The agent's own shell, files and web access follow its permissions.	Thao tác MappaGIS: {access} Quyền truy cập shell, tệp và web của chính tác tử tuân theo quyền hạn của nó.
+MappaGIS bookmarks	Dấu trang MappaGIS
+MappaGIS could not confirm that any previously saved key was deleted from the system keychain.	MappaGIS không thể xác nhận rằng các khóa đã lưu trước đó đã bị xóa khỏi chuỗi khóa hệ thống.
+MappaGIS couldn't keep the GeoLibre tool list; it will be listed again next visit	MappaGIS không thể giữ danh sách công cụ GeoLibre; nó sẽ được liệt kê lại vào lần truy cập sau
+MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.	MappaGIS không thể mở {file}, nên các thay đổi của bạn tới lần tự động lưu cuối sẽ được mở thành một bản sao riêng.
+MappaGIS couldn't reach the server.	MappaGIS không thể kết nối tới máy chủ.
+MappaGIS couldn't record some changes, so it's keeping a new recovery copy.	MappaGIS không thể ghi lại một số thay đổi, nên đang giữ một bản sao khôi phục mới.
+MappaGIS couldn't record which changes are missing. {error}	MappaGIS không thể ghi lại những thay đổi nào bị thiếu. {error}
+MappaGIS couldn't set aside the original record of your changes.	MappaGIS không thể cất riêng bản ghi gốc về các thay đổi của bạn.
+MappaGIS deep learning package	Gói học sâu MappaGIS
+MappaGIS didn't close properly last time, so it started with the World Atlas instead of your start-up project. Open the project from the Project menu when you're ready.	Lần trước MappaGIS không đóng đúng cách, vì vậy nó đã khởi động với World Atlas thay vì dự án khởi động của bạn. Hãy mở dự án từ menu Dự án khi bạn sẵn sàng.
+MappaGIS doesn't have this tool. Install the tools it comes from, or delete the node.	MappaGIS không có công cụ này. Hãy cài đặt bộ công cụ chứa nó, hoặc xóa nút.
+MappaGIS fell behind recording changes, so it's keeping a new recovery copy.	MappaGIS bị chậm khi ghi lại thay đổi, nên đang giữ một bản sao khôi phục mới.
+MappaGIS field package	Gói thực địa MappaGIS
+MappaGIS is a free and open-source GIS written in pure Rust. It runs on the desktop and in the browser, and every action is a command you can also run from the command line.	MappaGIS là một GIS miễn phí và mã nguồn mở viết bằng Rust thuần. Nó chạy trên máy tính và trong trình duyệt, và mọi thao tác đều là một lệnh mà bạn cũng có thể chạy từ dòng lệnh.
+MappaGIS is closing	MappaGIS đang đóng
+MappaGIS items	Mục MappaGIS
+MappaGIS layer file	Tệp lớp MappaGIS
+MappaGIS layers, maps and projects	Lớp, bản đồ và dự án MappaGIS
+MappaGIS layout	Bố cục MappaGIS
+MappaGIS maps and projects	Bản đồ và dự án MappaGIS
+MappaGIS model	Mô hình MappaGIS
+MappaGIS or Jupyter notebook	Sổ tay MappaGIS hoặc Jupyter
+MappaGIS plugin	Plugin MappaGIS
+MappaGIS presentation	Bản trình bày MappaGIS
+MappaGIS project	Dự án MappaGIS
+MappaGIS project template	Mẫu dự án MappaGIS
+MappaGIS ran into an internal error last time. The details are in {path}; please attach them to a bug report.	Lần trước MappaGIS gặp lỗi nội bộ. Chi tiết nằm trong {path}; hãy đính kèm vào báo cáo lỗi.
+MappaGIS report or report template	Báo cáo hoặc mẫu báo cáo MappaGIS
+MappaGIS runs it and writes the outcome to:	MappaGIS chạy nó và ghi kết quả vào:
+MappaGIS styles	Kiểu MappaGIS
+MappaGIS task	Nhiệm vụ MappaGIS
+MappaGIS was updated to {version}.	MappaGIS đã được cập nhật lên {version}.
+MappaGIS {latest} is available.	Đã có MappaGIS {latest}.
+MappaGIS {version} installs when MappaGIS closes.	MappaGIS {version} sẽ được cài đặt khi MappaGIS đóng.
+MappaGIS {version} is the latest version.	MappaGIS {version} là phiên bản mới nhất.
+MappaGIS {version} wasn't installed: try again from Help › Check for Updates, or install it from the release page.	MappaGIS {version} chưa được cài đặt: hãy thử lại từ Trợ giúp › Kiểm tra cập nhật, hoặc cài đặt từ trang phát hành.
 RUSTGIS_ASSISTANT_MODEL	RUSTGIS_ASSISTANT_MODEL
 RUSTGIS_ASSISTANT_PROVIDER	RUSTGIS_ASSISTANT_PROVIDER
 RUSTGIS_GPU	RUSTGIS_GPU
@@ -4560,7 +4560,7 @@ S3…	S3…
 Sa	T7
 Same	Giống nhau
 Sample data (Natural Earth)	Dữ liệu mẫu (Natural Earth)
-Sample data © Natural Earth (public domain). RustGIS is licensed under Apache-2.0.	Dữ liệu mẫu © Natural Earth (phạm vi công cộng). RustGIS được cấp phép theo Apache-2.0.
+Sample data © Natural Earth (public domain). MappaGIS is licensed under Apache-2.0.	Dữ liệu mẫu © Natural Earth (phạm vi công cộng). MappaGIS được cấp phép theo Apache-2.0.
 Sample data: Natural Earth (public domain). Licensed under Apache-2.0.	Dữ liệu mẫu: Natural Earth (phạm vi công cộng). Cấp phép theo Apache-2.0.
 Sans-serif	Không chân
 Satellite Embedding Change	Thay đổi embedding vệ tinh
@@ -4761,7 +4761,7 @@ See the diagnostics a bug report needs, then copy them or open a bug report on G
 See the diagnostics a bug report needs, then copy them or open a bug report on GitHub.	Xem chẩn đoán mà một báo cáo lỗi cần, rồi sao chép hoặc mở báo cáo lỗi trên GitHub.
 See the map as people with colour vision deficiencies do.	Xem bản đồ như người bị khiếm khuyết thị giác màu.
 See the tools you've run.	Xem các công cụ bạn đã chạy.
-See whether a newer RustGIS has been released.	Kiểm tra xem đã có bản RustGIS mới hơn chưa.
+See whether a newer MappaGIS has been released.	Kiểm tra xem đã có bản MappaGIS mới hơn chưa.
 SELECT	SELECT
 Select	Chọn
 Select (click)	Chọn (nhấp)
@@ -4873,7 +4873,7 @@ Set the pixels inside a polygon	Đặt các điểm ảnh bên trong một vùng
 Set the pixels inside a polygon.	Đặt các điểm ảnh bên trong một vùng.
 Set Up the Assistant	Thiết lập Trợ lý
 Settings	Thiết lập
-Settings are busy. The whole-read memory cap changed for this run. RustGIS will retry saving it.	Thiết lập đang bận. Giới hạn bộ nhớ đọc toàn bộ đã thay đổi cho lần chạy này. RustGIS sẽ thử lưu lại.
+Settings are busy. The whole-read memory cap changed for this run. MappaGIS will retry saving it.	Thiết lập đang bận. Giới hạn bộ nhớ đọc toàn bộ đã thay đổi cho lần chạy này. MappaGIS sẽ thử lưu lại.
 Settings › Customize	Thiết lập › Tùy chỉnh
 Settings › Customize › Keyboard Shortcuts	Thiết lập › Tùy chỉnh › Phím tắt
 Settings › Datum Grids	Thiết lập › Lưới datum
@@ -5044,8 +5044,8 @@ signed in	đã đăng nhập
 Signed in as {name}.	Đã đăng nhập là {name}.
 Signed in to {portal}	Đã đăng nhập vào {portal}
 Signed in to {portal} as {user}	Đã đăng nhập vào {portal} với tên {user}
-Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.	Đã đăng xuất trên máy tính này, nhưng OpenAI chưa xác nhận. Bạn có thể ngắt kết nối RustGIS trong cài đặt ChatGPT.
-Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.	Đã đăng xuất trên máy tính này, nhưng không đọc được chuỗi khóa hệ thống nên OpenAI không được yêu cầu kết thúc phiên. Bạn có thể ngắt kết nối RustGIS trong cài đặt ChatGPT.
+Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.	Đã đăng xuất trên máy tính này, nhưng OpenAI chưa xác nhận. Bạn có thể ngắt kết nối MappaGIS trong cài đặt ChatGPT.
+Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.	Đã đăng xuất trên máy tính này, nhưng không đọc được chuỗi khóa hệ thống nên OpenAI không được yêu cầu kết thúc phiên. Bạn có thể ngắt kết nối MappaGIS trong cài đặt ChatGPT.
 Significance level	Mức ý nghĩa
 Signing in with ChatGPT is set up in the desktop interface: More › Use the Desktop Interface.	Đăng nhập bằng ChatGPT được thiết lập trong giao diện máy tính: Thêm nữa › Dùng giao diện máy tính.
 Signing in with ChatGPT works in the desktop app.	Đăng nhập bằng ChatGPT hoạt động trong ứng dụng máy tính.
@@ -5106,7 +5106,7 @@ Some characters of the {language} text aren't in its downloaded font, so they ca
 Some content was still loading: press Preview to draw it again.	Một số nội dung vẫn đang tải: hãy nhấn Xem trước để vẽ lại.
 Some images aren't shown: the notebook's images use all the memory set aside for them.	Một số ảnh không được hiển thị: ảnh của sổ tay đã dùng hết bộ nhớ dành cho chúng.
 Some of the project's S3 sources wait for you to choose the saved connection that reads them	Một số nguồn S3 của dự án đang chờ bạn chọn kết nối đã lưu để đọc chúng
-Some settings changed in this session weren't saved as RustGIS closed: {why}.	Một số thiết lập đã thay đổi trong phiên này chưa được lưu khi RustGIS đóng: {why}.
+Some settings changed in this session weren't saved as MappaGIS closed: {why}.	Một số thiết lập đã thay đổi trong phiên này chưa được lưu khi MappaGIS đóng: {why}.
 something assumed	có giả định
 Sort	Sắp xếp
 Sort by	Sắp xếp theo
@@ -5423,10 +5423,10 @@ The agent exited. Send a message to start a new session.	Tác tử đã thoát. 
 The agent session closed after being idle. Send a message to start a new session.	Phiên tác tử đã đóng sau khi không hoạt động. Hãy gửi tin nhắn để bắt đầu phiên mới.
 The agent session closed.	Phiên tác tử đã đóng.
 The agent stopped before it could start.	Tác tử đã dừng trước khi có thể bắt đầu.
-The agent's own shell, files and web access follow that agent's permissions. RustGIS controls only what it does through RustGIS.	Quyền truy cập shell, tệp và web của chính tác tử tuân theo quyền hạn của tác tử đó. RustGIS chỉ kiểm soát những gì nó làm thông qua RustGIS.
+The agent's own shell, files and web access follow that agent's permissions. MappaGIS controls only what it does through MappaGIS.	Quyền truy cập shell, tệp và web của chính tác tử tuân theo quyền hạn của tác tử đó. MappaGIS chỉ kiểm soát những gì nó làm thông qua MappaGIS.
 The agent's requests that offer a one-time approval are allowed automatically.	Các yêu cầu của tác tử có đề nghị phê duyệt một lần được tự động cho phép.
 The AI Assistant is off. Pictures not attached: {n}.	Trợ lý AI đang tắt. Ảnh không được đính kèm: {n}.
-The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.	Cuộc trò chuyện của Trợ lý AI được giữ cho đến khi RustGIS đóng: bật lại tiện ích mở rộng để xem.
+The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.	Cuộc trò chuyện của Trợ lý AI được giữ cho đến khi MappaGIS đóng: bật lại tiện ích mở rộng để xem.
 The AI Assistant's full access ended.	Toàn quyền truy cập của Trợ lý AI đã kết thúc.
 The AI Assistant's running request was stopped; what it had already done stays.	Yêu cầu đang chạy của Trợ lý AI đã bị dừng; những gì nó đã làm vẫn được giữ.
 The angles run counterclockwise, as in mathematics	Các góc chạy ngược chiều kim đồng hồ, như trong toán học
@@ -5442,7 +5442,7 @@ The area is where the system is meant to be used, as its registry gives it, not 
 The area typed crosses ±180°: it is cut there.	Vùng đã nhập vượt qua ±180°: nó bị cắt tại đó.
 The arrangement picked is no longer saved: pick the placement again.	Cách sắp xếp đã chọn không còn được lưu: hãy chọn lại vị trí đặt.
 The arrangement that moves the surrounds least off their corners and covers the map least.	Cách sắp xếp di chuyển các phần xung quanh khỏi góc ít nhất và che bản đồ ít nhất.
-The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes.	Trợ lý có thể dùng tệp, internet, script và plugin đã cài mà không hỏi. Trợ lý vẫn hỏi về đường dẫn tệp được bảo vệ hoặc không xác định, truy vấn SQL, cài đặt plugin, kết nối, đăng nhập, thông tin xác thực đã lưu, cài đặt ứng dụng và việc thay thế dự án. Quyền này kéo dài đến khi RustGIS đóng.
+The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes.	Trợ lý có thể dùng tệp, internet, script và plugin đã cài mà không hỏi. Trợ lý vẫn hỏi về đường dẫn tệp được bảo vệ hoặc không xác định, truy vấn SQL, cài đặt plugin, kết nối, đăng nhập, thông tin xác thực đã lưu, cài đặt ứng dụng và việc thay thế dự án. Quyền này kéo dài đến khi MappaGIS đóng.
 The assistant follows a skill's instructions when it uses it. Whatever they say, its commands that need your approval still ask.	Trợ lý làm theo hướng dẫn của một kỹ năng khi dùng nó. Dù hướng dẫn nói gì, các lệnh cần bạn chấp thuận vẫn hỏi bạn.
 The assistant is busy; stop it or wait for it to finish.	Trợ lý đang bận; hãy dừng nó hoặc đợi nó hoàn tất.
 The assistant runs files, the internet, scripts and plugins without asking. Click to go back to Ask	Trợ lý dùng tệp, internet, script và plugin mà không hỏi. Nhấp để quay lại Hỏi
@@ -5463,7 +5463,7 @@ The browser cannot verify this redirect's destination. Use the final service add
 the browser could not schedule a timer	trình duyệt không thể lên lịch bộ hẹn giờ
 the browser could not schedule the next part of the read	trình duyệt không thể lên lịch phần đọc tiếp theo
 the browser couldn't process the authenticated request	trình duyệt không thể xử lý yêu cầu đã xác thực
-The browser didn't give RustGIS the clipboard ({why}): paste with {keys}.	Trình duyệt không cấp bảng nhớ tạm cho RustGIS ({why}): hãy dán bằng {keys}.
+The browser didn't give MappaGIS the clipboard ({why}): paste with {keys}.	Trình duyệt không cấp bảng nhớ tạm cho MappaGIS ({why}): hãy dán bằng {keys}.
 the browser kept neither a copy of it nor where to download it	trình duyệt không giữ bản sao lẫn nơi tải xuống của nó
 the browser refused the read	trình duyệt đã từ chối việc đọc
 the browser refused the removal	trình duyệt đã từ chối việc xóa
@@ -5495,17 +5495,17 @@ The cross is off the map: move the map under it.	Dấu chữ thập nằm ngoài
 the CSV being imported	tệp CSV đang được nhập
 The current elevation stays in effect while you edit inputs. Click Apply elevation to apply the value and units.	Độ cao hiện tại vẫn có hiệu lực trong khi bạn sửa đầu vào. Nhấp Áp dụng độ cao để áp dụng giá trị và đơn vị.
 The cursor's line and column, and how many characters are selected	Dòng và cột của con trỏ, và số ký tự được chọn
-The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.	Nguồn dữ liệu chưa được lưu: một bản RustGIS khác đang giữ tùy chọn của nó. Đang thử lại.
-The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are.	Nguồn dữ liệu không được lưu: một phiên bản RustGIS mới hơn đã lưu chúng ở dạng mà phiên bản này không đọc được, nên chúng được giữ nguyên.
-The data sources changed in this session weren't saved as RustGIS closed: {why}.	Nguồn dữ liệu đã thay đổi trong phiên này chưa được lưu khi RustGIS đóng: {why}.
+The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.	Nguồn dữ liệu chưa được lưu: một bản MappaGIS khác đang giữ tùy chọn của nó. Đang thử lại.
+The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are.	Nguồn dữ liệu không được lưu: một phiên bản MappaGIS mới hơn đã lưu chúng ở dạng mà phiên bản này không đọc được, nên chúng được giữ nguyên.
+The data sources changed in this session weren't saved as MappaGIS closed: {why}.	Nguồn dữ liệu đã thay đổi trong phiên này chưa được lưu khi MappaGIS đóng: {why}.
 The database's table names for completion couldn't be read: {reason}	Không đọc được tên bảng của cơ sở dữ liệu để tự hoàn thành: {reason}
-The dataset has nothing RustGIS can add	Bộ dữ liệu không có gì RustGIS có thể thêm
+The dataset has nothing MappaGIS can add	Bộ dữ liệu không có gì MappaGIS có thể thêm
 The default: projection and datum, filled in on the sheet	Mặc định: phép chiếu và datum, điền trên trang
 The default: projection, datum and graticule, filled in on the sheet	Mặc định: phép chiếu, datum và lưới kinh vĩ, điền trên trang
 the deletion	việc xóa
 The desktop app adds data cubes	Ứng dụng máy tính thêm khối dữ liệu
 The desktop interface is on. View › Touch Interface brings this one back.	Giao diện máy tính đã bật. Xem › Giao diện cảm ứng sẽ đưa giao diện này trở lại.
-The device is low on memory: RustGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	Thiết bị sắp hết bộ nhớ: RustGIS đã bỏ các ô bản đồ và hình vẽ nó giữ để vẽ nhanh hơn. Chúng sẽ được tạo hoặc tải xuống lại khi cần.
+The device is low on memory: MappaGIS dropped the map tiles and drawings it kept to draw faster. They are made or downloaded again when needed.	Thiết bị sắp hết bộ nhớ: MappaGIS đã bỏ các ô bản đồ và hình vẽ nó giữ để vẽ nhanh hơn. Chúng sẽ được tạo hoặc tải xuống lại khi cần.
 The distance between lines, as a multiple of the usual	Khoảng cách giữa các dòng, theo bội số của khoảng cách thông thường
 The distance between two marks along the line	Khoảng cách giữa hai dấu dọc theo đường
 The distance to widen by is a number, 0 or more	Khoảng cách nới rộng là một số, 0 hoặc lớn hơn
@@ -5565,13 +5565,13 @@ The image context changed. Select the image again before drawing.	Ngữ cảnh �
 the images' projected system, else degrees	hệ chiếu của ảnh, nếu không là độ
 The index was started, but the formula was not remembered: {why}	Chỉ số đã được bắt đầu, nhưng công thức chưa được ghi nhớ: {why}
 The installed GeoLibre runner lists no tools.	Trình chạy GeoLibre đã cài đặt không liệt kê công cụ nào.
-The installer is downloaded and checked. RustGIS closes, installs the update and opens again.	Trình cài đặt được tải xuống và kiểm tra. RustGIS sẽ đóng, cài đặt bản cập nhật rồi mở lại.
+The installer is downloaded and checked. MappaGIS closes, installs the update and opens again.	Trình cài đặt được tải xuống và kiểm tra. MappaGIS sẽ đóng, cài đặt bản cập nhật rồi mở lại.
 The instance after the backslash is empty: name it, or take the backslash out	Instance sau dấu gạch chéo ngược đang trống: hãy đặt tên cho nó, hoặc bỏ dấu gạch chéo ngược
 The interface colours, spacing and text sizes: a built-in theme or a file from the themes folder.	Màu sắc, khoảng cách và cỡ chữ của giao diện: một chủ đề có sẵn hoặc một tệp từ thư mục chủ đề.
 The interface thread was held {held}, over {limit}: {steps}	Luồng giao diện bị giữ {held}, vượt {limit}: {steps}
 The internet, downloads of exported files, scripts and installed plugins run without asking. It still asks before installing plugins, changing connections, sign-ins, saved credentials or app settings, and replacing the project. It lasts until you close or reload this page.	Internet, tải xuống tệp đã xuất, script và plugin đã cài chạy mà không hỏi. Trợ lý vẫn hỏi trước khi cài plugin, thay đổi kết nối, đăng nhập, thông tin xác thực đã lưu hoặc cài đặt ứng dụng, và thay thế dự án. Quyền này kéo dài đến khi bạn đóng hoặc tải lại trang này.
 the item's id or collection is too long to check against its document	id hoặc tập hợp của mục quá dài để đối chiếu với tài liệu của nó
-The item's own document was not read: {e}. This is what RustGIS read of it instead: the first 100 plain properties, long text cut.	Không đọc được tài liệu riêng của mục: {e}. Đây là những gì RustGIS đọc được từ mục thay vào đó: 100 thuộc tính đơn giản đầu tiên, văn bản dài bị cắt.
+The item's own document was not read: {e}. This is what MappaGIS read of it instead: the first 100 plain properties, long text cut.	Không đọc được tài liệu riêng của mục: {e}. Đây là những gì MappaGIS đọc được từ mục thay vào đó: 100 thuộc tính đơn giản đầu tiên, văn bản dài bị cắt.
 The job covers the map view	Tác vụ bao phủ khung nhìn bản đồ
 The kept tool translations can't be read: {error}	Không thể đọc bản dịch công cụ đã giữ: {error}
 The key is added to each request to this address as this parameter. It is never saved in the connection or project.	Khóa được thêm vào mỗi yêu cầu tới địa chỉ này dưới dạng tham số này. Nó không bao giờ được lưu trong kết nối hay dự án.
@@ -5602,7 +5602,7 @@ the layout export	bản xuất bố cục
 The legend couldn't be loaded.	Không thể tải chú giải.
 The level every feature's outline draws at, over that level's fills	Cấp mà viền của mọi đối tượng được vẽ, phủ lên phần tô của cấp đó
 The link doesn't say its STAC API: Find Items searches {api}	Liên kết không ghi rõ STAC API của nó: Tìm mục sẽ tìm trong {api}
-The list of plugins to browse. Leave it empty for the RustGIS plugin registry.	Danh sách plugin để duyệt. Để trống để dùng kho plugin RustGIS.
+The list of plugins to browse. Leave it empty for the MappaGIS plugin registry.	Danh sách plugin để duyệt. Để trống để dùng kho plugin MappaGIS.
 The locator and legend sit in this style's column: only the north arrow and scale bar take these corners.	Bộ định vị và chú giải nằm trong cột của kiểu này: chỉ mũi tên chỉ hướng bắc và thước tỷ lệ chiếm các góc này.
 The log cut it short or took its secrets out: it would run only in part	Nhật ký đã cắt bớt hoặc loại bỏ thông tin bí mật: nó chỉ chạy được một phần
 The login is available for this session but was not remembered on this computer.	Thông tin đăng nhập dùng được trong phiên này nhưng không được ghi nhớ trên máy tính này.
@@ -5622,7 +5622,7 @@ The map has no raster with a colour scale.	Bản đồ không có raster nào c�
 The map has no tile archive read from a file.	Bản đồ không có kho ô bản đồ đọc từ tệp.
 The map is drawn in this system already	Bản đồ đã được vẽ trong hệ này
 The map is tilted. Circle and box editing requires zero pitch.	Bản đồ đang bị nghiêng. Chỉnh sửa hình tròn và hộp cần độ nghiêng bằng không.
-the map isn't on screen in RustGIS (a layout or the catalog is shown), so it was drawn offscreen	bản đồ không hiển thị trên màn hình RustGIS (đang hiển thị bố cục hoặc danh mục), nên đã được vẽ ngoài màn hình
+the map isn't on screen in MappaGIS (a layout or the catalog is shown), so it was drawn offscreen	bản đồ không hiển thị trên màn hình MappaGIS (đang hiển thị bố cục hoặc danh mục), nên đã được vẽ ngoài màn hình
 the map it was asked for isn't open	bản đồ được yêu cầu không mở
 The map view as it is now	Khung nhìn bản đồ như hiện tại
 The map was switched or renamed since the bookmark was picked: pick it again.	Bản đồ đã được chuyển hoặc đổi tên kể từ khi dấu trang được chọn: hãy chọn lại.
@@ -5752,11 +5752,11 @@ The same size on the screen at every zoom.	Cùng kích thước trên màn hình
 The sample tile changes the connection's origin. Use a concrete hostname to test with a saved login.	Ô mẫu làm thay đổi nguồn gốc của kết nối. Hãy dùng một tên máy chủ cụ thể để thử với thông tin đăng nhập đã lưu.
 The saved area coordinates are invalid	Tọa độ khu vực đã lưu không hợp lệ
 The saved arrangements of publication layouts can't be read: they are left as they are, and arrangements saved now last only until the app closes.	Không thể đọc các bố trí đã lưu của bố cục xuất bản: chúng được giữ nguyên, và bố trí lưu bây giờ chỉ tồn tại đến khi ứng dụng đóng.
-The saved changes were modified while RustGIS was restoring them.	Các thay đổi đã lưu bị sửa đổi trong khi RustGIS đang khôi phục chúng.
+The saved changes were modified while MappaGIS was restoring them.	Các thay đổi đã lưu bị sửa đổi trong khi MappaGIS đang khôi phục chúng.
 The saved coordinate format isn't known to this version, so map coordinates are shown.	Phiên bản này không biết định dạng tọa độ đã lưu, nên hiển thị tọa độ bản đồ.
 The saved copy of your changes is damaged.	Bản sao đã lưu các thay đổi của bạn bị hỏng.
 The saved favourite arrangement of publication layouts can't be used ({why}), so "classic" is used.	Không thể dùng bố trí yêu thích đã lưu của bố cục xuất bản ({why}), nên dùng “classic”.
-The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are	Không đọc được các công thức đã lưu (hỏng, hoặc từ RustGIS mới hơn), nên được giữ nguyên
+The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are	Không đọc được các công thức đã lưu (hỏng, hoặc từ MappaGIS mới hơn), nên được giữ nguyên
 The saved login could not be forgotten. The connection was not changed.	Không thể quên thông tin đăng nhập đã lưu. Kết nối không bị thay đổi.
 The saved login could not be used. Enter it again.	Không thể dùng thông tin đăng nhập đã lưu. Hãy nhập lại.
 The saved login is unavailable. Enter it for this session.	Thông tin đăng nhập đã lưu không khả dụng. Hãy nhập cho phiên này.
@@ -5769,7 +5769,7 @@ The saved relief presets can't be read: they are left as they are, and presets s
 The saved relief presets couldn't be read when the app started, so this change isn't kept with the preferences: it lasts until the app closes.	Không thể đọc các mẫu địa hình đã lưu khi ứng dụng khởi động, nên thay đổi này không được giữ cùng tùy chọn: nó chỉ tồn tại đến khi đóng ứng dụng.
 The saved S3 connection no longer matches this source.	Kết nối S3 đã lưu không còn khớp với nguồn này.
 The saved sign-in changed. Select your account again.	Thông tin đăng nhập đã lưu đã thay đổi. Hãy chọn lại tài khoản.
-The saved thread setting “{value}” isn't a number from 1 to 1024; RustGIS uses the default.	Thiết lập luồng đã lưu “{value}” không phải là số từ 1 đến 1024; RustGIS dùng giá trị mặc định.
+The saved thread setting “{value}” isn't a number from 1 to 1024; MappaGIS uses the default.	Thiết lập luồng đã lưu “{value}” không phải là số từ 1 đến 1024; MappaGIS dùng giá trị mặc định.
 The saved whole-read memory cap couldn't be read. Using Automatic.	Không đọc được giới hạn bộ nhớ đọc toàn bộ đã lưu. Dùng Tự động.
 The saved whole-read memory cap isn't supported by this version. Using Automatic.	Phiên bản này không hỗ trợ giới hạn bộ nhớ đọc toàn bộ đã lưu. Dùng Tự động.
 The saved worldview '{code}' isn't one this version knows, so it is ignored until you choose one	Góc nhìn đã lưu '{code}' không phải là góc nhìn mà phiên bản này biết, nên nó bị bỏ qua cho đến khi bạn chọn một góc nhìn
@@ -5825,7 +5825,7 @@ The slider's span, step and playback are on View › Time.	Khoảng, bước và
 The smallest size the label shrinks to.	Kích thước nhỏ nhất mà nhãn thu nhỏ tới.
 The source changed. Preview the conversion again.	Nguồn đã thay đổi. Hãy xem trước chuyển đổi lại.
 The start-up project {path} didn't open: {error}	Không mở được dự án khởi động {path}: {error}
-The start-up project {path} isn't a RustGIS project file.	Dự án khởi động {path} không phải là tệp dự án RustGIS.
+The start-up project {path} isn't a MappaGIS project file.	Dự án khởi động {path} không phải là tệp dự án MappaGIS.
 the start-up projection	phép chiếu khi khởi động
 The statistic wasn't added: each field takes at most {limit} characters.	Thống kê chưa được thêm: mỗi trường nhận tối đa {limit} ký tự.
 The step's layer {name} isn't in the map.	Lớp {name} của bước này không có trên bản đồ.
@@ -5839,7 +5839,7 @@ The summary failed unexpectedly	Tổng hợp thất bại ngoài dự kiến
 The summary finished after another project was opened, so it wasn't added	Tổng hợp hoàn tất sau khi một dự án khác được mở, nên không được thêm
 The system keychain could not complete the request.	Chuỗi khóa hệ thống không thể hoàn tất yêu cầu.
 The system keychain is locked or access was refused.	Chuỗi khóa hệ thống đang bị khóa hoặc quyền truy cập bị từ chối.
-The system keychain is unavailable, so this sign-in won't be remembered: it lasts until RustGIS closes.	Chuỗi khóa hệ thống không khả dụng, nên lần đăng nhập này sẽ không được ghi nhớ: nó có hiệu lực tới khi RustGIS đóng.
+The system keychain is unavailable, so this sign-in won't be remembered: it lasts until MappaGIS closes.	Chuỗi khóa hệ thống không khả dụng, nên lần đăng nhập này sẽ không được ghi nhớ: nó có hiệu lực tới khi MappaGIS đóng.
 The system keychain is unavailable.	Chuỗi khóa hệ thống không khả dụng.
 The system refused a thread to do this on ({error}); try again	Hệ thống từ chối cấp luồng để thực hiện việc này ({error}); hãy thử lại
 the system refused a thread to read them on ({error})	hệ thống từ chối cấp luồng để đọc chúng ({error})
@@ -5921,8 +5921,8 @@ There is nothing to frame there: pick another map extent.	Không có gì để �
 Thermal	Nhiệt
 These changes can't be restored because {file} can't be opened.	Không thể khôi phục các thay đổi này vì không mở được {file}.
 These changes can't be restored because {file} was changed since.	Không thể khôi phục các thay đổi này vì {file} đã bị thay đổi kể từ đó.
-These changes need a newer version of RustGIS.	Các thay đổi này cần phiên bản RustGIS mới hơn.
-These diagnostics help someone find what went wrong: this RustGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets RustGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	Các chẩn đoán này giúp người khác tìm ra điều gì đã sai: RustGIS và máy tính này, các lỗi gặp phải, các lệnh gần nhất dưới dạng script chạy lại chúng, và Tin nhắn. Thông tin đăng nhập và bí mật mà RustGIS nhận ra sẽ bị loại bỏ, nhưng không phải mật khẩu nào cũng phân biệt được với văn bản khác, và đường dẫn tệp cùng tên lớp vẫn được giữ. Hãy đọc trước, và xóa bất cứ thứ gì bạn không muốn chia sẻ: Sao chép và Báo cáo trên GitHub dùng văn bản như bạn để lại.
+These changes need a newer version of MappaGIS.	Các thay đổi này cần phiên bản MappaGIS mới hơn.
+These diagnostics help someone find what went wrong: this MappaGIS and computer, the bugs met, the last commands as a script that runs them again, and Messages. Logins and secrets MappaGIS recognises are taken out, but not every password can be told from other text, and file paths and layer names stay. Read them first, and delete anything you don't want to share: Copy and Report on GitHub use the text as you leave it.	Các chẩn đoán này giúp người khác tìm ra điều gì đã sai: MappaGIS và máy tính này, các lỗi gặp phải, các lệnh gần nhất dưới dạng script chạy lại chúng, và Tin nhắn. Thông tin đăng nhập và bí mật mà MappaGIS nhận ra sẽ bị loại bỏ, nhưng không phải mật khẩu nào cũng phân biệt được với văn bản khác, và đường dẫn tệp cùng tên lớp vẫn được giữ. Hãy đọc trước, và xóa bất cứ thứ gì bạn không muốn chia sẻ: Sao chép và Báo cáo trên GitHub dùng văn bản như bạn để lại.
 These layers share no numeric field.	Các lớp này không có trường số chung nào.
 Thesis figure, full page (160 × 225 mm)	Hình luận văn, cả trang (160 × 225 mm)
 Thesis figure, half page (160 × 110 mm)	Hình luận văn, nửa trang (160 × 110 mm)
@@ -5963,22 +5963,22 @@ This font isn't installed here, so the text is drawn in the serif	Phông chữ n
 This image can't be a marker: it has more pixels than {side} × {side}; make it smaller	Ảnh này không thể làm điểm đánh dấu: nó có nhiều điểm ảnh hơn {side} × {side}; hãy thu nhỏ ảnh
 This image can't be a marker: it is an SVG that isn't UTF-8 text	Ảnh này không thể làm điểm đánh dấu: đây là SVG không phải văn bản UTF-8
 This image can't be a marker: it is an SVG too small to draw	Ảnh này không thể làm điểm đánh dấu: đây là SVG quá nhỏ để vẽ
-This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than RustGIS allows	Ảnh này không thể làm điểm đánh dấu: đây là SVG có biểu định kiểu, thuộc tính phần tử, không gian tên hoặc thực thể cần đọc nhiều hơn mức RustGIS cho phép
-This image can't be a marker: it is an SVG with a radius whose size RustGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	Ảnh này không thể làm điểm đánh dấu: đây là SVG có bán kính mà RustGIS không thể biết kích thước (theo em hoặc ex, hoặc theo % của kích thước theo em hoặc ex, hoặc của kích thước lồng nhau theo % trên 100%)
-This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which RustGIS doesn't draw in marker images	Ảnh này không thể làm điểm đánh dấu: đây là SVG có bộ lọc, văn bản, hình ảnh, hoạt ảnh hoặc liên kết tới tệp khác, mà RustGIS không vẽ trong ảnh điểm đánh dấu
+This image can't be a marker: it is an SVG whose style sheets, element attributes, namespaces or entities take more to read than MappaGIS allows	Ảnh này không thể làm điểm đánh dấu: đây là SVG có biểu định kiểu, thuộc tính phần tử, không gian tên hoặc thực thể cần đọc nhiều hơn mức MappaGIS cho phép
+This image can't be a marker: it is an SVG with a radius whose size MappaGIS can't know (in em or ex, or in % of a size in em or ex, or of a nested size in % over 100%)	Ảnh này không thể làm điểm đánh dấu: đây là SVG có bán kính mà MappaGIS không thể biết kích thước (theo em hoặc ex, hoặc theo % của kích thước theo em hoặc ex, hoặc của kích thước lồng nhau theo % trên 100%)
+This image can't be a marker: it is an SVG with filters, text, images, animation or links to other files, which MappaGIS doesn't draw in marker images	Ảnh này không thể làm điểm đánh dấu: đây là SVG có bộ lọc, văn bản, hình ảnh, hoạt ảnh hoặc liên kết tới tệp khác, mà MappaGIS không vẽ trong ảnh điểm đánh dấu
 This image can't be a marker: it is an SVG with more than 40,000 XML nodes or nested deeper than 64 levels	Ảnh này không thể làm điểm đánh dấu: đây là SVG có hơn 40.000 nút XML hoặc lồng sâu hơn 64 cấp
 This image can't be a marker: it is an SVG with more to draw than a {side} × {side} image	Ảnh này không thể làm điểm đánh dấu: đây là SVG có nhiều nội dung cần vẽ hơn một ảnh {side} × {side}
 This image can't be a marker: it is longer than {mib} MiB as base64; make it smaller	Ảnh này không thể làm điểm đánh dấu: dài hơn {mib} MiB khi ở dạng base64; hãy làm nhỏ lại
 This image can't be a marker: it isn't a readable PNG, JPEG or SVG	Ảnh này không thể làm điểm đánh dấu: không phải PNG, JPEG hoặc SVG đọc được
-This image can't be a marker: RustGIS has decoded as many marker images as it does until it restarts; restart it to use another	Ảnh này không thể làm điểm đánh dấu: RustGIS đã giải mã số ảnh điểm đánh dấu tối đa cho đến khi khởi động lại; hãy khởi động lại để dùng ảnh khác
+This image can't be a marker: MappaGIS has decoded as many marker images as it does until it restarts; restart it to use another	Ảnh này không thể làm điểm đánh dấu: MappaGIS đã giải mã số ảnh điểm đánh dấu tối đa cho đến khi khởi động lại; hãy khởi động lại để dùng ảnh khác
 This image is too large for a marker: at most about 1.5 MiB	Ảnh này quá lớn để làm điểm đánh dấu: tối đa khoảng 1,5 MiB
 This image is unavailable. Choose another image or No image.	Ảnh này không khả dụng. Hãy chọn ảnh khác hoặc Không có ảnh.
 This is a pull request preview. Previews share the browser's storage with each other, so this one saves nothing there: settings, AI provider keys and addresses, and plugin settings last until the page closes.	Đây là bản xem trước của một pull request. Các bản xem trước dùng chung bộ nhớ trình duyệt với nhau, nên bản này không lưu gì ở đó: thiết lập, khóa và địa chỉ nhà cung cấp AI, và thiết lập plugin chỉ tồn tại đến khi đóng trang.
 This is an ordinary polygon. To edit it as an exact shape, right-click it and choose Convert to Shape…; otherwise use Edit Vertices.	Đây là một vùng thông thường. Để chỉnh sửa nó như một hình chính xác, nhấp chuột phải và chọn Chuyển thành hình…; nếu không, hãy dùng Sửa đỉnh.
-This item has no address of its own to read, so this is what RustGIS read of it: the first 100 plain properties, long text cut.	Mục này không có địa chỉ riêng để đọc, nên đây là những gì RustGIS đọc được từ mục: 100 thuộc tính đơn giản đầu tiên, văn bản dài bị cắt.
+This item has no address of its own to read, so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	Mục này không có địa chỉ riêng để đọc, nên đây là những gì MappaGIS đọc được từ mục: 100 thuộc tính đơn giản đầu tiên, văn bản dài bị cắt.
 This item has no band {names}	Mục này không có kênh {names}
 This item is from a local or private network, whose files Bands and Index don't read yet	Mục này đến từ mạng cục bộ hoặc mạng riêng, mà Kênh và Chỉ số chưa đọc được tệp của nó
-This item's own address is too long to read (over 2,000 characters), so this is what RustGIS read of it: the first 100 plain properties, long text cut.	Địa chỉ riêng của mục này quá dài để đọc (hơn 2.000 ký tự), nên đây là những gì RustGIS đọc được từ mục: 100 thuộc tính đơn giản đầu tiên, văn bản dài bị cắt.
+This item's own address is too long to read (over 2,000 characters), so this is what MappaGIS read of it: the first 100 plain properties, long text cut.	Địa chỉ riêng của mục này quá dài để đọc (hơn 2.000 ký tự), nên đây là những gì MappaGIS đọc được từ mục: 100 thuộc tính đơn giản đầu tiên, văn bản dài bị cắt.
 This layer has edits its file doesn't have yet. Publish to Source writes them to the file.	Lớp này có chỉnh sửa mà tệp của nó chưa có. Xuất bản về nguồn sẽ ghi chúng vào tệp.
 This layer has edits its file doesn't have, and the file changed on disk since it was read. Publish to Source refuses rather than overwrite that change; Export Features keeps the edits in a new file.	Lớp này có chỉnh sửa mà tệp của nó chưa có, và tệp đã thay đổi trên đĩa kể từ khi được đọc. Xuất bản về nguồn từ chối thay vì ghi đè thay đổi đó; Xuất đối tượng giữ các chỉnh sửa trong một tệp mới.
 This layer has edits its file doesn't have. Publish to Source can't write them until the file is back as it was read; Export Features keeps them in a new file.	Lớp này có chỉnh sửa mà tệp của nó chưa có. Xuất bản về nguồn không thể ghi chúng cho đến khi tệp trở lại như lúc được đọc; Xuất đối tượng giữ chúng trong một tệp mới.
@@ -5997,7 +5997,7 @@ This map's thumbnail, from an image.	Ảnh thu nhỏ của bản đồ này, t�
 This map's thumbnail, from the view.	Ảnh thu nhỏ của bản đồ này, từ khung nhìn.
 This platform does not report the system theme	Nền tảng này không báo chủ đề hệ thống
 This plugin can:	Plugin này có thể:
-This plugin runs as a program on your computer, outside RustGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	Plugin này chạy như một chương trình trên máy tính của bạn, bên ngoài hộp cát của RustGIS. Nó có thể làm mọi việc bạn làm được: đọc và thay đổi tệp của bạn, dùng mạng và chạy các chương trình khác. Chỉ cài đặt nếu bạn tin tưởng tác giả của nó.
+This plugin runs as a program on your computer, outside MappaGIS's sandbox. It can do anything you can: read and change your files, use the network and run other programs. Install it only if you trust its author.	Plugin này chạy như một chương trình trên máy tính của bạn, bên ngoài hộp cát của MappaGIS. Nó có thể làm mọi việc bạn làm được: đọc và thay đổi tệp của bạn, dùng mạng và chạy các chương trình khác. Chỉ cài đặt nếu bạn tin tưởng tác giả của nó.
 This polygon was started in Edit. To apply the active class, choose Assign to selected annotation.	Vùng này được bắt đầu trong Chỉnh sửa. Để áp dụng lớp phân loại đang dùng, hãy chọn Gán cho chú thích đã chọn.
 This project	Dự án này
 This project uses a connection for {origin} that is not saved on this computer.	Dự án này dùng một kết nối cho {origin} chưa được lưu trên máy tính này.
@@ -6016,8 +6016,8 @@ This service layer isn't recorded: its tile discovery crossed origins, and a tas
 This step	Bước này
 This step names no tool to show.	Bước này không nêu công cụ nào để chỉ ra.
 This value cannot be shown as a list. Edit its JSON below.	Không thể hiển thị giá trị này dưới dạng danh sách. Hãy sửa JSON của nó bên dưới.
-This version of RustGIS can't check {file} to restore these changes.	Phiên bản RustGIS này không thể kiểm tra {file} để khôi phục các thay đổi này.
-This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	Phiên bản RustGIS này không thể kiểm tra {file}, nên các thay đổi của bạn tới lần tự động lưu cuối sẽ được mở thành một bản sao riêng.
+This version of MappaGIS can't check {file} to restore these changes.	Phiên bản MappaGIS này không thể kiểm tra {file} để khôi phục các thay đổi này.
+This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.	Phiên bản MappaGIS này không thể kiểm tra {file}, nên các thay đổi của bạn tới lần tự động lưu cuối sẽ được mở thành một bản sao riêng.
 Threads	Luồng
 Thumbnail	Ảnh thu nhỏ
 Tick length	Độ dài vạch chia
@@ -6157,7 +6157,7 @@ Turn Labels Off	Tắt nhãn
 Turn labels on or off.	Bật hoặc tắt nhãn.
 Turn Off	Tắt
 Turn off for collections without eo:cloud_cover	Tắt đối với các tập hợp không có eo:cloud_cover
-Turn on or off the optional parts of RustGIS, such as Imagery.	Bật hoặc tắt các phần tùy chọn của RustGIS, chẳng hạn như Imagery.
+Turn on or off the optional parts of MappaGIS, such as Imagery.	Bật hoặc tắt các phần tùy chọn của MappaGIS, chẳng hạn như Imagery.
 Turn on the Basemaps plugin	Bật plugin Bản đồ nền
 Turn the mark by the layer's rotation field, its offset with it	Xoay dấu theo trường góc xoay của lớp, cùng với độ lệch của nó
 Turn the time slider off: every feature shows again.	Tắt thanh trượt thời gian: mọi đối tượng hiển thị trở lại.
@@ -6232,7 +6232,7 @@ Unknown shortcut binding field.	Trường gán phím tắt không xác định.
 Unknown shortcut command.	Lệnh phím tắt không xác định.
 unknown tab: give general, source, display, query or time	thẻ không xác định: hãy dùng general, source, display, query hoặc time
 UNKNOWN TOOL	CÔNG CỤ KHÔNG XÁC ĐỊNH
-Unload the GeoLibre tools and stop loading them when RustGIS starts.	Gỡ tải các công cụ GeoLibre và không tải chúng khi RustGIS khởi động nữa.
+Unload the GeoLibre tools and stop loading them when MappaGIS starts.	Gỡ tải các công cụ GeoLibre và không tải chúng khi MappaGIS khởi động nữa.
 Unsaved changes	Thay đổi chưa lưu
 Unsplit Line	Nối lại đường
 Unsplit Lines	Gộp đường
@@ -6438,7 +6438,7 @@ Weekly usage	Mức sử dụng hằng tuần
 Weight	Trọng số
 Weight Statistics	Thống kê có trọng số
 Weights	Trọng số
-Welcome to RustGIS	Chào mừng đến với RustGIS
+Welcome to MappaGIS	Chào mừng đến với MappaGIS
 West	Tây
 West must be less than East, and South less than North.	Tây phải nhỏ hơn Đông, và Nam phải nhỏ hơn Bắc.
 West {west}, South {south}, East {east}, North {north}	Tây {west}, Nam {south}, Đông {east}, Bắc {north}
@@ -6449,8 +6449,8 @@ WGS 84 / Web Mercator	WGS 84 / Web Mercator
 What each slice or bar says beside it: its value, its share in percent, or both	Nội dung hiển thị cạnh mỗi lát hoặc cột: giá trị, tỷ lệ phần trăm, hoặc cả hai
 What gives way when the rows don't fit the box: the text's size, the columns, or nothing, leaving the last rows out	Thứ gì nhường chỗ khi các hàng không vừa hộp: cỡ chữ, các cột, hoặc không gì cả, bỏ các hàng cuối
 What happened	Điều gì đã xảy ra
-What RustGIS opens with: the World Atlas sample or a blank map.	RustGIS mở với gì: mẫu World Atlas hoặc một bản đồ trống.
-What RustGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	RustGIS mở với gì: mẫu World Atlas, một bản đồ trống, một dự án bạn chọn, hoặc dự án mở hoặc lưu gần nhất.
+What MappaGIS opens with: the World Atlas sample or a blank map.	MappaGIS mở với gì: mẫu World Atlas hoặc một bản đồ trống.
+What MappaGIS opens with: the World Atlas sample, a blank map, a project you choose, or the last project opened or saved.	MappaGIS mở với gì: mẫu World Atlas, một bản đồ trống, một dự án bạn chọn, hoặc dự án mở hoặc lưu gần nhất.
 What the graticule draws: latitudes and longitudes, a measured grid, the UTM zones or the MGRS grid.	Những gì lưới kinh vĩ vẽ: vĩ độ và kinh độ, lưới đo, các múi UTM hoặc lưới MGRS.
 What the map view shows.	Những gì khung nhìn bản đồ hiển thị.
 What the walls stand on: the ground, a field or the constant Base (m).	Nơi các bức tường đứng: mặt đất, một trường hoặc Đáy (m) hằng số.
@@ -6465,8 +6465,8 @@ What was typed wasn't kept: the Assistant's provider changed while it was typed.
 What was typed wasn't kept: the message was sent while it was typed.	Nội dung đã nhập không được giữ: tin nhắn đã được gửi trong khi đang nhập.
 What's near a point	Những gì gần một điểm
 What's new	Có gì mới
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	Khi phép chuyển đổi datum chính xác nhất của một hệ tọa độ cần một lưới mà RustGIS chưa có, hãy tải nó từ máy chủ lưới của PROJ (cdn.proj.org). Khi tắt, các lưới đã tải vẫn được dùng trong phiên này.
-When a coordinate system's most accurate datum transformation needs a grid RustGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in RustGIS's app data and start RustGIS again (grids installed for PROJ are still used).	Khi phép chuyển đổi datum chính xác nhất của một hệ tọa độ cần một lưới mà RustGIS chưa có, hãy tải nó từ máy chủ lưới của PROJ (cdn.proj.org). Khi tắt, các lưới đã tải vẫn được dùng: để ngừng dùng chúng, hãy xóa thư mục datum-grids trong dữ liệu ứng dụng của RustGIS và khởi động lại RustGIS (các lưới được cài cho PROJ vẫn được dùng).
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use for this session when this is off.	Khi phép chuyển đổi datum chính xác nhất của một hệ tọa độ cần một lưới mà MappaGIS chưa có, hãy tải nó từ máy chủ lưới của PROJ (cdn.proj.org). Khi tắt, các lưới đã tải vẫn được dùng trong phiên này.
+When a coordinate system's most accurate datum transformation needs a grid MappaGIS doesn't have, download it from PROJ's grid server (cdn.proj.org). Grids already downloaded stay in use when this is off: to stop using them, delete the datum-grids folder in MappaGIS's app data and start MappaGIS again (grids installed for PROJ are still used).	Khi phép chuyển đổi datum chính xác nhất của một hệ tọa độ cần một lưới mà MappaGIS chưa có, hãy tải nó từ máy chủ lưới của PROJ (cdn.proj.org). Khi tắt, các lưới đã tải vẫn được dùng: để ngừng dùng chúng, hãy xóa thư mục datum-grids trong dữ liệu ứng dụng của MappaGIS và khởi động lại MappaGIS (các lưới được cài cho PROJ vẫn được dùng).
 When a file holds several layers, choose the ones to add instead of adding them all.	Khi một tệp chứa nhiều lớp, hãy chọn lớp cần thêm thay vì thêm tất cả.
 When its place is taken, the label tries the other places round the point, corners first.	Khi vị trí đã bị chiếm, nhãn thử các vị trí khác quanh điểm, trước tiên là các góc.
 When the label fits nowhere at its size, it tries every place again at up to three smaller sizes, down to this one. Not for a label moved by hand or a class showing all labels; nor for a label square to a line or along a guide where it finds one.	Khi nhãn không vừa ở đâu với kích thước của nó, nó thử lại mọi vị trí ở tối đa ba cỡ nhỏ hơn, xuống tới cỡ này. Không áp dụng cho nhãn đã di chuyển thủ công hay lớp hiện mọi nhãn; cũng không cho nhãn vuông góc với đường hoặc dọc theo đường dẫn khi tìm được.

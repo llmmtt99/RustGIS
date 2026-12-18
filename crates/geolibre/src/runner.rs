@@ -1,6 +1,6 @@
 //! The `geolibre` runner: a separate executable (an optional download) that runs the tools.
 //!
-//! RustGIS doesn't link the suite (it would triple the app's size). It runs the runner as a
+//! MappaGIS doesn't link the suite (it would triple the app's size). It runs the runner as a
 //! subprocess instead: `geolibre manifests` for the tool forms, `geolibre <tool> --k=v …` for a
 //! run. A tool that crashes or panics takes only the subprocess down.
 
@@ -18,11 +18,11 @@ use serde_json::Value;
 /// [`SUPPORTED_FROM`]..[`SUPPORTED_BEFORE`].
 pub const RELEASE: &str = "1.8.3";
 
-/// The oldest runner version RustGIS works with: the first 1.x release, which already answers
-/// `version`, `manifests` and `<tool> --k=v` as RustGIS asks them.
+/// The oldest runner version MappaGIS works with: the first 1.x release, which already answers
+/// `version`, `manifests` and `<tool> --k=v` as MappaGIS asks them.
 pub const SUPPORTED_FROM: (u64, u64, u64) = (1, 0, 0);
 
-/// The first runner version RustGIS doesn't work with: the next major release, which may change
+/// The first runner version MappaGIS doesn't work with: the next major release, which may change
 /// how the runner is asked for its tools or runs them. A runner from there on is never installed
 /// and, when found, passed over with a note saying why ([`passed_over`]).
 pub const SUPPORTED_BEFORE: (u64, u64, u64) = (2, 0, 0);
@@ -99,23 +99,23 @@ fn parse_version(text: &str) -> Option<(u64, u64, u64)> {
 }
 
 /// Checks that a runner (`what`: its path, or which download), which reported `version` (what
-/// [`version_of`] gives), is one RustGIS works with; the error says what was found and the range.
+/// [`version_of`] gives), is one MappaGIS works with; the error says what was found and the range.
 pub fn check_supported(what: &str, version: &str) -> Result<(), String> {
     let range = |(a, b, c): (u64, u64, u64)| format!("{a}.{b}.{c}");
     let (from, before) = (range(SUPPORTED_FROM), range(SUPPORTED_BEFORE));
     match parse_version(version) {
         Some(v) if v >= SUPPORTED_FROM && v < SUPPORTED_BEFORE => Ok(()),
         Some(_) => Err(format!(
-            "{what} is {version}, which this RustGIS can't use: it works with GeoLibre runner {from} up to, but not including, {before}."
+            "{what} is {version}, which this MappaGIS can't use: it works with GeoLibre runner {from} up to, but not including, {before}."
         )),
         None => Err(format!(
-            "{what} reports its version as \"{version}\", which this RustGIS can't read: it works with GeoLibre runner {from} up to, but not including, {before}."
+            "{what} reports its version as \"{version}\", which this MappaGIS can't read: it works with GeoLibre runner {from} up to, but not including, {before}."
         )),
     }
 }
 
 /// The note that a runner reporting `version` (what [`version_of`] gives) is older than
-/// [`RELEASE`], the one this RustGIS was built for, and how to update it (#4076): fixes made since
+/// [`RELEASE`], the one this MappaGIS was built for, and how to update it (#4076): fixes made since
 /// it don't reach the tools it runs. `None` for [`RELEASE`] or newer, and for a version that
 /// can't be read, which [`check_supported`] already refuses.
 pub fn older_than_release(version: &str) -> Option<String> {
@@ -124,7 +124,7 @@ pub fn older_than_release(version: &str) -> Option<String> {
     let shown = version.strip_prefix("geolibre-cli").and_then(|v| v.split_whitespace().next()).unwrap_or(version);
     (found < pinned).then(|| {
         format!(
-            "GeoLibre runner {shown} is older than {RELEASE}, which this RustGIS was built for; install the GeoLibre tools again (Tools pane, or `gp.installGeolibre`) to update it."
+            "GeoLibre runner {shown} is older than {RELEASE}, which this MappaGIS was built for; install the GeoLibre tools again (Tools pane, or `gp.installGeolibre`) to update it."
         )
     })
 }
@@ -445,7 +445,7 @@ pub(crate) fn run_pinned(
         if err.lines().count() > shown.len() {
             shown.push("(cut)");
         }
-        // A runner older than the one this RustGIS was built for may be why: said on its first
+        // A runner older than the one this MappaGIS was built for may be why: said on its first
         // run, failed (here) or not (`native::run_pinned`) (#4076).
         let older = pin.older_once();
         shown.extend(older.as_deref());
@@ -622,7 +622,7 @@ mod portable_tests {
     }
 
     /// A runner older than the pinned release is used, but with a note naming both versions and
-    /// how to update (#4076: 1.8.1 kept under a RustGIS pinning 1.8.3, without a word); the
+    /// how to update (#4076: 1.8.1 kept under a MappaGIS pinning 1.8.3, without a word); the
     /// pinned release, a newer one and an unreadable version get none.
     #[test]
     fn a_runner_older_than_the_pinned_release_is_said() {
@@ -637,7 +637,7 @@ mod portable_tests {
             assert_eq!(
                 note,
                 format!(
-                    "GeoLibre runner {} is older than {RELEASE}, which this RustGIS was built for; install the GeoLibre tools again (Tools pane, or `gp.installGeolibre`) to update it.",
+                    "GeoLibre runner {} is older than {RELEASE}, which this MappaGIS was built for; install the GeoLibre tools again (Tools pane, or `gp.installGeolibre`) to update it.",
                     version.trim_start_matches("geolibre-cli ")
                 )
             );

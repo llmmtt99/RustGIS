@@ -60,7 +60,7 @@ pub struct Sources {
     #[serde(skip)]
     removed: BTreeSet<(&'static str, String, String)>,
     /// Of those, the sources whose details (`extra`) this session changed: their kept details
-    /// from a newer RustGIS went with the old ones.
+    /// from a newer MappaGIS went with the old ones.
     #[serde(skip)]
     details_changed: BTreeSet<(&'static str, String, String)>,
     /// Details already reported as replaced, for deduplication when saving over the same row.
@@ -73,7 +73,7 @@ pub struct Sources {
 /// The three lists, as the preference names them.
 const LISTS: [&str; 3] = ["favourites", "recent", "saved"];
 
-/// What of the saved sources this version couldn't use. A newer RustGIS may add kinds, fields and
+/// What of the saved sources this version couldn't use. A newer MappaGIS may add kinds, fields and
 /// lists: they are kept and written back unchanged, so a source noted or kept here never drops
 /// what the newer one wrote.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -88,7 +88,7 @@ struct Kept {
     over: usize,
     /// Fields of read sources this version doesn't know, by list, kind and address.
     fields: BTreeMap<(&'static str, String, String), Map<String, Value>>,
-    /// Details (`extra`) of read sources that [`clean`] leaves out but a newer RustGIS may have
+    /// Details (`extra`) of read sources that [`clean`] leaves out but a newer MappaGIS may have
     /// written (a number, a list, more than eight entries…), by list, kind and address: the
     /// entries left out, or the whole value when it isn't an object. Only for rows without a
     /// password, key or token; written back beside the details this version uses.
@@ -249,7 +249,7 @@ impl Sources {
                 let read = serde_json::from_value::<Row>(row.clone()).ok().and_then(|r| {
                     let mut cleaned = clean(r.source.clone()).ok()?;
                     // Details this version doesn't use, from a row without a secret, are kept as
-                    // they were: a newer RustGIS may have written them. A row holding a secret
+                    // they were: a newer MappaGIS may have written them. A row holding a secret
                     // can't be kept as it was, so its details are saved cleaned (and said).
                     let newer = if has_secret { None } else { left_out(&r.source.extra, &cleaned.extra) };
                     let before = match newer {
@@ -340,7 +340,7 @@ impl Sources {
         }
         if rows > 0 {
             said.push(("rows", rows, format!(
-                "{rows} saved data source{} couldn't be read (from a newer RustGIS, or damaged): not listed, and kept as {} when the sources are saved",
+                "{rows} saved data source{} couldn't be read (from a newer MappaGIS, or damaged): not listed, and kept as {} when the sources are saved",
                 if rows == 1 { "" } else { "s" },
                 if rows == 1 { "it was" } else { "they were" }
             )));
@@ -348,7 +348,7 @@ impl Sources {
         if !k.fields.is_empty() || !k.extra.is_empty() {
             let n = k.fields.keys().chain(k.extra.keys()).collect::<BTreeSet<_>>().len();
             said.push(("newer", n, format!(
-                "{n} saved data source{} settings this version doesn't know (from a newer RustGIS): ignored here, and kept when the sources are saved",
+                "{n} saved data source{} settings this version doesn't know (from a newer MappaGIS): ignored here, and kept when the sources are saved",
                 if n == 1 { " has" } else { "s have" }
             )));
         }
@@ -388,7 +388,7 @@ impl Sources {
             let Ok(now) = self.list_mut(list) else { continue };
             for source in incoming {
                 if let Some(mine) = now.iter().find(|n| same(n, &source)) {
-                    // This session's own details win; kept details from a newer RustGIS were about
+                    // This session's own details win; kept details from a newer MappaGIS were about
                     // the stored ones, so they go when this session's differ (as keep and note do).
                     let key = key_of(list, &source);
                     if mine.extra != source.extra
@@ -462,7 +462,7 @@ impl Sources {
             let _ = next.forget(list, kind, address);
         }
         // Row by row, this session's changes are laid over the stored row, never the other way:
-        // what a newer RustGIS stored for a source since (unknown fields, details this version
+        // what a newer MappaGIS stored for a source since (unknown fields, details this version
         // doesn't use) stays, unless this session changed that part itself. A source this
         // session gave other details is written with what it keeps for them (none, when those
         // went with the old details), never the stored row's again; one the stored lists lack
@@ -784,7 +784,7 @@ impl Sources {
             true
         };
         let id = identity(&s.kind, &s.address);
-        // Replaced with other details, a source's kept details from a newer RustGIS were about
+        // Replaced with other details, a source's kept details from a newer MappaGIS were about
         // the old ones (a WMS layer kept beside a WMTS source's): they go with them.
         if changed {
             self.replace_details((list, id.0.clone(), id.1.clone()));
@@ -1722,7 +1722,7 @@ MIIE
         assert!(s.generation > before);
     }
 
-    /// Rows, fields and lists a newer RustGIS wrote are kept through recording a recent source
+    /// Rows, fields and lists a newer MappaGIS wrote are kept through recording a recent source
     /// and keeping a favourite here; a preference that can't be read at all is kept byte for
     /// byte. Clean input says nothing.
     #[test]
@@ -1947,7 +1947,7 @@ MIIE
         let s = Sources::from_json(&signed.to_string());
         assert!(matches!(s.unread().as_slice(), [one] if one.starts_with("1 saved data source has")), "{:?}", s.unread());
         // A name this version cuts down when it reads it is said, and saved cut. Details it doesn't
-        // use are no longer cut: they may be a newer RustGIS's, which an older one never saves
+        // use are no longer cut: they may be a newer MappaGIS's, which an older one never saves
         // again without (AGENTS.md, "Never silent"), so they are kept as they were and said as
         // kept, not as changed.
         let long = "n".repeat(300);
@@ -1974,7 +1974,7 @@ MIIE
         }
     }
 
-    /// Details a newer RustGIS wrote that this version doesn't use (a number, a list, more than
+    /// Details a newer MappaGIS wrote that this version doesn't use (a number, a list, more than
     /// eight entries, a value that isn't an object) survive reading, noting a source and saving:
     /// this version uses what it can, and writes the rest back as it was.
     #[test]
@@ -2100,7 +2100,7 @@ MIIE
         assert_eq!(next, s);
     }
 
-    /// What a newer RustGIS stored for a source after this session read it (an unknown field,
+    /// What a newer MappaGIS stored for a source after this session read it (an unknown field,
     /// details this version doesn't use) stays when this session saves a change to that source
     /// that doesn't touch its details: noting it again, renaming it.
     #[test]
@@ -2171,7 +2171,7 @@ MIIE
     }
 
     /// Reading what is stored over a session that already lists a source with other details: the
-    /// details a newer RustGIS kept beside the stored ones go, as they were about those (no WMS
+    /// details a newer MappaGIS kept beside the stored ones go, as they were about those (no WMS
     /// layers on a WMTS source); with the same details they stay (#1962).
     #[test]
     fn a_merge_drops_kept_details_of_a_source_listed_with_other_details() {
@@ -2260,7 +2260,7 @@ MIIE
         assert!(written.contains(r#""future":5"#) && !written.contains("private"), "{written}");
     }
 
-    /// Kept details from a newer RustGIS rechecked beside details changed since: only the entries
+    /// Kept details from a newer MappaGIS rechecked beside details changed since: only the entries
     /// that now read as a secret go (and are counted), the others stay.
     #[test]
     fn rechecked_kept_details_lose_only_their_secrets() {

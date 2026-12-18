@@ -357,7 +357,7 @@ pub(crate) struct Node {
     pub(super) open_guard: OpenGuard,
 }
 /// The guard a node's run opens its files under, fixed when it is admitted (#4005): a file then
-/// swapped for a link into RustGIS's own folders is refused as it is opened, even where a later
+/// swapped for a link into MappaGIS's own folders is refused as it is opened, even where a later
 /// check (a read's landing) would find it there and run it unguarded. It isn't part of what is
 /// planned or approved: nodes compare equal whatever it holds.
 #[derive(Clone, Default)]
@@ -1462,7 +1462,7 @@ impl Node {
         scope
     }
     /// Fixes, as the plan is reviewed, the guard each step opens its files under, so a file
-    /// swapped for a link into RustGIS's own folders between the approval and the run is refused
+    /// swapped for a link into MappaGIS's own folders between the approval and the run is refused
     /// as it is opened; the step's admission keeps it ([`Session::admit`], #4005).
     #[cfg(not(target_arch = "wasm32"))]
     pub(super) fn guard_opens(&mut self, context: &DecisionContext, scope: &Scope) {

@@ -43,7 +43,7 @@ pub struct State {
     busy_since: Option<web_time::Instant>,
     /// When the other preferences left to save (`retry_prefs`) are tried again.
     prefs_retry: Retry,
-    /// The generation of the sources when a save was refused because a newer RustGIS stored
+    /// The generation of the sources when a save was refused because a newer MappaGIS stored
     /// them in a form this one can't read: not tried again until they change once more.
     refused_at: Option<u64>,
 }
@@ -174,7 +174,7 @@ pub fn save(app: &mut RustGisApp) {
         }
         return;
     }
-    // Refused for a newer RustGIS's stored sources: tried again only after another change here.
+    // Refused for a newer MappaGIS's stored sources: tried again only after another change here.
     if !app.ui.sources.retry.due(web_time::Instant::now()) || app.ui.sources.refused_at == Some(app.session.sources.generation) {
         return;
     }
@@ -235,11 +235,11 @@ fn attempt(app: &mut RustGisApp) -> Option<crate::PrefUpdate> {
             state.busy_tries = state.retry.failures;
             if now.duration_since(since) >= BUSY_SAY {
                 let said =
-                    crate::tl!("The data sources aren't saved yet: another copy of RustGIS keeps its preferences busy. Trying again.");
+                    crate::tl!("The data sources aren't saved yet: another copy of MappaGIS keeps its preferences busy. Trying again.");
                 say_more(app, "busy", 1, said.to_string());
             }
         }
-        // A newer RustGIS stored them in a form this one can't read: never written over, not
+        // A newer MappaGIS stored them in a form this one can't read: never written over, not
         // tried again on a timer (only after another change here), and said once.
         (crate::PrefUpdate::Refused, _) => {
             state.busy_since = None;
@@ -247,7 +247,7 @@ fn attempt(app: &mut RustGisApp) -> Option<crate::PrefUpdate> {
             (state.busy_tries, state.failed_tries) = (0, 0);
             state.refused_at = Some(app.session.sources.generation);
             let said = crate::tl!(
-                "The data sources aren't saved: a newer RustGIS saved them in a form this version can't read, so they are kept as they are."
+                "The data sources aren't saved: a newer MappaGIS saved them in a form this version can't read, so they are kept as they are."
             );
             say_more(app, "newer-format", 1, said.to_string());
         }
@@ -282,13 +282,13 @@ pub fn save_prefs_at_exit(app: &mut RustGisApp, wait: std::time::Duration) {
     if let Some(left) = left.or(windows_left) {
         let (why, said) = match left {
             crate::PrefsLeft::Busy => {
-                ("another copy of RustGIS kept its preferences busy", crate::tl!("another copy of RustGIS kept its preferences busy"))
+                ("another copy of MappaGIS kept its preferences busy", crate::tl!("another copy of MappaGIS kept its preferences busy"))
             }
             crate::PrefsLeft::Failed => ("they couldn't be written", crate::tl!("they couldn't be written")),
         };
         log::warn!("some settings changed in this session weren't saved: {why}");
         app.session
-            .warn(crate::i18n::fmt("Some settings changed in this session weren't saved as RustGIS closed: {why}.", &[("why", said)]));
+            .warn(crate::i18n::fmt("Some settings changed in this session weren't saved as MappaGIS closed: {why}.", &[("why", said)]));
     }
 }
 
@@ -306,11 +306,11 @@ fn save_sources_at_exit(app: &mut RustGisApp, deadline: web_time::Instant) {
         if !busy || web_time::Instant::now() >= deadline {
             let (why, said) = match outcome {
                 Some(crate::PrefUpdate::Busy) => {
-                    ("another copy of RustGIS kept its preferences busy", crate::tl!("another copy of RustGIS kept its preferences busy"))
+                    ("another copy of MappaGIS kept its preferences busy", crate::tl!("another copy of MappaGIS kept its preferences busy"))
                 }
                 Some(crate::PrefUpdate::Refused) => (
-                    "a newer RustGIS saved them in a form this version can't read",
-                    crate::tl!("a newer RustGIS saved them in a form this version can't read"),
+                    "a newer MappaGIS saved them in a form this version can't read",
+                    crate::tl!("a newer MappaGIS saved them in a form this version can't read"),
                 ),
                 // Never written over what is stored while it can't be read.
                 Some(crate::PrefUpdate::Unchanged) => {
@@ -320,7 +320,7 @@ fn save_sources_at_exit(app: &mut RustGisApp, deadline: web_time::Instant) {
             };
             log::warn!("the data sources changed in this session weren't saved: {why}");
             app.session.warn(crate::i18n::fmt(
-                "The data sources changed in this session weren't saved as RustGIS closed: {why}.",
+                "The data sources changed in this session weren't saved as MappaGIS closed: {why}.",
                 &[("why", said)],
             ));
             return;

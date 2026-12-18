@@ -300,7 +300,7 @@ fn a_displacements_centre_outline_is_set_and_required() {
     let saved = serde_json::to_value(&fixture).unwrap();
     assert_eq!(saved["requires"], json!(["point-displacement", "displacement-centre-outline"]));
     assert!(saved["maps"][0]["layers"][0]["aggregation"]["displacement"]["centre_outline"].is_null());
-    // The default isn't written: a file saved by an older RustGIS reads the same.
+    // The default isn't written: a file saved by an older MappaGIS reads the same.
     let plain = serde_json::to_value(Displacement::default()).unwrap();
     assert!(plain.get("centre_outline").is_none(), "{plain}");
 }

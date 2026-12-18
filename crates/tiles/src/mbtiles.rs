@@ -492,12 +492,12 @@ mod tests {
         let journal = ordinary.join("red.mbtiles-journal");
         link_into(&protected, &journal);
         let archive = path.display().to_string();
-        let guard = Guard::new(vec![protected.clone()], std::slice::from_ref(&path), "run it yourself in RustGIS");
+        let guard = Guard::new(vec![protected.clone()], std::slice::from_ref(&path), "run it yourself in MappaGIS");
         let read = with_guard(Some(guard), || info_ready(&archive, Duration::from_secs(20)));
         unlink(&journal);
         rustgis_data::mbtiles::close(&path);
         let _ = std::fs::remove_dir_all(&dir);
-        let refused = format!("{} is in, or links into, RustGIS's own settings, data or plugin folders", journal.display());
+        let refused = format!("{} is in, or links into, MappaGIS's own settings, data or plugin folders", journal.display());
         assert!(read.as_ref().is_err_and(|e| e.contains(&refused)), "{read:?}");
     }
 

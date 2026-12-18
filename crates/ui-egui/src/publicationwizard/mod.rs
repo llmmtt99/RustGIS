@@ -544,7 +544,7 @@ pub(crate) fn sheet_language() -> SheetLanguage {
 fn default_credit() -> String {
     // The sheet writes its own language's credit (#3740): shown as it will be drawn.
     match sheet_language() {
-        l if l == SheetLanguage::ENGLISH => i18n::fmt("Made with RustGIS · {date}", &[("date", tl_raw!("today's date"))]),
+        l if l == SheetLanguage::ENGLISH => i18n::fmt("Made with MappaGIS · {date}", &[("date", tl_raw!("today's date"))]),
         l => l.credit.replace("{date}", tl_raw!("today's date")),
     }
 }
@@ -1156,7 +1156,7 @@ mod tests {
     #[test]
     fn default_credit_matches_the_engines_constant() {
         use rustgis_engine::cmd::layout::PUBLICATION_DEFAULT_CREDIT;
-        assert_eq!(PUBLICATION_DEFAULT_CREDIT, "Made with RustGIS · {date}");
+        assert_eq!(PUBLICATION_DEFAULT_CREDIT, "Made with MappaGIS · {date}");
         assert_eq!(default_credit(), PUBLICATION_DEFAULT_CREDIT.replace("{date}", "today's date"));
     }
 

@@ -48,7 +48,7 @@ pub fn geojson(ds: &Dataset, path: &Path, synced: &Synced) -> Result<Published> 
     // longitude/latitude), so what the kept member says stays true.
     let declared = as_read.coord_crs();
     if ds.coord_crs() != declared {
-        // A layer of a project saved before RustGIS kept a file's own coordinates holds them in
+        // A layer of a project saved before MappaGIS kept a file's own coordinates holds them in
         // longitude/latitude.
         return Err(refused(
             path,
@@ -221,7 +221,7 @@ impl serde::Serialize for PropertiesInFieldOrder<'_> {
     }
 }
 
-/// Builds only the members RustGIS understands. Comparing the original with its rebuild catches
+/// Builds only the members MappaGIS understands. Comparing the original with its rebuild catches
 /// anything the reader lost. Keeps a collection's name and a feature's external id; ids require
 /// the original one-based row order, since the reader assigns layer ids independently.
 fn document(ds: &Dataset, original: &Json) -> std::result::Result<Json, String> {
@@ -336,7 +336,7 @@ fn document(ds: &Dataset, original: &Json) -> std::result::Result<Json, String> 
 
 /// Widens `acc` (`[west, south, east, north]`) by the positions of a written GeoJSON geometry:
 /// its `coordinates`, or the members of a GeometryCollection. A null geometry adds nothing.
-/// The geometry was written by RustGIS from a layer whose nesting the reader bounded.
+/// The geometry was written by MappaGIS from a layer whose nesting the reader bounded.
 fn extent(geometry: &Json, acc: &mut Option<[f64; 4]>) {
     match geometry {
         Json::Array(items) if items.first().is_some_and(Json::is_number) => {

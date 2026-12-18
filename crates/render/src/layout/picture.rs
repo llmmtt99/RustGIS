@@ -106,7 +106,7 @@ pub fn pictures_not_drawn(layout: &Layout, maps: &[Map]) -> Vec<PictureGap> {
             let Err(why) = crate::picture::north_svg(text, *fill, *outline) else { return None };
             let reason = match why {
                 crate::MarkerRefusal::TooManyBytes => format!("is over {} KiB", crate::NORTH_SVG_BYTES >> 10),
-                crate::MarkerRefusal::NotAnImage => "isn't an SVG RustGIS reads".to_string(),
+                crate::MarkerRefusal::NotAnImage => "isn't an SVG MappaGIS reads".to_string(),
                 why => why.what().to_string(),
             };
             return Some(PictureGap {
@@ -415,7 +415,7 @@ mod tests {
         assert!(said[0].starts_with("2 north arrow(s) have an SVG that can't be drawn"), "{}", said[0]);
         // Each arrow says why its own SVG isn't drawn, not one reason for all.
         assert!(
-            said[0].contains("are drawn as the built-in arrow: North Arrow 3 (3, its image isn't an SVG RustGIS reads); "),
+            said[0].contains("are drawn as the built-in arrow: North Arrow 3 (3, its image isn't an SVG MappaGIS reads); "),
             "{}",
             said[0]
         );

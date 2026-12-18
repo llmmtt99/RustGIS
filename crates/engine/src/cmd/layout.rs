@@ -102,7 +102,7 @@ pub fn commands() -> Vec<C> {
                 r#""sources"?: text | [texts] (any of the texts may hold a layer's figure as the layout's texts do: {count:Layer}, {sum:Layer:field}, {mean:…}, {min:…}, {max:…}, filled in when the page is drawn), "#,
                 r#""reference"?: text | [texts] (default: the projection, datum and graticule; the projection and datum alone with "grid": "none"), "#,
                 r#""note"?: text, "#,
-                r#""author"?: text (default: "Made with RustGIS · {date}"; "" or [] for none), "#,
+                r#""author"?: text (default: "Made with MappaGIS · {date}"; "" or [] for none), "#,
                 r#""headings"?: [the sources' heading, the reference's heading, an editorial column's heading], "#,
                 r#""language"?: "en" (the default)|"pt"|"es" (the language of the words the sheet writes by itself: the headings, the reference's lines, a UTM projection's name ("UTM fuso 24S"), the default credit, and {date} day first (04/12/2026) for pt and es, as layout.page's "date"; with pt and es the decimal mark is a comma unless "decimal" says otherwise; "headings", "reference", "author" and "decimal" given are kept as given; another language is refused with the list), "#,
                 r#""scale"?: N (1:N, the main frame drawn at it, not rounded, centred on the extent's centre (the view's without an extent); an extent that doesn't fit at it is drawn cut, with a warning giving the scale it needs, and the map is never drawn smaller for the legend's room: a warning says when the legend has none; the answer's "scale" is N; default: the extent fitted at a round scale), "#,
@@ -532,7 +532,7 @@ pub fn commands() -> Vec<C> {
                 (Some(t), _) => t.to_string(),
                 (None, Some(path)) => {
                     let bytes = crate::project::read_file(std::path::Path::new(path), MAX_LAYOUT)?;
-                    String::from_utf8(bytes).map_err(|_| format!("{path} isn't a RustGIS layout"))?
+                    String::from_utf8(bytes).map_err(|_| format!("{path} isn't a MappaGIS layout"))?
                 }
                 (None, None) => return Err("path or text is required".into()),
             };

@@ -1,5 +1,5 @@
 //! The coordinate systems explorer: one window, opened from the globe beside a coordinate system
-//! box, to search and filter the systems RustGIS can use and read a system's card. A system taken
+//! box, to search and filter the systems MappaGIS can use and read a system's card. A system taken
 //! there goes back to the box that asked, as if it had been typed.
 //!
 //! The area shown on a card is the bounding box of the system's area of use as the registry gives
@@ -317,7 +317,7 @@ fn begin(ctx: &egui::Context, target: Option<(String, Offer)>, current: &str) {
 }
 
 /// `codes` as the catalog spells them (`EPSG 2056` is `EPSG:2056`), each system once; a code the
-/// catalog doesn't list (a newer RustGIS's) is kept as it was.
+/// catalog doesn't list (a newer MappaGIS's) is kept as it was.
 fn canonical(codes: &[String]) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     // Linear in the codes, however many a preference holds: the window asks for this every frame.
@@ -900,7 +900,7 @@ fn left(
         }
     });
     if list.is_empty() && st.favorites_only {
-        // Nothing starred yet, none this catalog lists (a newer RustGIS's), or the search and the other
+        // Nothing starred yet, none this catalog lists (a newer MappaGIS's), or the search and the other
         // filters leave none of them.
         let note = if st.favorites.is_empty() {
             tl!("No favourites yet. Star a system to keep it here.")
@@ -2241,7 +2241,7 @@ mod tests {
         store(&h.ctx, state);
         h.run_steps(4);
         assert!(h.query_by_label("No favourite matches.").is_some());
-        // Saved by a newer RustGIS and not in this catalog: the note says so, not that a search missed.
+        // Saved by a newer MappaGIS and not in this catalog: the note says so, not that a search missed.
         h.state_mut().ui.favorite_crs = vec!["EPSG:99999999".to_string()];
         h.run_steps(4);
         assert!(h.query_by_label("Your favourites aren't in this version's catalog.").is_some());

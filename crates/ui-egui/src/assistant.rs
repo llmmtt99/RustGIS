@@ -362,7 +362,7 @@ pub(crate) fn set_agent_window_access(app: &mut RustGisApp, access: AssistantAcc
     }
 }
 
-/// Remembers Ask or Project folder. Full access lasts until RustGIS closes, so it leaves the
+/// Remembers Ask or Project folder. Full access lasts until MappaGIS closes, so it leaves the
 /// remembered level as it was.
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn save_outside_access(app: &RustGisApp, key: &str, level: AssistantAccess) {
@@ -397,7 +397,7 @@ pub(crate) fn notice_agent_access_upgrade(app: &mut RustGisApp) {
 pub(crate) fn outside_access_picker(ui: &mut egui::Ui, label: &str, level: AssistantAccess) -> Option<AssistantAccess> {
     let folder_hint = tl!("Also opens supported files and creates new exports in the saved project's folder.");
     let full_hint = tl!(
-        "Also uses files, the internet, scripts and installed plugins until RustGIS closes. Protected files, SQL and changes to app settings still ask."
+        "Also uses files, the internet, scripts and installed plugins until MappaGIS closes. Protected files, SQL and changes to app settings still ask."
     );
     ui.horizontal_wrapped(|ui| {
         ui.label(label);
@@ -446,7 +446,7 @@ pub fn access_explanation(access: AssistantAccess) -> &'static str {
         ),
         #[cfg(not(target_arch = "wasm32"))]
         AssistantAccess::Full => tl!(
-            "The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until RustGIS closes."
+            "The assistant can use files, the internet, scripts and installed plugins without asking. It still asks about protected or unidentified file paths, SQL queries, plugin installs, connections, sign-ins, saved credentials, app settings and replacing the project. It lasts until MappaGIS closes."
         ),
         #[cfg(target_arch = "wasm32")]
         AssistantAccess::Full => tl!(
@@ -805,7 +805,7 @@ pub(crate) fn save_config(app: &mut RustGisApp, c: &Config, ctx: &egui::Context)
         save_pref(app, provider::OPENROUTER_PRIVATE_PREF, provider::remember_key_value(c.openrouter_private));
     }
     // The environment's choice stays there, unless another was made here.
-    // A value this RustGIS doesn't read (a newer one's) stays as it is unless another is chosen.
+    // A value this MappaGIS doesn't read (a newer one's) stays as it is unless another is chosen.
     let stored = pref(app, &pause_pref(&c.provider));
     let unread = stored.as_deref().is_some_and(|v| !provider::Pause::understood(v));
     let keep = unread && c.pause == provider::Pause::ByBilling;
@@ -989,7 +989,7 @@ pub(crate) fn signed_in(app: &mut RustGisApp, c: &chatgpt::Credentials, ctx: &eg
     app.assistant.account = Some(c.account());
     app.assistant.login_error = None;
     let saved = saved_accounts(app);
-    // "Use another account" with an account already saved registers RustGIS for it again.
+    // "Use another account" with an account already saved registers MappaGIS for it again.
     app.assistant.duplicate = saved.iter().any(|a| a.subject == c.subject && a.client_id != c.client_id);
     app.assistant.accounts = Some(saved);
     // The first sign-in says that the plan is now used (once).
@@ -1349,13 +1349,13 @@ pub(crate) fn turned_off(app: &mut RustGisApp) {
         said.push(tl!("The ChatGPT sign-in under way was cancelled.").to_string());
     }
     if chat {
-        said.push(tl!("The AI Assistant's conversation is kept until RustGIS closes: turn the extension on again to see it.").to_string());
+        said.push(tl!("The AI Assistant's conversation is kept until MappaGIS closes: turn the extension on again to see it.").to_string());
     }
     // Still running: for agents the user runs, which the extension doesn't cover.
     #[cfg(not(target_arch = "wasm32"))]
     if app.relay.is_some() || app.file_bridge.is_some() {
         said.push(
-            tl!("Agents on this computer can still control RustGIS: that isn't part of the extension. Click its status in the status bar to stop it.")
+            tl!("Agents on this computer can still control MappaGIS: that isn't part of the extension. Click its status in the status bar to stop it.")
                 .to_string(),
         );
     }
@@ -1544,7 +1544,7 @@ pub(crate) fn poll(app: &mut RustGisApp, ctx: &egui::Context) {
         app.assistant.signout = None;
         if r.is_err() {
             app.assistant.login_error = Some(
-                tl!("Signed out on this computer, but OpenAI didn't confirm it. You can disconnect RustGIS in ChatGPT's settings.").into(),
+                tl!("Signed out on this computer, but OpenAI didn't confirm it. You can disconnect MappaGIS in ChatGPT's settings.").into(),
             );
         }
     }
@@ -2097,7 +2097,7 @@ pub(crate) fn sign_out(app: &mut RustGisApp, cfg: &mut Config, ctx: &egui::Conte
             forget_sign_in(app, cfg);
             if out.unrevoked.is_some() {
                 app.assistant.login_error = Some(
-                    tl!("Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect RustGIS in ChatGPT's settings.")
+                    tl!("Signed out on this computer, but the system keychain couldn't be read, so OpenAI wasn't asked to end the session. You can disconnect MappaGIS in ChatGPT's settings.")
                         .into(),
                 );
             }

@@ -58,7 +58,7 @@ pub struct Recovery {
     #[serde(default)]
     pub time: u64,
     /// Kept as the app was quit without its question about unsaved changes answered (macOS's
-    /// Quit, which closes without asking the window). Older RustGIS builds read this in their
+    /// Quit, which closes without asking the window). Older MappaGIS builds read this in their
     /// recovery dialog. Copies written before it was known read as `false`.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub quit: bool,
@@ -325,23 +325,23 @@ pub(crate) fn next_offer(app: &mut RustGisApp) {
         use crate::i18n::fmt;
         let notice = match (newer, damaged) {
             (0, 0) => return,
-            (1, 0) => tl!("One set of unsaved changes needs a newer version of RustGIS.").to_string(),
-            (n, 0) => fmt("{count} sets of unsaved changes need a newer version of RustGIS.", &[("count", &n.to_string())]),
+            (1, 0) => tl!("One set of unsaved changes needs a newer version of MappaGIS.").to_string(),
+            (n, 0) => fmt("{count} sets of unsaved changes need a newer version of MappaGIS.", &[("count", &n.to_string())]),
             (0, 1) => tl!("One set of unsaved changes is damaged.").to_string(),
             (0, d) => fmt("{count} sets of unsaved changes are damaged.", &[("count", &d.to_string())]),
             (1, 1) => {
-                tl!("One set of unsaved changes needs a newer version of RustGIS. One set of unsaved changes is damaged.").to_string()
+                tl!("One set of unsaved changes needs a newer version of MappaGIS. One set of unsaved changes is damaged.").to_string()
             }
             (1, d) => fmt(
-                "One set of unsaved changes needs a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.",
+                "One set of unsaved changes needs a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.",
                 &[("damaged", &d.to_string())],
             ),
             (n, 1) => fmt(
-                "{newer} sets of unsaved changes need a newer version of RustGIS. One set of unsaved changes is damaged.",
+                "{newer} sets of unsaved changes need a newer version of MappaGIS. One set of unsaved changes is damaged.",
                 &[("newer", &n.to_string())],
             ),
             (n, d) => fmt(
-                "{newer} sets of unsaved changes need a newer version of RustGIS. {damaged} sets of unsaved changes are damaged.",
+                "{newer} sets of unsaved changes need a newer version of MappaGIS. {damaged} sets of unsaved changes are damaged.",
                 &[("newer", &n.to_string()), ("damaged", &d.to_string())],
             ),
         };
@@ -674,7 +674,7 @@ fn start_replay(
                     replay
                 }
                 Err(journal::ReplayError::Newer) => {
-                    return Err(ReplayFailure::Open(tl!("These changes need a newer version of RustGIS.").to_string()));
+                    return Err(ReplayFailure::Open(tl!("These changes need a newer version of MappaGIS.").to_string()));
                 }
             };
             s.restore_recovery_paths(about.path.map(Into::into), about.package.map(Into::into));
@@ -814,7 +814,7 @@ fn project_file_message(about: &Recovery, issue: FileRestoreIssue) -> String {
     let args = &[("file", file.as_str())];
     match (issue.error, issue.can_restore) {
         (StampedReadError::Unavailable, true) => {
-            fmt("RustGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.", args)
+            fmt("MappaGIS couldn't open {file}, so your changes up to the last autosave will open as a separate copy.", args)
         }
         (StampedReadError::Unavailable, false) => fmt("These changes can't be restored because {file} can't be opened.", args),
         (StampedReadError::Changed, true) => {
@@ -822,9 +822,9 @@ fn project_file_message(about: &Recovery, issue: FileRestoreIssue) -> String {
         }
         (StampedReadError::Changed, false) => fmt("These changes can't be restored because {file} was changed since.", args),
         (StampedReadError::Unverifiable, true) => {
-            fmt("This version of RustGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.", args)
+            fmt("This version of MappaGIS can't check {file}, so your changes up to the last autosave will open as a separate copy.", args)
         }
-        (StampedReadError::Unverifiable, false) => fmt("This version of RustGIS can't check {file} to restore these changes.", args),
+        (StampedReadError::Unverifiable, false) => fmt("This version of MappaGIS can't check {file} to restore these changes.", args),
         (StampedReadError::TooLarge, true) => {
             fmt("{file} is too large to open here, so your changes up to the last autosave will open as a separate copy.", args)
         }
@@ -902,7 +902,7 @@ fn complete_recovery(app: &mut RustGisApp, offered: Recovery) {
     let waiting = waiting(app);
     if waiting > 0 {
         app.autosave.later = true;
-        app.session.notify(tl!("More unsaved changes will be offered next time RustGIS starts.").to_string(), false);
+        app.session.notify(tl!("More unsaved changes will be offered next time MappaGIS starts.").to_string(), false);
     }
 }
 
@@ -1439,7 +1439,7 @@ mod folder {
                 return;
             }
             if let Err(e) = journal.stop() {
-                fail(fmt("RustGIS couldn't record which changes are missing. {error}", &[("error", &e.to_string())]));
+                fail(fmt("MappaGIS couldn't record which changes are missing. {error}", &[("error", &e.to_string())]));
             } else {
                 fail(reason.to_string());
             }
@@ -1650,7 +1650,7 @@ mod folder {
                         before_base.push(record);
                         request_first_copy(&mut requested_base);
                     } else if covered != Some((before, unsaved_marks)) {
-                        stop_journal(&mut journal, tl!("RustGIS couldn't record some changes, so it's keeping a new recovery copy."));
+                        stop_journal(&mut journal, tl!("MappaGIS couldn't record some changes, so it's keeping a new recovery copy."));
                     } else {
                         match journal.append(dir, &record.bytes) {
                             Ok(true) => covered = Some((after, unsaved_marks)),
@@ -1666,7 +1666,7 @@ mod folder {
                     if covered.is_none() {
                         request_first_copy(&mut requested_base);
                     }
-                    stop_journal(&mut journal, tl!("RustGIS fell behind recording changes, so it's keeping a new recovery copy."));
+                    stop_journal(&mut journal, tl!("MappaGIS fell behind recording changes, so it's keeping a new recovery copy."));
                 }
                 Job::Remove(path) => remove_copy(dir, &path),
                 Job::RetireSource { source, copy } => {
@@ -1684,7 +1684,7 @@ mod folder {
                     if let Some((path, error)) = failed {
                         leftover.push(path);
                         log::warn!("autosave: could not set aside the restored source: {error}");
-                        fail(tl!("RustGIS couldn't set aside the original record of your changes.").to_string());
+                        fail(tl!("MappaGIS couldn't set aside the original record of your changes.").to_string());
                     }
                 }
                 Job::Resume { path, file } => {
@@ -2039,7 +2039,7 @@ mod folder {
     pub(super) fn verify_description(path: &Path, expected: &Recovery) -> Result<(), String> {
         let current = describe(path);
         check_copy_version(path, &current).map_err(|reason| match reason {
-            CopyVersion::Newer => tl!("These changes need a newer version of RustGIS.").to_string(),
+            CopyVersion::Newer => tl!("These changes need a newer version of MappaGIS.").to_string(),
             CopyVersion::Damaged => damaged_copy(),
         })?;
         if &current != expected {
@@ -2071,7 +2071,7 @@ mod folder {
         let line = text.get(..header).ok_or("the recovery copy is incomplete")?;
         let about = serde_json::from_str::<Recovery>(line).unwrap_or_default();
         check_copy_version(path, &about).map_err(|reason| match reason {
-            CopyVersion::Newer => tl!("These changes need a newer version of RustGIS.").to_string(),
+            CopyVersion::Newer => tl!("These changes need a newer version of MappaGIS.").to_string(),
             CopyVersion::Damaged => tl!("The saved copy of your changes is damaged.").to_string(),
         })?;
         text.drain(..=header);
@@ -2388,7 +2388,7 @@ mod folder {
             assert_eq!(notices.len(), 1);
             assert_eq!(
                 notices[0].text,
-                "One set of unsaved changes needs a newer version of RustGIS. 2 sets of unsaved changes are damaged."
+                "One set of unsaved changes needs a newer version of MappaGIS. 2 sets of unsaved changes are damaged."
             );
         }
 
@@ -2773,7 +2773,7 @@ mod folder {
                     }
                     "unreadable" => {
                         std::fs::remove_file(&path).unwrap();
-                        Some("RustGIS couldn't open Survey.rgis, so your changes up to the last autosave will open as a separate copy.")
+                        Some("MappaGIS couldn't open Survey.rgis, so your changes up to the last autosave will open as a separate copy.")
                     }
                     _ => {
                         let modified = path.metadata().unwrap().modified().unwrap();
@@ -2802,7 +2802,7 @@ mod folder {
                 assert!(app.session.path.is_none(), "Save must choose a new destination");
                 let mut expected_notices = vec!["Restored unsaved changes to Earlier survey (recovered). Save to keep them."];
                 if unrelated_copy {
-                    expected_notices.push("More unsaved changes will be offered next time RustGIS starts.");
+                    expected_notices.push("More unsaved changes will be offered next time MappaGIS starts.");
                 }
                 expected_notices.push(if earlier_stops {
                     "Changes from “Layer Template” onward weren't restored: it used a password or other private detail. Changes made after the last autosave weren't restored either."

@@ -34,7 +34,7 @@ pub struct Dialog {
 }
 
 /// The saved formulas, name → formula, read from the preference once and kept. A preference that is
-/// not an object of text (damaged, or from a newer RustGIS) is an error, and is then never written over.
+/// not an object of text (damaged, or from a newer MappaGIS) is an error, and is then never written over.
 pub(crate) fn saved(app: &mut RustGisApp) -> Result<Vec<(String, String)>, String> {
     if app.ui.stac.formulas.is_none() {
         app.ui.stac.formulas = Some(read(crate::assistant::pref(app, PREF).as_deref()));
@@ -52,7 +52,7 @@ fn read(pref: Option<&str>) -> Result<Vec<(String, String)>, String> {
 }
 
 fn unread() -> String {
-    tl!("The saved formulas can't be read (damaged, or from a newer RustGIS), so they are kept as they are").to_string()
+    tl!("The saved formulas can't be read (damaged, or from a newer MappaGIS), so they are kept as they are").to_string()
 }
 
 /// The preference's text for a list of formulas.
@@ -62,7 +62,7 @@ fn text_of(formulas: &[(String, String)]) -> String {
 }
 
 /// Whether a change is refused for the cap: only one that grows the list past it, so a list already
-/// longer (edited by hand, or a newer RustGIS's) can still be brought down.
+/// longer (edited by hand, or a newer MappaGIS's) can still be brought down.
 fn over(before: usize, after: usize) -> bool {
     after > MAX_SAVED && after > before
 }
@@ -70,7 +70,7 @@ fn over(before: usize, after: usize) -> bool {
 /// Changes the saved formulas and keeps them, in the app and in the preference. Where the app has
 /// `Services::update_pref` the change is made on what is stored at that moment, under its lock, so
 /// another copy's formulas aren't written over; what is stored but can't be read (damaged, or a
-/// newer RustGIS's) is never written over, and is the error. Without it the change is made on the
+/// newer MappaGIS's) is never written over, and is the error. Without it the change is made on the
 /// list read once, and saved with `save_pref`.
 fn change(app: &mut RustGisApp, apply: &dyn Fn(&mut Vec<(String, String)>)) -> Result<(), String> {
     let too_many = || i18n::fmt("At most {n} formulas are kept", &[("n", &MAX_SAVED.to_string())]);
@@ -338,7 +338,7 @@ mod tests {
         assert_eq!(read(None).unwrap(), []);
         assert_eq!(read(Some("")).unwrap(), [], "empty is none");
         assert_eq!(read(Some(r#"{"Green ratio": "green / red"}"#)).unwrap(), [("Green ratio".to_string(), "green / red".to_string())]);
-        // Damaged, or a newer RustGIS's shape: an error, so nothing is written over it.
+        // Damaged, or a newer MappaGIS's shape: an error, so nothing is written over it.
         for text in ["not json", "[1]", r#"{"a": {"formula": "nir"}}"#] {
             assert!(read(Some(text)).unwrap_err().contains("kept as they are"), "{text}");
         }

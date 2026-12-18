@@ -170,7 +170,7 @@ const JOURNAL_MAGIC: [u8; 8] = [0xd9, 0xd5, 0x05, 0xf9, 0x20, 0xa1, 0x63, 0xd7];
 
 /// Refuses to write the GeoPackage at `path` while the journal beside it names a super-journal
 /// (#4230). Opened to write, SQLite rolls such a journal back: it reads the super-journal it names,
-/// wherever that is, and may delete it. RustGIS never writes a transaction over several databases,
+/// wherever that is, and may delete it. MappaGIS never writes a transaction over several databases,
 /// so a journal it left behind never names one; any other journal is left for SQLite to roll back.
 /// SQLite may name the journal after the file a link leads to (on Unix it does), so the journal
 /// beside that file is read too, on every system.
@@ -181,7 +181,7 @@ fn refuse_super_journal(path: &Path) -> Result<()> {
         if names_super_journal(&journal) {
             let name = Path::new(&journal).file_name().unwrap_or_default().to_string_lossy().into_owned();
             return Err(DataError::Format(format!(
-                "{name} names a super-journal, which RustGIS never writes, so nothing was written: rolling it back, SQLite would read the file it names, and could delete it. If no program that writes several databases at once left it there, move the journal away and write again; if one did, let it recover the GeoPackage first"
+                "{name} names a super-journal, which MappaGIS never writes, so nothing was written: rolling it back, SQLite would read the file it names, and could delete it. If no program that writes several databases at once left it there, move the journal away and write again; if one did, let it recover the GeoPackage first"
             )));
         }
     }
@@ -443,7 +443,7 @@ impl GpkgSource {
         };
         info.note_columns(
             &left_out,
-            ["of a type RustGIS has no field for was left out", "of types RustGIS has no field for were left out"],
+            ["of a type MappaGIS has no field for was left out", "of types MappaGIS has no field for were left out"],
         );
         let file = Some((path.to_path_buf(), id));
         let mut src = GpkgSource {
@@ -469,7 +469,7 @@ impl GpkgSource {
             Some((z, m)) if z == 2 || m == 2 => match src.peek_zm() {
                 Some(true) => src.info.drop_zm(None),
                 Some(false) => {}
-                None => src.info.notes.push("couldn't tell whether it has Z or M values, which RustGIS doesn't keep"),
+                None => src.info.notes.push("couldn't tell whether it has Z or M values, which MappaGIS doesn't keep"),
             },
             _ => {}
         }
@@ -2113,7 +2113,7 @@ mod tests {
     use super::source_date_epoch;
     use std::ffi::OsStr;
 
-    /// A GeoPackage an agent's step was let through for, now in RustGIS's own folders, is refused
+    /// A GeoPackage an agent's step was let through for, now in MappaGIS's own folders, is refused
     /// before SQLite opens it (#4005).
     #[test]
     fn a_guarded_geopackage_in_a_protected_folder_is_refused_before_it_is_opened() {
@@ -2175,7 +2175,7 @@ mod tests {
             .unwrap()
             .unwrap_err();
         assert_eq!(error.to_string(), crate::DataError::Format("row budget".into()).to_string());
-        // The rejection includes the two SQLite text cells, before RustGIS
+        // The rejection includes the two SQLite text cells, before MappaGIS
         // counts a second allocation per cell for the converted attributes.
         assert!(refused.get().unwrap() < 1 << 20, "{:?}", refused.get());
         let (layer, _) = super::super::materialize_up_to(&source, 4 << 20, "row budget").unwrap();
@@ -2558,7 +2558,7 @@ mod tests {
     }
 
     /// Neither a table's edits nor a table added are written into a GeoPackage beside which a
-    /// journal names a super-journal (RustGIS never writes one): SQLite would roll the journal
+    /// journal names a super-journal (MappaGIS never writes one): SQLite would roll the journal
     /// back, reading and deleting the super-journal it names. Both are left as they were (#4230).
     #[cfg(not(target_arch = "wasm32"))]
     #[test]

@@ -581,10 +581,10 @@ mod tests {
             swap: Mutex::new(Some(Box::new(swap))),
         });
         let _installed = crate::progress::install(Some(probe));
-        let guard = Guard::new(vec![protected.canonicalize().unwrap()], std::slice::from_ref(&path), "run it yourself in RustGIS");
+        let guard = Guard::new(vec![protected.canonicalize().unwrap()], std::slice::from_ref(&path), "run it yourself in MappaGIS");
         let held = with_guard(Some(guard), || hold_with_budget(&path, &revision, &header, &layout, 0, 513 * 513 * 4, 2));
         let error = held.err().map(|e| e.to_string()).unwrap_or_default();
-        assert!(error.contains("RustGIS's own settings, data or plugin folders"), "{error}");
+        assert!(error.contains("MappaGIS's own settings, data or plugin folders"), "{error}");
     }
 
     #[test]

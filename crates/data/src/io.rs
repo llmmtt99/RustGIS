@@ -52,7 +52,7 @@ const MEMORY_PER_BYTE: u64 = 8;
 /// Largest file read into memory on this computer (#2408): on the desktop as much as a quarter of
 /// its memory holds at [`MEMORY_PER_BYTE`] a byte, from [`BYTES_FLOOR`] up to [`BYTES_CEILING`],
 /// as the other memory limits follow it (#1291 step 2); [`BYTES_FLOOR`] in the browser. Less once
-/// RustGIS holds more than half the memory, or the computer has less free ([`crate::memory::share`],
+/// MappaGIS holds more than half the memory, or the computer has less free ([`crate::memory::share`],
 /// #2431), never below the floor.
 pub fn max_bytes() -> u64 {
     if let Some(max) = TEST_MAX.with(std::cell::Cell::get) {
@@ -69,7 +69,7 @@ fn max_bytes_for(memory: Option<u64>) -> u64 {
 }
 
 /// [`max_bytes`] when a job plans for `share` bytes ([`crate::memory::share`]; `None`: not known):
-/// less once RustGIS holds more than half the memory (#2431), never below [`BYTES_FLOOR`].
+/// less once MappaGIS holds more than half the memory (#2431), never below [`BYTES_FLOOR`].
 fn max_bytes_within(share: Option<u64>) -> u64 {
     share.map_or(BYTES_FLOOR, |share| (share / MEMORY_PER_BYTE).clamp(BYTES_FLOOR, bytes_ceiling()))
 }
@@ -101,7 +101,7 @@ fn too_large_said(len: u64, max: u64) -> String {
 }
 
 /// [`too_large_said`] on a computer with `memory` bytes (`None`: the limit doesn't follow it)
-/// while RustGIS holds `held` and `free` is free (`None`: not known): when the limit is below the
+/// while MappaGIS holds `held` and `free` is free (`None`: not known): when the limit is below the
 /// one with nothing else in use, it says what is held and free, that limit, and what to do (#2431).
 fn too_large_held(len: u64, max: u64, memory: Option<u64>, held: u64, free: Option<u64>) -> String {
     let file = size_said(len, true);
@@ -117,7 +117,7 @@ fn too_large_held(len: u64, max: u64, memory: Option<u64>, held: u64, free: Opti
     }
     let free = free.map(|free| format!(" and {} free", size_said(free, false))).unwrap_or_default();
     format!(
-        "file is too large ({file}; the most read into memory is {} on this computer now, with RustGIS holding {}{free}, {} otherwise): free memory by removing layers or tables you no longer need (save and reopen the project to let go of what Undo keeps of them) or closing other programs, then try again",
+        "file is too large ({file}; the most read into memory is {} on this computer now, with MappaGIS holding {}{free}, {} otherwise): free memory by removing layers or tables you no longer need (save and reopen the project to let go of what Undo keeps of them) or closing other programs, then try again",
         size_said(max, false),
         size_said(held, true),
         size_said(full, false)
@@ -266,7 +266,7 @@ pub fn read_city_model(file_name: &str, bytes: &[u8], crs: Option<Crs>) -> Resul
     if is_citygml(file_name, bytes) { crate::citygml::read(file_name, bytes, crs) } else { crate::cityjson::read(file_name, bytes, crs) }
 }
 
-/// As [`read_city_model`], for a member of an archive: a model that names a system RustGIS knows
+/// As [`read_city_model`], for a member of an archive: a model that names a system MappaGIS knows
 /// keeps it over `crs`.
 fn read_city_member(file_name: &str, bytes: &[u8], crs: Option<Crs>) -> Result<Vec<(Dataset, ReadReport)>> {
     if is_citygml(file_name, bytes) {
@@ -462,11 +462,11 @@ pub fn default_export_note(ds: &Dataset, path: &str) -> Option<String> {
 /// Why a system can't be written to a file with extension `ext` ([`check_projected`]).
 fn unwritable(ext: &str, crs: Crs) -> &'static str {
     if !write_spec(ext).is_some_and(|write| matches!(write.crs, CrsSupport::Epsg)) {
-        "has no EPSG code and no WKT definition RustGIS can write"
+        "has no EPSG code and no WKT definition MappaGIS can write"
     } else if crs.epsg() == 0 {
         "has no EPSG code"
     } else {
-        "has no PROJJSON definition RustGIS can write"
+        "has no PROJJSON definition MappaGIS can write"
     }
 }
 
@@ -2451,7 +2451,7 @@ fn clip(s: &str) -> String {
 /// read as longitude/latitude, but never without saying so.
 ///
 /// Only named EPSG codes and CRS84 are honoured (not links, WKT or PROJ strings in the name, nor
-/// codes RustGIS doesn't know). The coordinates are x/y (easting/northing, longitude/latitude)
+/// codes MappaGIS doesn't know). The coordinates are x/y (easting/northing, longitude/latitude)
 /// whatever the axis order of the EPSG definition, as the legacy GeoJSON text says.
 ///
 /// An IAU code (another body's system, as GDAL writes `urn:ogc:def:crs:IAU_2015::49900`) is read
@@ -5145,7 +5145,7 @@ fn read_gzip_text_budget(
 
 /// Estimated memory for CSV inference and the retained table: a quarter
 /// of physical memory, between 256 MiB (also the browser limit) and 4 GiB.
-/// Less once RustGIS holds more than half the memory, never below the floor ([`crate::memory::planned`], #2431).
+/// Less once MappaGIS holds more than half the memory, never below the floor ([`crate::memory::planned`], #2431).
 fn csv_memory_budget() -> usize {
     let ceiling = usize::try_from(4u64 << 30).unwrap_or(usize::MAX);
     crate::memory::planned(256 << 20, ceiling, 1)
@@ -7027,7 +7027,7 @@ pub fn read_zip(file_name: &str, bytes: &[u8]) -> Result<Vec<(Dataset, ReadRepor
 
 /// Reads a ZIP, optionally overriding the source CRS of its Shapefiles, delimited text, workbooks
 /// and LandXML (the columns and separator of its tables are [`read_zip_layers`]'s).
-/// Other formats retain their own coordinate systems; a CityJSON model takes it only when it names none RustGIS
+/// Other formats retain their own coordinate systems; a CityJSON model takes it only when it names none MappaGIS
 /// knows. The override is applied before reading any shapes. Cancellation is checked between
 /// archive members and records; inflating one member cannot be interrupted mid-decompression.
 pub fn read_zip_in(file_name: &str, bytes: &[u8], crs: Option<Crs>) -> Result<Vec<(Dataset, ReadReport)>> {
@@ -7834,7 +7834,7 @@ pub(crate) fn read_shapefile_parts_with_encoding(
     let mut ds = Dataset::new(name, GeometryType::None, fields);
     ds.dbf_encoding = override_name.map(str::to_owned);
     // A system given or in a `.prj` (even one that can't be used, said on its own) isn't one
-    // RustGIS assumed.
+    // MappaGIS assumed.
     let declared = crs.is_some() || parts.prj.is_some();
     let to_lonlat = match crs {
         Some(c) => {
@@ -8005,7 +8005,7 @@ pub(crate) fn read_shapefile_parts_with_encoding(
         ds.geometry_type = source_kind;
     }
     integral_numeric_to_integer(&mut ds, &decimals);
-    // Held in its own system when it has one RustGIS converts; only coordinates read as
+    // Held in its own system when it has one MappaGIS converts; only coordinates read as
     // longitude/latitude are checked for being so.
     if let Some(c) = ds.crs.filter(|_| to_lonlat.is_some()) {
         ds.held_in = c;
@@ -8015,7 +8015,7 @@ pub(crate) fn read_shapefile_parts_with_encoding(
     match ds.crs.filter(|_| to_lonlat.is_some()) {
         Some(c) => report.messages.extend(beyond_lonlat_note("shapes", beyond, c)),
         None if ds.extent().beyond_lonlat() => {
-            let text = "coordinates are not longitude/latitude; RustGIS reads them as WGS 84 and they may draw out of place";
+            let text = "coordinates are not longitude/latitude; MappaGIS reads them as WGS 84 and they may draw out of place";
             report.messages.push(if declared {
                 crate::loss::Note::plain(text)
             } else {
@@ -10506,7 +10506,7 @@ mod tests {
         }
     }
 
-    /// A file refused because RustGIS holds much of the memory says so, with the limit when nothing
+    /// A file refused because MappaGIS holds much of the memory says so, with the limit when nothing
     /// is held and what to do; refused at the full limit, or where the limit doesn't follow the
     /// memory, it says what it said before (#2431).
     #[test]
@@ -10518,10 +10518,10 @@ mod tests {
         let lowered = too_large_held(2 * GIB, GIB, Some(64 * GIB), 40 * GIB, None);
         assert_eq!(
             lowered,
-            "file is too large (2048 MiB; the most read into memory is 1024 MiB on this computer now, with RustGIS holding 40960 MiB, 2048 MiB otherwise): free memory by removing layers or tables you no longer need (save and reopen the project to let go of what Undo keeps of them) or closing other programs, then try again"
+            "file is too large (2048 MiB; the most read into memory is 1024 MiB on this computer now, with MappaGIS holding 40960 MiB, 2048 MiB otherwise): free memory by removing layers or tables you no longer need (save and reopen the project to let go of what Undo keeps of them) or closing other programs, then try again"
         );
         let busy = too_large_held(GIB, 512 << 20, Some(64 * GIB), GIB, Some(5 * GIB));
-        assert!(busy.contains("with RustGIS holding 1024 MiB and 5120 MiB free, 2048 MiB otherwise"), "{busy}");
+        assert!(busy.contains("with MappaGIS holding 1024 MiB and 5120 MiB free, 2048 MiB otherwise"), "{busy}");
         let full = too_large_held(3 * GIB, 2 * GIB, Some(64 * GIB), GIB, Some(60 * GIB));
         assert_eq!(
             full,
@@ -11917,7 +11917,7 @@ mod tests {
         );
     }
 
-    /// Z and M values RustGIS doesn't keep are said when read, whole or in place, and the mark
+    /// Z and M values MappaGIS doesn't keep are said when read, whole or in place, and the mark
     /// that exports will lack them survives a project save; 2D data says nothing.
     #[cfg(not(target_arch = "wasm32"))]
     #[test]

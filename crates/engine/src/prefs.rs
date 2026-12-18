@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex};
 
 /// Settings › Zoom › Point Scale: `v1:auto` or `v1:` and a scale's denominator.
 pub const POINT_SCALE_KEY: &str = "point_zoom_scale";
-/// The form of [`POINT_SCALE_KEY`] this version writes; another is a newer RustGIS's.
+/// The form of [`POINT_SCALE_KEY`] this version writes; another is a newer MappaGIS's.
 pub const POINT_SCALE_VERSION: &str = "v1:";
 
 /// Keys whose text starts with their version: a write finding another version's stored, with the
@@ -58,10 +58,10 @@ fn parse_preferences(bytes: &[u8]) -> Result<Map<String, Value>, String> {
 /// [`set_aside`]) and a new one started: returns where it was put. An unreadable one is never
 /// overwritten. The new file is written under a name of its own beside the old one, synced to
 /// disk, then renamed over it, so a crash or power cut leaves the old file or the new one, never
-/// a partly written one, and two copies of RustGIS saving at once never share a temporary file.
+/// a partly written one, and two copies of MappaGIS saving at once never share a temporary file.
 ///
 /// It reads, changes and writes the file under the lock [`update`] takes, so it never puts back
-/// what another copy of RustGIS wrote meanwhile. While another copy holds that lock it writes
+/// what another copy of MappaGIS wrote meanwhile. While another copy holds that lock it writes
 /// nothing and returns [`Updated::Busy`]: the value is kept to save, the latest of each key, and
 /// [`retry_pending`] writes it later (a later write of the key replaces it).
 pub fn write(key: &str, value: &str) -> Result<Updated, String> {
@@ -118,7 +118,7 @@ fn write_in(path: &Path, key: &str, value: &str) -> Result<Updated, String> {
         Ok(Updated::Saved(_) | Updated::Unchanged) => {
             SAID_NEWER.lock().unwrap_or_else(|poisoned| poisoned.into_inner()).remove(&id);
         }
-        // What is stored is a newer RustGIS's: never written over, and not tried again this
+        // What is stored is a newer MappaGIS's: never written over, and not tried again this
         // session (a later write of the key tries once more).
         Ok(Updated::Newer) => {
             refused.insert(id, value.to_string());
@@ -134,7 +134,7 @@ type Values = Mutex<std::collections::BTreeMap<(PathBuf, String), String>>;
 /// latest of each, tried again by [`retry_pending`].
 static PENDING: Values = Mutex::new(std::collections::BTreeMap::new());
 
-/// Values refused because a newer RustGIS stored the key in a form this version can't read:
+/// Values refused because a newer MappaGIS stored the key in a form this version can't read:
 /// kept for this session (a read of the setting gives them), never tried again.
 static REFUSED: Values = Mutex::new(std::collections::BTreeMap::new());
 
@@ -146,7 +146,7 @@ static UNLOCKED: Mutex<std::collections::BTreeMap<PathBuf, (String, bool)>> = Mu
 /// opened or isn't a regular file, a folder that can't be locked), the first time it is asked
 /// after such a save happened; none after, and none while every save had the lock or none
 /// without it was written (a value left as it was writes nothing, so it waits for the first save
-/// that does). Without the lock, two copies of RustGIS saving at once can write over each
+/// that does). Without the lock, two copies of MappaGIS saving at once can write over each
 /// other's settings, which the app says once.
 pub fn unlocked_once() -> Option<String> {
     let dir = rustgis_data::dirs::config_dir()?;
@@ -163,7 +163,7 @@ fn unlocked_once_in(path: &Path) -> Option<String> {
 /// only when it changes (a sync failing after the file was replaced, after a read failure).
 static FAILED: Mutex<std::collections::BTreeMap<(PathBuf, String), String>> = Mutex::new(std::collections::BTreeMap::new());
 
-/// The settings a change left to save is dropped for, when another copy of RustGIS saved them
+/// The settings a change left to save is dropped for, when another copy of MappaGIS saved them
 /// since ([`Retried::Overtaken`]): single values the window reads back when one is dropped
 /// (`RustGisApp::reload_prefs`). A setting saved whole from a collection the window holds (the
 /// connections, layout arrangements, recent coordinate systems, raster defaults, extensions, the
@@ -193,14 +193,14 @@ pub const DROPPED_WHEN_OVERTAKEN: &[&str] = &[
 
 /// Settings of [`DROPPED_WHEN_OVERTAKEN`] the window saves together: the theme's name, whether
 /// it is dark ("auto" to follow the system) and the brightness used when the system's is
-/// unknown. When another copy of RustGIS saved one of them since, the changes here left to save
+/// unknown. When another copy of MappaGIS saved one of them since, the changes here left to save
 /// to the others are dropped with it, so the file never mixes the two copies' choices (that
 /// copy's theme name with this one's "follow the system"). They are still written one lock at a
 /// time, so another copy saving between two of those writes can still split them: that is said
 /// and read again like any key dropped.
 const SAVED_TOGETHER: &[&[&str]] = &[&["theme", "dark", "dark_fallback"]];
 
-/// Whether another copy of RustGIS saved a key since a change to it was left here: what the file
+/// Whether another copy of MappaGIS saved a key since a change to it was left here: what the file
 /// holds now (`now`, none when it doesn't parse) is neither what it held then (`base`, none when
 /// the file couldn't be read then) nor this change's `value`.
 fn saved_over(base: Option<&Option<Value>>, now: Option<Option<&Value>>, value: &str) -> bool {
@@ -214,7 +214,7 @@ fn saved_over(base: Option<&Option<Value>>, now: Option<Option<&Value>>, value: 
 /// for a key that wasn't there. A key with no entry was left while the file couldn't be read.
 static BASES: Mutex<std::collections::BTreeMap<(PathBuf, String), Option<Value>>> = Mutex::new(std::collections::BTreeMap::new());
 
-/// Keys left to save that another copy of RustGIS saved since, so they were dropped and the
+/// Keys left to save that another copy of MappaGIS saved since, so they were dropped and the
 /// other copy's value kept ([`take_overtaken`]).
 static OVERTAKEN: Mutex<Vec<(PathBuf, String)>> = Mutex::new(Vec::new());
 
@@ -229,7 +229,7 @@ fn stored_value(path: &Path, key: &str) -> Option<Option<Value>> {
 }
 
 /// The keys whose change left to save here was dropped since the last call, as another copy of
-/// RustGIS saved them meanwhile ([`Retried::Overtaken`]): what the app keeps of them in memory
+/// MappaGIS saved them meanwhile ([`Retried::Overtaken`]): what the app keeps of them in memory
 /// is read again from the preferences, so a later save doesn't write the dropped value back.
 pub fn take_overtaken() -> Vec<String> {
     rustgis_data::dirs::config_dir().map(|dir| take_overtaken_in(&dir.join(FILE))).unwrap_or_default()
@@ -246,7 +246,7 @@ fn take_overtaken_in(path: &Path) -> Vec<String> {
 static SAID_NEWER: Mutex<std::collections::BTreeSet<(PathBuf, String)>> = Mutex::new(std::collections::BTreeSet::new());
 
 /// The value of `key` left to save, if [`write`] left one (waiting for the lock, or refused for
-/// a newer RustGIS's setting): newer than what the file holds for this session, so a read of
+/// a newer MappaGIS's setting): newer than what the file holds for this session, so a read of
 /// the setting gives it.
 pub fn pending(key: &str) -> Option<String> {
     let dir = rustgis_data::dirs::config_dir()?;
@@ -290,9 +290,9 @@ pub enum Retried {
     /// Saved; where a malformed file was set aside, if one was.
     Saved(Option<PathBuf>),
     /// Not saved, and why: a write that failed (still left, said again only when the error
-    /// changes) or a newer RustGIS's setting (refused for good).
+    /// changes) or a newer MappaGIS's setting (refused for good).
     Failed(String),
-    /// Not saved, as another copy of RustGIS saved this key since the change was made here: that
+    /// Not saved, as another copy of MappaGIS saved this key since the change was made here: that
     /// copy's value is kept and this one dropped ([`take_overtaken`]).
     Overtaken(String),
 }
@@ -307,7 +307,7 @@ impl Retried {
 /// Why values are still left to save after [`retry_pending`].
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Left {
-    /// Another copy of RustGIS kept its preferences busy (for one of them at least).
+    /// Another copy of MappaGIS kept its preferences busy (for one of them at least).
     Busy,
     /// Writing them failed.
     Failed,
@@ -434,7 +434,7 @@ fn retry_passes_in(only: Option<&Path>, wait: std::time::Duration) -> (Vec<Retri
                                 continue;
                             }
                             // Logged too, as a drop in the pass at exit has no window left to say it.
-                            log::warn!("the setting {key} changed here isn't saved: another copy of RustGIS saved it since");
+                            log::warn!("the setting {key} changed here isn't saved: another copy of MappaGIS saved it since");
                             OVERTAKEN.lock().unwrap_or_else(|poisoned| poisoned.into_inner()).push(id);
                             said.push(Retried::Overtaken(key));
                         }
@@ -495,26 +495,26 @@ pub enum Updated {
     Saved(Option<PathBuf>),
     /// The value given back none: nothing was written.
     Unchanged,
-    /// Another copy of RustGIS is saving its preferences: nothing was read or written. Try again
+    /// Another copy of MappaGIS is saving its preferences: nothing was read or written. Try again
     /// later; this never waits for it.
     Busy,
-    /// What is stored under the key isn't text: a newer RustGIS's setting this version can't
+    /// What is stored under the key isn't text: a newer MappaGIS's setting this version can't
     /// read. Never written over (as AGENTS.md's rule for newer settings asks); [`newer_notice`]
     /// says so.
     Newer,
 }
 
-/// Says that `key` was saved by a newer RustGIS in a form this version can't read, so a change
+/// Says that `key` was saved by a newer MappaGIS in a form this version can't read, so a change
 /// to it here isn't saved.
 pub fn newer_notice(key: &str) -> String {
     format!(
-        "the setting \"{key}\" was saved by a newer RustGIS in a form this version can't read: it is kept as it is, and this change isn't saved"
+        "the setting \"{key}\" was saved by a newer MappaGIS in a form this version can't read: it is kept as it is, and this change isn't saved"
     )
 }
 
 /// Updates one desktop preference from its stored value: `value` is given what is stored now
 /// (none when nothing is, or the file is malformed) and returns what to save, or none to leave
-/// it. Another copy of RustGIS saving meanwhile can't read or write the preferences until this
+/// it. Another copy of MappaGIS saving meanwhile can't read or write the preferences until this
 /// one is written, so a value merged with what is stored keeps that copy's changes; while one
 /// is saving, this returns [`Updated::Busy`] at once. Otherwise as [`write`].
 pub fn update(key: &str, value: impl FnOnce(Option<&str>) -> Option<String>) -> Result<Updated, String> {
@@ -597,7 +597,7 @@ fn write_at(path: &Path, key: &str, value: &str) -> Result<Option<PathBuf>, Stri
     write_at_with_sync(path, key, value, sync_directory)
 }
 
-/// A lock on the preferences shared by every copy of RustGIS on this computer: held while one
+/// A lock on the preferences shared by every copy of MappaGIS on this computer: held while one
 /// reads, changes and writes them, released when dropped (or when the process ends). It is an
 /// empty file beside them, never removed, so two copies always lock the same one.
 #[cfg(not(target_arch = "wasm32"))]
@@ -610,7 +610,7 @@ impl Drop for Lock {
     }
 }
 
-/// The browser keeps no preferences file (and has one copy of RustGIS a page): nothing to lock.
+/// The browser keeps no preferences file (and has one copy of MappaGIS a page): nothing to lock.
 #[cfg(target_arch = "wasm32")]
 struct Lock;
 
@@ -618,7 +618,7 @@ struct Lock;
 #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 enum Locked {
     Held(Lock),
-    /// Another copy of RustGIS holds it.
+    /// Another copy of MappaGIS holds it.
     Busy,
     /// This folder can't be locked at all (some network folders), and why: saved without it, as
     /// before.
@@ -696,7 +696,7 @@ fn write_with(
 
 /// [`write_with`], `value` given what `bytes` hold under `key` as it is stored: `Some(None)`
 /// when the key isn't there (or there is no file), none when the file doesn't parse (it is set
-/// aside and a new one started). An object or a list is a newer RustGIS's setting, refused before
+/// aside and a new one started). An object or a list is a newer MappaGIS's setting, refused before
 /// `value` is asked. The callback may also refuse a value, as the locked writer does for
 /// unsupported versions of the whole-read budget. Numbers, flags and null can be replaced.
 fn write_raw(
@@ -714,7 +714,7 @@ fn write_raw(
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => (Map::new(), None),
         Err(error) => return Err(format!("could not read preferences: {error}")),
     };
-    // A newer RustGIS's setting this version can't read (an object or a list) is never written
+    // A newer MappaGIS's setting this version can't read (an object or a list) is never written
     // over. A null, true or false, or a number was never a newer form: written over, as before.
     if matches!(map.get(key), Some(Value::Object(_) | Value::Array(_))) {
         return Ok(Updated::Newer);
@@ -898,7 +898,7 @@ pub fn use_saved_secrets(s: &mut crate::Session, prefs: &Map<String, Value>, sto
 mod tests {
     use super::*;
 
-    /// Two copies of RustGIS read the same saved data sources and save their own changes: each
+    /// Two copies of MappaGIS read the same saved data sources and save their own changes: each
     /// keeps the other's, and a source one forgot stays forgotten.
     #[test]
     fn two_copies_keep_each_others_data_sources() {
@@ -1012,7 +1012,7 @@ mod tests {
     }
 
     /// A value left to save is what the setting reads as until it is written, never written
-    /// over a newer one saved since; and a setting a newer RustGIS stored as something other than
+    /// over a newer one saved since; and a setting a newer MappaGIS stored as something other than
     /// text is never written over, the change kept to save and said.
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
@@ -1032,7 +1032,7 @@ mod tests {
         assert!(said.is_empty() && !left, "{said:?}");
         assert_eq!(read_at(&path).unwrap().get("theme").and_then(Value::as_str), Some("new"));
 
-        // A newer RustGIS stored data_sources as an object: never written over.
+        // A newer MappaGIS stored data_sources as an object: never written over.
         let newer = r#"{"data_sources":{"version":2,"lists":[]},"theme":"new"}"#;
         std::fs::write(&path, newer).unwrap();
         assert_eq!(update_file(&path, "data_sources", |_| Some("{}".into())).unwrap(), Updated::Newer);
@@ -1042,7 +1042,7 @@ mod tests {
         // Refused for good this session: not retried (no file read, nothing left), said once.
         let (said, left) = retry_pending_in(Some(&path), std::time::Duration::ZERO);
         assert!(said.is_empty() && !left, "{said:?}");
-        assert!(newer_notice_once_in(&path, "data_sources").is_some_and(|n| n.contains("newer RustGIS")));
+        assert!(newer_notice_once_in(&path, "data_sources").is_some_and(|n| n.contains("newer MappaGIS")));
         assert_eq!(newer_notice_once_in(&path, "data_sources"), None, "said once a session");
         assert_eq!(std::fs::read_to_string(&path).unwrap(), newer);
         // Other settings are still written beside it.
@@ -1052,7 +1052,7 @@ mod tests {
         std::fs::remove_dir_all(dir).unwrap();
     }
 
-    /// Only an object or a list stored under a key is a newer RustGIS's setting: a null, a flag
+    /// Only an object or a list stored under a key is a newer MappaGIS's setting: a null, a flag
     /// or a number is written over. A key saved again may be said again when refused later. A
     /// value left to save that fails to write stays left, to try again (#1962).
     #[cfg(not(target_arch = "wasm32"))]
@@ -1462,7 +1462,7 @@ mod tests {
         UNLOCKED.lock().unwrap().remove(path);
     }
 
-    /// At exit, a value left to save that turns out refused (a newer RustGIS stored the key
+    /// At exit, a value left to save that turns out refused (a newer MappaGIS stored the key
     /// meanwhile) is tried once, said once, and not counted as left, however long the wait.
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
@@ -1473,7 +1473,7 @@ mod tests {
         let path = dir.join(FILE);
         let held = lock(&path).unwrap();
         assert_eq!(write_in(&path, "data_sources", "{}").unwrap(), Updated::Busy);
-        // The other copy, a newer RustGIS, stores the key as an object, then lets go.
+        // The other copy, a newer MappaGIS, stores the key as an object, then lets go.
         let newer = r#"{"data_sources":{"version":2}}"#;
         std::fs::write(&path, newer).unwrap();
         let other = std::thread::Builder::new()
@@ -1486,7 +1486,7 @@ mod tests {
         let (said, left) = retry_pending_in(Some(&path), std::time::Duration::from_millis(1500));
         other.join().unwrap();
         assert!(!left, "a refused value isn't left");
-        assert_eq!(said.iter().filter(|r| matches!(r, Retried::Failed(e) if e.contains("newer RustGIS"))).count(), 1, "{said:?}");
+        assert_eq!(said.iter().filter(|r| matches!(r, Retried::Failed(e) if e.contains("newer MappaGIS"))).count(), 1, "{said:?}");
         assert!(started.elapsed() < std::time::Duration::from_millis(1000), "no more passes once refused");
         assert_eq!(std::fs::read_to_string(&path).unwrap(), newer);
         forget_values(&path);
@@ -1515,13 +1515,13 @@ mod tests {
         std::fs::write(&path, r#"{"whole_read_budget":"v2:adaptive"}"#).unwrap();
         drop(held);
         let (results, left) = retry_pending_in(Some(&path), std::time::Duration::ZERO);
-        assert!(!left && matches!(results.as_slice(), [Retried::Failed(e)] if e.contains("newer RustGIS")), "{results:?}");
+        assert!(!left && matches!(results.as_slice(), [Retried::Failed(e)] if e.contains("newer MappaGIS")), "{results:?}");
         assert_eq!(read_at(&path).unwrap()[READ_BUDGET_KEY], "v2:adaptive");
         forget_values(&path);
         std::fs::remove_dir_all(dir).unwrap();
     }
 
-    /// A point scale a newer RustGIS saved is never written over, checked with the file locked;
+    /// A point scale a newer MappaGIS saved is never written over, checked with the file locked;
     /// this version's is replaced.
     #[test]
     fn a_newer_point_scale_is_kept() {
@@ -1596,7 +1596,7 @@ mod tests {
         std::fs::remove_dir_all(dir).unwrap();
     }
 
-    /// The preferences lock is shared by every copy of RustGIS: while one holds it, another's
+    /// The preferences lock is shared by every copy of MappaGIS: while one holds it, another's
     /// update returns at once, reading and writing nothing, and saves once it is let go.
     #[cfg(not(target_arch = "wasm32"))]
     #[test]

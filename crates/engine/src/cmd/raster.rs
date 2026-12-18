@@ -1985,7 +1985,7 @@ pub(crate) fn coverage_system(s: &mut Session, p: &Value, url: &str) -> Option<r
         .and_then(rustgis_data::raster::Crs::from_epsg)
         .filter(|c| !c.is_geographic());
     let Some(asked) = rustgis_data::ogc::coverage_request_system(url) else {
-        // An address naming another system (longitude/latitude, one RustGIS doesn't read) asked
+        // An address naming another system (longitude/latitude, one MappaGIS doesn't read) asked
         // the server for that one: its answer isn't read in coverageCrs.
         if rustgis_data::ogc::coverage_request_names_system(url) {
             if let Some(given) = given {

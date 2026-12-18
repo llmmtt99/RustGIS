@@ -202,7 +202,7 @@ impl SourceInfo {
     }
 
     /// The source's coordinate system, when it isn't longitude/latitude: one known by its EPSG
-    /// code or a custom one without. `None` also when `crs` isn't one RustGIS can parse.
+    /// code or a custom one without. `None` also when `crs` isn't one MappaGIS can parse.
     pub fn coordinate_system(&self) -> Option<Crs> {
         Crs::parse(&self.crs).ok().filter(|c| *c != Crs::LonLat)
     }
@@ -431,7 +431,7 @@ pub(crate) fn unread_dates_by(counts: &mut Vec<usize>, k: usize, n: usize) {
 }
 
 /// The value of the date field at `k` from a database server's ISO 8601 text (PostgreSQL, MySQL,
-/// SQL Server): null for none. Text that isn't a date of the field's type RustGIS holds
+/// SQL Server): null for none. Text that isn't a date of the field's type MappaGIS holds
 /// (`infinity`, a year BC or past 9999, MySQL's `0000-00-00`) is null too, counted in `unread`
 /// ([`Batch::unread_dates`]); digits past the microsecond make it one that isn't a date.
 #[cfg(not(target_arch = "wasm32"))]

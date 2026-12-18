@@ -585,7 +585,7 @@ impl Session {
             }
             if let Some(id) = generated(&plan.root) {
                 return Err(format!(
-                    "{}; RustGIS can't show its operations before reading it; import it yourself",
+                    "{}; MappaGIS can't show its operations before reading it; import it yourself",
                     match id {
                         "project.importQgis" => "it adds the files and web addresses a QGIS project names",
                         "map.import" => "it adds the files and web addresses a map file names",
@@ -913,7 +913,7 @@ impl Session {
         if node.effects.contains(super::Effect::Network) {
             self.hold_plugin_addresses(&node.params)?;
         }
-        // A step approved while its files were outside RustGIS's own folders keeps the guard its
+        // A step approved while its files were outside MappaGIS's own folders keeps the guard its
         // review fixed, wherever they lead now ([`Node::guard_opens`]).
         #[cfg(not(target_arch = "wasm32"))]
         {

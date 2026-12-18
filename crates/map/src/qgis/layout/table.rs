@@ -1,15 +1,15 @@
-//! A QGIS layout's attribute tables (piece 12c of #882) as RustGIS tables: the first frame of
-//! each, listing the layer it names in the frame of the first map on its page (RustGIS's table
+//! A QGIS layout's attribute tables (piece 12c of #882) as MappaGIS tables: the first frame of
+//! each, listing the layer it names in the frame of the first map on its page (MappaGIS's table
 //! lists a layer of a map frame's map, and every frame of an import shows the same map). Its
 //! columns, its first sort column, its most rows, its header and its text's size and colour come
-//! in; what a RustGIS table draws otherwise is said. Which columns are fields of the layer is
+//! in; what a MappaGIS table draws otherwise is said. Which columns are fields of the layer is
 //! known only once the layers are read: the engine leaves out the others, said.
 
 use super::surround::{Counts, Link, Linked};
 use super::*;
 use crate::layout::LAYOUT_TEXT_SIZE;
 
-/// The most rows a RustGIS table shows (as [`Layout::clamp`](crate::layout::Layout) holds them).
+/// The most rows a MappaGIS table shows (as [`Layout::clamp`](crate::layout::Layout) holds them).
 const MAX_TABLE_ROWS: f64 = 500.0;
 
 /// The most columns of a table read: past it, left out, said.
@@ -96,7 +96,7 @@ pub(super) fn table_item(
     target: &mut ProjectLayout,
     tally: &mut Tally,
 ) {
-    // Of the atlas's feature or a relation's children: RustGIS's table lists a layer.
+    // Of the atlas's feature or a relation's children: MappaGIS's table lists a layer.
     if num(table, "source").is_some_and(|s| s != 0.0) {
         tally.table_sources += 1;
         return;
@@ -116,7 +116,7 @@ pub(super) fn table_item(
     // Its frames past the one it comes in by, their rows left out.
     let of = item.attribute("multiFrame").unwrap_or_default();
     counts.table_frames += tally.table_frames_of.get(of).map_or(0, |(n, _)| n.saturating_sub(1));
-    // RustGIS names a table's layer: one of two of a name lists the first, said.
+    // MappaGIS names a table's layer: one of two of a name lists the first, said.
     counts.table_names += usize::from(layers.named(&layer) > 1);
     // Its columns, in order: what each shows (a field, or an expression the engine leaves out)
     // and its own heading, width and alignment.
@@ -146,7 +146,7 @@ pub(super) fn table_item(
         // before the name inside them.
         fields.push(attribute.trim().to_string());
     }
-    // A table showing none lists no field in QGIS; a RustGIS table of no fields lists them all.
+    // A table showing none lists no field in QGIS; a MappaGIS table of no fields lists them all.
     if fields.is_empty() {
         tally.table_empty += 1;
         return;
@@ -184,10 +184,10 @@ pub(super) fn table_item(
     let (sort, descending) = first.map_or((None, false), |c| {
         (Some(c.attribute("attribute").unwrap_or_default().trim().to_string()), num(*c, "sortOrder") == Some(1.0))
     });
-    // Its most rows (QGIS's `maxFeatures`, 30 by default), within RustGIS's.
+    // Its most rows (QGIS's `maxFeatures`, 30 by default), within MappaGIS's.
     let wanted = num(table, "maxFeatures").map_or(30.0, f64::trunc);
     let rows = wanted.clamp(1.0, MAX_TABLE_ROWS);
-    // Past RustGIS's most, rows not listed; fewer than one, one listed.
+    // Past MappaGIS's most, rows not listed; fewer than one, one listed.
     counts.table_rows += usize::from(wanted > rows);
     counts.table_rows_raised += usize::from(wanted < rows);
     // Its header: on the first frame or on every frame (the same on one frame), or none.
@@ -241,7 +241,7 @@ pub(super) fn table_item(
     );
     // No text format of QGIS 3.16's or later: QGIS's default size and colour, said.
     counts.table_no_text += usize::from(text.is_none());
-    // Its grid lines (QGIS shows them unless switched off, either way): RustGIS's table bands its
+    // Its grid lines (QGIS shows them unless switched off, either way): MappaGIS's table bands its
     // rows instead, said.
     let off = |k: &str| table.attribute(k).is_some_and(|v| v.trim() == "0");
     counts.table_grid += usize::from(!off("showGrid") && !(off("horizontalGrid") && off("verticalGrid")));
@@ -258,7 +258,7 @@ pub(super) fn table_item(
             || num(table, "wrapBehavior").is_some_and(|w| w != 0.0)
             || table.attribute("wrapString").is_some_and(|w| !w.is_empty()),
     );
-    // What it shows when empty, or empty rows filling its frame: as RustGIS draws a table.
+    // What it shows when empty, or empty rows filling its frame: as MappaGIS draws a table.
     counts.table_layout += usize::from(
         num(table, "emptyTableMode").is_some_and(|m| m != 0.0) || table.attribute("showEmptyRows").is_some_and(|v| v.trim() == "1"),
     );

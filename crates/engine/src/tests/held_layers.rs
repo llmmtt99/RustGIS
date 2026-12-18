@@ -1799,7 +1799,7 @@ fn a_lonlat_join_only_converts_geometry_it_uses() {
 
 /// A project giving Web Mercator and longitude/latitude as their EPSG codes (`{"Epsg": 3857}`,
 /// `{"Epsg": 4326}`), as one written by hand or by another program may, opens with them as
-/// RustGIS's own Web Mercator and longitude/latitude: the layer held in Web Mercator stays off the
+/// MappaGIS's own Web Mercator and longitude/latitude: the layer held in Web Mercator stays off the
 /// projected path tools take, and the other is in longitude/latitude.
 #[test]
 fn the_epsg_variants_fixture_opens_as_rustgis_own_systems() {

@@ -106,7 +106,7 @@ impl PixelType {
         Self::ALL.into_iter().find(|t| t.name().eq_ignore_ascii_case(trimmed))
     }
 
-    /// Canonical GDAL / RustGIS name of this pixel type.
+    /// Canonical GDAL / MappaGIS name of this pixel type.
     pub const fn name(self) -> &'static str {
         match self {
             Self::UInt8 => "UInt8",
@@ -276,7 +276,7 @@ pub struct ExportSummary {
     pub nodata_fitted: bool,
     /// Whether the caller passed `noData` explicitly.
     pub nodata_explicit: bool,
-    /// Valid converted cells that read back (as RustGIS reads, in 32-bit floats) equal to
+    /// Valid converted cells that read back (as MappaGIS reads, in 32-bit floats) equal to
     /// `written_nodata` (possible only with explicit `noData`).
     pub nodata_collisions: u64,
     /// Whether any written cell has no value (so the file marks empty cells, with NoData or NaN).
@@ -293,7 +293,7 @@ const INT32_FALLBACK_BASE: i32 = -16_777_216;
 /// Priority fallback candidates for Float32 and Float64 NoData when the layer's NoData can't be kept.
 const FLOAT32_CANDIDATES: [f32; 4] = [-3.4e38, -9999.0, -1e38, 0.0];
 
-/// Whether two output samples read back as the same value: RustGIS reads every pixel type into
+/// Whether two output samples read back as the same value: MappaGIS reads every pixel type into
 /// 32-bit floats, so an Int32 above 2^24 or a Float64 can alias a different neighbour.
 fn reads_equal(a: f64, b: f64) -> bool {
     (a as f32) == (b as f32)

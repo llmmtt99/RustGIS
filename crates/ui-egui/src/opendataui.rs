@@ -232,7 +232,7 @@ pub fn poll(app: &mut RustGisApp, ctx: &egui::Context) {
             st.next = next.map(|n| (w.portal.clone(), n, w.area, w.query.clone(), w.source.clone(), reach));
             let shown = st.found.len().to_string();
             st.info = Some(match total {
-                _ if st.found.is_empty() => tl!("No datasets with data RustGIS can add").to_string(),
+                _ if st.found.is_empty() => tl!("No datasets with data MappaGIS can add").to_string(),
                 Some(t) => crate::i18n::fmt(
                     "Showing {n} of {total} on {portal}",
                     &[("n", &shown), ("total", &t.to_string()), ("portal", &w.source)],
@@ -268,7 +268,7 @@ fn poll_listing(app: &mut RustGisApp, ctx: &egui::Context) {
                 *r = (*r).min(reach);
             }
             if files.is_empty() {
-                st.info = Some(tl!("The dataset has nothing RustGIS can add").to_string());
+                st.info = Some(tl!("The dataset has nothing MappaGIS can add").to_string());
             }
             if let Some(d) = st.found.get_mut(i) {
                 d.resources = files;
@@ -965,7 +965,7 @@ mod tests {
             h.get_by_label("Add").click();
             h.run_steps(3);
             let asked = asked.lock().unwrap().clone();
-            assert_eq!(asked.first().map(|(_, c)| *c), Some(Reach::Local), "the search RustGIS names: {asked:?}");
+            assert_eq!(asked.first().map(|(_, c)| *c), Some(Reach::Local), "the search MappaGIS names: {asked:?}");
             assert!(asked.iter().any(|(u, c)| u.starts_with(&file) && *c == observed), "the file, its answer read {observed:?}: {asked:?}");
         }
     }

@@ -321,7 +321,7 @@ impl ReadAhead {
     }
 
     /// [`Self::run`], called on the read's own thread (which the front end starts; never the
-    /// window's): a file whose coordinate system needs a datum grid RustGIS doesn't have first
+    /// window's): a file whose coordinate system needs a datum grid MappaGIS doesn't have first
     /// waits for it, when its user downloads them ([`crate::grids`]), so its features land where
     /// the grid puts them.
     pub fn run_waiting_for_grids(self, control: &std::sync::Arc<rustgis_analysis::control::Control>) -> Result<Read, String> {
@@ -618,7 +618,7 @@ mod tests {
     #[test]
     fn a_read_beside_runs_under_the_open_guard_of_its_run() {
         use rustgis_data::open_guard::{Guard, current, with_guard};
-        let guard = Guard::new(Vec::new(), &[], "run it yourself in RustGIS");
+        let guard = Guard::new(Vec::new(), &[], "run it yourself in MappaGIS");
         let made = with_guard(Some(guard), || super::ahead("Add Data", "key".into(), || ()).with_beside(|| current().is_some()));
         let super::Work::Blocking(work) = made.work;
         let read = work().downcast::<super::Beside>().unwrap();

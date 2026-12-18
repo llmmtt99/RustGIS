@@ -538,7 +538,7 @@ pub(crate) fn crs_of_code(code: u32) -> Option<Crs> {
 }
 
 /// An ArcGIS `spatialReference`'s system and code: the first of its `latestWkid` and `wkid` that
-/// [`crs_of_code`] knows, so a newer code RustGIS can't read falls back to the older one.
+/// [`crs_of_code`] knows, so a newer code MappaGIS can't read falls back to the older one.
 pub(crate) fn arcgis_code(reference: &serde_json::Value) -> Option<(Crs, u32)> {
     arcgis_codes(reference).find_map(|c| Some((crs_of_code(c)?, c)))
 }
@@ -605,7 +605,7 @@ fn read_table_sharing(
     let geometry_at = table.fields.iter().position(|f| f.kind == Kind::Geometry);
     let mut left_out: Vec<(String, String)> = Vec::new();
     // A polygon or line class's area and length (#4170), which the geodatabase keeps for each
-    // shape as stored and RustGIS would leave as they were once a shape changes: the fields its
+    // shape as stored and MappaGIS would leave as they were once a shape changes: the fields its
     // definition names, or, for a table with no definition, 64-bit Doubles of the default names.
     let measured = |n: &str| match measures {
         Some(names) => names.iter().any(|m| m.eq_ignore_ascii_case(n)),
@@ -657,7 +657,7 @@ fn read_table_sharing(
     // Said by the table's name, as another table with the same fields says it too.
     if let Some(note) = crate::source::columns_note(
         &left_out,
-        ["of a type RustGIS has no field for was left out", "of types RustGIS has no field for were left out"],
+        ["of a type MappaGIS has no field for was left out", "of types MappaGIS has no field for were left out"],
     ) {
         report.messages.push(note.map_text(|text| format!("{name}: {text}")));
     }
@@ -667,7 +667,7 @@ fn read_table_sharing(
         report.messages.push(crate::loss::Note::loss(
             crate::loss::LossCode::DroppedShapeMeasure,
             format!(
-                "{name}: {} {were} left out: {describe} the source geometry, and RustGIS doesn't keep {them} in step when shapes change; Calculate Geometry adds areas and lengths for the shapes as they are",
+                "{name}: {} {were} left out: {describe} the source geometry, and MappaGIS doesn't keep {them} in step when shapes change; Calculate Geometry adds areas and lengths for the shapes as they are",
                 shape_measures.join(" and ")
             ),
         ));
@@ -695,7 +695,7 @@ fn read_table_sharing(
     // A multipatch's heights are kept as fields and noted below; its measures aren't.
     let zm = table.geometry.is_some() && (table.has_m || (table.has_z && table.shape != Shape::Multipatch));
     ds.crs = crs;
-    // Held as the file holds its coordinates, in its own system, when RustGIS converts it.
+    // Held as the file holds its coordinates, in its own system, when MappaGIS converts it.
     if let Some(c) = crs.filter(|_| to_lonlat.is_some()) {
         ds.held_in = c;
     }

@@ -379,7 +379,7 @@ fn a_layouts_grids_come_in_on_their_frames() {
 }
 
 /// The corpus's attribute tables come in listing the imported points, showing their page's map
-/// frame: QGIS's default table without the GeoPackage's fid, which RustGIS doesn't read as a
+/// frame: QGIS's default table without the GeoPackage's fid, which MappaGIS doesn't read as a
 /// field; one of its own without its expression column, sorted largest first, five rows. A table
 /// on a page without a map, a frame past a table's first, a heading of its own and the columns
 /// left out are said, and the layout exports.
@@ -397,7 +397,7 @@ fn a_layouts_tables_list_the_imported_layer() {
         .filter_map(|e| match &e.kind {
             ElementKind::Table { frame: f, layer, fields, rows, sort, descending, .. } => {
                 assert_eq!(*f, frame);
-                // Widened from QGIS's frame, sized to its text, to hold its columns as RustGIS
+                // Widened from QGIS's frame, sized to its text, to hold its columns as MappaGIS
                 // draws them.
                 assert!(e.w >= column * fields.len() as f64 && e.w < column * (fields.len() as f64 + 0.1), "{} {fields:?}", e.w);
                 Some((e.y, layer.clone(), fields.clone(), *rows, sort.clone(), *descending))
@@ -420,11 +420,11 @@ fn a_layouts_tables_list_the_imported_layer() {
     assert!(second.elements.iter().all(|e| !matches!(e.kind, ElementKind::Table { .. })));
     let notes: Vec<&str> = answer["notes"].as_array().unwrap().iter().filter_map(|n| n["text"].as_str()).collect();
     for part in [
-        "attribute tables on a page without a map (a RustGIS table lists a layer of a map frame's map) (1)",
+        "attribute tables on a page without a map (a MappaGIS table lists a layer of a map frame's map) (1)",
         "attribute tables' frames past their first, their rows left out (1)",
         "attribute tables' columns headed in words of their own, headed by their fields' names (2)",
         "attribute tables' columns of an expression, of a field their layer hasn't (such as a GeoPackage's fid) or of a field shown again (2)",
-        "attribute tables widened to hold their columns as RustGIS draws them (QGIS sizes a table's columns to their text) (2)",
+        "attribute tables widened to hold their columns as MappaGIS draws them (QGIS sizes a table's columns to their text) (2)",
     ] {
         assert!(notes.iter().any(|n| n.contains(part)), "{part}: {notes:?}");
     }
@@ -471,7 +471,7 @@ fn a_turned_table_widens_from_its_corner() {
     assert!(need > 100.0 && (e.w - 100.0).abs() < 1e-6, "{} {need}", e.w);
 }
 
-/// A table whose columns are all fields of its layer, as RustGIS reads them, says nothing of its
+/// A table whose columns are all fields of its layer, as MappaGIS reads them, says nothing of its
 /// columns; one sorted by an expression lists in its layer's order, said; one already as wide as
 /// its columns says nothing of its width; one of no field left is left out, said; one of a layer
 /// whose file doesn't read (so it doesn't come in) is left out, said.

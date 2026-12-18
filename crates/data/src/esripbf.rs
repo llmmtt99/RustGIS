@@ -4,16 +4,16 @@
 //!
 //! Written from Esri's published description of the format, `FeatureCollection.proto` in
 //! <https://github.com/Esri/arcgis-pbf> (Apache-2.0), after Terrio's ESRIPBF reader
-//! (<https://github.com/opengeos/terrio>, MIT; see ATTRIBUTION.md), adapted to RustGIS's features.
+//! (<https://github.com/opengeos/terrio>, MIT; see ATTRIBUTION.md), adapted to MappaGIS's features.
 //!
 //! - Coordinates are integers, scaled and translated by the answer's `transform`. X and Y are
 //!   zigzag differences from the vertex before, starting over at each part; Z and M are each
-//!   vertex's own. RustGIS keeps neither Z nor M, and says so.
+//!   vertex's own. MappaGIS keeps neither Z nor M, and says so.
 //! - Polygon rings are clockwise when outer and counterclockwise when holes in the outer ring
 //!   before them, as Esri writes them and as [`crate::filegdb`] reads them. A ring with no area is
 //!   left out, and said.
 //! - The coordinate system is the answer's (`latestWkid`, `wkid`, else its WKT), read as
-//!   [`crate::filegdb`] reads one; geometry is held in it when RustGIS converts it.
+//!   [`crate::filegdb`] reads one; geometry is held in it when MappaGIS converts it.
 //! - Fields: integers, object ids and dates are integers, dates in milliseconds since 1970 (UTC),
 //!   as the same query gives them as GeoJSON; single and double precision numbers are doubles;
 //!   strings, GUIDs, XML, date-only, time-only and offset timestamps are text, as the service
@@ -122,7 +122,7 @@ pub struct Page {
 pub struct Losses {
     /// Features with a geometry, in an answer naming no coordinate system.
     pub no_crs: bool,
-    /// Features with a geometry, in an answer naming one RustGIS can't use, by a code or a WKT
+    /// Features with a geometry, in an answer naming one MappaGIS can't use, by a code or a WKT
     /// (read as longitude/latitude, and said in the report).
     pub unread_code: bool,
     /// Values that don't fit their field's type.
@@ -138,10 +138,10 @@ pub struct Losses {
     pub with_zm: usize,
     /// Places that convert to beyond longitude/latitude (the answer's system may not fit them).
     pub beyond: usize,
-    /// The coordinate system code an answer with features with a geometry names and RustGIS
+    /// The coordinate system code an answer with features with a geometry names and MappaGIS
     /// can't use, without a WKT (read as longitude/latitude).
     pub unusable_code: Option<u32>,
-    /// Pages joined after the first that named another code RustGIS can't use.
+    /// Pages joined after the first that named another code MappaGIS can't use.
     pub other_unusable: usize,
 }
 
@@ -166,7 +166,7 @@ impl Losses {
         }
     }
 
-    /// The pages that named another code RustGIS can't use, as the notice for the first adds them.
+    /// The pages that named another code MappaGIS can't use, as the notice for the first adds them.
     pub fn others_said(&self) -> String {
         match self.other_unusable {
             0 => String::new(),
@@ -369,13 +369,13 @@ pub fn read_page_within(bytes: &[u8], name: &str, limit: usize) -> Result<Page> 
         report.messages.push(crate::loss::Note::loss(crate::loss::LossCode::DroppedColumn, omitted.join("; ")));
     }
     if unknown > 0 {
-        report.messages.push(format!("{unknown} fields have a type RustGIS doesn't know; their values are read as text"));
+        report.messages.push(format!("{unknown} fields have a type MappaGIS doesn't know; their values are read as text"));
     }
     let (code, wkt, wkt_bad) = match reference {
         Some(bytes) => spatial_reference(bytes, &mut tally)?,
         None => (None, None, 0),
     };
-    // Whenever there is WKT: where a code RustGIS knows places the layer, the WKT is still read
+    // Whenever there is WKT: where a code MappaGIS knows places the layer, the WKT is still read
     // for the shifts and grids it gives that the code doesn't apply, which the replaced bytes
     // could hide, and that is said with it. If the replaced bytes break the WKT, it can't be told
     // whether the WKT would have won. The WKT is looked at only when it isn't UTF-8, as this runs
@@ -446,7 +446,7 @@ pub fn read_page_within(bytes: &[u8], name: &str, limit: usize) -> Result<Page> 
         ds.geometry_type = layer_type;
     }
     ds.crs = crs;
-    // Held as the answer gives its coordinates, in its own system, when RustGIS converts it.
+    // Held as the answer gives its coordinates, in its own system, when MappaGIS converts it.
     if let Some(c) = crs.filter(|_| to_lonlat.is_some()) {
         ds.held_in = c;
     }
@@ -763,7 +763,7 @@ fn field(bytes: &[u8], tally: &mut Tally) -> Result<Declared> {
     Ok(Declared { name, number, utf8: utf8 && alias_utf8, alias })
 }
 
-/// The code of an answer's coordinate system (its `latestWkid` when RustGIS knows it, else its
+/// The code of an answer's coordinate system (its `latestWkid` when MappaGIS knows it, else its
 /// `wkid`), its WKT and how many of its characters weren't valid UTF-8 (each replaced with
 /// U+FFFD). The WKT is taken from the text room before it's made.
 fn spatial_reference(bytes: &[u8], tally: &mut Tally) -> Result<(Option<u32>, Option<String>, usize)> {
