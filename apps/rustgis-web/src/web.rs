@@ -11,6 +11,7 @@ use rustgis_ui_egui::rustgis_engine::{
         Capture,
         fetch_reason::{BROWSER_UNREACHABLE, LARGER_THAN, STALLED},
     },
+    data::error::ErrorCode,
     sources::message_with_address,
 };
 use rustgis_ui_egui::{FindChords, Inbox, RustGisApp, Services, Slot};
@@ -170,11 +171,7 @@ pub fn start() {
                         // show (unless a `#` map link placed it); `?style=<url>` adds a MapLibre style;
                         // `?tiles=<template>` a tile layer. Links that share a map. What fails is said
                         // in a notice.
-                        for url in params(links, "data", 16) {
-                            if let Err(e) = app.run("ui.addUrl", serde_json::json!({"url": url, "zoom": !linked})) {
-                                app.session.notify(format!("?data={}", message_with_address(&url, &e)), true);
-                            }
-                        }
+                        app.add_link_data(params(links, "data", 16), !linked);
                         // `?stac=<url>`: a STAC item (its default asset is added, signed when it is a
                         // Planetary Computer one) or a collection (STAC Search opens on it).
                         // One link: the dialog follows one document at a time, so others are said to
@@ -855,7 +852,8 @@ async fn fetch_reached(
         };
         // Harmony makes its file before it answers: its answer is waited for longer.
         let answer_ms = if earthdata::answers_pages(&url) { HARMONY_ANSWER_MS } else { STALL_MS };
-        let stalled = |ms: i32| format!("{STALLED} {} seconds", ms / 1000);
+        // The browser's own timer ran out: a network timeout (#4972), as the native transport's is.
+        let stalled = |ms: i32| ErrorCode::NetworkTimeout.message(format!("{STALLED} {} seconds", ms / 1000));
         // A data cube summary's read (#3883) is held to an overall time limit from when it is
         // sent: its answer and its whole body come in by then, or it fails, naming the file and
         // the limit, and nothing of it is kept.
@@ -863,7 +861,9 @@ async fn fetch_reached(
         let deadline = limit.map(|limit| web_time::Instant::now() + limit);
         let past_limit = || {
             past.set(true);
-            limit.map_or_else(String::new, |limit| message_with_address(&url, &cache::past_read_limit(limit)))
+            limit.map_or_else(String::new, |limit| {
+                ErrorCode::NetworkTimeout.message(message_with_address(&url, &cache::past_read_limit(limit)))
+            })
         };
         let result = async {
             // A refused fetch is an opaque TypeError ("Failed to fetch") by design. Keep its message
@@ -921,10 +921,10 @@ async fn fetch_reached(
             if !resp.ok() {
                 return Err(refused(&resp));
             }
-            // A range answered (206) with other octets than asked for: never read as the range
-            // (#4126), and its body let go, as `body::read` does with the answers it refuses.
+            // A range or the last bytes answered (206) with other octets than asked for: never read
+            // as them (#4126, #4590), and its body let go, as `body::read` does with the answers it refuses.
             let content_range = resp.headers().get("content-range").ok().flatten();
-            if let Some(why) = crate::request::other_octets_refused(&url, range, resp.status(), content_range.as_deref()) {
+            if let Some(why) = crate::request::other_octets_refused(&url, range, tail, resp.status(), content_range.as_deref()) {
                 if let Some(stream) = resp.body() {
                     body::cancel(stream.cancel());
                 }
@@ -932,6 +932,7 @@ async fn fetch_reached(
             }
             let bytes = body::read(&resp, max, range, tail, abort.as_ref(), deadline, err).await.map_err(|error| match error {
                 body::Error::Range => message_with_address(&url, cache::NO_RANGES),
+                body::Error::LongerPart => message_with_address(&url, &cache::longer_part(range, tail)),
                 body::Error::TooLarge(limit) => format!("{LARGER_THAN} {limit} bytes"),
                 body::Error::HeaderTooLarge(len) => format!("{len} bytes is too large"),
                 body::Error::Stalled => {
@@ -944,6 +945,14 @@ async fn fetch_reached(
                 }
                 body::Error::Read(why) => why,
             })?;
+            // Nor is one holding fewer octets than it names (#4590).
+            let sent = resp.headers().get("content-length").ok().flatten().and_then(|v| v.trim().parse().ok());
+            if resp.status() == 206
+                && (range.is_some() || tail.is_some())
+                && let Some(why) = cache::short_part(content_range.as_deref(), sent, bytes.len() as u64)
+            {
+                return Err(message_with_address(&url, &why));
+            }
             let validators = cache::Validators::from_headers(
                 resp.headers().get("etag").ok().flatten().as_deref(),
                 resp.headers().get("last-modified").ok().flatten().as_deref(),
@@ -1187,7 +1196,7 @@ async fn head(
                     unless_stalled(promise, abort.as_ref(), wait).await.ok_or_else(|| {
                         diagnostics.timed_out();
                         past.set(true);
-                        message_with_address(url, &cache::past_read_limit(limit))
+                        ErrorCode::NetworkTimeout.message(message_with_address(url, &cache::past_read_limit(limit)))
                     })?
                 }
                 _ => wasm_bindgen_futures::JsFuture::from(promise).await,
@@ -1413,18 +1422,103 @@ fn services(
     let font_sink = font_inbox.clone();
     let fetch_ctx = ctx.clone();
     let http_ctx = ctx.clone();
+    let (pref_notes, pref_ctx) = (notes.clone(), ctx.clone());
+    let (checked_notes, checked_ctx) = (notes.clone(), ctx.clone());
+    // Report each distinct browser storage failure kind at most once per session (even when kinds
+    // alternate) so repeated edits under full or unavailable storage never flood notices or
+    // repaint loops.
+    let storage_errs_said: Rc<std::cell::RefCell<std::collections::BTreeSet<String>>> =
+        Rc::new(std::cell::RefCell::new(std::collections::BTreeSet::new()));
+    let checked_storage_errs = storage_errs_said.clone();
+    fn report_storage_err(
+        said: &std::cell::RefCell<std::collections::BTreeSet<String>>,
+        notes: &Notes,
+        ctx: &egui::Context,
+        key: &str,
+        detail: String,
+    ) {
+        log::warn!("couldn't save preference {key} to browser storage: {detail}");
+        if !said.borrow_mut().insert(detail.clone()) {
+            return;
+        }
+        let text = rustgis_ui_egui::i18n::fmt(
+            "Settings could not be saved in browser storage ({detail}). Changes apply only to this session.",
+            &[("detail", &detail)],
+        );
+        notes.lock().unwrap_or_else(|e| e.into_inner()).push((text, false));
+        ctx.request_repaint();
+    }
     let (load_pref, save_pref) = if preview && !embedded {
         crate::embed::visit_prefs()
     } else {
         crate::embed::pref_pair(
             embedded,
             |key: &str| storage().and_then(|s| s.get_item(&format!("rustgis.{key}")).ok().flatten()),
-            |key: &str, value: &str| {
-                if let Some(s) = storage() {
-                    let _ = s.set_item(&format!("rustgis.{key}"), value);
+            move |key: &str, value: &str| {
+                let Some(s) = storage() else {
+                    report_storage_err(
+                        &storage_errs_said,
+                        &pref_notes,
+                        &pref_ctx,
+                        key,
+                        rustgis_ui_egui::tl!("localStorage is unavailable").to_string(),
+                    );
+                    return;
+                };
+                if let Err(err) = s.set_item(&format!("rustgis.{key}"), value) {
+                    let detail =
+                        js_sys::Reflect::get(&err, &"name".into()).ok().and_then(|n| n.as_string()).unwrap_or_else(|| format!("{err:?}"));
+                    report_storage_err(&storage_errs_said, &pref_notes, &pref_ctx, key, detail);
                 }
             },
         )
+    };
+    // Browser `localStorage` has no cross-tab lock (HTML standard), so this adapter validates
+    // synchronously against the live `localStorage` entry immediately before writing rather than
+    // holding a cross-process lock as native desktop/mobile do.
+    let update_pref_checked: Option<
+        Box<dyn Fn(&str, &mut dyn FnMut(Option<&str>) -> Result<Option<String>, ()>) -> rustgis_ui_egui::PrefUpdate>,
+    > = if embedded || preview {
+        None
+    } else {
+        Some(Box::new(move |key: &str, value: &mut dyn FnMut(Option<&str>) -> Result<Option<String>, ()>| {
+            use rustgis_ui_egui::PrefUpdate;
+            let Some(s) = storage() else {
+                report_storage_err(
+                    &checked_storage_errs,
+                    &checked_notes,
+                    &checked_ctx,
+                    key,
+                    rustgis_ui_egui::tl!("localStorage is unavailable").to_string(),
+                );
+                return PrefUpdate::Failed;
+            };
+            let full_key = format!("rustgis.{key}");
+            let held = match s.get_item(&full_key) {
+                Ok(v) => v,
+                Err(err) => {
+                    let detail =
+                        js_sys::Reflect::get(&err, &"name".into()).ok().and_then(|n| n.as_string()).unwrap_or_else(|| format!("{err:?}"));
+                    report_storage_err(&checked_storage_errs, &checked_notes, &checked_ctx, key, detail);
+                    return PrefUpdate::Failed;
+                }
+            };
+            match value(held.as_deref()) {
+                Err(()) => PrefUpdate::Refused,
+                Ok(None) => PrefUpdate::Unchanged,
+                Ok(Some(next)) => match s.set_item(&full_key, &next) {
+                    Ok(()) => PrefUpdate::Saved,
+                    Err(err) => {
+                        let detail = js_sys::Reflect::get(&err, &"name".into())
+                            .ok()
+                            .and_then(|n| n.as_string())
+                            .unwrap_or_else(|| format!("{err:?}"));
+                        report_storage_err(&checked_storage_errs, &checked_notes, &checked_ctx, key, detail);
+                        PrefUpdate::Failed
+                    }
+                },
+            }
+        }))
     };
     // Plugins' settings, bound before `with_services` restores the plugins that were installed.
     rustgis_ui_egui::rustgis_engine::plugins::settings::set_browser_storage(plugin_settings_storage(embedded || preview));
@@ -1462,6 +1556,7 @@ fn services(
         save_pref: Some(save_pref),
         // One copy of MappaGIS a page keeps its preferences: nothing stored to merge with.
         update_pref: None,
+        update_pref_checked,
         retry_prefs: None,
         // Nothing is left to save, so nothing is dropped.
         overtaken_prefs: None,
@@ -1581,6 +1676,9 @@ fn services(
                 ctx.request_repaint();
             });
         })),
+        path_picker: false,
+        #[cfg(not(target_arch = "wasm32"))]
+        path_inbox: None,
         open_options: None,
         // The host page's `save`, when it has one, may answer later: the file is then downloaded
         // after all if it says no or fails, and a failure is an error notice (`finish_save`).

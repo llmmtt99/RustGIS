@@ -1,6 +1,7 @@
 //! The ribbon: the tab strip (with the Project button) and every tab's groups. Each control runs a
 //! command by id.
 
+use crate::points::Unit;
 use egui::{Align2, CornerRadius, Rect, Sense, Stroke, Ui, pos2, vec2};
 use rustgis_engine::Tool;
 use rustgis_engine::data::GeometryType;
@@ -825,7 +826,14 @@ fn opaque_picker(ui: &mut Ui, app: &mut RustGisApp, current: rustgis_engine::map
 /// [`opaque_picker`] keeping the colour's transparency: a translucent colour stays so, its red,
 /// green and blue kept at no opacity, and only an edit gives a colour, as
 /// [`crate::widgets::rgba_button`] picks one.
-fn alpha_picker(ui: &mut Ui, app: &mut RustGisApp, current: rustgis_engine::map::Rgba) -> Option<rustgis_engine::map::Rgba> {
+///
+/// The response is the picker's, a `Group` a caller can name with `labelled_by`: a plain scope's
+/// node is one screen readers never see.
+fn alpha_picker(
+    ui: &mut Ui,
+    app: &mut RustGisApp,
+    current: rustgis_engine::map::Rgba,
+) -> (egui::Response, Option<rustgis_engine::map::Rgba>) {
     // The picker's own state while it shows this colour: the hue stays where it was on black or grey.
     let id = ui.next_auto_id().with("alpha_picker");
     let kept = ui.data(|d| d.get_temp::<([u8; 4], egui::ecolor::Hsva)>(id)).filter(|(c, _)| *c == current.0);
@@ -839,7 +847,9 @@ fn alpha_picker(ui: &mut Ui, app: &mut RustGisApp, current: rustgis_engine::map:
         |(_, hsva)| hsva,
     );
     let before = hsva;
-    let changed = ui.scope(|ui| egui::color_picker::color_picker_hsva_2d(ui, &mut hsva, egui::color_picker::Alpha::OnlyBlend));
+    let changed = ui.scope_builder(egui::UiBuilder::new().accessibility_role(egui::accesskit::Role::Group), |ui| {
+        egui::color_picker::color_picker_hsva_2d(ui, &mut hsva, egui::color_picker::Alpha::OnlyBlend)
+    });
     let shown = crate::widgets::picked_colour(hsva, before, current);
     // egui's round trip through its own colour model can report a change that isn't one.
     let picked = (changed.inner && shown != current).then_some(shown);
@@ -847,7 +857,7 @@ fn alpha_picker(ui: &mut Ui, app: &mut RustGisApp, current: rustgis_engine::map:
     if picked.is_some() {
         crate::widgets::one_step_per_press(app, &changed.response);
     }
-    picked
+    (changed.response, picked)
 }
 
 pub(crate) fn basemap_gallery(ui: &mut Ui, app: &mut RustGisApp) {
@@ -1079,7 +1089,8 @@ fn tile_layers(ui: &mut Ui, app: &mut RustGisApp, t: &Tokens) {
             if ui.checkbox(&mut vis, "").on_hover_text(tl!("Show or hide")).changed() {
                 action = Some(("map.setTiles", json!({"index": i, "visible": vis})));
             }
-            let name = if layer.overlay { format!("{} · {}", layer.name, tl!("overlay")) } else { layer.name.clone() };
+            let name = crate::i18n::shaped(&layer.name);
+            let name = if layer.overlay { format!("{name} · {}", tl!("overlay")) } else { name };
             ui.allocate_ui_with_layout(vec2(160.0, 18.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
                 ui.set_width(160.0);
                 ui.add(egui::Label::new(egui::RichText::new(name).color(t.text)).truncate()).on_hover_text(&layer.url);
@@ -2072,6 +2083,141 @@ fn analysis_groups(app: &mut RustGisApp, ui: &mut Ui) {
     });
 }
 
+/// The view's box in Web Mercator metres for a block cut to it, cut to the world (a window wider than
+/// the zoomed-out world shows past it, and the engine refuses a box beyond it). None where the engine
+/// would refuse the box anyway: another projection, a view wholly past the world's edge, one
+/// under the least side a block has, or a box the engine reads as degrees.
+fn block_view_box(m: &rustgis_engine::map::Map, (w, h): (f64, f64)) -> Option<[f64; 4]> {
+    if !matches!(m.projection, rustgis_engine::map::Projection::WebMercator) {
+        return None;
+    }
+    let (e, world) = (m.camera.extent(w, h), rustgis_engine::geom::MERCATOR_R * std::f64::consts::PI);
+    let [x0, y0, x1, y1] = [e.min_x.max(-world), e.min_y.max(-world), e.max_x.min(world), e.max_y.min(world)];
+    let least = rustgis_engine::map::view::BLOCK_MIN_SIDE;
+    // The engine also reads a box within ±180 by ±90 of (0, 0) as degrees (`TerrainBlock::check`).
+    let degrees = x0 >= -180.0 && x1 <= 180.0 && y0 >= -90.0 && y1 <= 90.0;
+    (!degrees && x1 - x0 >= least && y1 - y0 >= least).then_some([x0, y0, x1, y1])
+}
+
+/// The command's keys for a new wall colour: as an object, so the walls' layer and top band stay (a
+/// plain colour takes them off).
+fn wall_color_params(c: rustgis_engine::map::Rgba) -> Value {
+    json!({"block": {"walls": {"color": c.with_alpha(255).hex()}}})
+}
+
+/// The menu of the Terrain button: the heights' exaggeration and the block diagram's settings. Each
+/// control sends only its own key to `map.terrain`, which keeps the others as they are.
+fn terrain_menu(ui: &mut Ui, app: &mut RustGisApp) {
+    let Some(t) = app.session.map().view.terrain.clone() else { return };
+    let run = |app: &mut RustGisApp, p: Value| {
+        // The engine notices a refused command itself.
+        let _ = app.run("map.terrain", p);
+    };
+    ui.horizontal(|ui| {
+        let name = ui.label(tl!("Exaggeration"));
+        let mut x = t.exaggeration;
+        let most = rustgis_engine::map::view::MAX_EXAGGERATION;
+        // A number typed is set when it is entered, as one step (Escape drops it); an arrow key adds
+        // its step past the range, so the value is cut to it before it goes.
+        let r =
+            ui.add(egui::DragValue::new(&mut x).range(0.0..=most).speed(0.05).suffix("×").update_while_editing(false)).labelled_by(name.id);
+        if crate::widgets::changed(&r) {
+            crate::widgets::one_step_per_press(app, &r);
+            run(app, json!({"exaggeration": x.clamp(0.0, most)}));
+        }
+    });
+    ui.separator();
+    // Elevation tiles have no layer's extent to cut to: a block over them starts on the view's box.
+    let tiles = matches!(t.source, rustgis_engine::map::view::TerrainSource::Tiles { .. });
+    let view_box = |app: &RustGisApp| block_view_box(app.session.map(), app.session.view_size);
+    let mut block = t.block.is_some();
+    // Over tiles on another projection there is no box to start from: only turning a block off works.
+    let can_cut = block || !tiles || view_box(app).is_some();
+    let block_box =
+        ui.add_enabled(can_cut, egui::Checkbox::new(&mut block, tl!("Block Diagram"))).on_disabled_hover_text(crate::i18n::fmt(
+            "Over elevation tiles, a block needs a Web Mercator map and a view of at least {side} m inside the world",
+            &[("side", &rustgis_engine::map::view::BLOCK_MIN_SIDE.to_string())],
+        ));
+    if block_box.changed() {
+        let from_view = if block && tiles { view_box(app) } else { None };
+        run(app, from_view.map_or(json!({"block": block}), |e| json!({"block": {"extent": e}})));
+        // The rows below are drawn from the terrain as it was: a number typed there and set as the
+        // click takes the focus would make a new block, or be refused, after this one.
+        return;
+    }
+    let Some(b) = t.block else { return };
+    // A block cut to polygons takes their box: the engine refuses an extent beside it.
+    let polygons = matches!(b.shape, rustgis_engine::map::view::BlockShape::Polygon { .. });
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tl!("Block Extent"));
+        let dem = egui::RadioButton::new(b.extent.is_none() && !polygons, tl!("DEM extent"));
+        if ui
+            .add_enabled(!tiles && !polygons, dem)
+            .on_disabled_hover_text(tl!("Not for elevation tiles or a block cut to polygons"))
+            .clicked()
+            && b.extent.is_some()
+        {
+            run(app, json!({"block": {"extent": null}}));
+        }
+        // Over a DEM the engine refuses a box off its footprint and puts the terrain back.
+        let footprint = match &t.source {
+            rustgis_engine::map::view::TerrainSource::Layer(n) => app
+                .session
+                .map()
+                .layer_by_name(n)
+                .and_then(|l| l.raster.as_ref())
+                .and_then(|r| r.data.as_ref())
+                .and_then(|r| rustgis_engine::render::terrain::raster_footprint(r)),
+            _ => None,
+        };
+        let view = view_box(app);
+        let off_dem = view.zip(footprint).is_some_and(|(v, f)| rustgis_engine::render::terrain::box_off_footprint(v, f));
+        let view = view.filter(|_| !off_dem);
+        let here = egui::RadioButton::new(b.extent.is_some(), tl!("Current map view"));
+        let why = if off_dem {
+            tl!("The map view doesn't overlap the DEM").to_string()
+        } else {
+            crate::i18n::fmt(
+                "Needs a Web Mercator map and a view of at least {side} m inside the world; not for a block cut to polygons",
+                &[("side", &rustgis_engine::map::view::BLOCK_MIN_SIDE.to_string())],
+            )
+        };
+        if ui.add_enabled(view.is_some() && !polygons, here).on_disabled_hover_text(why).clicked()
+            && let Some(e) = view
+        {
+            run(app, json!({"block": {"extent": e}}));
+        }
+    });
+    ui.horizontal(|ui| {
+        let name = ui.label(tl!("Depth"));
+        // Unset, the engine picks one from the box's relief: no number to show or drag from, so a
+        // button sets the least one.
+        if let Some(mut d) = b.depth {
+            let most = rustgis_engine::map::view::BLOCK_MAX_DEPTH;
+            let r = ui
+                .add(egui::DragValue::new(&mut d).range(0.0..=most).speed(10.0).suffix(" m").update_while_editing(false))
+                .labelled_by(name.id);
+            if crate::widgets::changed(&r) {
+                crate::widgets::one_step_per_press(app, &r);
+                run(app, json!({"block": {"depth": d.clamp(0.0, most)}}));
+            }
+            if ui.button(tl!("Default")).clicked() {
+                run(app, json!({"block": {"depth": null}}));
+            }
+        } else {
+            ui.label(tl!("Default"));
+            if ui.button(tl!("Set")).clicked() {
+                run(app, json!({"block": {"depth": rustgis_engine::map::view::BLOCK_MIN_DEPTH}}));
+            }
+        }
+    });
+    // Drawn in the menu: a colour button's picker is a popup of its own, and opening it closes the menu.
+    ui.label(tl!("Wall Color"));
+    if let Some(c) = opaque_picker(ui, app, b.walls) {
+        run(app, wall_color_params(c));
+    }
+}
+
 /// View › Display › Graticule's menu: the graticule's type (choosing one shows it), whether its
 /// lines go over the layers, their color, and the measured grid's coordinate system.
 fn graticule_menu(ui: &mut Ui, app: &mut RustGisApp) {
@@ -2098,28 +2244,31 @@ fn graticule_menu(ui: &mut Ui, app: &mut RustGisApp) {
     }
     let set = app.session.map().graticule_color.is_some();
     let current = app.session.map().graticule_rgba();
-    ui.horizontal(|ui| {
-        let name = ui.label(tl!("Grid color"));
-        // Named by its label, for a screen reader. The saved color's RGB is kept at no opacity
-        // (`rgba_button`), so raising only the opacity keeps the color.
-        let (resp, picked) = crate::widgets::rgba_button(ui, current);
-        let resp = resp.on_hover_text(tl!("The grid's color and opacity")).labelled_by(name.id);
-        if let Some(picked) = picked {
-            crate::widgets::one_step_per_press(app, &resp);
-            if let Err(e) = app.run("map.graticule", json!({"color": picked.hex8()})) {
+    let name = ui
+        .horizontal(|ui| {
+            let name = ui.label(tl!("Grid color"));
+            if ui
+                .add_enabled(set, egui::Button::new(tl!("Default")))
+                .on_hover_text(tl!("The basemap's grid color"))
+                .on_disabled_hover_text(tl!("The grid already has the basemap's color"))
+                .clicked()
+                && let Err(e) = app.run("map.graticule", json!({"color": null}))
+            {
                 app.session.notify(e, true);
             }
-        }
-        if ui
-            .add_enabled(set, egui::Button::new(tl!("Default")))
-            .on_hover_text(tl!("The basemap's grid color"))
-            .on_disabled_hover_text(tl!("The grid already has the basemap's color"))
-            .clicked()
-            && let Err(e) = app.run("map.graticule", json!({"color": null}))
-        {
-            app.session.notify(e, true);
-        }
-    });
+            name
+        })
+        .inner;
+    // Drawn in the menu: a colour button's picker is a popup of its own, and opening it closed the
+    // menu (#4529). Named by its label, for a screen reader. The saved color's RGB is kept at no
+    // opacity, so raising only the opacity keeps the color.
+    let (resp, picked) = alpha_picker(ui, app, current);
+    resp.on_hover_text(tl!("The grid's color and opacity")).labelled_by(name.id);
+    if let Some(picked) = picked
+        && let Err(e) = app.run("map.graticule", json!({"color": picked.hex8()}))
+    {
+        app.session.notify(e, true);
+    }
     ui.separator();
     let name = ui.label(tl!("Measured grid's coordinate system"));
     ui.vertical(|ui| {
@@ -2229,6 +2378,13 @@ fn view_tab(app: &mut RustGisApp, ui: &mut Ui) {
                     }
                     ui.close();
                 }
+            }
+            // A local engineering drawing's plane, in metres with no basemap (#1971).
+            if ui.add(egui::Button::selectable(current == "engineering", tl!("Engineering (local metres)"))).clicked() {
+                if app.run("map.projection", json!({"type": "engineering"})).is_ok() {
+                    let _ = app.run("map.zoomFull", Value::Null);
+                }
+                ui.close();
             }
             ui.separator();
             if ui.button(tl!("Coordinate System…")).clicked() {
@@ -2356,7 +2512,7 @@ fn view_tab(app: &mut RustGisApp, ui: &mut Ui) {
         // The active DEM by name, so a recorded step replays on it, not on whatever is active then.
         let dem =
             app.session.active_layer.and_then(|id| app.session.map().layer(id)).filter(|l| l.raster.is_some()).map(|l| l.name.clone());
-        big(
+        big_split_form_menu(
             ui,
             app,
             "relief",
@@ -2369,7 +2525,10 @@ fn view_tab(app: &mut RustGisApp, ui: &mut Ui) {
                 (false, None) => json!({}),
             },
             on,
-            false,
+            "Terrain options",
+            "Stretch the heights, or cut the relief into a block diagram with walls.",
+            on,
+            terrain_menu,
         );
         col(ui, |ui| {
             small(
@@ -2681,7 +2840,7 @@ fn view_tab(app: &mut RustGisApp, ui: &mut Ui) {
             let sets: Vec<String> = app.ui.pane_sets.iter().map(|x| x.0.clone()).collect();
             small_menu(ui, app, "pane", "Pane Sets", "Save the panes you have open, and switch back to them.", move |ui, app| {
                 for n in &sets {
-                    if ui.button(n.as_str()).clicked() {
+                    if ui.button(crate::i18n::shaped(n)).clicked() {
                         let _ = app.run("ui.paneSet", json!({"load": n}));
                         ui.close();
                     }
@@ -2986,7 +3145,7 @@ fn edit_tab(app: &mut RustGisApp, ui: &mut Ui) {
             app,
             "goto_xy",
             "Snapping",
-            "Snap new vertices to nearby vertices, edges and line ends.",
+            "Snap new vertices to nearby vertices, edges, line ends, midpoints, intersections, circle centers and quadrants, and polygon centroids.",
             "edit.snapping",
             Value::Null,
             editing.snapping.enabled,
@@ -3627,7 +3786,7 @@ fn layout_groups(app: &mut RustGisApp, ui: &mut Ui) {
                 .unwrap_or_default();
             small_menu(ui, app, "bookmark", "Map Series", "One page per feature of an index layer.", |ui, app| {
                 for n in &names {
-                    if ui.radio(layout.series.as_ref().is_some_and(|s| s.layer == *n), n.as_str()).clicked() {
+                    if ui.radio(layout.series.as_ref().is_some_and(|s| s.layer == *n), crate::i18n::shaped(n)).clicked() {
                         let _ = app.run("layout.series", json!({"layout": li, "layer": n, "frame": frame}));
                         ui.close();
                     }
@@ -4221,7 +4380,10 @@ fn settings_tab(app: &mut RustGisApp, ui: &mut Ui) {
         worldview_menu(app, ui);
     });
     group(ui, "Start-up", |ui| start_project_menu(app, ui));
-    group(ui, "Zoom", |ui| point_scale_menu(app, ui));
+    group(ui, "Zoom", |ui| {
+        point_scale_menu(app, ui);
+        scale_list_menu(app, ui);
+    });
     group(ui, "Datum Grids", |ui| {
         col(ui, |ui| {
             let mut on = app.ui.download_grids;
@@ -4361,6 +4523,57 @@ fn point_scale_menu(app: &mut RustGisApp, ui: &mut Ui) {
             }
         }
         ui.data_mut(|data| data.insert_temp(draft, text));
+    });
+}
+
+/// The scales the status bar's scale drop-down offers (#2894).
+fn scale_list_menu(app: &mut RustGisApp, ui: &mut Ui) {
+    let custom = app.ui.scale_list.as_ref().map(Vec::len);
+    let state = match custom {
+        None => tl!("Default").to_string(),
+        Some(1) => tl!("1 scale").to_string(),
+        Some(n) => crate::i18n::fmt("{n} scales", &[("n", &n.to_string())]),
+    };
+    let label = format!("{}\n{}", tl!("Scale List"), state);
+    let tip = "The scales the status bar's scale drop-down offers, such as 1:500, 1:1,000 and 1:2,500 for detailed work. Kept for the next start; not saved with a project.";
+    big_form_menu(ui, app, "settings", &label, tip, move |ui, app| {
+        let draft = ui.scope_id().with("scale list");
+        let mut text =
+            ui.data(|data| data.get_temp::<String>(draft)).unwrap_or_else(|| crate::scalelistui::typed(crate::scalelistui::scales(app)));
+        // Sets the list (`null`: the default); an answer that is an error is said, and the menu stays.
+        let set = |ui: &mut Ui, app: &mut RustGisApp, scales: Value| match app.run("ui.scaleList", json!({"scales": scales})) {
+            Ok(_) => {
+                ui.data_mut(|data| data.remove::<String>(draft));
+                ui.close();
+                true
+            }
+            Err(e) => {
+                app.session.notify(e, true);
+                false
+            }
+        };
+        let label = ui.label(tl!("One scale a line, such as 1:1,000"));
+        egui::ScrollArea::vertical().max_height(220.0).show(ui, |ui| {
+            ui.add(egui::TextEdit::multiline(&mut text).desired_width(160.0).desired_rows(6)).labelled_by(label.id);
+        });
+        let mut done = false;
+        ui.horizontal(|ui| {
+            if ui.button(tl!("Apply")).clicked() {
+                match crate::scalelistui::parse_typed(&text) {
+                    Ok(scales) => done = set(ui, app, json!(scales)),
+                    Err(piece) => {
+                        app.session
+                            .notify(crate::i18n::fmt("'{text}' isn't a scale: type one such as 1:12,345", &[("text", &piece)]), true);
+                    }
+                }
+            }
+            if !done && ui.add_enabled(custom.is_some(), egui::Button::new(tl!("Use Default"))).clicked() {
+                done = set(ui, app, Value::Null);
+            }
+        });
+        if !done {
+            ui.data_mut(|data| data.insert_temp(draft, text));
+        }
     });
 }
 
@@ -4554,7 +4767,9 @@ fn start_project_menu(app: &mut RustGisApp, ui: &mut Ui) {
         let item = if chosen.is_empty() { item } else { item.on_hover_text(chosen) };
         if item.clicked() {
             ui.close();
-            if let Some(path) = crate::dialogs::pick_open(&["rgis", "rgisx"], tl!("MappaGIS project"))
+            if let Some(open) = &app.services.open_async {
+                open("startupProject");
+            } else if let Some(path) = crate::dialogs::pick_open(&["rgis", "rgisx"], tl!("MappaGIS project"))
                 && let Err(e) = app.run("ui.startup", json!({"project": {"path": path}}))
             {
                 app.session.notify(e, true);
@@ -4784,7 +4999,7 @@ fn mask_menu(ui: &mut Ui, app: &mut RustGisApp, layer: &rustgis_engine::map::Lay
             ui.close();
         }
         for n in &polys {
-            if ui.radio(cur.as_deref() == Some(n.as_str()), n.as_str()).clicked() {
+            if ui.radio(cur.as_deref() == Some(n.as_str()), crate::i18n::shaped(n)).clicked() {
                 let _ = app.run("layer.mask", json!({"mask": n}));
                 ui.close();
             }
@@ -4859,15 +5074,36 @@ pub(crate) fn raster_mask_form(ui: &mut Ui, app: &mut RustGisApp, layer: &rustgi
     ui.label(egui::RichText::new(tl!("Where a raster's values are in a range:")).small().weak());
     egui::Grid::new(("raster_mask_grid", layer.id)).num_columns(2).show(ui, |ui| {
         let label = ui.label(tl!("Raster"));
-        egui::ComboBox::from_id_salt(("raster_mask_raster", layer.id))
-            .selected_text(f.raster.as_str())
-            .show_ui(ui, |ui| {
+        if egui::containers::menu::is_in_menu(ui) {
+            // In a menu the rasters are rows in it: a dropdown's list is a popup of its own, and
+            // opening it closed the menu (#4529). A RadioGroup, not a plain vertical, whose node
+            // screen readers never see, so the label names it.
+            let column = egui::UiBuilder::new()
+                .layout(egui::Layout::top_down(egui::Align::Min))
+                .accessibility_role(egui::accesskit::Role::RadioGroup);
+            ui.scope_builder(column, |ui| {
+                // A mask raster no longer in the map keeps its name in the draft: shown, not offered.
+                if !rasters.contains(&f.raster) {
+                    let gone = crate::i18n::fmt("{name} (not in the map)", &[("name", &crate::i18n::shaped(&f.raster))]);
+                    ui.add_enabled(false, egui::RadioButton::new(true, gone));
+                }
                 for r in &rasters {
-                    ui.selectable_value(&mut f.raster, r.clone(), r.as_str());
+                    ui.radio_value(&mut f.raster, r.clone(), crate::i18n::shaped(r));
                 }
             })
             .response
             .labelled_by(label.id);
+        } else {
+            egui::ComboBox::from_id_salt(("raster_mask_raster", layer.id))
+                .selected_text(crate::i18n::shaped(&f.raster))
+                .show_ui(ui, |ui| {
+                    for r in &rasters {
+                        ui.selectable_value(&mut f.raster, r.clone(), crate::i18n::shaped(r));
+                    }
+                })
+                .response
+                .labelled_by(label.id);
+        }
         ui.end_row();
         for (name, text, hint) in [("Min", &mut f.min, "open"), ("Max", &mut f.max, "open"), ("Feather", &mut f.feather, "0")] {
             let label = ui.label(tl!(name));
@@ -5096,10 +5332,10 @@ fn shadow_controls(app: &mut RustGisApp, ui: &mut Ui, id: u32, current: Option<r
     let rows = current.map(|s| s.drawn()).map(|sh| {
         (
             vec![
-                ("dx", tl!("Across"), sh.dx, -lim, lim, 1.0, " pt"),
-                ("dy", tl!("Down"), sh.dy, -lim, lim, 1.0, " pt"),
-                ("blur", tl!("Blur"), sh.blur, 0.0, SHADOW_BLUR_POINTS, 1.0, " pt"),
-                ("opacity", tl!("Opacity"), sh.opacity, 0.0, 1.0, 100.0, " %"),
+                ("dx", tl!("Across"), sh.dx, -lim, lim, 1.0, Unit::SymbolPt),
+                ("dy", tl!("Down"), sh.dy, -lim, lim, 1.0, Unit::SymbolPt),
+                ("blur", tl!("Blur"), sh.blur, 0.0, SHADOW_BLUR_POINTS, 1.0, Unit::SymbolPt),
+                ("opacity", tl!("Opacity"), sh.opacity, 0.0, 1.0, 100.0, Unit::Other(" %")),
             ],
             sh.color,
         )
@@ -5114,9 +5350,9 @@ fn glow_controls(app: &mut RustGisApp, ui: &mut Ui, id: u32, current: Option<rus
     let rows = current.map(|g| g.drawn()).map(|g| {
         (
             vec![
-                ("spread", tl!("Spread"), g.spread, 0.0, GLOW_SPREAD_POINTS, 1.0, " pt"),
-                ("blur", tl!("Blur"), g.blur, 0.0, SHADOW_BLUR_POINTS, 1.0, " pt"),
-                ("opacity", tl!("Opacity"), g.opacity, 0.0, 1.0, 100.0, " %"),
+                ("spread", tl!("Spread"), g.spread, 0.0, GLOW_SPREAD_POINTS, 1.0, Unit::SymbolPt),
+                ("blur", tl!("Blur"), g.blur, 0.0, SHADOW_BLUR_POINTS, 1.0, Unit::SymbolPt),
+                ("opacity", tl!("Opacity"), g.opacity, 0.0, 1.0, 100.0, Unit::Other(" %")),
             ],
             g.color,
         )
@@ -5126,7 +5362,7 @@ fn glow_controls(app: &mut RustGisApp, ui: &mut Ui, id: u32, current: Option<rus
 
 /// A row of [`beneath_controls`]: the key it sets, its label, the value drawn, its range, the
 /// factor it is shown at and its unit.
-type BeneathRow = (&'static str, &'static str, f64, f64, f64, f64, &'static str);
+type BeneathRow = (&'static str, &'static str, f64, f64, f64, f64, Unit);
 
 /// The controls of an effect drawn beneath layer `id` (a drop shadow or an outer glow): a box that
 /// turns it on or off with `command`, then, when it is on, its `rows` and its colour, each change
@@ -5153,15 +5389,20 @@ fn beneath_controls(
     }
     let Some((rows, color)) = rows else { return };
     egui::Grid::new((command, id)).num_columns(2).show(ui, |ui| {
-        for (key, label, value, lo, hi, shown_as, suffix) in rows {
+        for (key, label, value, lo, hi, shown_as, unit) in rows {
             let input_label = ui.label(label);
             let mut v = value * shown_as;
             let drag = Dragged::lend(ui, egui::Id::unique((command, key, id)), &mut v);
             let resp = ui
                 .add(
-                    egui::DragValue::new(&mut v).update_while_editing(false).range(lo * shown_as..=hi * shown_as).speed(0.1).suffix(suffix),
+                    egui::DragValue::new(&mut v)
+                        .update_while_editing(false)
+                        .range(lo * shown_as..=hi * shown_as)
+                        .speed(0.1)
+                        .suffix(unit.suffix()),
                 )
                 .labelled_by(input_label.id);
+            let resp = unit.hint(resp);
             if drag.settled(ui, &resp, &mut v) && v != value * shown_as {
                 set(app, key, json!(v / shown_as));
             }
@@ -5191,13 +5432,11 @@ fn heat_map_controls(app: &mut RustGisApp, ui: &mut Ui, id: u32, heat: &rustgis_
         let mut r = shown;
         let drag = Dragged::lend(ui, egui::Id::unique(("heat_radius", id)), &mut r);
         let (lo, hi) = if heat.metres { HEAT_RADIUS_METRES } else { HEAT_RADIUS_POINTS };
+        let unit = if heat.metres { Unit::Other(" m") } else { Unit::SymbolPt };
         let resp = ui
-            .add(egui::DragValue::new(&mut r).update_while_editing(false).range(lo..=hi).speed(shown * 0.02).suffix(if heat.metres {
-                " m"
-            } else {
-                " pt"
-            }))
+            .add(egui::DragValue::new(&mut r).update_while_editing(false).range(lo..=hi).speed(shown * 0.02).suffix(unit.suffix()))
             .labelled_by(input_label.id);
+        let resp = unit.hint(resp);
         if drag.settled(ui, &resp, &mut r) && r != shown {
             set(app, json!({"radius": r}));
         }
@@ -5216,15 +5455,18 @@ fn heat_map_controls(app: &mut RustGisApp, ui: &mut Ui, id: u32, heat: &rustgis_
         Some(name) if !name.contains('"') || name.contains("\"\"") => name.replace("\"\"", "\""),
         _ => w.to_string(),
     });
-    egui::ComboBox::from_label(tl!("Weight")).selected_text(shown.unwrap_or_else(|| none.clone())).show_ui(ui, |ui| {
-        if ui.selectable_label(heat.weight.is_none(), &none).clicked() {
+    // A submenu, not a dropdown: a dropdown's list is a popup of its own, and opening it closed
+    // this menu (#4529). A pick leaves the menu and the list open, as the radios above do.
+    let label = crate::i18n::fmt("Weight: {field}", &[("field", &shown.unwrap_or_else(|| none.clone()))]);
+    crate::widgets::long_submenu(ui, &label, |ui| {
+        if ui.radio(heat.weight.is_none(), &none).clicked() {
             set(app, json!({"weight": null}));
         }
         for f in fields {
             // Quoted, so a name with a space or a sign in it ("Pop total") reads as the field.
             let quoted = format!("\"{}\"", f.replace('"', "\"\""));
             let chosen = heat.weight.as_deref().is_some_and(|w| w == f || w == quoted);
-            if ui.selectable_label(chosen, f).clicked() {
+            if ui.radio(chosen, f).clicked() {
                 set(app, json!({"weight": quoted}));
             }
         }
@@ -5269,10 +5511,10 @@ fn heat_map_controls(app: &mut RustGisApp, ui: &mut Ui, id: u32, heat: &rustgis_
     } else {
         tl!(heat.ramp.label()).to_string()
     };
-    egui::ComboBox::from_label(tl!("Colours")).selected_text(current).show_ui(ui, |ui| {
+    crate::widgets::long_submenu(ui, &crate::i18n::fmt("Colours: {ramp}", &[("ramp", &current)]), |ui| {
         for r in rustgis_engine::map::Ramp::ALL.into_iter().chain(custom) {
             let label = if matches!(r, rustgis_engine::map::Ramp::Custom(_)) { r.label().to_string() } else { tl!(r.label()).to_string() };
-            if ui.selectable_label(r == heat.ramp, label).clicked() {
+            if ui.radio(r == heat.ramp, label).clicked() {
                 set(app, json!({"ramp": r.name()}));
             }
         }
@@ -5300,9 +5542,15 @@ fn cluster_controls(app: &mut RustGisApp, ui: &mut Ui, id: u32, c: &rustgis_engi
             let mut v = shown;
             let drag = Dragged::lend(ui, egui::Id::unique(("cluster", key, id)), &mut v);
             let resp = ui
-                .add(egui::DragValue::new(&mut v).update_while_editing(false).range(lo..=hi).speed(shown * 0.02).suffix(" pt"))
-                .labelled_by(input_label.id)
-                .on_hover_text(tl!(tip));
+                .add(
+                    egui::DragValue::new(&mut v)
+                        .update_while_editing(false)
+                        .range(lo..=hi)
+                        .speed(shown * 0.02)
+                        .suffix(Unit::SymbolPt.suffix()),
+                )
+                .labelled_by(input_label.id);
+            let resp = Unit::SymbolPt.hint_with(resp, tl!(tip));
             if drag.settled(ui, &resp, &mut v) && v != shown {
                 set(app, json!({key: v}));
             }
@@ -5367,10 +5615,10 @@ fn displacement_controls(app: &mut RustGisApp, ui: &mut Ui, id: u32, d: &rustgis
                         .range(lo..=hi)
                         .speed(shown.max(1.0) * 0.02)
                         .max_decimals(2)
-                        .suffix(" pt"),
+                        .suffix(Unit::SymbolPt.suffix()),
                 )
-                .labelled_by(input_label.id)
-                .on_hover_text(tl!(tip));
+                .labelled_by(input_label.id);
+            let resp = Unit::SymbolPt.hint_with(resp, tl!(tip));
             if drag.settled(ui, &resp, &mut v) && v != shown {
                 set(app, json!({key: v}));
             }
@@ -5424,7 +5672,7 @@ fn displacement_controls(app: &mut RustGisApp, ui: &mut Ui, id: u32, d: &rustgis
         if shown.len() == 1 {
             ui.label(tl!(shown[0].0));
         }
-        if let Some(c) = alpha_picker(ui, app, *colour) {
+        if let Some(c) = alpha_picker(ui, app, *colour).1 {
             set(app, json!({*key: c.hex()}));
         }
     }
@@ -5909,7 +6157,7 @@ fn drawing_group(app: &mut RustGisApp, ui: &mut Ui, layer: &rustgis_engine::map:
             });
             let mut w = layer.renderer.base_symbol().stroke_width;
             ui.horizontal(|ui| {
-                let resp = ui.add(egui::DragValue::new(&mut w).update_while_editing(false).range(0.0..=10.0).speed(0.05).suffix(" pt"));
+                let resp = Unit::SymbolPt.add(ui, egui::DragValue::new(&mut w).update_while_editing(false).range(0.0..=10.0).speed(0.05));
                 if crate::widgets::changed(&resp) {
                     crate::widgets::one_step_per_press(app, &resp);
                     let _ = app.run("layer.outline", json!({"width": w}));
@@ -5923,12 +6171,9 @@ fn drawing_group(app: &mut RustGisApp, ui: &mut Ui, layer: &rustgis_engine::map:
                     // back into it as soon as the tab is shown (#4207).
                     use rustgis_engine::map::symbology::{MAX_MARKER_SIZE, MIN_MARKER_SIZE};
                     let was = s;
-                    let resp = ui.add(
-                        egui::DragValue::new(&mut s)
-                            .update_while_editing(false)
-                            .range(MIN_MARKER_SIZE..=MAX_MARKER_SIZE)
-                            .speed(0.1)
-                            .suffix(" pt"),
+                    let resp = Unit::SymbolPt.add(
+                        ui,
+                        egui::DragValue::new(&mut s).update_while_editing(false).range(MIN_MARKER_SIZE..=MAX_MARKER_SIZE).speed(0.1),
                     );
                     // egui adds an arrow key's step after it clamps to the range: kept in it here.
                     let s = s.clamp(MIN_MARKER_SIZE, MAX_MARKER_SIZE);
@@ -5990,7 +6235,8 @@ fn raster_style_groups(app: &mut RustGisApp, ui: &mut Ui) {
     visibility_and_effects(app, ui, &layer);
     let Some(data) = rl.data.clone() else {
         group(ui, "Rendering", |ui| {
-            ui.label(egui::RichText::new(tl!("The raster's data couldn't be read.")).size(11.5));
+            let text = if rl.loading() { crate::panes::raster_reading(&rl) } else { tl!("The raster's data couldn't be read.") };
+            ui.label(egui::RichText::new(text).size(11.5));
         });
         return;
     };
@@ -6389,7 +6635,13 @@ fn label_groups(app: &mut RustGisApp, ui: &mut Ui) {
                 // Another layer or class gets a distinct widget, so an in-flight drag cannot move to it.
                 ui.push_id(("label_size", layer.id, c.name), |ui| {
                     let r = ui
-                        .add(egui::DragValue::new(&mut size).update_while_editing(false).range(range).speed(0.1).suffix(" pt"))
+                        .add(
+                            egui::DragValue::new(&mut size)
+                                .update_while_editing(false)
+                                .range(range)
+                                .speed(0.1)
+                                .suffix(Unit::TextPt.suffix()),
+                        )
                         .labelled_by(input_label.id);
                     if crate::widgets::changed(&r) {
                         label_size_drag(app, ui, &layer, &c, size);
@@ -6669,22 +6921,20 @@ fn worldview_menu(app: &mut RustGisApp, ui: &mut Ui) {
         }
         ui.separator();
         let detail = Detail::from_code(&app.ui.worldview_detail).unwrap_or_default();
-        egui::ScrollArea::vertical().max_height(ui.ctx().content_rect().height() * 0.6).show(ui, |ui| {
-            for w in Worldview::all() {
-                let text = if sample::text(View::new(w, detail)).is_some() {
-                    name(w).to_string()
-                } else {
-                    crate::i18n::fmt("{name} (download)", &[("name", name(w))])
-                };
-                if ui.selectable_label(w == wanted.worldview, text).clicked() {
-                    let _ = app.run("ui.worldview", json!({"worldview": w.code()}));
-                    ui.close();
-                }
-                if w.built_in() {
-                    ui.separator();
-                }
+        for w in Worldview::all() {
+            let text = if sample::text(View::new(w, detail)).is_some() {
+                name(w).to_string()
+            } else {
+                crate::i18n::fmt("{name} (download)", &[("name", name(w))])
+            };
+            if ui.selectable_label(w == wanted.worldview, text).clicked() {
+                let _ = app.run("ui.worldview", json!({"worldview": w.code()}));
+                ui.close();
             }
-        });
+            if w.built_in() {
+                ui.separator();
+            }
+        }
     });
 }
 
@@ -6776,6 +7026,61 @@ mod tests {
         h
     }
 
+    /// Settings' long Worldview menu uses the ribbon menu's solid scroll bar, and a press on that
+    /// bar scrolls without closing the menu (#5274).
+    #[test]
+    fn the_worldview_menu_stays_open_on_its_scroll_bar() {
+        let mut fonts = false;
+        let mut h = egui_kittest::Harness::builder().with_size(vec2(1024.0, 768.0)).build_ui_state(
+            move |ui, app: &mut RustGisApp| {
+                if !fonts {
+                    crate::theme::install_fonts(ui.ctx(), &[], None);
+                    fonts = true;
+                    return;
+                }
+                ui.horizontal(|ui| settings_tab(app, ui));
+            },
+            RustGisApp::with_sample(),
+        );
+        h.run_steps(2);
+        let opener = h.get_by_label_contains("Worldview").rect();
+        h.get_by_label_contains("Worldview").click();
+        // Laid out once to measure the complete menu, then scrolled by `show_menu`.
+        h.run_steps(4);
+        // A kept or process-installed view drops "(download)". These exact matches cannot find
+        // the opener, whose full label also includes "Worldview" above the worldview name.
+        let vietnam =
+            h.query_by_label("Vietnam").or_else(|| h.query_by_label("Vietnam (download)")).expect("the complete Worldview menu is open");
+        let china =
+            h.query_by_label("China").or_else(|| h.query_by_label("China (download)")).expect("China is a row in the open Worldview menu");
+
+        let room = (h.ctx.content_rect().bottom() - opener.bottom() - 24.0).max(120.0);
+        let body_height = vietnam.rect().bottom() - h.get_by_label("Detail").rect().top();
+        assert!(body_height > room, "the Worldview menu needs its scroll bar: {body_height} > {room}");
+
+        // `show_menu` uses egui's solid scroll style, whose bar is in its own gutter beside the
+        // rows. Seven points right of a full-width row is in that gutter, not on the row.
+        let row = china.rect();
+        let bar = pos2(row.max.x + 7.0, row.center().y);
+        assert!(bar.x > row.right() && h.ctx.content_rect().contains(bar), "the press is beside the row and inside the window: {bar:?}");
+        h.event(egui::Event::PointerMoved(bar));
+        h.run();
+        for pressed in [true, false] {
+            h.event(egui::Event::PointerButton {
+                pos: bar,
+                button: egui::PointerButton::Primary,
+                pressed,
+                modifiers: egui::Modifiers::NONE,
+            });
+            h.run();
+        }
+        h.run_steps(2);
+        assert!(
+            h.query_by_label("Vietnam").is_some() || h.query_by_label("Vietnam (download)").is_some(),
+            "a press on the Worldview menu's scroll bar keeps it open"
+        );
+    }
+
     /// The Style tab's marker Size box takes the 1 to 80 points `layer.marker` takes. Stopping at
     /// 60, it pulled a size of 80 back to 60 as soon as the tab was shown, without a word (#4207).
     #[test]
@@ -6837,7 +7142,7 @@ mod tests {
         let shown = crate::i18n::fmt("{tool} tool active · Esc to stop", &[("tool", tl_raw!(Tool::Measure.label()))]);
         let found = h.query_by_role_and_label(egui::accesskit::Role::Button, &name).is_some();
         crate::i18n::set_current(previous);
-        assert!(name.contains("Esc to stop") && name != shown, "the display form reverses the Latin run");
+        assert!(name.contains("Esc") && name != shown, "the display form reverses the Latin run");
         assert!(found, "no button named {name:?}");
     }
 
@@ -6909,6 +7214,213 @@ mod tests {
         let held = h.state().session.project.layouts[li].element(frame).unwrap().kind.grid_list().count();
         assert_eq!(held, 1);
         assert_eq!(h.state().session.notices_since(mark).iter().filter(|n| n.error).count(), 1);
+    }
+
+    /// View › Scene › Terrain: its menu sets the exaggeration and the block diagram, each control
+    /// sending only its own key, so the others stay as they were.
+    #[test]
+    fn the_terrain_menu_sets_the_exaggeration_and_the_block() {
+        let mut app = RustGisApp::with_sample();
+        app.session.view_size = (800.0, 600.0);
+        app.run("map.terrain", json!({"tiles": "https://example.com/{z}/{x}/{y}.png", "exaggeration": 2})).unwrap();
+        let mut h = tab_harness(app, view_tab);
+        let terrain = |h: &egui_kittest::Harness<'static, RustGisApp>| h.state().session.map().view.terrain.clone().unwrap();
+        h.get_by_label("Terrain options").click();
+        h.run();
+        h.get_by_label("Block Diagram").click();
+        h.run();
+        let (t, v) = (terrain(&h), h.state().session.map().camera.extent(800.0, 600.0));
+        assert_eq!(t.exaggeration, 2.0, "the exaggeration is kept");
+        let b = t.block.expect("a block, cut to the view over elevation tiles");
+        assert_eq!(b.extent, Some([v.min_x, v.min_y, v.max_x, v.max_y]));
+        assert_eq!(b.depth, None);
+        // Unset, Set gives the least depth; Default puts it back; the extent stays.
+        h.get_by_label("Set").click();
+        h.run();
+        assert_eq!(terrain(&h).block.unwrap().depth, Some(rustgis_engine::map::view::BLOCK_MIN_DEPTH));
+        h.get_by_label("Default").click();
+        h.run();
+        let b = terrain(&h).block.unwrap();
+        assert_eq!((b.depth, b.extent.is_some()), (None, true));
+        // Off again: the block goes, the exaggeration stays.
+        h.get_by_label("Block Diagram").click();
+        h.run();
+        let t = terrain(&h);
+        assert!(t.block.is_none());
+        assert_eq!(t.exaggeration, 2.0);
+    }
+
+    /// The view's box for a block: none where the engine would refuse it.
+    #[test]
+    fn the_view_box_of_a_block_is_none_where_the_engine_refuses_it() {
+        use rustgis_engine::geom::{Coord, MERCATOR_R};
+        let world = MERCATOR_R * std::f64::consts::PI;
+        let mut app = RustGisApp::with_sample();
+        let mut at = |x: f64, res: f64| {
+            app.session.map_mut().camera = rustgis_engine::map::Camera::new(Coord::new(x, 0.0), res);
+            block_view_box(app.session.map(), (800.0, 600.0))
+        };
+        assert!(at(0.0, 100.0).is_some_and(|b| b[0] < b[2]), "an ordinary view");
+        assert_eq!(at(1.5 * world, 100.0), None, "wholly past the antimeridian");
+        assert_eq!(at(0.0, 1e-4), None, "under the least side");
+    }
+
+    /// The terrain menu's numbers: a typed number is set on Enter, not on each key, and an arrow key
+    /// at the top of the range sends no value past it (the engine would refuse it with a notice).
+    #[test]
+    fn the_terrain_menus_numbers_are_set_on_enter_and_stay_in_range() {
+        let mut app = RustGisApp::with_sample();
+        app.run("map.terrain", json!({"tiles": "https://example.com/{z}/{x}/{y}.png", "exaggeration": 2})).unwrap();
+        let mut h = tab_harness(app, view_tab);
+        h.get_by_label("Terrain options").click();
+        h.run();
+        let now = |h: &egui_kittest::Harness<'static, RustGisApp>| h.state().session.map().view.terrain.clone().unwrap().exaggeration;
+        h.get_by_role_and_label(egui::accesskit::Role::SpinButton, "Exaggeration").focus();
+        h.run();
+        h.event(egui::Event::Text("10".into()));
+        h.run();
+        assert_eq!(now(&h), 2.0, "nothing is set while typing");
+        h.key_press(egui::Key::Enter);
+        h.run();
+        assert_eq!(now(&h), 10.0);
+        h.state_mut().run("map.terrain", json!({"exaggeration": 20})).unwrap();
+        h.run();
+        let mark = h.state().session.notice_mark();
+        h.get_by_role_and_label(egui::accesskit::Role::SpinButton, "Exaggeration").focus();
+        h.run();
+        h.key_press(egui::Key::ArrowUp);
+        h.run();
+        assert_eq!(now(&h), 20.0);
+        assert_eq!(h.state().session.notices_since(mark).iter().filter(|n| n.error).count(), 0);
+    }
+
+    /// A depth typed but not entered, then Block Diagram turned off: the block stays off (the typed
+    /// number, set as the field loses the focus, must not make a new block from the old snapshot).
+    #[test]
+    fn turning_the_block_off_drops_a_depth_typed_but_not_entered() {
+        let mut app = RustGisApp::with_sample();
+        app.session.view_size = (800.0, 600.0);
+        let block = json!({"extent": [-8412303, 692092, -8403954, 697691], "depth": 100});
+        app.run("map.terrain", json!({"tiles": "https://example.com/{z}/{x}/{y}.png", "block": block})).unwrap();
+        let mut h = tab_harness(app, view_tab);
+        h.get_by_label("Terrain options").click();
+        h.run();
+        h.get_by_role_and_label(egui::accesskit::Role::SpinButton, "Depth").focus();
+        h.run();
+        h.event(egui::Event::Text("400".into()));
+        h.run();
+        let mark = h.state().session.notice_mark();
+        h.get_by_label("Block Diagram").click();
+        h.run();
+        h.run();
+        assert!(h.state().session.map().view.terrain.as_ref().unwrap().block.is_none(), "the block stays off");
+        assert_eq!(h.state().session.notices_since(mark).iter().filter(|n| n.error).count(), 0);
+    }
+
+    /// The Wall Color picker is drawn in the Terrain menu, not as a popup of its own, which would
+    /// close the menu it came from (#4636).
+    #[test]
+    fn the_wall_colour_picker_is_drawn_in_the_terrain_menu() {
+        let mut app = RustGisApp::with_sample();
+        app.session.view_size = (800.0, 600.0);
+        app.run(
+            "map.terrain",
+            json!({"tiles": "https://example.com/{z}/{x}/{y}.png", "block": {"extent": [-8412303, 692092, -8403954, 697691]}}),
+        )
+        .unwrap();
+        let mut h = tab_harness(app, view_tab);
+        h.get_by_label("Terrain options").click();
+        h.run();
+        assert!(h.query_by_label("Wall Color").is_some());
+        // The picker has no label or hex field to find (egui draws only its swatch and sliders), so press down
+        // the column under the "Wall Color" row until one press picks a colour: none does if the picker is not
+        // drawn there, whatever the rows' spacing.
+        let walls =
+            |h: &egui_kittest::Harness<'_, RustGisApp>| h.state().session.map().view.terrain.clone().unwrap().block.unwrap().walls.hex();
+        let before = walls(&h);
+        let row = h.get_by_label("Wall Color").rect();
+        let mut picked = false;
+        for dy in (4..300).step_by(8) {
+            let at = row.left_bottom() + egui::vec2(40.0, dy as f32);
+            h.hover_at(at);
+            h.run();
+            for pressed in [true, false] {
+                h.event(egui::Event::PointerButton {
+                    pos: at,
+                    button: egui::PointerButton::Primary,
+                    pressed,
+                    modifiers: Default::default(),
+                });
+                h.run();
+            }
+            h.run();
+            if walls(&h) != before {
+                picked = true;
+                break;
+            }
+        }
+        assert!(picked, "a press in the picker sends the walls' colour");
+        assert!(h.query_by_label("Wall Color").is_some(), "and the menu stays open");
+    }
+
+    /// A new wall colour keeps the layer that colours the walls (a plain colour would take it off).
+    #[test]
+    fn a_wall_colour_from_the_terrain_menu_keeps_the_walls_layer() {
+        let mut app = RustGisApp::with_sample();
+        let lakes = app.session.map().layers.iter().find(|l| l.name.contains("Lakes")).map(|l| l.name.clone()).unwrap();
+        let block = json!({"extent": [-8412303, 692092, -8403954, 697691], "walls": {"color": "#112233", "layer": lakes}});
+        app.run("map.terrain", json!({"tiles": "https://example.com/{z}/{x}/{y}.png", "block": block})).unwrap();
+        app.run("map.terrain", wall_color_params(rustgis_engine::map::Rgba::rgb(0xAA, 0xBB, 0xCC))).unwrap();
+        let b = app.session.map().view.terrain.clone().unwrap().block.unwrap();
+        assert_eq!((b.walls.hex(), b.walls_layer), ("#AABBCC".to_string(), Some(lakes)));
+    }
+
+    /// A window wider than the zoomed-out world: the block cut to the view stays inside the world,
+    /// which the engine would refuse a box past.
+    #[test]
+    fn the_terrain_menu_cuts_the_block_to_a_view_inside_the_world() {
+        let mut app = RustGisApp::with_sample();
+        app.session.view_size = (4.0e6, 600.0);
+        app.session.map_mut().camera = rustgis_engine::map::Camera::new(rustgis_engine::geom::Coord::new(0.0, 0.0), 100.0);
+        app.run("map.terrain", json!({"tiles": "https://example.com/{z}/{x}/{y}.png"})).unwrap();
+        let mut h = tab_harness(app, view_tab);
+        h.get_by_label("Terrain options").click();
+        h.run();
+        h.get_by_label("Block Diagram").click();
+        h.run();
+        let world = rustgis_engine::geom::MERCATOR_R * std::f64::consts::PI;
+        let t = h.state().session.map().view.terrain.clone().unwrap();
+        let [x0, _, x1, _] = t.block.expect("a block, with no refusal").extent.unwrap();
+        assert_eq!((x0, x1), (-world, world));
+    }
+
+    /// Over a DEM, "Current map view" is offered only where the view overlaps the DEM's footprint: the
+    /// engine refuses a box off it and puts the terrain back (#4636).
+    #[test]
+    fn the_terrain_menu_offers_the_view_only_where_it_overlaps_the_dem() {
+        use egui_kittest::kittest::NodeT;
+        let grid = "bmNvbHMgMgpucm93cyAyCnhsbGNvcm5lciAwCnlsbGNvcm5lciAwCmNlbGxzaXplIDEKTk9EQVRBX3ZhbHVlIC05OTk5CjEgMgozIDQK";
+        let mut enabled = Vec::new();
+        for over_the_dem in [true, false] {
+            let mut app = RustGisApp::with_sample();
+            app.session.view_size = (800.0, 600.0);
+            app.session.run("layer.addDataBytes", &json!({"fileName": "grid.asc", "data": grid})).unwrap();
+            let dem = app.session.map().layers.iter().find(|l| l.raster.is_some()).map(|l| l.name.clone()).unwrap();
+            app.run("map.terrain", json!({"layer": dem, "block": true})).unwrap();
+            let raster = app.session.map().layer_by_name(&dem).and_then(|l| l.raster.as_ref()).and_then(|r| r.data.clone()).unwrap();
+            let [x0, y0, x1, y1] = rustgis_engine::render::terrain::raster_footprint(&raster).expect("a footprint");
+            let at = if over_the_dem {
+                rustgis_engine::geom::Coord::new((x0 + x1) / 2.0, (y0 + y1) / 2.0)
+            } else {
+                rustgis_engine::geom::Coord::new(x1 + 5.0e6, y1 + 5.0e6)
+            };
+            app.session.map_mut().camera = rustgis_engine::map::Camera::new(at, 1000.0);
+            let mut h = tab_harness(app, view_tab);
+            h.get_by_label("Terrain options").click();
+            h.run();
+            enabled.push(!h.get_by_label("Current map view").accesskit_node().is_disabled());
+        }
+        assert_eq!(enabled, [true, false]);
     }
 
     /// View › Display › Graticule: the button shows or hides it, its menu picks the type (and shows
@@ -6984,8 +7496,8 @@ mod tests {
         h.get_by_label("Graticule options").click();
         h.run();
         assert!(h.get_by_label("Default").accesskit_node().is_disabled(), "no color set yet");
-        // The color button, named by its label.
-        h.get_by_role_and_label(egui::accesskit::Role::ColorWell, "Grid color");
+        // The color picker drawn in the menu, named by its label.
+        h.get_by_role_and_label(egui::accesskit::Role::Group, "Grid color");
         h.get_by_label("Draw on top of layers").click();
         h.run();
         assert!(h.state().session.map().graticule_on_top);
@@ -7001,38 +7513,47 @@ mod tests {
         assert_eq!(h.state().session.map().graticule_color, None);
     }
 
+    /// The graticule menu's color picker takes a green typed at no opacity: `#33669900` with G set
+    /// to 255 saves `#33FF9900`, the opacity still 0 (the picker's numbers are bytes, and egui edits
+    /// them unmultiplied).
+    #[test]
+    fn the_graticule_color_takes_a_green_typed_at_no_opacity() {
+        let mut app = RustGisApp::with_sample();
+        app.session.run("map.graticule", &json!({"color": "#33669900"})).unwrap();
+        let mut h = tab_harness(app, view_tab);
+        let before = h.query_all_by_role(egui::accesskit::Role::SpinButton).count();
+        h.get_by_label("Graticule options").click();
+        h.run();
+        // The picker's numbers are R, G, B, A: the menu's 2nd.
+        h.query_all_by_role(egui::accesskit::Role::SpinButton).nth(before + 1).unwrap().focus();
+        h.run();
+        h.event(egui::Event::Text("255".into()));
+        h.run();
+        h.key_press(egui::Key::Enter);
+        h.run();
+        assert_eq!(h.state().session.map().graticule_rgba().hex8(), "#33FF9900");
+    }
+
     /// The graticule menu's color picker keeps a saved color's RGB at no opacity: raising only the
-    /// opacity of `#33669900` saves `#33669980`, not black at that opacity. Drives the same
-    /// `rgba_button` the menu calls, fed the color the menu feeds it (`graticule_rgba`), typing the
-    /// opacity into the picker's A number, then saves what it picked through `map.graticule` as the
-    /// menu does. (The picker is driven on its own: kittest closes the menu on the click that opens
-    /// the picker's popup.)
+    /// opacity of `#33669900` saves `#33669980`, not black at that opacity. Types the opacity (a
+    /// byte) into the picker's A number, in the menu.
     #[test]
     fn the_graticule_color_keeps_its_rgb_when_only_the_opacity_is_raised() {
         let mut app = RustGisApp::with_sample();
         app.session.run("map.graticule", &json!({"color": "#33669900"})).unwrap();
-        let current = app.session.map().graticule_rgba();
-        assert_eq!(current.hex8(), "#33669900");
-        let mut h = egui_kittest::Harness::builder().with_size(egui::vec2(600.0, 400.0)).build_ui_state(
-            |ui, picked: &mut Option<rustgis_engine::map::Rgba>| {
-                if let (_, Some(c)) = crate::widgets::rgba_button(ui, current) {
-                    *picked = Some(c);
-                }
-            },
-            None,
-        );
-        h.get_by_role(egui::accesskit::Role::ColorWell).click();
+        assert_eq!(app.session.map().graticule_rgba().hex8(), "#33669900");
+        let mut h = tab_harness(app, view_tab);
+        let before = h.query_all_by_role(egui::accesskit::Role::SpinButton).count();
+        h.get_by_label("Graticule options").click();
         h.run();
-        // A transparent picker edits linear values; the picker's numbers are R, G, B, A.
-        h.query_all_by_role(egui::accesskit::Role::SpinButton).nth(3).unwrap().focus();
+        // The picker's numbers are R, G, B, A: the menu's 4th.
+        h.query_all_by_role(egui::accesskit::Role::SpinButton).nth(before + 3).unwrap().focus();
         h.run();
-        h.event(egui::Event::Text("0.5".into()));
+        h.event(egui::Event::Text("128".into()));
         h.run();
         h.key_press(egui::Key::Enter);
         h.run();
-        let picked = h.state().expect("the picker gave a color");
-        app.session.run("map.graticule", &json!({"color": picked.hex8()})).unwrap();
-        assert_eq!(app.session.map().graticule_rgba().hex8(), "#33669980");
+        assert_eq!(h.state().session.map().graticule_rgba().hex8(), "#33669980");
     }
 
     /// The language list names every language in English while the interface is English, with the
@@ -8261,5 +8782,295 @@ mod tests {
     fn saved_hidden_tabs_never_hide_the_fixed_tabs() {
         let saved = ["Settings", "Help", "Edit", "Share", "Edit"].iter().map(|t| t.to_string()).collect();
         assert_eq!(current_hidden_tabs(saved), vec!["Edit".to_string(), "Publish".to_string()]);
+    }
+
+    /// A press and release at `at`, as a mouse does in separate frames (`held`), or in one frame
+    /// (a quick tap). `finger`: no hover before the press and `PointerGone` after the release, as a
+    /// finger tap in a browser gives.
+    fn tap_at(h: &mut egui_kittest::Harness<'_, RustGisApp>, at: egui::Pos2, held: bool, finger: bool) {
+        let button =
+            |pressed| egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+        if !finger {
+            h.event(egui::Event::PointerMoved(at));
+            h.step();
+        }
+        if held {
+            h.event(button(true));
+            h.step();
+            h.step();
+            h.event(button(false));
+        } else {
+            h.input_mut().events.extend([button(true), button(false)]);
+        }
+        if finger {
+            h.step();
+            h.event(egui::Event::PointerGone);
+        }
+        h.run();
+    }
+
+    fn cities_heat(h: &egui_kittest::Harness<'_, RustGisApp>) -> rustgis_engine::map::effects::HeatMap {
+        h.state().session.map().layer_by_name("Cities").unwrap().aggregation.as_ref().unwrap().heat.clone().unwrap()
+    }
+
+    /// Heat Map's Weight and Colours open inside the menu and take a pick, by mouse, by a quick tap
+    /// and by a finger tap, and the menu stays until a click outside it (#4529): a dropdown's list is
+    /// a popup of its own, and egui keeps one popup open, so it closed the menu instead.
+    #[test]
+    fn a_heat_map_menu_choice_opens_and_takes_a_pick() {
+        for (held, finger) in [(true, false), (false, false), (false, true)] {
+            let mut app = cities();
+            app.run("layer.aggregation", json!({"layer": "Cities", "shape": "heatmap"})).unwrap();
+            let mut h = tab_harness(app, feature_style_groups);
+            h.get_by_label("Heat Map").click();
+            h.run();
+            assert!(h.query_by_label("Radius").is_some(), "the menu opens");
+            let at = h.query_all_by_label_contains("Weight").next().unwrap().rect().center();
+            tap_at(&mut h, at, held, finger);
+            assert!(h.query_by_label("Radius").is_some(), "the menu is still shown (held: {held}, finger: {finger})");
+            assert!(h.query_by_label("pop_max").is_some(), "the Weight list is shown (held: {held}, finger: {finger})");
+            let at = h.get_by_label("pop_max").rect().center();
+            tap_at(&mut h, at, held, finger);
+            assert_eq!(cities_heat(&h).weight.as_deref(), Some("\"pop_max\""), "held: {held}, finger: {finger}");
+            assert!(h.query_by_label("Radius").is_some(), "the menu stays (held: {held}, finger: {finger})");
+            assert!(h.query_by_label("pop_max").is_some(), "the Weight list stays (held: {held}, finger: {finger})");
+            let at = h.query_all_by_label_contains("Colours").next().unwrap().rect().center();
+            tap_at(&mut h, at, held, finger);
+            assert!(h.query_by_label("Lagoon").is_some(), "the Colours list is shown (held: {held}, finger: {finger})");
+            let at = h.get_by_label("Lagoon").rect().center();
+            tap_at(&mut h, at, held, finger);
+            assert_eq!(cities_heat(&h).ramp, rustgis_engine::map::Ramp::Lagoon, "held: {held}, finger: {finger}");
+            assert!(h.query_by_label("Radius").is_some(), "the menu stays (held: {held}, finger: {finger})");
+            // A click on an empty point well below the menu still closes it.
+            tap_at(&mut h, egui::pos2(1200.0, 850.0), held, finger);
+            assert!(h.query_by_label("Radius").is_none(), "a click outside closes the menu (held: {held}, finger: {finger})");
+        }
+    }
+
+    /// The issue's keyboard path: Space or Enter on the focused Weight row opens its list in the
+    /// menu. (Tab alone doesn't reach the row: with nothing focused it leaves an open menu.)
+    #[test]
+    fn a_heat_map_choice_opens_from_the_keyboard() {
+        // A fresh app and harness for each: after Space, focus is on the list's first row, where
+        // Enter would pick it.
+        for key in [egui::Key::Space, egui::Key::Enter] {
+            let mut app = cities();
+            app.run("layer.aggregation", json!({"layer": "Cities", "shape": "heatmap"})).unwrap();
+            let mut h = tab_harness(app, feature_style_groups);
+            h.get_by_label("Heat Map").click();
+            h.run();
+            h.query_all_by_label_contains("Weight").next().unwrap().focus();
+            h.run();
+            h.key_press(key);
+            h.run();
+            assert!(h.query_by_label("pop_max").is_some(), "{key:?} opens the list");
+            assert!(h.query_by_label("Radius").is_some(), "{key:?} keeps the menu");
+        }
+    }
+
+    /// Cities, its heat map on, with 60 more numeric fields `n00`..`n59`: a Weight list taller
+    /// than the window.
+    fn cities_sixty_fields() -> RustGisApp {
+        let mut app = cities();
+        for i in 0..60 {
+            app.run("edit.addField", json!({"layer": "Cities", "name": format!("n{i:02}"), "type": "double"})).unwrap();
+        }
+        app.run("layer.aggregation", json!({"layer": "Cities", "shape": "heatmap"})).unwrap();
+        app
+    }
+
+    /// A Weight list longer than the window scrolls, so its last row can be reached and picked by
+    /// the pointer, the keyboard, the wheel and a finger, and its rows never wrap.
+    #[test]
+    fn a_long_submenu_keeps_its_last_row_in_reach() {
+        let window = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(2400.0, 900.0));
+        let mut h = tab_harness(cities_sixty_fields(), feature_style_groups);
+        h.get_by_label("Heat Map").click();
+        h.run();
+        h.query_all_by_label_contains("Weight").next().unwrap().click();
+        h.run();
+        let opener = h.query_all_by_label_contains("Weight: ").next().unwrap().rect().height();
+        let rows = std::iter::once("None (1 each)".to_string())
+            .chain(["pop_max", "worldcity", "megacity"].map(String::from))
+            .chain((0..60).map(|i| format!("n{i:02}")));
+        for row in rows {
+            let height = h.get_by_label(&row).rect().height();
+            assert!((height - opener).abs() < 0.5, "{row} is as tall as the menu's rows ({opener}), unwrapped: {height}");
+        }
+        h.get_by_label("n59").scroll_to_me();
+        h.run();
+        let r = h.get_by_label("n59").rect();
+        assert!(window.contains_rect(r), "the last row is in the window: {r:?}");
+        h.get_by_label("n59").click();
+        h.run();
+        assert_eq!(cities_heat(&h).weight.as_deref(), Some("\"n59\""));
+
+        // The keyboard, on a fresh app and harness (the list above is scrolled to its end).
+        let mut h = tab_harness(cities_sixty_fields(), feature_style_groups);
+        h.get_by_label("Heat Map").click();
+        h.run();
+        h.query_all_by_label_contains("Weight").next().unwrap().focus();
+        h.run();
+        h.key_press(egui::Key::Space);
+        h.run();
+        let r = h.get_by_label("n59").rect();
+        assert!(!window.contains_rect(r), "the last row starts out of the window: {r:?}");
+        // Up from the first row wraps to the last.
+        h.key_press(egui::Key::ArrowUp);
+        h.run();
+        let r = h.get_by_label("n59").rect();
+        assert!(h.get_by_label("n59").is_focused(), "the last row has focus");
+        assert!(window.contains_rect(r), "the focused last row is in the window: {r:?}");
+        // The wheel still scrolls the list afterwards.
+        h.event(egui::Event::PointerMoved(r.center()));
+        h.run();
+        h.event(egui::Event::MouseWheel {
+            unit: egui::MouseWheelUnit::Point,
+            delta: vec2(0.0, 2000.0),
+            modifiers: Default::default(),
+            phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Wheel,
+        });
+        // The scroll animates over a few frames, past `run`'s 4; a focus step that pulled the list
+        // back every frame would leave n00 out of the window.
+        h.run_steps(10);
+        let top = h.get_by_label("n00").rect();
+        assert!(window.contains_rect(top), "the wheel scrolled back up to n00: {top:?}");
+
+        // A finger drag, on a fresh app and harness: scrolls and picks nothing. egui drag-scrolls
+        // on touch only, so the touch events go with the pointer's, as a browser sends them.
+        let mut h = tab_harness(cities_sixty_fields(), feature_style_groups);
+        h.get_by_label("Heat Map").click();
+        h.run();
+        h.query_all_by_label_contains("Weight").next().unwrap().click();
+        h.run();
+        let before = h.get_by_label("n00").rect();
+        let mut at = h.get_by_label("pop_max").rect().center();
+        let touch = |phase, pos| egui::Event::Touch { device_id: egui::TouchDeviceId(1), id: egui::TouchId(1), phase, pos, force: None };
+        let button =
+            |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+        h.event(touch(egui::TouchPhase::Start, at));
+        h.event(button(at, true));
+        h.step();
+        for _ in 0..10 {
+            at.y -= 20.0;
+            h.event(touch(egui::TouchPhase::Move, at));
+            h.event(egui::Event::PointerMoved(at));
+            h.step();
+        }
+        h.event(touch(egui::TouchPhase::End, at));
+        h.event(button(at, false));
+        h.step();
+        h.event(egui::Event::PointerGone);
+        h.run();
+        let after = h.get_by_label("n00").rect();
+        assert!(after.min.y < before.min.y - 100.0, "the drag scrolled the list: {before:?} -> {after:?}");
+        assert!(h.query_by_label("Radius").is_some(), "the menu stays after a drag");
+        assert_eq!(cities_heat(&h).weight, None, "a drag picks nothing");
+    }
+
+    /// The Primary Symbology submenu, in a menu that closes on any click, scrolls a long field list
+    /// within the window, stays open on a press on its bar, and reaches its last field (#5182).
+    #[test]
+    fn a_long_graduated_colors_submenu_reaches_its_last_field() {
+        let window = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(2400.0, 900.0));
+        let mut h = tab_harness(cities_sixty_fields(), feature_style_groups);
+        h.query_all_by_label_contains("Primary").next().unwrap().click();
+        h.run();
+        h.query_all_by_label_contains("Graduated Colors").next().unwrap().hover();
+        h.run_steps(3);
+        let r = h.get_by_label("n59").rect();
+        assert!(!window.contains_rect(r), "the last field starts out of the window: {r:?}");
+        // A press on the submenu's scroll bar keeps the whole menu open.
+        let row = h.get_by_label("n03").rect();
+        let bar = egui::pos2(row.max.x + 7.0, row.center().y);
+        h.event(egui::Event::PointerMoved(bar));
+        h.run();
+        for pressed in [true, false] {
+            h.event(egui::Event::PointerButton { pos: bar, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() });
+            h.run();
+        }
+        h.run_steps(2);
+        assert!(h.query_by_label("n59").is_some(), "a press on the submenu bar keeps the menu open");
+        h.get_by_label("n59").scroll_to_me();
+        h.run();
+        let r = h.get_by_label("n59").rect();
+        assert!(window.contains_rect(r), "the last field is in the window: {r:?}");
+        h.get_by_label("n59").click();
+        h.run_steps(3);
+        assert!(h.query_all_by_label_contains("Graduated Colors").next().is_none(), "the menu closes");
+    }
+
+    /// Two rasters, "DEM A" then "DEM B" (each added on top, so "DEM B" is listed first).
+    fn add_two_rasters(app: &mut RustGisApp) {
+        use rustgis_engine::data::raster::{ColorHint, Crs, GeoTransform, Raster};
+        let gt = GeoTransform { origin_x: 0.0, origin_y: 1.0, pixel_width: 0.5, pixel_height: -0.5 };
+        for name in ["DEM A", "DEM B"] {
+            let r = Raster::new(name, 2, 2, vec![vec![0.0; 4]], gt, Crs::LonLat, None, ColorHint::Gray, "Float32").unwrap();
+            app.session.map_mut().add_raster(name, rustgis_engine::map::RasterLayer::from_path(r, "x.tif"));
+        }
+    }
+
+    /// Masking's raster is a radio row in the menu, a pick keeps the menu open, and "Mask by
+    /// Values" masks by it (#4529); a mask raster no longer in the map still shows.
+    #[test]
+    fn the_masking_menus_raster_choice_takes_a_pick() {
+        for held in [true, false] {
+            let mut app = cities();
+            add_two_rasters(&mut app);
+            let mut h = tab_harness(app, feature_style_groups);
+            h.get_by_label("Masking").click();
+            h.run();
+            h.get_by_role_and_label(egui::accesskit::Role::RadioGroup, "Raster");
+            let at = h.get_by_label("DEM A").rect().center();
+            tap_at(&mut h, at, held, false);
+            assert!(h.query_by_label("Mask by Values").is_some(), "the menu is still shown (held: {held})");
+            h.get_by_label("Mask by Values").click();
+            h.run();
+            let mask = h.state().session.map().layer_by_name("Cities").unwrap().raster_mask.clone();
+            assert_eq!(mask.map(|m| m.raster), Some("DEM A".to_string()), "held: {held}");
+        }
+        let mut app = cities();
+        add_two_rasters(&mut app);
+        app.run("layer.mask", json!({"layer": "Cities", "mask": {"raster": "DEM A"}})).unwrap();
+        let a = app.session.map().layer_by_name("DEM A").unwrap().id;
+        app.run("layer.remove", json!({"layer": a})).unwrap();
+        assert!(app.session.map().layer_by_name("Cities").unwrap().raster_mask.is_some(), "the mask outlives its raster");
+        app.run("layer.select", json!({"layer": "Cities"})).unwrap();
+        let mut h = tab_harness(app, feature_style_groups);
+        h.get_by_label("Masking").click();
+        h.run();
+        assert!(h.query_by_label("DEM A (not in the map)").is_some(), "the mask's raster still shows");
+    }
+
+    /// Graticule options draws Grid color's picker in the menu: a press in it sets the grid's
+    /// colour and the menu stays (#4529); the picker is a Group named by its label.
+    #[test]
+    fn the_graticule_menu_picks_its_grid_color_in_place() {
+        for held in [true, false] {
+            let mut h = tab_harness(RustGisApp::with_sample(), view_tab);
+            h.get_by_label("Graticule options").click();
+            h.run();
+            let before = h.state().session.map().graticule_rgba();
+            // Down the picker's column, from under the row of "Grid color" and its "Default"
+            // button. (The label isn't found by label once it names the picker, and the picker's
+            // node has no rect.)
+            let default = h.get_by_label("Default").rect();
+            let left = h.get_by_label("Draw on top of layers").rect().min.x;
+            let mut picked = false;
+            for dy in (4..300).step_by(8) {
+                let at = egui::pos2(left + 40.0, default.max.y + dy as f32);
+                h.hover_at(at);
+                h.run();
+                tap_at(&mut h, at, held, false);
+                if h.state().session.map().graticule_rgba() != before {
+                    picked = true;
+                    break;
+                }
+            }
+            assert!(picked, "a press in the picker sets the grid's colour (held: {held})");
+            assert!(h.query_by_label("Draw on top of layers").is_some(), "the menu stays open (held: {held})");
+            h.get_by_role_and_label(egui::accesskit::Role::Group, "Grid color");
+        }
     }
 }

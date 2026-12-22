@@ -72,7 +72,11 @@ fn run(app: &mut RustGisApp, id: &str, p: Value) -> Option<Value> {
 fn message(app: &RustGisApp, ui: &mut Ui, t: &Tokens) {
     if let Some((m, err)) = &app.docs.message {
         let c = if *err { Color32::from_rgb(0xC0, 0x30, 0x30) } else { t.text_dim };
-        ui.label(egui::RichText::new(m.as_str()).small().color(c));
+        if *err {
+            crate::diagnosticlog::error_line(ui, m, |text| text.small().color(c));
+        } else {
+            ui.label(egui::RichText::new(m.as_str()).small().color(c));
+        }
     }
 }
 
@@ -302,7 +306,9 @@ fn preview(app: &mut RustGisApp, ui: &mut Ui, i: usize, t: &Tokens) {
     let tex = match &app.docs.preview {
         Some((_, Ok(tex))) => tex,
         Some((_, Err(e))) => {
-            ui.label(egui::RichText::new(e.as_str()).small().color(Color32::from_rgb(0xC0, 0x30, 0x30)));
+            ui.push_id("preview_error", |ui| {
+                crate::diagnosticlog::error_line(ui, e, |text| text.small().color(Color32::from_rgb(0xC0, 0x30, 0x30)))
+            });
             return;
         }
         None => return,
@@ -568,7 +574,7 @@ pub fn shares(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
         egui::Frame::NONE.stroke(egui::Stroke::new(1.0, t.border)).corner_radius(4).inner_margin(egui::Margin::same(6)).show(ui, |ui| {
             ui.set_width(ui.available_width());
             let label = rustgis_engine::cmd::sharing::KINDS.iter().find(|k| k.0 == it.kind).map_or("File", |k| k.2);
-            ui.label(egui::RichText::new(format!("{} · {}", it.name, tl!(label))).font(semibold(12.0)));
+            ui.label(egui::RichText::new(crate::i18n::shaped(&format!("{} · {}", it.name, tl_raw!(label)))).font(semibold(12.0)));
             ui.label(egui::RichText::new(&it.path).small().color(t.text_dim));
             let manage = match it.kind.as_str() {
                 "webMap" => Some(("Save Web Map", "share.saveWebMap")),
@@ -604,16 +610,37 @@ pub fn shares(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
     }
     #[cfg(not(target_arch = "wasm32"))]
     ui.horizontal(|ui| {
-        if ui.button(tl!("Add Data Store…")).clicked()
-            && let Some(dir) = crate::filedialog::FileDialog::new().pick_folder()
-        {
-            run(app, "share.dataStore", json!({"path": dir.display().to_string()}));
+        if ui.button(tl!("Add Data Store…")).clicked() {
+            let opened = app.session.opened;
+            let _ = app.ask_folder(None, move |app, picked| {
+                let Some(dir) = picked else { return Ok(Value::Null) };
+                if app.session.opened != opened {
+                    crate::stale_pick(app, crate::tl!("the project"));
+                    return Ok(Value::Null);
+                }
+                let _ = run(app, "share.dataStore", json!({"path": dir}));
+                Ok(Value::Null)
+            });
         }
-        if !stores.is_empty()
-            && ui.button(tl!("Upload File…")).clicked()
-            && let Some(f) = crate::filedialog::FileDialog::new().pick_file()
-        {
-            run(app, "share.upload", json!({"path": f.display().to_string()}));
+        if !stores.is_empty() && ui.button(tl!("Upload File…")).clicked() {
+            let opened = app.session.opened;
+            let store = app.session.project.data_stores.first().map(|d| (d.name.clone(), d.path.clone()));
+            let _ = app.ask_open_file(None, &[], None, move |app, picked| {
+                let Some(f) = picked else { return Ok(Value::Null) };
+                if app.session.opened != opened {
+                    crate::stale_pick(app, crate::tl!("the project"));
+                    return Ok(Value::Null);
+                }
+                let Some((name, path)) = store else { return Ok(Value::Null) };
+                let same =
+                    app.session.project.data_stores.iter().find(|d| d.name.eq_ignore_ascii_case(&name)).is_some_and(|d| d.path == path);
+                if !same {
+                    crate::stale_pick(app, crate::tl!("the data store"));
+                    return Ok(Value::Null);
+                }
+                let _ = run(app, "share.upload", json!({"path": f, "store": name}));
+                Ok(Value::Null)
+            });
         }
     });
 }

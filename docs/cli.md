@@ -71,6 +71,12 @@ rustgis-cli run --sample \
   --save atlas.rgis
 ```
 
+The `--save` path is checked before anything runs: a folder (`out/`, and `out` too when that
+folder is there, rather than `out.rgis` beside it), a file that isn't `.rgis` or a
+folder that doesn't exist is refused before the first command, so no command's file is written for
+a project that can't be saved. An existing `.rgis` file is saved over, so a script can run again
+with the same `--save`.
+
 A relative `path` in a command is read from the saved project's folder (`--project`); with no
 saved project, from the folder you run `rustgis-cli` in, as `--project`, `--data` and `--save` are.
 A `path` of `~`, `~/…` (or `~\…` on Windows) is in your home folder; `~alice/map.png` is used as
@@ -201,10 +207,28 @@ rustgis-cli explain changed.rounded
 
 Not every loss has a code yet: losses still reported without one don't stop a strict run.
 
+### Ordinary error codes
+
+Common command failures also have [error codes](user-guide/error-codes.md). The returned
+message starts with `[CODE]` and retains the details, such as the missing layer's name.
+The Messages pane explains coded errors and links to their guide entries. The same `explain`
+command works offline:
+
+```sh
+rustgis-cli explain error.layer-not-found
+```
+
+Error codes describe failures, rather than losses in a successful result. `--allow` accepts
+only loss codes; it cannot allow an ordinary error. Errors without codes keep their existing
+messages. The first set covers unknown commands, missing layers and absent layer selections;
+file, network and tool-specific failures are not yet coded.
+
 ## Asking the AI assistant
 
 `ask` gives the [AI Assistant](user-guide/assistant.md) one request. It loads data like `run`,
-then the model answers and acts on the project through commands; `--save` keeps the result:
+then the model answers and acts on the project through commands; `--save` keeps the result. Its path
+is checked before the model is asked, as `mcp` checks it: a new `.rgis` file, or
+a project `--project` or `--data` opened:
 
 ```sh
 export ANTHROPIC_API_KEY=…            # or OPENAI_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, …
@@ -217,7 +241,26 @@ rustgis-cli ask --login                             # sign in with ChatGPT to us
 rustgis-cli ask --sample --provider chatgpt "Zoom to Tokyo"
 ```
 
-The provider is `--provider` (`anthropic`, `openai`, `chatgpt`, `gemini`, `openrouter`, `ollama`, `custom`, `requesty`, `trustedrouter`, `opper`, `mistral`, `ollama-cloud`),
+Choose [Amazon Bedrock](user-guide/assistant.md#amazon-bedrock) explicitly.
+Set `AWS_BEARER_TOKEN_BEDROCK` for a Bedrock key. Without a key, set
+`RUSTGIS_BEDROCK_USE_AWS_CREDENTIALS=1` for environment or static profile
+credentials, or `cli` for an AWS CLI profile such as SSO. Set `AWS_PROFILE`
+to select a profile. These examples send billable requests in `us-east-1`.
+
+```sh
+AWS_REGION=us-east-1 rustgis-cli ask --sample --provider bedrock --model us.amazon.nova-lite-v1:0 "List the layers"
+AWS_REGION=us-east-1 rustgis-cli ask --sample --provider bedrock-mantle --model openai.gpt-oss-20b "List the layers"
+```
+
+Use `rustgis-cli ask --provider bedrock --models` to list active text models
+available on demand and their regional or global inference profile choices.
+Pass the entire listed ID to `--model`. If profile listing fails or reaches
+its limit, the CLI prints the available IDs to standard output and a warning
+to standard error. You can still enter a known profile ID or ARN directly. See the
+[Bedrock guide](user-guide/assistant.md#amazon-bedrock) for permissions,
+map pictures and signed conversation history.
+
+The provider is `--provider` (`anthropic`, `openai`, `chatgpt`, `gemini`, `openrouter`, `ollama`, `custom`, `requesty`, `trustedrouter`, `opper`, `mistral`, `ollama-cloud`, `bedrock`, `bedrock-mantle`),
 else `RUSTGIS_ASSISTANT_PROVIDER`, else the first with a key in the environment (not Ollama Cloud,
 which `OLLAMA_API_KEY` alone never selects), else the app's
 saved provider when `--use-saved-secrets` is set, else Ollama. ChatGPT sign-in is used only when
@@ -228,8 +271,10 @@ can use a remembered API key.
 standard output and each command the assistant ran to standard error. Commands that read or write
 files or use the network are declined unless you pass `--yes`; plugin commands, scripts, tasks,
 models and replacing the project are always declined here. `--trace log.txt` appends each request
-and response body (never the headers, which carry the key) to a file; the bodies can contain your
-data and prompts. `--login` prints a browser sign-in URL so `--provider chatgpt` uses your ChatGPT
+and response body to a file. Headers and Bedrock's private reasoning fields are omitted or
+redacted. The trace omits the whole content of a replayed assistant message
+that carries Bedrock reasoning. The bodies can contain your data and prompts.
+`--login` prints a browser sign-in URL so `--provider chatgpt` uses your ChatGPT
 plan. `--another-account` starts a new registration, `--accounts` lists saved registrations,
 `--account <client-id>` selects one, `--remove-account <client-id>` signs it out and forgets it,
 and `--logout` signs out. Without `--use-saved-secrets`, the command line has no system keychain:
@@ -251,17 +296,18 @@ VS Code, which then run commands, look at the map and search the documentation t
 claude mcp add rustgis -- rustgis-cli mcp --sample
 ```
 
-The private server starts at Ask. Use `--access project` to use the saved project's folder
-or `--access full` for Full access. The older `--yes` still works, with the file checks of
+The private server starts at Ask. Use `--access project` to use the saved project's folder,
+`--folder DIR` for the same access in `DIR` without a saved project
+([details](mcp.md#project-folder-without-a-project)), or `--access full` for Full access. The older `--yes` still works, with the file checks of
 `--access full`. The server refuses actions that need interactive approval, and the error says
-what held the call back and what lets it run (such as `"qgisStyle": false` for Add Data).
+what held the call back and what lets it run.
 See [What the agent may do](mcp.md#what-the-agent-may-do). It can start a new project or load the
 sample in its own session at any level. Use `--save <path>` to save the project when the client
 disconnects or stops the server (SIGTERM or SIGINT on Unix, Ctrl+C on Windows). A session started empty without input options saves only after a project change.
-The path must be a new `.rgis` file, or the project `--project` opened.
+The path must be a new `.rgis` file, or a project `--project` or `--data` opened.
 
 To use the already-open desktop project instead, enable its MCP Relay and register
-`rustgis-cli mcp --attach`. Do not combine `--attach` with `--sample`, `--project`, `--data` or `--save`.
+`rustgis-cli mcp --attach`. Do not combine `--attach` with `--sample`, `--project`, `--data`, `--folder` or `--save`.
 Attached commands follow the desktop app's **Connected agent access** setting. With
 `--attach`, `--yes` applies only to legacy relays.
 

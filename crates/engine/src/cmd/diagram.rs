@@ -26,7 +26,7 @@ pub fn commands() -> Vec<C> {
             .inputs(super::Inputs::single_layer)
             .when(need_feature_layer)
             .params(
-                r##"{"layer"?, "kind": "pie"|"bar", "fields": [numeric field names, or {"field": name, "color"?: "#RRGGBB"|"#RRGGBBAA"}] (a slice or bar each, in order; colours default to the palette new layers take), "size"?: points (fixed: a pie's radius or a bar chart's height, the same for every feature) | {"from"?: points (default 6), "to"?: points (default 40)} (grown with the categories' sum, square-root scaled as Proportional symbols are; the default), "startAngle"?: degrees clockwise from north (a pie's first slice; default 0), "labels"?: "none"|"value"|"percent"|"both" (what each slice or bar says beside it: its value in the legend's number format, its share of the total in percent, or both; default "none"), "background"?: "#RRGGBB"|"#RRGGBBAA"|null (the disc or box behind the chart; default none), "outline"?: {"color"?: "#RRGGBB"|"#RRGGBBAA" (default #4D4D4D), "width"?: points (default 0.75)}} (drawn on each feature over its symbol)"##,
+                r##"{"layer"?, "kind": "pie"|"bar", "fields": [numeric field names, or {"field": name, "color"?: "#RRGGBB"|"#RRGGBBAA"}] (a slice or bar each, in order; colours default to the palette new layers take), "size"?: points (1/96 inch; fixed: a pie's radius or a bar chart's height, the same for every feature) | {"from"?: points (1/96 inch; default 6), "to"?: points (1/96 inch; default 40)} (grown with the categories' sum, square-root scaled as Proportional symbols are; the default), "startAngle"?: degrees clockwise from north (a pie's first slice; default 0), "labels"?: "none"|"value"|"percent"|"both" (what each slice or bar says beside it: its value in the legend's number format, its share of the total in percent, or both; default "none"), "background"?: "#RRGGBB"|"#RRGGBBAA"|null (the disc or box behind the chart; default none), "outline"?: {"color"?: "#RRGGBB"|"#RRGGBBAA" (default #4D4D4D), "width"?: points (1/96 inch; default 0.75)}} (drawn on each feature over its symbol)"##,
             ),
         C::new("layer.clearDiagram", "Clear Diagram", "Style › Drawing", |s, p| with(s, p, |l| l.diagram = None))
             .roles(&[])
@@ -40,7 +40,7 @@ pub fn commands() -> Vec<C> {
             .inputs(super::Inputs::single_layer)
             .view()
             .when(need_feature_layer)
-            .params(r#"{"layer"?: name|id} → {"kind", "fields": [{"field", "color"}], "size": points (fixed) | {"from", "to", "min", "max"} (scaled; min and max are the range of sums it was measured over), "startAngle"?, "labels", "background"?, "outline"} or null without one (layer.diagram takes it back as it is)"#),
+            .params(r#"{"layer"?: name|id} → {"kind", "fields": [{"field", "color"}], "size": points (1/96 inch; fixed) | {"from", "to", "min", "max"} (scaled; min and max are the range of sums it was measured over), "startAngle"?, "labels", "background"?, "outline"} or null without one (layer.diagram takes it back as it is)"#),
     ]
 }
 
@@ -157,7 +157,7 @@ fn set(s: &mut Session, p: &Value) -> CmdResult {
     for (field, _) in &asked {
         let fi =
             if current.contains(field) { l.dataset.field_index(field) } else { super::edit::kept_field(&l.dataset, field, "a diagram")? }
-                .ok_or_else(|| format!("no field named '{field}'"))?;
+                .ok_or_else(|| rustgis_data::error::ErrorCode::FieldNotFound.message(format!("no field named '{field}'")))?;
         if !l.dataset.fields.get(fi).is_some_and(|fd| fd.ty.is_numeric()) {
             return Err(format!("'{field}' is not a numeric field"));
         }
@@ -292,6 +292,23 @@ pub(crate) fn sum_range(d: &DiagramSettings, ds: &rustgis_data::Dataset) -> (f64
         }
     }
     if max >= min && min.is_finite() && max.is_finite() { (min, max) } else { (0.0, 1.0) }
+}
+
+/// Like [`sum_range`], starting a progress stage and checking Cancel between features so callers
+/// on worker threads or live commands report progress and stop cleanly on large layers.
+pub(crate) fn sum_range_checked(d: &DiagramSettings, ds: &rustgis_data::Dataset) -> Result<(f64, f64), String> {
+    let mut min = f64::INFINITY;
+    let mut max = f64::NEG_INFINITY;
+    let fields = d.field_indices(ds);
+    rustgis_data::progress::begin(ds.features.len());
+    for row in 0..ds.features.len() {
+        rustgis_data::progress::step(1).map_err(|e| e.to_string())?;
+        if let Some((_, total)) = d.values_at(ds, row, &fields) {
+            min = min.min(total);
+            max = max.max(total);
+        }
+    }
+    Ok(if max >= min && min.is_finite() && max.is_finite() { (min, max) } else { (0.0, 1.0) })
 }
 
 /// The layer's diagram settings, or null without one.

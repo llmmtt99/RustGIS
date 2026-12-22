@@ -107,6 +107,8 @@ pub struct Record {
     pub loss: Option<crate::loss::LossCode>,
     /// The command run that said it, when a command did.
     pub run: Option<Run>,
+    /// What is known of the failed command it says, when it is that command's own error.
+    pub failed: Option<crate::cmd_error::Failed>,
 }
 
 /// One run of a command, as the messages it said remember it: the pane groups them by it and can
@@ -239,6 +241,7 @@ impl History {
             network: None,
             loss: None,
             run: None,
+            failed: None,
         });
     }
 
@@ -263,6 +266,7 @@ impl History {
             network: None,
             loss,
             run,
+            failed: None,
         })
     }
 
@@ -295,6 +299,25 @@ impl History {
             record.details = bounded(&redact(details), MAX_DETAILS_BYTES);
         }
         state.generation = state.generation.wrapping_add(1);
+    }
+
+    /// Keeps with the record `id`, if it still is kept, what is known of the failed command it says.
+    pub fn failed(&self, id: u64, failed: crate::cmd_error::Failed) {
+        let mut state = lock(&self.0);
+        if let Some(record) = state.records.iter_mut().rev().find(|r| r.id == id) {
+            record.failed = Some(failed);
+            state.generation = state.generation.wrapping_add(1);
+        }
+    }
+
+    /// Replaces the message of the record kept as `id`, if it still is: used when an entry's
+    /// single omission notice updates its running total as later inputs land.
+    pub fn update_message(&self, id: u64, message: &Redacted) {
+        let mut state = lock(&self.0);
+        if let Some(record) = state.records.iter_mut().rev().find(|r| r.id == id) {
+            record.message = truncated(message.as_str(), MAX_MESSAGE_BYTES);
+            state.generation = state.generation.wrapping_add(1);
+        }
     }
 
     /// Oldest first; both the count and every string in this independent snapshot are bounded.
@@ -394,6 +417,7 @@ impl Capture {
                     network: None,
                     loss: None,
                     run: None,
+                    failed: None,
                 },
             );
             guard.absences_overflow_said = Some(id);
@@ -413,6 +437,7 @@ impl Capture {
             network: Some(Network { url, method: known_method(method), status: Some(status), duration_ms: None, kind: NetworkKind::Http }),
             loss: None,
             run: None,
+            failed: None,
         };
         let id = store(&mut guard, record);
         guard.absences_said.push((server, id));
@@ -454,6 +479,7 @@ impl Capture {
             network: Some(network),
             loss: None,
             run: None,
+            failed: None,
         };
         let mut state = lock(&state);
         if once

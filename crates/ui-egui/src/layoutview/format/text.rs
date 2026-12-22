@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::RustGisApp;
+use crate::points::Unit;
 use egui::Ui;
 use rustgis_engine::map::layout::{
     Element, ElementKind, Layout, TEXT_HATCH_SPACING, TEXT_HATCH_WIDTH, TEXT_OUTLINE_WIDTH, TextFill, TextOutline,
@@ -48,7 +49,13 @@ fn outline_rows(
     let mut width = o.width;
     let drag = crate::widgets::Dragged::lend(ui, id.with("width"), &mut width);
     let r = ui
-        .add(egui::DragValue::new(&mut width).update_while_editing(false).range(TEXT_OUTLINE_WIDTH).speed(0.05).suffix(" pt"))
+        .add(
+            egui::DragValue::new(&mut width)
+                .update_while_editing(false)
+                .range(TEXT_OUTLINE_WIDTH)
+                .speed(0.05)
+                .suffix(Unit::TextPt.suffix()),
+        )
         .labelled_by(input_label.id);
     if drag.settled(ui, &r, &mut width) && (width - o.width).abs() > 1e-6 {
         update(app, json!({"outline": {"width": width}}));
@@ -91,9 +98,16 @@ fn fill_rows(
     let (spacing, width) = h.drawn(size);
     hatch_row(app, ui, (id.with("hatch angle"), tl!("Hatch angle")), (h.angle, 0.0..=179.9, 1.0, "°"), "angle", update);
     let spacings = spacing_floor(width)..=*TEXT_HATCH_SPACING.end();
-    hatch_row(app, ui, (id.with("hatch spacing"), tl!("Hatch spacing")), (spacing, spacings, 0.05, " pt"), "spacing", update);
+    hatch_row(
+        app,
+        ui,
+        (id.with("hatch spacing"), tl!("Hatch spacing")),
+        (spacing, spacings, 0.05, Unit::TextPt.suffix()),
+        "spacing",
+        update,
+    );
     let widths = *TEXT_HATCH_WIDTH.start()..=spacing.min(*TEXT_HATCH_WIDTH.end());
-    hatch_row(app, ui, (id.with("hatch width"), tl!("Hatch width")), (width, widths, 0.01, " pt"), "width", update);
+    hatch_row(app, ui, (id.with("hatch width"), tl!("Hatch width")), (width, widths, 0.01, Unit::TextPt.suffix()), "width", update);
 }
 
 /// The least spacing a hatch of lines `width` wide may have: its lines' own width, and never
@@ -141,6 +155,7 @@ pub(super) fn text_section(
         bold,
         italic,
         align,
+        justify,
         letter_spacing,
         font,
         font_name,
@@ -156,6 +171,7 @@ pub(super) fn text_section(
         let (mut sz, mut c, mut bb) = (*size, crate::theme::c32(*color), *bold);
         let (mut it, mut al, mut ls, mut fam, mut named) = (*italic, *align, *letter_spacing, *font, font_name.clone());
         let (mut wr, mut va, mut line_sp, mut cs) = (*wrap, valign.kept(), *line_spacing, case.kept());
+        let mut just = *justify;
         let tokens = [rustgis_engine::map::graphics::TOKENS, rustgis_engine::map::layout::PAGE_TOKENS];
         let layers = || crate::textform::StatLayer::of(layout, &app.session.project.maps);
         let warning = app
@@ -172,6 +188,7 @@ pub(super) fn text_section(
             bold: Some(&mut bb),
             italic: Some(&mut it),
             align: Some(&mut al),
+            justify: Some(&mut just),
             wrap: Some(&mut wr),
             warning,
             valign: Some(&mut va),
@@ -207,7 +224,7 @@ pub(super) fn text_section(
             update(app, json!({"italic": it}));
         }
         if settled.align {
-            update(app, json!({"align": al.code()}));
+            update(app, json!({"align": if just { "justify" } else { al.code() }}));
         }
         if settled.wrap {
             update(app, json!({"wrap": wr}));

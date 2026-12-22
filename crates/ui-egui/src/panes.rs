@@ -1,6 +1,7 @@
 //! Docked panes: Layers and Browser on the left; Geoprocessing, Symbology, History and the rest
 //! on the right.
 
+use crate::points::Unit;
 use std::collections::HashMap;
 
 use egui::{Align2, CornerRadius, Rect, Sense, Stroke, Ui, pos2, vec2};
@@ -11,9 +12,9 @@ use rustgis_engine::data::GeometryType;
 use rustgis_engine::map::fills::FillLayer;
 use rustgis_engine::map::raster::{Flats, GENERALIZE_MAX, Normalizer, RasterLegend, RasterStyle, Rock, relief_ambient};
 use rustgis_engine::map::symbology::{
-    ClassRef, ClassStyle, Dash, LegendEntry, LineCap, LineJoin, LineMark, LineMarkers, LineStroke, MAX_LABEL, MAX_LINE_MARKER_SIZE,
-    MAX_MARKER_INTERVAL, MAX_STROKE_OFFSET, MAX_STROKE_WIDTH, MAX_STROKES, MAX_UNIQUE, MAX_UNIQUE_CLASSES, MIN_MARKER_INTERVAL, OPEN_ABOVE,
-    OPEN_BELOW, OTHER_VALUES, Placements, fmt_num, normalize_label, range_label,
+    ArrowHalf, ArrowHeads, ClassRef, ClassStyle, Dash, LegendEntry, LineArrow, LineCap, LineJoin, LineMark, LineMarkers, LineStroke,
+    MAX_LABEL, MAX_LINE_MARKER_SIZE, MAX_MARKER_INTERVAL, MAX_STROKE_OFFSET, MAX_STROKE_WIDTH, MAX_STROKES, MAX_UNIQUE, MAX_UNIQUE_CLASSES,
+    MIN_MARKER_INTERVAL, OPEN_ABOVE, OPEN_BELOW, OTHER_VALUES, Placements, fmt_num, normalize_label, range_label,
 };
 use rustgis_engine::map::tiles::{TileKind, TileLayer};
 use rustgis_engine::map::{
@@ -65,8 +66,14 @@ pub fn show(app: &mut RustGisApp, ui: &mut Ui) {
     if app.ui.right != Some(RightPane::TimeSeries) && app.workflow.pick.as_ref().is_some_and(|p| p.purpose == "ts_point") {
         app.workflow.pick = None;
     }
-    // So for the spectral profile's points, which it goes on picking until turned off.
-    if app.ui.right != Some(RightPane::Workflows) && app.workflow.pick.as_ref().is_some_and(|p| p.purpose == crate::spectralui::PURPOSE) {
+    // So for the spectral profile's points and control points, which go on being picked until turned off.
+    if app.ui.right != Some(RightPane::Workflows)
+        && app
+            .workflow
+            .pick
+            .as_ref()
+            .is_some_and(|p| p.purpose == crate::spectralui::PURPOSE || p.purpose == crate::analysispane::GCP_PURPOSE)
+    {
         app.workflow.pick = None;
     }
     // A failed renderer switch waits for a field only while the Symbology pane shows its layer.
@@ -976,45 +983,51 @@ fn contents(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                         listed_tiles += 1;
                     }
                 };
-                // A layer group lists at its topmost layer (its layers, its subgroups' too, are
-                // kept together), a group in another inside that one; while filtering, when its
-                // name, a group's above it or one of its layers' or subgroups' names matches
-                // (judged once per group, not once per layer).
-                let mut listed: HashMap<u32, bool> = HashMap::new();
-                for layer in &layers {
-                    let tiles_before = tile_rows.len();
-                    tiles_at(app, ui, Some(layer.id), &mut tile_rows);
-                    let above = tile_rows.get(tiles_before..).and_then(|r| r.iter().map(|(_, r)| *r).reduce(|a, b| a.union(b)));
-                    let rows_before = rows.len();
-                    let top = app.session.map().groups_of(layer.id).last().map(|g| g.id);
-                    if let Some(group) = groups.iter().find(|g| g.children.iter().any(|c| c.layer == layer.id)) {
-                        if shows(&layer.name) && shown.insert(group.id) {
-                            service_group_row(app, ui, group, &layers, scale, t);
+                // Top-level outline (#836, #4065): layers, layer groups (at their topmost layer,
+                // or at their `before` anchor when empty), service groups at their first layer,
+                // and web tile layers over the layer or group they draw over.
+                let top_outline = app.session.map().outline(None);
+                for item in top_outline {
+                    match item {
+                        Outline::Layer(id) => {
+                            let Some(layer) = layers.iter().find(|l| l.id == id) else { continue };
+                            let tiles_before = tile_rows.len();
+                            tiles_at(app, ui, Some(layer.id), &mut tile_rows);
+                            let above = tile_rows.get(tiles_before..).and_then(|r| r.iter().map(|(_, r)| *r).reduce(|a, b| a.union(b)));
+                            let rows_before = rows.len();
+                            if let Some(group) = groups.iter().find(|g| g.children.iter().any(|c| c.layer == layer.id)) {
+                                if shows(&layer.name) && shown.insert(group.id) {
+                                    service_group_row(app, ui, group, &layers, scale, t);
+                                }
+                            } else if shows(&layer.name) {
+                                let rect = layer_row(app, ui, layer, scale, reorder, t);
+                                rows.push(DropRow { id: layer.id, rect, group: None, header: false });
+                            }
+                            if let Some(above) = above.filter(|_| rows.len() > rows_before) {
+                                blocks.push((rows_before, above));
+                            }
                         }
-                    } else if let Some(group) = top.and_then(|g| layer_groups.iter().find(|x| x.id == g)) {
-                        let listed = *listed.entry(group.id).or_insert_with(|| group_listed(app.session.map(), group.id, &shows));
-                        if listed && shown.insert(group.id) {
-                            layer_group_row(app, ui, group, &layers, scale, reorder, &mut rows, 1, t);
+                        Outline::Group(gid) => {
+                            let Some(group) = layer_groups.iter().find(|x| x.id == gid) else { continue };
+                            let top_layer = app.session.map().group_layers(gid).first().copied();
+                            let tiles_before = tile_rows.len();
+                            if let Some(lid) = top_layer {
+                                tiles_at(app, ui, Some(lid), &mut tile_rows);
+                            }
+                            let above = tile_rows.get(tiles_before..).and_then(|r| r.iter().map(|(_, r)| *r).reduce(|a, b| a.union(b)));
+                            let rows_before = rows.len();
+                            if group_listed(app.session.map(), group.id, &shows) && shown.insert(group.id) {
+                                layer_group_row(app, ui, group, &layers, scale, reorder, &mut rows, 1, t);
+                            }
+                            if let Some(above) = above.filter(|_| rows.len() > rows_before) {
+                                blocks.push((rows_before, above));
+                            }
                         }
-                    } else if shows(&layer.name) {
-                        let rect = layer_row(app, ui, layer, scale, reorder, t);
-                        rows.push(DropRow { id: layer.id, rect, group: None, header: false });
-                    }
-                    if let Some(above) = above.filter(|_| rows.len() > rows_before) {
-                        blocks.push((rows_before, above));
                     }
                 }
                 for group in &groups {
                     if (!filtering || (group.children.is_empty() && shows(&group.name))) && shown.insert(group.id) {
                         service_group_row(app, ui, group, &layers, scale, t);
-                    }
-                }
-                // Top-level groups with no layers yet, at the bottom (one in another lists at
-                // the end of that one).
-                for group in &layer_groups {
-                    let top = app.session.map().group_chain(group.id).last().map(|g| g.id) == Some(group.id);
-                    if top && group_listed(app.session.map(), group.id, &shows) && shown.insert(group.id) {
-                        layer_group_row(app, ui, group, &layers, scale, reorder, &mut rows, 1, t);
                     }
                 }
                 // Those under all the map's layers, over the basemap.
@@ -1095,7 +1108,7 @@ fn contents(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                     ui.add_space(30.0);
                     let (r, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
                     icons::paint(ui.painter(), r, "table", t.icon, t.accent);
-                    let resp = ui.add(egui::Label::new(egui::RichText::new(&name).size(12.0)).sense(Sense::click()));
+                    let resp = ui.add(egui::Label::new(egui::RichText::new(crate::i18n::shaped(&name)).size(12.0)).sense(Sense::click()));
                     let mut open = resp.double_clicked() || resp.clicked();
                     resp.context_menu(|ui| {
                         if ui.button(tl!("Attribute Table")).clicked() {
@@ -1426,7 +1439,7 @@ fn selection_row(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, t: &Tokens) {
     // The name starts at 48 and stops short of the count and its ✕.
     let counted = if count > 0 { 22.0 + 4.0 + crate::widgets::text_w(ui, &count.to_string(), regular(12.0)) + 8.0 } else { 0.0 };
     let color = if l.selectable { t.text } else { t.text_disabled };
-    let name = row_name(ui, l.name.clone(), regular(12.5), ui.available_width() - 48.0 - 8.0 - counted);
+    let name = row_name(ui, crate::i18n::shaped(&l.name), regular(12.5), ui.available_width() - 48.0 - 8.0 - counted);
     let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), name.row_h), Sense::click());
     let cy = r.min.y + 13.0;
     if app.ui.layer_picked.contains(&l.id) {
@@ -1462,8 +1475,8 @@ fn selection_row(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, t: &Tokens) {
     let elided = name.elided;
     name.paint(ui, r, r.min.x + 48.0, color);
     let tip = match (elided, count > 0) {
-        (true, true) => Some(format!("{}\n{}", l.name, selected_text(count))),
-        (true, false) => Some(l.name.clone()),
+        (true, true) => Some(format!("{}\n{}", crate::i18n::shaped(&l.name), selected_text(count))),
+        (true, false) => Some(crate::i18n::shaped(&l.name)),
         (false, true) => Some(selected_text(count)),
         (false, false) => None,
     };
@@ -1474,7 +1487,7 @@ fn selection_row(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, t: &Tokens) {
     if resp.clicked() {
         click_layer(app, ui, l.id);
     }
-    resp.context_menu(|ui| layer_menu(app, ui, l, false));
+    crate::widgets::show_context_menu(&resp, |ui| layer_menu(app, ui, l, false));
 }
 
 /// "{n} selected", a Selection view row's hover text.
@@ -1497,7 +1510,7 @@ fn service_group_row(
     ui.push_id(("service_group", group.id), |ui| {
         // Laid out as a layer row: the arrow, the box, the icon and the name (two lines at most)
         // in the same places.
-        let name = row_name(ui, group.name.clone(), semibold(12.5), ui.available_width() - NAME_X - 8.0);
+        let name = row_name(ui, crate::i18n::shaped(&group.name), semibold(12.5), ui.available_width() - NAME_X - 8.0);
         let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), name.row_h), Sense::click());
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &group.name));
         if resp.hovered() {
@@ -1521,7 +1534,7 @@ fn service_group_row(
         } else if arrow.clicked() || resp.double_clicked() {
             let _ = app.run("service.group", json!({"group":group.id,"expanded":!group.expanded}));
         }
-        let resp = if elided { resp.on_hover_text(&group.name) } else { resp };
+        let resp = if elided { resp.on_hover_text(crate::i18n::shaped(&group.name)) } else { resp };
         resp.context_menu(|ui| {
             if ui.add_enabled(app.ui.service_import.is_none(), egui::Button::new(tl!("Refresh"))).clicked() {
                 let _ = app.run("ui.refreshService", json!({"group":group.id}));
@@ -1567,7 +1580,7 @@ fn layer_group_row(
     let q = filter_query(&app.ui.layer_filter);
     let filtering = !q.is_empty();
     ui.push_id(("layer_group", group.id), |ui| {
-        let name = row_name(ui, group.name.clone(), semibold(12.5), ui.available_width() - NAME_X - 8.0);
+        let name = row_name(ui, crate::i18n::shaped(&group.name), semibold(12.5), ui.available_width() - NAME_X - 8.0);
         let sense = crate::widgets::reorder_sense(ui, reorder);
         let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), name.row_h), sense);
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &group.name));
@@ -1597,7 +1610,7 @@ fn layer_group_row(
         } else if arrow.clicked() || resp.double_clicked() {
             let _ = app.run("group.expand", json!({"group": group.id}));
         }
-        let resp = if elided { resp.on_hover_text(&group.name) } else { resp };
+        let resp = if elided { resp.on_hover_text(crate::i18n::shaped(&group.name)) } else { resp };
         resp.context_menu(|ui| {
             if ui.button(if group.visible { tl!("Hide Group") } else { tl!("Show Group") }).clicked() {
                 let _ = app.run("group.set", json!({"group": group.id, "visible": !group.visible}));
@@ -1888,7 +1901,8 @@ fn visibility_box(ui: &Ui, cb: Rect, visible: bool, t: &Tokens) {
 /// shows or hides it; right-click zooms to it (known bounds, an archive or GeoTIFF), sets its
 /// opacity, moves it up or down (not with `reorder` off: the list is filtered), or removes it.
 fn tile_row(app: &mut RustGisApp, ui: &mut Ui, i: usize, moves: [bool; 2], reorder: bool, tile: &TileLayer, t: &Tokens) -> Rect {
-    let mut shown = if tile.overlay { format!("{} · {}", tile.name, tl!("overlay")) } else { tile.name.clone() };
+    let name = crate::i18n::shaped(&tile.name);
+    let mut shown = if tile.overlay { format!("{name} · {}", tl!("overlay")) } else { name };
     let disk = disk_note(app, None, Some(i));
     if let Some((note, _, _)) = disk.as_ref().filter(|(note, _, _)| !note.is_empty()) {
         shown = format!("{shown}  {note}");
@@ -2033,6 +2047,21 @@ fn tile_row(app: &mut RustGisApp, ui: &mut Ui, i: usize, moves: [bool; 2], reord
             }
         })
         .on_hover_text(tl!("How the layer's colours combine with the tile layers and basemap beneath."));
+        // Shown only inside a polygon layer's shapes (#2530), as a layer's Masking menu offers.
+        crate::widgets::submenu(ui, tl!("Masking"), |ui| {
+            if ui.radio(tile.mask.is_none(), tl!("No mask")).clicked() {
+                action = Some(("map.setTiles", json!({"index": i, "mask": null})));
+                ui.close();
+            }
+            let polygons = app.session.map().layers.iter().filter(|l| l.geometry_type() == GeometryType::Polygon);
+            for name in polygons.map(|l| l.name.clone()).collect::<Vec<_>>() {
+                let on = tile.mask.as_deref().is_some_and(|m| m.eq_ignore_ascii_case(&name));
+                if ui.radio(on, crate::i18n::shaped(&name)).clicked() {
+                    action = Some(("map.setTiles", json!({"index": i, "mask": name})));
+                    ui.close();
+                }
+            }
+        });
         // Picture tiles drawn larger or smaller than their own pixels: blended, or each a block (#2804).
         // Only for pictures: not vector tiles, a style, or an archive holding vector tiles or not
         // read yet.
@@ -2304,6 +2333,13 @@ fn join_lines(first: &str, second: &str) -> String {
     if second.is_empty() { first.to_owned() } else { format!("{first}\n{second}") }
 }
 
+/// A read error as a layer row's tip says it: a coded one by its cause, as the Source tab does (the
+/// tip has no Technical details; Layer Properties keeps the whole message), in logical order for
+/// the sentence around it.
+fn tip_cause(error: &str) -> String {
+    crate::diagnosticlog::plain_cause(error).unwrap_or_else(|| error.to_owned())
+}
+
 /// A layer's row and, expanded, its legend; returns the rectangle of both. With `reorder` off
 /// (the list is filtered or children are sorted by name) the row can't be dragged.
 fn layer_row(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, scale: f64, reorder: bool, t: &Tokens) -> Rect {
@@ -2317,7 +2353,9 @@ fn layer_row(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, scale: f64, reorder: 
         let w = crate::widgets::text_w(ui, &text, regular(10.5)) + 10.0;
         (text, w)
     });
-    let mut shown = if l.definition_query.is_some() { format!("{}  {}", l.name, tl!("(filtered)")) } else { l.name.clone() };
+    // The name alone is shaped: the note after it already is.
+    let name = crate::i18n::shaped(&l.name);
+    let mut shown = if l.definition_query.is_some() { format!("{name}  {}", tl!("(filtered)")) } else { name };
     let disk = layer_note(app, l, ui.ctx());
     if let Some((note, _, _)) = disk.as_ref().filter(|(note, _, _)| !note.is_empty()) {
         shown = format!("{shown}  {note}");
@@ -2351,9 +2389,7 @@ fn layer_row(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, scale: f64, reorder: 
         Some(_) => Vec::new(),
         None => interface_legend(
             &l.renderer,
-            l.shown_legend(scale)
-                .or_else(|| (!l.in_scale_range(scale)).then(|| l.with_size_legend(l.renderer.legend_for(&l.dataset, &l.visible_rows()))))
-                .unwrap_or_default(),
+            l.shown_legend(scale).or_else(|| (!l.in_scale_range(scale)).then(|| l.query_legend())).unwrap_or_default(),
         ),
     };
     let has_legend = match &raster_legend {
@@ -2432,15 +2468,15 @@ fn layer_row(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, scale: f64, reorder: 
                     ("renderer", tl_raw!(rl.style.renderer.label())),
                 ],
             ),
-            None if rl.error.is_none() && rl.reads_in_place() => tl!("Reading in place…").to_string(),
+            None if rl.loading() => raster_reading(rl).to_string(),
             None => crate::i18n::fmt(
                 "The raster's data couldn't be read: {error}",
-                &[("error", rl.error.as_deref().or(rl.path.as_deref()).unwrap_or(""))],
+                &[("error", &tip_cause(rl.error.as_deref().or(rl.path.as_deref()).unwrap_or("")))],
             ),
         },
         None => match &l.source {
             Some(src) if src.error.is_some() => {
-                crate::i18n::fmt("The layer's file couldn't be read: {error}", &[("error", src.error.as_deref().unwrap_or(""))])
+                crate::i18n::fmt("The layer's file couldn't be read: {error}", &[("error", &tip_cause(src.error.as_deref().unwrap_or("")))])
             }
             Some(src) => {
                 let format = src.info().map(|i| i.format).unwrap_or("");
@@ -2506,7 +2542,7 @@ fn layer_row(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, scale: f64, reorder: 
         None => tip,
     };
     let resp = resp.on_hover_text(tip);
-    resp.context_menu(|ui| layer_menu(app, ui, l, reorder));
+    crate::widgets::show_context_menu(&resp, |ui| layer_menu(app, ui, l, reorder));
     // Legend classes.
     if l.expanded
         && let Some(entries) = &raster_legend
@@ -2800,6 +2836,12 @@ fn layer_menu(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, reorder: bool) {
             }
             ui.close();
         }
+    }
+    if l.is_raster() && crate::analysispane::section_shown(&app.session, "georeference") && ui.button(tl!("Georeference…")).clicked() {
+        if let Err(e) = app.run("ui.georeference", json!({"layer": l.id})) {
+            app.session.notify(e, true);
+        }
+        ui.close();
     }
     if !l.is_raster() && ui.button(tl!(if l.labels.enabled { "Turn Labels Off" } else { "Label" })).clicked() {
         let _ = app.run("labels.enable", json!({"layer": l.id}));
@@ -3156,7 +3198,7 @@ fn catalog(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                     ui.label(egui::RichText::new(tl!("No standalone tables")).small().weak());
                 }
                 for (id, n) in tables {
-                    if ui.link(&n).clicked() {
+                    if ui.link(crate::i18n::shaped(&n)).clicked() {
                         app.session.table_standalone = Some(id);
                         app.session.table_layer = None;
                     }
@@ -3230,6 +3272,12 @@ fn folder_browser(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                         "gpkg",
                         "duckdb",
                         "ddb",
+                        // ArcGIS packages, unpacked and their data added (#4159).
+                        "ppkx",
+                        "mpkx",
+                        "lpkx",
+                        "mpk",
+                        "lpk",
                         "rgis",
                         "rgisx",
                         "rgispkg",
@@ -3341,16 +3389,27 @@ pub struct GpForm {
     pub web_load: Option<crate::Slot<Result<String, String>>>,
     /// A tool running in the browser's GeoLibre runner: its run id, and where the result lands.
     pub web_run: Option<(u64, &'static str, crate::Slot<rustgis_engine::cmd::gp::ExternalOutput>)>,
+    /// A GeoLibre run a plugin command left to the app (the browser's, #3890), running in the
+    /// browser's runner: what is kept of it, where its answer lands, and whether it was cancelled
+    /// (its answer is then dropped; it holds the runner until it comes).
+    pub left_run:
+        Option<(rustgis_engine::cmd::plugins::geolibre_runs::Running, crate::Slot<rustgis_engine::cmd::gp::ExternalOutput>, bool)>,
+    /// The same for a run the assistant's call left to the app, with the assistant's generation:
+    /// its call waits for the answer, or is answered with the cancelled error at its Cancel.
+    pub assistant_run:
+        Option<(u64, rustgis_engine::cmd::plugins::geolibre_runs::Running, crate::Slot<rustgis_engine::cmd::gp::ExternalOutput>, bool)>,
     /// A plugin tool running on a thread of its own, so the window stays responsive.
     pub plugin_run: Option<PluginJob>,
     /// A built-in tool running on a thread of its own, likewise (the browser runs them at once).
     #[cfg(not(target_arch = "wasm32"))]
     pub tool_run: Option<ToolJob>,
+    /// The tool whose Run is waiting at a blank output's Save As picker.
+    pub picking_save: Option<&'static str>,
+    /// Counts tool form openings so a picker answering for an earlier form is discarded.
+    pub generation: u64,
     /// Files picked in the browser for file parameters, which have no paths there: (name,
     /// contents), sent with the run while the parameter still shows that name.
     pub files: HashMap<&'static str, (String, Vec<u8>)>,
-    /// The tool and file parameter the browser's file picker is choosing for.
-    pub pending_file: Option<(&'static str, &'static str)>,
     /// Paths being typed into a layer list, by its parameter (cleared when a tool opens).
     pub drafts: HashMap<&'static str, String>,
     /// Uninstall was pressed once: the button now asks to confirm.
@@ -3418,6 +3477,42 @@ fn start_tool_run(app: &mut RustGisApp, tool: &'static str, params: &Value, ctx:
     }
 }
 
+/// Runs a built-in tool from outside the Geoprocessing pane (a Needs attention row's Check again),
+/// as the pane's Run does: on a thread of its own, with progress and Cancel in the pane, on the
+/// desktop. While another tool runs, its form opens with these values instead, to run from there.
+/// A shell's interface ([`RustGisApp::chrome`]) has no Tools pane: it says so, and why a run
+/// couldn't start, in a notice.
+pub(crate) fn run_tool_now(app: &mut RustGisApp, tool: &'static str, params: Value, ctx: &egui::Context) {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        if app.gp.tool_run.is_some() || app.gp.plugin_run.is_some() {
+            if app.chrome.is_some() {
+                app.session.notify(tl!("Another tool is running. Try again when it has finished."), true);
+            } else {
+                let _ = app.run("ui.gp.open", json!({"tool": tool, "values": params}));
+            }
+            return;
+        }
+        start_tool_run(app, tool, &params, ctx);
+        if app.chrome.is_some()
+            && let Some((false, messages)) = &app.gp.last
+        {
+            let text = messages.join("\n");
+            app.gp.last = None;
+            app.session.notify(text, true);
+        }
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = ctx;
+        let r = app.run("gp.run", json!({"tool": tool, "params": params}));
+        app.gp.last = Some(match r {
+            Ok(_) => (true, app.session.project.gp_history.last().map(|h| h.messages.clone()).unwrap_or_default()),
+            Err(e) => (false, vec![e]),
+        });
+    }
+}
+
 /// Applies a built-in tool run that finished on its thread.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn poll_tool_run(app: &mut RustGisApp, ctx: &egui::Context) {
@@ -3436,8 +3531,9 @@ pub fn poll_tool_run(app: &mut RustGisApp, ctx: &egui::Context) {
     };
     let (id, tool) = (job.id, job.tool);
     app.gp.tool_run = None;
+    let mark = app.session.notice_mark();
     let r = rustgis_engine::cmd::gp::tool_complete(&mut app.session, id, done).and_then(|_| app.finish_gp(id));
-    finished(app, tool, r);
+    finished(app, tool, r, mark);
 }
 
 /// Starts a plugin tool on a thread of its own; [`poll_plugin_run`] applies what it returns.
@@ -3487,8 +3583,9 @@ pub fn poll_plugin_run(app: &mut RustGisApp, ctx: &egui::Context) {
     };
     let (id, tool) = (job.id, job.tool);
     app.gp.plugin_run = None;
+    let mark = app.session.notice_mark();
     let r = rustgis_engine::cmd::gp::plugin_complete(&mut app.session, id, result).and_then(|_| app.finish_gp(id));
-    finished(app, tool, r);
+    finished(app, tool, r, mark);
 }
 
 /// Says that a tool's run was dropped: its project closed while it ran.
@@ -3497,17 +3594,28 @@ fn dropped(app: &mut RustGisApp, tool: &'static str) {
     app.session.notify(crate::i18n::fmt("{tool} was stopped: its project was closed while it ran.", &[("tool", tl_raw!(name))]), false);
 }
 
-/// Shows how an asynchronous tool run went: under its form when it's open, else as a notice.
-fn finished(app: &mut RustGisApp, tool: &'static str, r: Result<Value, String>) {
+/// Says a background run's failure as an error notice, unless what it ran since `mark` already
+/// said it: `gp.finish`, as any command, says its own failure, under its command's name.
+pub(crate) fn notify_failure_once(app: &mut RustGisApp, mark: u64, error: &str) {
+    let text = Session::redacted(error);
+    if !app.session.notices_since(mark).iter().any(|notice| notice.error && notice.text == text.as_str()) {
+        app.session.notify_redacted(text, true);
+    }
+}
+
+/// Shows how an asynchronous tool run went: under its form when it's open and drawn (not hidden
+/// behind a shell's interface), else as a notice, said once (`mark`: before it was delivered, see
+/// [`notify_failure_once`]).
+fn finished(app: &mut RustGisApp, tool: &'static str, r: Result<Value, String>, mark: u64) {
     let last = match r {
         Ok(_) => (true, app.session.project.gp_history.last().map(|h| h.messages.clone()).unwrap_or_default()),
         Err(e) => (false, vec![e]),
     };
-    // Under its own form only; with another tool open, a notification says how it went.
-    if app.gp.tool == Some(tool) {
+    // Under its own form only when the desktop draws it; otherwise a notification says how it went.
+    if app.chrome.is_none() && app.gp.tool == Some(tool) {
         app.gp.last = Some(last);
     } else if !last.0 {
-        app.session.notify(last.1.join("\n"), true);
+        notify_failure_once(app, mark, &last.1.join("\n"));
     } else {
         let name = rustgis_engine::analysis::tool(tool).map(|t| t.name).unwrap_or(tool);
         app.session.notify(crate::i18n::fmt("Finished: {tool}", &[("tool", tl_raw!(name))]), false);
@@ -3553,10 +3661,65 @@ pub fn poll_geolibre(app: &mut RustGisApp, ctx: &egui::Context) {
     }
     if let Some((id, tool, out)) = app.gp.web_run.as_ref().and_then(|(id, tool, slot)| take(slot).map(|o| (*id, *tool, o))) {
         app.gp.web_run = None;
+        let mark = app.session.notice_mark();
         let r = rustgis_engine::cmd::gp::external_complete(&mut app.session, id, out).and_then(|_| app.finish_gp(id));
-        finished(app, tool, r);
+        finished(app, tool, r, mark);
     }
-    if app.gp.web_load.is_some() || app.gp.web_run.is_some() {
+    // A GeoLibre run a plugin command left to the app (#3890): its answer handed back, after which
+    // the command runs again; then the next one started, one at a time and never beside the pane's.
+    if let Some((running, out, cancelled)) = app.gp.left_run.as_ref().and_then(|(r, slot, c)| take(slot).map(|o| (r.clone(), o, *c))) {
+        app.gp.left_run = None;
+        // A cancelled run's answer is dropped: its command was answered when it was cancelled.
+        if !cancelled {
+            // Landing mid-drag, as a Tools pane run does: the drag's preview is taken out first (#4604).
+            without_drag_previews(app, true, |app| app.session.geolibre_run_landed(&running, out));
+            app.map.invalidate();
+        }
+    }
+    // Retire a queued assistant run whose call stopped waiting or whose project or map changed,
+    // even while another browser run holds the runner, so its staged input files are freed at once.
+    crate::assistant::retire_stale_geolibre_run(app, ctx);
+    // The assistant's run likewise, its call then going on; a cancelled one was answered already.
+    // One its call stopped waiting for (the run ended or the project or map changed) shows as
+    // cancelled and interrupts its waiting call.
+    if let Some((generation, running, _, cancelled)) = &app.gp.assistant_run
+        && !*cancelled
+        && !crate::assistant::waits_for_geolibre_run(app, *generation, running.id)
+    {
+        let (generation, running) = (*generation, running.clone());
+        if let Some((.., cancelled)) = app.gp.assistant_run.as_mut() {
+            *cancelled = true;
+        }
+        crate::assistant::geolibre_landed(app, generation, &running, None, ctx);
+    }
+    if let Some((generation, running, out, cancelled)) =
+        app.gp.assistant_run.as_ref().and_then(|(g, r, slot, c)| take(slot).map(|o| (*g, r.clone(), o, *c)))
+    {
+        app.gp.assistant_run = None;
+        if !cancelled {
+            crate::assistant::geolibre_landed(app, generation, &running, Some(out), ctx);
+            app.map.invalidate();
+        }
+    }
+    if app.gp.left_run.is_none() && app.gp.assistant_run.is_none() && app.gp.web_run.is_none() && app.services.geolibre_run.is_some() {
+        // The assistant's call waiting goes first: its reply waits for it.
+        if let Some((generation, left)) = crate::assistant::take_geolibre_run(app, ctx)
+            && let Some(start) = &app.services.geolibre_run
+        {
+            let (run, running) = left.start();
+            let slot = crate::Slot::default();
+            start(run, slot.clone());
+            app.gp.assistant_run = Some((generation, running, slot, false));
+        } else if let Some(left) = app.session.next_geolibre_run()
+            && let Some(start) = &app.services.geolibre_run
+        {
+            let (run, running) = left.start();
+            let slot = crate::Slot::default();
+            start(run, slot.clone());
+            app.gp.left_run = Some((running, slot, false));
+        }
+    }
+    if app.gp.web_load.is_some() || app.gp.web_run.is_some() || app.gp.left_run.is_some() || app.gp.assistant_run.is_some() {
         ctx.request_repaint_after(std::time::Duration::from_millis(100));
     }
 }
@@ -3595,7 +3758,7 @@ fn layer_list(form: &mut GpForm, ui: &mut Ui, param: &'static str, cur: &str, of
                     action = Some((i, -1));
                 }
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
-                    ui.add(egui::Label::new(egui::RichText::new(name).size(12.0)).truncate());
+                    ui.add(egui::Label::new(egui::RichText::new(crate::i18n::shaped(name)).size(12.0)).truncate());
                 });
             });
         });
@@ -3623,7 +3786,7 @@ fn layer_list(form: &mut GpForm, ui: &mut Ui, param: &'static str, cur: &str, of
             .width(ui.available_width() - 4.0)
             .show_ui(ui, |ui| {
                 for o in left {
-                    if ui.selectable_label(false, &o).clicked() {
+                    if ui.selectable_label(false, crate::i18n::shaped(&o)).clicked() {
                         names.push(o);
                         changed = true;
                     }
@@ -3664,6 +3827,8 @@ impl GpForm {
     /// or a mask would (#1517). A built-in tool's is filled as before; the form shows Generate
     /// Tessellation's, the only one, when its options ask for it (`applies`).
     pub fn open(&mut self, tool: Option<&'static str>, s: &Session) {
+        self.generation = self.generation.wrapping_add(1);
+        self.picking_save = None;
         self.tool = tool;
         self.values.clear();
         self.tables.clear();
@@ -3675,13 +3840,22 @@ impl GpForm {
         let external = rustgis_engine::analysis::is_external(spec);
         for p in spec.params {
             let v = match p.kind {
-                ParamKind::Layer | ParamKind::PolygonLayer | ParamKind::PointLayer | ParamKind::RasterLayer | ParamKind::VectorLayer
-                    if external && !p.required =>
+                ParamKind::Layer
+                | ParamKind::PolygonLayer
+                | ParamKind::PointLayer
+                | ParamKind::LineLayer
+                | ParamKind::RasterLayer
+                | ParamKind::VectorLayer
+                    if (external || matches!(spec.id, "lidarGrid" | "traceNetwork")) && !p.required =>
                 {
                     // A layer it names as its default is what a run without one uses (the
                     // default is filled in then): shown, so the form runs with what it shows.
                     serde_json::from_str::<String>(p.default).ok().filter(|n| !n.is_empty())
                 }
+                ParamKind::LineLayer => active
+                    .filter(|l| l.geometry_type() == GeometryType::Polyline)
+                    .or_else(|| s.map().layers.iter().find(|l| l.geometry_type() == GeometryType::Polyline))
+                    .map(|l| l.name.clone()),
                 ParamKind::Layer => active.map(|l| l.name.clone()),
                 ParamKind::PolygonLayer => active
                     .filter(|l| l.geometry_type() == GeometryType::Polygon)
@@ -3823,6 +3997,22 @@ fn geolibre_install_progress(ui: &mut Ui, install: &std::sync::Mutex<Install>) {
 }
 
 /// Where to get the GeoLibre tools when the runner isn't installed (desktop and CLI builds only).
+/// Sets the GeoLibre runner chosen in Locate and remembers it.
+#[cfg(not(target_arch = "wasm32"))]
+fn geolibre_located(app: &mut RustGisApp, picked: Option<String>) -> Result<Value, String> {
+    let Some(path) = picked else { return Ok(Value::Null) };
+    match app.run("gp.setGeolibre", json!({"path": path})) {
+        Ok(_) => {
+            if let Some(save) = &app.services.save_pref {
+                save("geolibre_runner", &path);
+            }
+            app.gp.install_error = None;
+        }
+        Err(e) => app.gp.install_error = Some(Session::redacted(&e).as_str().to_string()),
+    }
+    Ok(Value::Null)
+}
+
 fn geolibre_card(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
     // Read directly, not through Session::run: a command each frame would bump the session's
     // revision and make the views redraw. The status itself is cached in the runner module.
@@ -3847,7 +4037,7 @@ fn geolibre_card(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
             geolibre_uninstall(app, ui, t);
         });
         if let Some(e) = &app.gp.uninstall_error {
-            ui.label(egui::RichText::new(e).size(11.0).color(t.red));
+            ui.push_id("uninstall_error", |ui| crate::diagnosticlog::error_line(ui, e, |text| text.size(11.0).color(t.red)));
         }
     }
     // The pinned release's page, as `gp::geolibre_status` gives it; none, no link (never the latest
@@ -3888,26 +4078,14 @@ fn geolibre_card(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                             );
                         }
                         #[cfg(not(target_arch = "wasm32"))]
-                        if ui.small_button(tl!("Locate…")).clicked()
-                            && let Some(path) =
-                                crate::filedialog::FileDialog::new().set_title(tl!("Locate the GeoLibre runner")).pick_file()
-                        {
-                            let path = path.display().to_string();
-                            match app.run("gp.setGeolibre", json!({"path": path})) {
-                                Ok(_) => {
-                                    if let Some(save) = &app.services.save_pref {
-                                        save("geolibre_runner", &path);
-                                    }
-                                    app.gp.install_error = None;
-                                }
-                                Err(e) => app.gp.install_error = Some(Session::redacted(&e).as_str().to_string()),
-                            }
+                        if ui.small_button(tl!("Locate…")).clicked() {
+                            let _ = app.ask_open_file(Some(tl!("Locate the GeoLibre runner")), &[], None, geolibre_located);
                         }
                     });
                 }
             }
             if let Some(error) = &app.gp.install_error {
-                ui.label(egui::RichText::new(error).size(11.0).color(t.red));
+                ui.push_id("install_error", |ui| crate::diagnosticlog::error_line(ui, error, |text| text.size(11.0).color(t.red)));
             }
         },
     );
@@ -4149,7 +4327,7 @@ fn geolibre_web_card(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                 start_geolibre_load(app);
             }
             if let Some(error) = &app.gp.install_error {
-                ui.label(egui::RichText::new(error).size(11.0).color(t.red));
+                ui.push_id("install_error", |ui| crate::diagnosticlog::error_line(ui, error, |text| text.size(11.0).color(t.red)));
             }
         });
 }
@@ -4162,6 +4340,7 @@ pub(crate) fn takes_layer(kind: ParamKind, l: &rustgis_engine::map::Layer) -> bo
         ParamKind::Layer => true,
         ParamKind::PolygonLayer => l.geometry_type() == GeometryType::Polygon,
         ParamKind::PointLayer => l.geometry_type() == GeometryType::Point,
+        ParamKind::LineLayer => l.geometry_type() == GeometryType::Polyline,
         ParamKind::RasterLayer | ParamKind::RasterLayers => l.is_raster(),
         ParamKind::VectorLayer | ParamKind::VectorLayers => !l.is_raster(),
         _ => false,
@@ -4186,9 +4365,12 @@ pub(crate) fn takes_field(kind: ParamKind, d: &rustgis_engine::data::Dataset, i:
 /// before an optional one, which an external tool's form leaves empty (#1517).
 pub(crate) fn first_layer(spec: &rustgis_engine::analysis::ToolSpec) -> Option<&rustgis_engine::analysis::ParamSpec> {
     let layers = || {
-        spec.params
-            .iter()
-            .filter(|p| matches!(p.kind, ParamKind::Layer | ParamKind::PolygonLayer | ParamKind::PointLayer | ParamKind::VectorLayer))
+        spec.params.iter().filter(|p| {
+            matches!(
+                p.kind,
+                ParamKind::Layer | ParamKind::PolygonLayer | ParamKind::PointLayer | ParamKind::LineLayer | ParamKind::VectorLayer
+            )
+        })
     };
     layers().find(|p| p.required).or_else(|| layers().next())
 }
@@ -4203,7 +4385,12 @@ pub(crate) fn output_layer(spec: &rustgis_engine::analysis::ToolSpec) -> Option<
             p.required
                 && matches!(
                     p.kind,
-                    ParamKind::Layer | ParamKind::PolygonLayer | ParamKind::PointLayer | ParamKind::VectorLayer | ParamKind::RasterLayer
+                    ParamKind::Layer
+                        | ParamKind::PolygonLayer
+                        | ParamKind::PointLayer
+                        | ParamKind::LineLayer
+                        | ParamKind::VectorLayer
+                        | ParamKind::RasterLayer
                 )
         })
         .or_else(|| first_layer(spec))
@@ -4217,8 +4404,10 @@ pub(crate) fn layer_for_param<'a>(
     spec.params
         .iter()
         .filter(|p| {
-            matches!(p.kind, ParamKind::Layer | ParamKind::PolygonLayer | ParamKind::PointLayer | ParamKind::VectorLayer)
-                && param_name.strip_prefix(p.name).is_some_and(|rest| rest.starts_with('_'))
+            matches!(
+                p.kind,
+                ParamKind::Layer | ParamKind::PolygonLayer | ParamKind::PointLayer | ParamKind::LineLayer | ParamKind::VectorLayer
+            ) && param_name.strip_prefix(p.name).is_some_and(|rest| rest.starts_with('_'))
         })
         .max_by_key(|p| p.name.len())
         .or_else(|| first_layer(spec))
@@ -4304,6 +4493,217 @@ fn tool_matches(q: &str, tool: &rustgis_engine::analysis::ToolSpec) -> bool {
         })
 }
 
+/// Whether parameter `name` applies to the options picked in the tool form.
+fn param_applies(app: &RustGisApp, spec: &rustgis_engine::analysis::ToolSpec, name: &str) -> bool {
+    let value = |n: &str| {
+        let text = app.gp.values.get(n).cloned().unwrap_or_default();
+        if spec.params.iter().any(|p| p.name == n && crate::fieldlists::input(p.kind).is_some()) {
+            let value = crate::fieldlists::form_value(&text);
+            value.as_str().map(str::to_string).unwrap_or_else(|| value.to_string())
+        } else {
+            text
+        }
+    };
+    rustgis_engine::analysis::param_applies(spec.id, name, &value)
+}
+
+fn tool_form_number(tool: &str, name: &str, text: &str) -> Value {
+    // JSON turns non-finite numbers into null, which these tools read as the
+    // default snap distance. Keep the text for their distance validator.
+    let snap = name == "snapDistance" && matches!(tool, "traceNetwork" | "serviceArea" | "odCostMatrix");
+    match text.trim().parse::<f64>() {
+        Ok(n) if !snap || n.is_finite() => json!(n),
+        _ => json!(text),
+    }
+}
+
+/// Builds the form's parameters and starts the tool run.
+fn launch_tool_form(app: &mut RustGisApp, spec: &'static rustgis_engine::analysis::ToolSpec, ctx: &egui::Context) {
+    #[cfg(target_arch = "wasm32")]
+    let _ = ctx;
+    let mut params = serde_json::Map::new();
+    // The tools of a suite or a plugin read their inputs as text; a plugin's is handed
+    // every parameter, so it gets only those it declares.
+    let builtin = rustgis_engine::analysis::external_source(spec).is_none();
+    let plugin = spec.id.starts_with(rustgis_engine::plugins::PREFIX);
+    for p in spec.params.iter().filter(|p| param_applies(app, spec, p.name)) {
+        if let Some(v) = app.gp.values.get(p.name).filter(|v| !v.trim().is_empty()) {
+            let val = match (p.kind, app.gp.tables.get(p.name)) {
+                // A table goes by its id: a number, which no name is taken for. Its name
+                // goes beside it (`input_name`) for whoever reads the run afterwards; the
+                // tools read only the parameters they know.
+                (ParamKind::Layer, Some(id)) => {
+                    let note = format!("{}_name", p.name);
+                    if !plugin && !spec.params.iter().any(|q| q.name == note) {
+                        params.insert(note, json!(v));
+                    }
+                    if builtin { json!(id) } else { json!(id.to_string()) }
+                }
+                (ParamKind::Number, _) => tool_form_number(spec.id, p.name, v),
+                // A file picked in the browser goes with its contents.
+                (ParamKind::Path, _) if app.gp.files.get(p.name).is_some_and(|(n, _)| n == v) => {
+                    use base64::Engine;
+                    let bytes = app.gp.files.get(p.name).map(|(_, b)| b.as_slice()).unwrap_or_default();
+                    json!({"name": v, "data": base64::engine::general_purpose::STANDARD.encode(bytes)})
+                }
+                (ParamKind::Fields { .. } | ParamKind::FieldStatistics { .. }, _) => crate::fieldlists::form_value(v),
+                (ParamKind::Bool, _) => json!(v == "true"),
+                _ => json!(v),
+            };
+            params.insert(p.name.to_string(), val);
+        }
+    }
+    let params = Value::Object(params);
+    if rustgis_engine::cmd::gp::is_geolibre_tool(spec) && app.services.geolibre_run.is_some() {
+        // The browser's runner is asynchronous: start it, and `poll_geolibre` finishes.
+        match rustgis_engine::cmd::gp::external_start(&mut app.session, spec.id, &params) {
+            Ok(run) => {
+                let (id, slot) = (run.id, crate::Slot::default());
+                if let Some(start) = &app.services.geolibre_run {
+                    start(run, slot.clone());
+                }
+                app.gp.web_run = Some((id, spec.id, slot));
+                app.gp.last = None;
+            }
+            Err(e) => app.gp.last = Some((false, vec![e])),
+        }
+    } else if plugin && !cfg!(target_arch = "wasm32") {
+        // On a thread of its own: a plugin tool may run for minutes.
+        #[cfg(not(target_arch = "wasm32"))]
+        start_plugin_run(app, spec.id, &params, ctx);
+    } else if !cfg!(target_arch = "wasm32") {
+        // A built-in tool too, with its progress and Cancel; the browser has no threads.
+        #[cfg(not(target_arch = "wasm32"))]
+        start_tool_run(app, spec.id, &params, ctx);
+    } else {
+        let r = app.run("gp.run", json!({"tool": spec.id, "params": params}));
+        app.gp.last = Some(match r {
+            Ok(_) => (true, app.session.project.gp_history.last().map(|h| h.messages.clone()).unwrap_or_default()),
+            Err(e) => (false, vec![e]),
+        });
+        app.map.invalidate();
+    }
+}
+
+/// A resolved input binding for a tool form, kept across its asynchronous output pickers.
+#[cfg(not(target_arch = "wasm32"))]
+#[derive(Clone)]
+enum GpBinding {
+    /// A layer input the tool resolves by this name; also keeps the id/instance it resolved to.
+    Layer {
+        id: u32,
+        instance: u64,
+        name: String,
+    },
+    Table {
+        id: u32,
+        instance: u64,
+    },
+}
+
+/// Resolves the tool form's non-empty layer/table inputs to live identities before a picker opens.
+#[cfg(not(target_arch = "wasm32"))]
+fn input_bindings(app: &RustGisApp, spec: &'static rustgis_engine::analysis::ToolSpec) -> Vec<(&'static str, GpBinding)> {
+    let map = app.session.map();
+    spec.params
+        .iter()
+        .filter_map(|p| {
+            let value = app.gp.values.get(p.name).filter(|v| !v.trim().is_empty())?;
+            match p.kind {
+                ParamKind::Layer => {
+                    if let Some(id) = app.gp.tables.get(p.name).copied() {
+                        app.session.project.table(id).map(|t| (p.name, GpBinding::Table { id, instance: t.instance_id() }))
+                    } else {
+                        map.layer_by_name(value)
+                            .map(|l| (p.name, GpBinding::Layer { id: l.id, instance: l.instance_id(), name: value.clone() }))
+                    }
+                }
+                ParamKind::PolygonLayer
+                | ParamKind::PointLayer
+                | ParamKind::LineLayer
+                | ParamKind::RasterLayer
+                | ParamKind::VectorLayer => map
+                    .layer_by_name(value)
+                    .map(|l| (p.name, GpBinding::Layer { id: l.id, instance: l.instance_id(), name: value.clone() })),
+                _ => None,
+            }
+        })
+        .collect()
+}
+
+/// Whether every captured input binding still resolves to the same live layer/table.
+#[cfg(not(target_arch = "wasm32"))]
+fn bindings_alive(app: &RustGisApp, bindings: &[(&'static str, GpBinding)]) -> bool {
+    let map = app.session.map();
+    bindings.iter().all(|(_, binding)| match binding {
+        GpBinding::Layer { id, instance, name } => {
+            map.layer(*id).is_some_and(|l| l.instance_id() == *instance)
+                && map.layer_by_name(name).is_some_and(|l| l.id == *id && l.instance_id() == *instance)
+        }
+        GpBinding::Table { id, instance } => app.session.project.table(*id).is_some_and(|t| t.instance_id() == *instance),
+    })
+}
+
+/// Fills a blank Save File output through Save As, one after another, then starts the tool run.
+/// Cancelling leaves the tool unrun.
+#[cfg(not(target_arch = "wasm32"))]
+fn finish_tool_run(
+    app: &mut RustGisApp,
+    spec: &'static rustgis_engine::analysis::ToolSpec,
+    ctx: egui::Context,
+    opened: u64,
+    owner: crate::dialogs::MapOwner,
+    bindings: Vec<(&'static str, GpBinding)>,
+) -> Result<Value, String> {
+    let generation = app.gp.generation;
+    if app.session.opened != opened || app.gp.tool != Some(spec.id) || !owner.holds(&app.session) || !bindings_alive(app, &bindings) {
+        if app.gp.generation == generation && app.gp.picking_save == Some(spec.id) {
+            app.gp.picking_save = None;
+        }
+        return Ok(Value::Null);
+    }
+    for p in spec.params {
+        if let ParamKind::SaveFile { ext } = p.kind
+            && app.gp.values.get(p.name).is_none_or(|v| v.trim().is_empty())
+        {
+            let input = output_layer(spec).and_then(|p| app.gp.values.get(p.name)).cloned().unwrap_or_else(|| "output".to_string());
+            let name = format!("{input}.{ext}");
+            let param = p.name;
+            let next = ctx.clone();
+            app.gp.picking_save = Some(spec.id);
+            let result = app.ask_save(&name, &[ext], tl!(p.label), move |app, picked| {
+                if app.gp.generation != generation {
+                    if picked.is_some() {
+                        crate::stale_pick(app, crate::tl!("the tool form"));
+                    }
+                    return Ok(Value::Null);
+                }
+                if app.gp.picking_save == Some(spec.id) {
+                    app.gp.picking_save = None;
+                }
+                let Some(path) = picked else { return Ok(Value::Null) };
+                if app.session.opened != opened || app.gp.tool != Some(spec.id) || !owner.holds(&app.session) {
+                    crate::stale_pick(app, crate::tl!("the project, map or tool"));
+                    return Ok(Value::Null);
+                }
+                if !bindings_alive(app, &bindings) {
+                    crate::stale_pick(app, crate::tl!("the input layer or table"));
+                    return Ok(Value::Null);
+                }
+                app.gp.values.insert(param, path);
+                finish_tool_run(app, spec, next, opened, owner, bindings)
+            });
+            if result.is_err() && app.gp.generation == generation && app.gp.picking_save == Some(spec.id) {
+                app.gp.picking_save = None;
+            }
+            return result;
+        }
+    }
+    app.gp.picking_save = None;
+    launch_tool_form(app, spec, &ctx);
+    Ok(Value::Null)
+}
+
 fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
     let Some(spec) = app.gp.tool.and_then(rustgis_engine::analysis::tool) else {
         // Tool finder, under the tool running, if one is.
@@ -4361,16 +4761,18 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                     });
                 });
                 if let Some(e) = &app.gp.uninstall_error {
-                    ui.label(egui::RichText::new(e).size(11.0).color(t.red));
+                    ui.push_id("uninstall_error", |ui| crate::diagnosticlog::error_line(ui, e, |text| text.size(11.0).color(t.red)));
                 }
                 #[cfg(not(target_arch = "wasm32"))]
                 if let Some(e) = &app.gp.language_error {
-                    ui.label(egui::RichText::new(e).size(11.0).color(t.red));
+                    ui.push_id("language_error", |ui| crate::diagnosticlog::error_line(ui, e, |text| text.size(11.0).color(t.red)));
                 } else if let Some(e) =
                     rustgis_engine::cmd::gp::geolibre_language_error(crate::i18n::current().code()).filter(|_| !crate::i18n::pseudo_on())
                 {
-                    let e = crate::i18n::fmt("The kept tool translations can't be read: {error}", &[("error", &e)]);
-                    ui.label(egui::RichText::new(e).size(11.0).color(t.red));
+                    let e = crate::diagnosticlog::lead_code(&e, |e| {
+                        crate::i18n::fmt_raw("The kept tool translations can't be read: {error}", &[("error", e)])
+                    });
+                    ui.push_id("language_error", |ui| crate::diagnosticlog::error_line(ui, &e, |text| text.size(11.0).color(t.red)));
                 }
                 geolibre_passed_over(app, ui, t, false);
                 #[cfg(not(target_arch = "wasm32"))]
@@ -4518,20 +4920,8 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
     let mut browse_for = None;
     // A parameter that doesn't apply to the options picked (Spatial Join's search distance with
     // Intersects) is hidden, and left out of the run.
-    let applies = |app: &RustGisApp, name: &str| {
-        let value = |n: &str| {
-            let text = app.gp.values.get(n).cloned().unwrap_or_default();
-            if spec.params.iter().any(|p| p.name == n && crate::fieldlists::input(p.kind).is_some()) {
-                let value = crate::fieldlists::form_value(&text);
-                value.as_str().map(str::to_string).unwrap_or_else(|| value.to_string())
-            } else {
-                text
-            }
-        };
-        rustgis_engine::analysis::param_applies(spec.id, name, &value)
-    };
     for p in spec.params {
-        if !applies(app, p.name) {
+        if !param_applies(app, spec, p.name) {
             continue;
         }
         let label = ui.label(egui::RichText::new(format!("{}{}", tl!(p.label), if p.required { " *" } else { "" })).size(12.0));
@@ -4563,7 +4953,7 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                 let picked = app.gp.tables.get(p.name).copied();
                 let shown = if cur.is_empty() { "—" } else { cur.as_str() };
                 egui::ComboBox::from_id_salt(("gp", p.name))
-                    .selected_text(shown)
+                    .selected_text(crate::i18n::shaped(shown))
                     .width(ui.available_width() - 4.0)
                     .show_ui(ui, |ui| {
                         // An external tool's optional layer, once picked, can be left out again.
@@ -4575,13 +4965,13 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                             app.gp.tables.remove(p.name);
                         }
                         for name in layer_names(ParamKind::Layer) {
-                            if ui.selectable_label(picked.is_none() && name == cur, &name).clicked() {
+                            if ui.selectable_label(picked.is_none() && name == cur, crate::i18n::shaped(&name)).clicked() {
                                 app.gp.values.insert(p.name, name);
                                 app.gp.tables.remove(p.name);
                             }
                         }
                         for (id, name) in &tables {
-                            if ui.selectable_label(picked == Some(*id), name).clicked() {
+                            if ui.selectable_label(picked == Some(*id), crate::i18n::shaped(name)).clicked() {
                                 app.gp.values.insert(p.name, name.clone());
                                 app.gp.tables.insert(p.name, *id);
                             }
@@ -4592,7 +4982,7 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                 ui.add_space(4.0);
                 continue;
             }
-            ParamKind::PolygonLayer | ParamKind::PointLayer => {
+            ParamKind::PolygonLayer | ParamKind::PointLayer | ParamKind::LineLayer => {
                 let mut v = layer_names(p.kind);
                 if no_layer_offered(p) {
                     v.insert(0, String::new());
@@ -4690,7 +5080,7 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                     } else if choice {
                         tl!(v).to_string()
                     } else {
-                        v.to_string()
+                        crate::i18n::shaped(v)
                     }
                 };
                 egui::ComboBox::from_id_salt(("gp", p.name))
@@ -4722,7 +5112,7 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                 let mut browse = false;
                 // Browse picks a file to read: on the desktop for any file input (GeoLibre's too);
                 // in the browser, where the file itself goes with the run, only for plugins.
-                let browsable = (p.kind == ParamKind::Path && (app.services.open_async.is_none() || plugin_tool))
+                let browsable = (p.kind == ParamKind::Path && (app.opens_files() || plugin_tool))
                     || (matches!(p.kind, ParamKind::SaveFile { .. }) && !cfg!(target_arch = "wasm32"));
                 let changed = if browsable {
                     // One row: the path box takes what the button leaves.
@@ -4760,9 +5150,19 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
                 let name = app.gp.values.get(param).filter(|v| !v.trim().is_empty()).cloned().unwrap_or_else(|| {
                     format!("{}.{}", named_after.and_then(|n| app.gp.values.get(n)).map(String::as_str).unwrap_or("output"), ext)
                 });
-                if let Some(path) = crate::dialogs::pick_save(&name, &[ext], tl!(p.label)) {
-                    app.gp.values.insert(param, path);
-                }
+                let tool = spec.id;
+                let generation = app.gp.generation;
+                let owner = crate::dialogs::MapOwner::of(&app.session);
+                let _ = app.ask_save(&name, &[ext], tl!(p.label), move |app, picked| {
+                    if let Some(path) = picked {
+                        if app.gp.tool != Some(tool) || app.gp.generation != generation || !owner.holds(&app.session) {
+                            crate::stale_pick(app, crate::tl!("the project, map or tool form"));
+                            return Ok(Value::Null);
+                        }
+                        app.gp.values.insert(param, path);
+                    }
+                    Ok(Value::Null)
+                });
             }
             #[cfg(target_arch = "wasm32")]
             let _ = ext;
@@ -4773,83 +5173,19 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
     ui.add_space(8.0);
     ui.with_layout(egui::Layout::right_to_left(egui::Align::Min), |ui| {
         // One browser run at a time, and one background run.
-        let idle = app.gp.web_run.is_none() && app.gp.plugin_run.is_none();
+        let idle = app.gp.web_run.is_none() && app.gp.plugin_run.is_none() && app.gp.left_run.is_none() && app.gp.assistant_run.is_none();
         #[cfg(not(target_arch = "wasm32"))]
-        let idle = idle && app.gp.tool_run.is_none() && !waits_for_geolibre_install(app, spec);
+        let idle = idle && app.gp.tool_run.is_none() && app.gp.picking_save != Some(spec.id) && !waits_for_geolibre_install(app, spec);
         if crate::widgets::primary_button(ui, tl!("Run"), idle, vec2(96.0, 30.0)).clicked() {
             // A blank output opens Save As before any work starts. Cancelling writes nothing.
             #[cfg(not(target_arch = "wasm32"))]
-            for p in spec.params {
-                if let ParamKind::SaveFile { ext } = p.kind
-                    && app.gp.values.get(p.name).is_none_or(|v| v.trim().is_empty())
-                {
-                    let input = named_after.and_then(|n| app.gp.values.get(n)).map(String::as_str).unwrap_or("output");
-                    let Some(path) = crate::dialogs::pick_save(&format!("{input}.{ext}"), &[ext], tl!(p.label)) else { return };
-                    app.gp.values.insert(p.name, path);
-                }
+            {
+                let owner = crate::dialogs::MapOwner::of(&app.session);
+                let bindings = input_bindings(app, spec);
+                let _ = finish_tool_run(app, spec, ui.ctx().clone(), app.session.opened, owner, bindings);
             }
-            let mut params = serde_json::Map::new();
-            // The tools of a suite or a plugin read their inputs as text; a plugin's is handed
-            // every parameter, so it gets only those it declares.
-            let builtin = rustgis_engine::analysis::external_source(spec).is_none();
-            let plugin = spec.id.starts_with(rustgis_engine::plugins::PREFIX);
-            for p in spec.params.iter().filter(|p| applies(app, p.name)) {
-                if let Some(v) = app.gp.values.get(p.name).filter(|v| !v.trim().is_empty()) {
-                    let val = match (p.kind, app.gp.tables.get(p.name)) {
-                        // A table goes by its id: a number, which no name is taken for. Its name
-                        // goes beside it (`input_name`) for whoever reads the run afterwards; the
-                        // tools read only the parameters they know.
-                        (ParamKind::Layer, Some(id)) => {
-                            let note = format!("{}_name", p.name);
-                            if !plugin && !spec.params.iter().any(|q| q.name == note) {
-                                params.insert(note, json!(v));
-                            }
-                            if builtin { json!(id) } else { json!(id.to_string()) }
-                        }
-                        (ParamKind::Number, _) => v.trim().parse::<f64>().map(|n| json!(n)).unwrap_or(json!(v)),
-                        // A file picked in the browser goes with its contents.
-                        (ParamKind::Path, _) if app.gp.files.get(p.name).is_some_and(|(n, _)| n == v) => {
-                            use base64::Engine;
-                            let bytes = app.gp.files.get(p.name).map(|(_, b)| b.as_slice()).unwrap_or_default();
-                            json!({"name": v, "data": base64::engine::general_purpose::STANDARD.encode(bytes)})
-                        }
-                        (ParamKind::Fields { .. } | ParamKind::FieldStatistics { .. }, _) => crate::fieldlists::form_value(v),
-                        (ParamKind::Bool, _) => json!(v == "true"),
-                        _ => json!(v),
-                    };
-                    params.insert(p.name.to_string(), val);
-                }
-            }
-            let params = Value::Object(params);
-            if rustgis_engine::cmd::gp::is_geolibre_tool(spec) && app.services.geolibre_run.is_some() {
-                // The browser's runner is asynchronous: start it, and `poll_geolibre` finishes.
-                match rustgis_engine::cmd::gp::external_start(&mut app.session, spec.id, &params) {
-                    Ok(run) => {
-                        let (id, slot) = (run.id, crate::Slot::default());
-                        if let Some(start) = &app.services.geolibre_run {
-                            start(run, slot.clone());
-                        }
-                        app.gp.web_run = Some((id, spec.id, slot));
-                        app.gp.last = None;
-                    }
-                    Err(e) => app.gp.last = Some((false, vec![e])),
-                }
-            } else if plugin && !cfg!(target_arch = "wasm32") {
-                // On a thread of its own: a plugin tool may run for minutes.
-                #[cfg(not(target_arch = "wasm32"))]
-                start_plugin_run(app, spec.id, &params, ui.ctx());
-            } else if !cfg!(target_arch = "wasm32") {
-                // A built-in tool too, with its progress and Cancel; the browser has no threads.
-                #[cfg(not(target_arch = "wasm32"))]
-                start_tool_run(app, spec.id, &params, ui.ctx());
-            } else {
-                let r = app.run("gp.run", json!({"tool": spec.id, "params": params}));
-                app.gp.last = Some(match r {
-                    Ok(_) => (true, app.session.project.gp_history.last().map(|h| h.messages.clone()).unwrap_or_default()),
-                    Err(e) => (false, vec![e]),
-                });
-                app.map.invalidate();
-            }
+            #[cfg(target_arch = "wasm32")]
+            launch_tool_form(app, spec, ui.ctx());
         }
     });
     run_status(app, ui, t);
@@ -4865,8 +5201,12 @@ fn geoprocessing(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 ui.label(egui::RichText::new(tl!(head)).font(semibold(12.5)).color(stroke));
-                for m in msgs {
-                    ui.label(egui::RichText::new(m).size(11.5));
+                for (i, m) in msgs.iter().enumerate() {
+                    if *ok {
+                        ui.label(egui::RichText::new(m).size(11.5));
+                    } else {
+                        ui.push_id(i, |ui| crate::diagnosticlog::error_line(ui, m, |text| text.size(11.5)));
+                    }
                 }
             });
     }
@@ -4951,6 +5291,44 @@ fn save_as_starts_with_a_file_name() {
     assert_eq!(save_name(None, None, &[]), "output");
 }
 
+/// Opens the folder or Save As picker for a plugin tool's folder or file-to-write parameter.
+#[cfg(not(target_arch = "wasm32"))]
+fn pick_tool_folder_or_save(
+    app: &mut RustGisApp,
+    tool: &'static str,
+    d: &rustgis_engine::plugins::ParamDecl,
+    param: &'static str,
+    label: &str,
+) {
+    let generation = app.gp.generation;
+    let owner = crate::dialogs::MapOwner::of(&app.session);
+    if d.kind == "folder" {
+        let _ = app.ask_folder(None, move |app, picked| {
+            if let Some(path) = picked {
+                if app.gp.tool != Some(tool) || app.gp.generation != generation || !owner.holds(&app.session) {
+                    crate::stale_pick(app, crate::tl!("the project, map or tool form"));
+                    return Ok(Value::Null);
+                }
+                app.gp.values.insert(param, path);
+            }
+            Ok(Value::Null)
+        });
+    } else {
+        let exts: Vec<&str> = d.extensions.iter().map(String::as_str).collect();
+        let name = save_name(app.gp.values.get(param), d.default.as_ref().and_then(Value::as_str), &exts);
+        let _ = app.ask_save(&name, &exts, label, move |app, picked| {
+            if let Some(path) = picked {
+                if app.gp.tool != Some(tool) || app.gp.generation != generation || !owner.holds(&app.session) {
+                    crate::stale_pick(app, crate::tl!("the project, map or tool form"));
+                    return Ok(Value::Null);
+                }
+                app.gp.values.insert(param, path);
+            }
+            Ok(Value::Null)
+        });
+    }
+}
+
 /// Picks what a tool's path parameter names: its path on the desktop, and in the browser, which
 /// has no paths, the file itself (it arrives in [`received_file`]). A plugin's folder or file to
 /// write opens the folder or Save As picker; only process plugins have those, so desktop only.
@@ -4958,23 +5336,17 @@ fn browse_file(app: &mut RustGisApp, tool: &'static str, param: &'static str, la
     let decl = rustgis_engine::plugins::tools::path_param(tool, param);
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(d) = decl.as_ref().filter(|d| d.kind == "folder" || d.mode == rustgis_engine::plugins::manifest::FileMode::Save) {
-        let picked = if d.kind == "folder" {
-            crate::dialogs::pick_folder()
-        } else {
-            let exts: Vec<&str> = d.extensions.iter().map(String::as_str).collect();
-            let name = save_name(app.gp.values.get(param), d.default.as_ref().and_then(Value::as_str), &exts);
-            crate::dialogs::pick_save(&name, &exts, label)
-        };
-        if let Some(path) = picked {
-            app.gp.values.insert(param, path);
-        }
+        pick_tool_folder_or_save(app, tool, d, param, label);
         return;
     }
     #[cfg(target_arch = "wasm32")]
     let _ = label;
     let exts = decl.map(|d| d.extensions).unwrap_or_default();
     if let Some(open) = &app.services.open_async {
-        app.gp.pending_file = Some((tool, param));
+        app.ui.pending_tool_file = Some((tool, param));
+        if let Some(snapshot) = &app.services.open_options {
+            snapshot(&app.ui);
+        }
         open(&format!("{}{}", crate::TOOL_FILE_PURPOSE, exts.join(",")));
         return;
     }
@@ -4990,10 +5362,19 @@ fn browse_file(app: &mut RustGisApp, tool: &'static str, param: &'static str, la
     }
 }
 
+/// A file the desktop's asynchronous picker chose for a tool's file parameter: kept for the run,
+/// if that tool is still open.
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn picked_path(app: &mut RustGisApp, path: &str) {
+    let Some((_, param)) = app.ui.pending_tool_file.take().filter(|(t, _)| app.gp.tool == Some(*t)) else { return };
+    app.gp.files.remove(param);
+    app.gp.values.insert(param, path.to_string());
+}
+
 /// A file the browser's picker chose for a tool's file parameter: kept for the run, if that
 /// tool is still open.
 pub fn received_file(app: &mut RustGisApp, name: &str, bytes: &[u8]) {
-    let Some((_, param)) = app.gp.pending_file.take().filter(|(t, _)| app.gp.tool == Some(*t)) else { return };
+    let Some((_, param)) = app.ui.pending_tool_file.take().filter(|(t, _)| app.gp.tool == Some(*t)) else { return };
     if bytes.len() > rustgis_engine::plugins::tools::MAX_FILE {
         let mb = rustgis_engine::plugins::tools::MAX_FILE / (1024 * 1024);
         app.gp.last = Some((false, vec![crate::i18n::fmt("{name} is larger than {mb} MB", &[("name", name), ("mb", &mb.to_string())])]));
@@ -5090,6 +5471,65 @@ fn pending_symbology(app: &RustGisApp, ctx: &egui::Context) -> Option<PendingSym
     current.then_some(pending)
 }
 
+/// The Symbology pane's Merge features box (`layer.mergeFeatures`) for a polygon or line layer `l`.
+fn merge_features_box(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::map::Layer, g: GeometryType) {
+    let mut on = l.merged;
+    let tip = if g == GeometryType::Polygon {
+        tl!(
+            "Draw the polygons of each class as one shape, without the outlines between neighbours; selection, labels and editing keep the features"
+        )
+    } else {
+        tl!(
+            "Join the lines of each class end to end where two meet, so dashes and markers run on; selection, labels and editing keep the features"
+        )
+    };
+    if ui.checkbox(&mut on, tl!("Merge features")).on_hover_text(tip).changed() {
+        let _ = app.run("layer.mergeFeatures", json!({"on": on}));
+    }
+}
+
+/// The Symbology pane's Fill outside box (`layer.invertPolygons`) for a polygon layer `l`.
+fn fill_outside_box(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::map::Layer) {
+    let mut on = l.inverted;
+    let tip = tl!(
+        "Fill the map outside the polygons with each class's symbol, for a mask around a study area; with Merge features, outlined along the merged edges only"
+    );
+    if ui.checkbox(&mut on, tl!("Fill outside")).on_hover_text(tip).changed() {
+        let _ = app.run("layer.invertPolygons", json!({"on": on}));
+    }
+}
+
+/// Under the Fill outside box: a layer set to be filled outside its polygons that draws them as
+/// they are ([`rustgis_engine::map::Layer::inverted_apart_on`]).
+fn inverted_but_drawn(ui: &mut Ui, l: &rustgis_engine::map::Layer, globe: bool, t: &Tokens) {
+    let Some(_) = l.inverted_apart_on(globe, l.source.is_some()) else { return };
+    let text = if !l.inverts() {
+        tl!("Not filled outside while features are styled one by one (by expression, by field or proportional) or extruded")
+    } else if l.source.is_some() {
+        tl!("Not filled outside while read in place from its file: Load All Features fills outside them")
+    } else {
+        tl!("Not filled outside on the globe: the flat map fills outside them")
+    };
+    ui.label(egui::RichText::new(text).size(11.0).color(t.text_dim));
+}
+
+/// Under the Merge features box: a layer set to merge whose features are styled one by one, so
+/// drawn apart.
+fn merged_but_apart(ui: &mut Ui, l: &rustgis_engine::map::Layer, globe: bool, t: &Tokens) {
+    let text = if l.merged_apart().is_some() {
+        tl!("Not merged while features are styled one by one (by expression, by field or proportional) or extruded")
+    } else if l.merged_apart_on(globe).is_some() && l.source.is_some() && globe {
+        tl!("Not merged while read in place from its file and on the globe: Load All Features and the flat map merge them")
+    } else if l.merged_apart_on(globe).is_some() && l.source.is_some() {
+        tl!("Not merged while read in place from its file: Load All Features merges them")
+    } else if l.merged_apart_on(globe).is_some() {
+        tl!("Not merged on the globe: the flat map merges them")
+    } else {
+        return;
+    };
+    ui.label(egui::RichText::new(text).size(11.0).color(t.text_dim));
+}
+
 /// Shows the active layer's renderer controls, including No Fill for polygon layers.
 fn symbology(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
     if app.ui.symbology_pending.as_ref().is_some_and(|pending| !pending.is_current(&app.session)) {
@@ -5106,7 +5546,7 @@ fn symbology(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
     let g = l.geometry_type();
     let numeric: Vec<String> = l.dataset.fields.iter().filter(|f| f.ty.is_numeric()).map(|f| f.name.clone()).collect();
     let all: Vec<String> = l.dataset.fields.iter().map(|f| f.name.clone()).collect();
-    ui.label(egui::RichText::new(&l.name).font(semibold(14.0)));
+    ui.label(egui::RichText::new(crate::i18n::shaped(&l.name)).font(semibold(14.0)));
     ui.add_space(6.0);
     ui.label(egui::RichText::new(tl!("Primary symbology")).size(11.5).color(t.text_dim));
     let kinds: Vec<(&str, &str)> = if g == GeometryType::Point {
@@ -5233,17 +5673,33 @@ fn symbology(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
     }
     if l.has_geometry(GeometryType::Polygon) && !l.graphics {
         let hidden = l.no_fill.is_some();
-        if ui
-            .button(tl!(if hidden { "Restore Fill" } else { "No Fill" }))
-            .on_hover_text(tl!(if hidden {
-                "Restore polygon fills hidden by No Fill, keeping their colors and outlines."
-            } else {
-                "Draw only polygon outlines, keeping their colors and widths."
-            }))
-            .clicked()
-        {
-            let _ = app.run(if hidden { "layer.restoreFill" } else { "layer.noFill" }, Value::Null);
+        ui.horizontal_wrapped(|ui| {
+            if ui
+                .button(tl!(if hidden { "Restore Fill" } else { "No Fill" }))
+                .on_hover_text(tl!(if hidden {
+                    "Restore polygon fills hidden by No Fill, keeping their colors and outlines."
+                } else {
+                    "Draw only polygon outlines, keeping their colors and widths."
+                }))
+                .clicked()
+            {
+                let _ = app.run(if hidden { "layer.restoreFill" } else { "layer.noFill" }, Value::Null);
+            }
+            // On No Fill's row: the pane keeps its height.
+            if g == GeometryType::Polygon {
+                merge_features_box(app, ui, &l, g);
+                fill_outside_box(app, ui, &l);
+            }
+        });
+        merged_but_apart(ui, &l, app.session.map().projection.is_globe(), t);
+        if g == GeometryType::Polygon {
+            inverted_but_drawn(ui, &l, app.session.map().projection.is_globe(), t);
         }
+        ui.add_space(6.0);
+    }
+    if g == GeometryType::Polyline && !l.graphics {
+        merge_features_box(app, ui, &l, g);
+        merged_but_apart(ui, &l, app.session.map().projection.is_globe(), t);
         ui.add_space(6.0);
     }
     if let Some(pending) = pending_symbology(app, ui.ctx()) {
@@ -5327,15 +5783,39 @@ fn symbology(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
             legend_list(app, ui, &l, t);
         }
         Renderer::Graduated { field, breaks, ramp, method, min, .. } => {
-            // Re-classing keeps the classes asked for, not the fewer some methods found.
-            let asked = l.renderer.classes_asked();
+            // Re-classing keeps the classes asked for, not the fewer some methods found. An
+            // imported style can remember more than the pane and engine allow it to create.
+            let asked = graduated_pane_class_count(&l.renderer);
             field_combo(app, ui, "Field", field, &numeric, "graduated");
             ui.horizontal(|ui| {
                 let input_label = ui.label(tl!("Method"));
                 egui::ComboBox::from_id_salt("sym_method").selected_text(tl!(method.label())).width(180.0).show_ui(ui, |ui| {
                     for m in methods_by_name() {
                         if ui.selectable_label(m == *method, tl!(m.label())).clicked() {
-                            let _ = app.run("layer.symbology", json!({"type": "graduated", "field": field, "method": format!("{m:?}"), "classes": asked, "ramp": ramp.name()}));
+                            let remembered = l.renderer.classes_asked();
+                            let mut params =
+                                json!({"type": "graduated", "field": field, "method": format!("{m:?}"), "ramp": ramp.name()});
+                            if m != ClassMethod::Manual {
+                                params["classes"] = json!(asked);
+                            }
+                            if app
+                                .run("layer.symbology", params)
+                                .is_ok()
+                                && m != ClassMethod::Manual
+                                && remembered > asked
+                            {
+                                app.session.notify(
+                                    crate::i18n::fmt(
+                                        "{layer}: its style's {remembered} classes were asked for as {asked}, the most Graduated Colors takes",
+                                        &[
+                                            ("layer", &l.name),
+                                            ("remembered", &remembered.to_string()),
+                                            ("asked", &asked.to_string()),
+                                        ],
+                                    ),
+                                    false,
+                                );
+                            }
                         }
                     }
                 }).response.labelled_by(input_label.id);
@@ -5412,6 +5892,17 @@ fn symbology(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
     if ui.button(tl!("Import QGIS Style…")).on_hover_text(tl!("Style this layer as a QGIS layer style file (.qml) does")).clicked() {
         let _ = app.run("ui.openItem", json!({"kind": "qgisStyle"}));
     }
+    if !l.graphics
+        && l.raster.is_none()
+        && l.geometry_type() != GeometryType::None
+        && ui.button(tl!("Export QGIS Style…")).on_hover_text(tl!("Save this layer's look as a QGIS layer style file (.qml)")).clicked()
+    {
+        let _ = app.run("ui.saveItem", json!({"kind": "qgisStyle"}));
+    }
+}
+
+fn graduated_pane_class_count(renderer: &Renderer) -> usize {
+    renderer.classes_asked().clamp(1, 12)
 }
 
 /// The Symbology pane's Diagram section (#976): a pie or bar chart of several numeric fields
@@ -5575,7 +6066,7 @@ fn diagram_section(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, numeric: &[Stri
         let mut changed = false;
         match d.size {
             DiagramSize::Fixed(mut s) => {
-                if held_drag(ui, ui.make_persistent_id(("diagram-size", key)), &mut s, 1.0..=200.0, " pt", None) {
+                if held_drag(ui, ui.make_persistent_id(("diagram-size", key)), &mut s, 1.0..=200.0, Unit::SymbolPt, None) {
                     d.size = DiagramSize::Fixed(s);
                     changed = true;
                 }
@@ -5583,8 +6074,8 @@ fn diagram_section(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, numeric: &[Stri
             DiagramSize::Scaled { ref mut min_size, ref mut max_size, .. } => {
                 // Each bound stops at the other, so the pair never crosses (the command refuses that).
                 let (from, to) = (*min_size, *max_size);
-                let lo = held_drag(ui, ui.make_persistent_id(("diagram-size-min", key)), min_size, 1.0..=to, " pt", None);
-                let hi = held_drag(ui, ui.make_persistent_id(("diagram-size-max", key)), max_size, from..=200.0, " pt", None);
+                let lo = held_drag(ui, ui.make_persistent_id(("diagram-size-min", key)), min_size, 1.0..=to, Unit::SymbolPt, None);
+                let hi = held_drag(ui, ui.make_persistent_id(("diagram-size-max", key)), max_size, from..=200.0, Unit::SymbolPt, None);
                 changed = lo || hi;
             }
         }
@@ -5598,7 +6089,14 @@ fn diagram_section(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, numeric: &[Stri
         ui.horizontal(|ui| {
             let mut a = d.start_angle;
             let input_label = ui.label(tl!("Start angle"));
-            if held_drag(ui, ui.make_persistent_id(("diagram-start-angle", key)), &mut a, 0.0..=360.0, "°", Some(input_label.id)) {
+            if held_drag(
+                ui,
+                ui.make_persistent_id(("diagram-start-angle", key)),
+                &mut a,
+                0.0..=360.0,
+                Unit::Other("°"),
+                Some(input_label.id),
+            ) {
                 d.start_angle = a;
                 apply(app, &d, d.categories.iter().map(|c| json!({"field": c.field, "color": c.colour.hex()})).collect());
             }
@@ -5651,7 +6149,7 @@ fn diagram_section(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, numeric: &[Stri
             crate::widgets::one_step_per_press(app, &resp);
         }
         let mut w = d.stroke_width;
-        if held_drag(ui, ui.make_persistent_id(("diagram-outline-width", key)), &mut w, 0.0..=8.0, " pt", None) {
+        if held_drag(ui, ui.make_persistent_id(("diagram-outline-width", key)), &mut w, 0.0..=8.0, Unit::SymbolPt, None) {
             d.stroke_width = w;
             changed = true;
         }
@@ -5672,11 +6170,11 @@ fn diagram_colour(ui: &mut Ui, old: rustgis_engine::map::Rgba) -> (egui::Respons
 /// A number dragged or typed in the Diagram section. It is held in the UI's memory while the drag
 /// goes on, and `true` once the drag stops or the field is left, when the number is applied: so a
 /// drag is one undo step, as [`manual_breaks`] holds its bounds. `v` shows the held number.
-fn held_drag(ui: &mut Ui, id: egui::Id, v: &mut f32, range: std::ops::RangeInclusive<f32>, suffix: &str, label: Option<egui::Id>) -> bool {
+fn held_drag(ui: &mut Ui, id: egui::Id, v: &mut f32, range: std::ops::RangeInclusive<f32>, unit: Unit, label: Option<egui::Id>) -> bool {
     if let Some(held) = ui.data(|d| d.get_temp::<f32>(id)) {
         *v = held;
     }
-    let mut r = ui.add(egui::DragValue::new(v).range(range).suffix(suffix));
+    let mut r = unit.add(ui, egui::DragValue::new(v).range(range));
     if let Some(label) = label {
         r = r.labelled_by(label);
     }
@@ -6885,8 +7383,9 @@ fn symbol_editor(app: &mut RustGisApp, ui: &mut Ui, s: Symbol, hidden: Option<u8
             let input_label = ui.label(tl!(if g == GeometryType::Polyline { "Line width" } else { "Outline width" }));
             let mut w = s.stroke_width;
             let resp = ui
-                .add(egui::DragValue::new(&mut w).update_while_editing(false).range(0.0..=12.0).speed(0.05).suffix(" pt"))
+                .add(egui::DragValue::new(&mut w).update_while_editing(false).range(0.0..=12.0).speed(0.05).suffix(Unit::SymbolPt.suffix()))
                 .labelled_by(input_label.id);
+            let resp = Unit::SymbolPt.hint(resp);
             if crate::widgets::changed(&resp) {
                 crate::widgets::one_step_per_press(app, &resp);
                 let _ = app.run("layer.outline", json!({"width": w}));
@@ -6902,9 +7401,10 @@ fn symbol_editor(app: &mut RustGisApp, ui: &mut Ui, s: Symbol, hidden: Option<u8
                             // The range `layer.marker` takes (#4207).
                             .range(rustgis_engine::map::symbology::MIN_MARKER_SIZE..=rustgis_engine::map::symbology::MAX_MARKER_SIZE)
                             .speed(0.1)
-                            .suffix(" pt"),
+                            .suffix(Unit::SymbolPt.suffix()),
                     )
                     .labelled_by(input_label.id);
+                let resp = Unit::SymbolPt.hint(resp);
                 // egui adds an arrow key's step after it clamps to the range: kept in it here, so
                 // a step past an end sends the end, not a size the command sets back with a notice.
                 let sz = sz.clamp(rustgis_engine::map::symbology::MIN_MARKER_SIZE, rustgis_engine::map::symbology::MAX_MARKER_SIZE);
@@ -6996,7 +7496,141 @@ fn stroke_json(st: &LineStroke) -> Value {
         "level": st.level,
         "dash": st.dash.map(|d| d.steps().to_vec()),
         "markers": st.markers.map(|m| markers_json(&m)),
+        "arrow": st.arrow.map(|a| arrow_json(&a)),
     })
+}
+
+/// A stroke's arrow as `layer.lineStrokes` takes it.
+fn arrow_json(a: &LineArrow) -> Value {
+    json!({
+        "startWidth": a.start_width,
+        "endWidth": a.end_width,
+        "headLength": a.head_length,
+        "headThickness": a.head_thickness,
+        "heads": a.heads.code(),
+        "half": a.half.code(),
+        "curved": a.curved,
+        "perSegment": a.per_segment,
+        "outline": a.outline.map(|c| c.hex8()),
+    })
+}
+
+/// `cur` with the fields `new` changes from `was` (the stroke a row was drawn from) laid over it.
+fn stroke_changes(cur: LineStroke, was: LineStroke, new: LineStroke) -> LineStroke {
+    fn pick<T: PartialEq>(cur: T, was: T, new: T) -> T {
+        if new != was { new } else { cur }
+    }
+    LineStroke {
+        color: pick(cur.color, was.color, new.color),
+        width: pick(cur.width, was.width, new.width),
+        offset: pick(cur.offset, was.offset, new.offset),
+        cap: pick(cur.cap, was.cap, new.cap),
+        join: pick(cur.join, was.join, new.join),
+        level: pick(cur.level, was.level, new.level),
+        dash: pick(cur.dash, was.dash, new.dash),
+        markers: pick(cur.markers, was.markers, new.markers),
+        arrow: pick(cur.arrow, was.arrow, new.arrow),
+    }
+}
+
+/// The rows of a stroke's arrow (`a`): its widths, its head, which ends and half, curved, and
+/// how often along the line, and its outline.
+fn arrow_rows(app: &mut RustGisApp, ui: &mut Ui, i: usize, st: LineStroke, a: LineArrow, set: &impl Fn(&mut RustGisApp, LineStroke)) {
+    use rustgis_engine::map::symbology::MAX_ARROW_SIZE;
+    // Every row's change this frame, sent once at the end: two rows changed in one frame (a
+    // typed width committed by a click on a checkbox) both keep theirs.
+    let mut cur = a;
+    // `used`: false greys the row out, said on hover (a body with a head at each end is as wide
+    // at both, so the start width isn't used).
+    let length = |app: &mut RustGisApp,
+                  ui: &mut Ui,
+                  cur: &mut LineArrow,
+                  label: &str,
+                  tip: &str,
+                  used: bool,
+                  field: fn(&mut LineArrow) -> &mut f32| {
+        ui.label(label);
+        let mut shown = a;
+        let v = *field(&mut shown);
+        let mut x = v;
+        let drag = egui::DragValue::new(&mut x)
+            .update_while_editing(false)
+            .range(0.0..=MAX_ARROW_SIZE)
+            .speed(0.05)
+            .suffix(Unit::SymbolPt.suffix());
+        let resp = Unit::SymbolPt
+            .hint_with(ui.add_enabled(used, drag), tip)
+            .on_disabled_hover_text(tl!("Not used with heads at both ends: the body is its end width throughout"));
+        // A key's step lands past the range (100.05 at the top), which the command refuses.
+        let x = if x.is_nan() { v } else { x.clamp(0.0, MAX_ARROW_SIZE) };
+        if crate::widgets::changed(&resp) && x != v {
+            crate::widgets::one_step_per_press(app, &resp);
+            *field(cur) = x;
+        }
+        ui.end_row();
+    };
+    let one_head = a.heads != ArrowHeads::Both;
+    length(app, ui, &mut cur, tl!("Start width"), tl!("The arrow's width at its tail"), one_head, |a| &mut a.start_width);
+    length(app, ui, &mut cur, tl!("End width"), tl!("The arrow's width where it meets the head"), true, |a| &mut a.end_width);
+    length(app, ui, &mut cur, tl!("Head length"), tl!("How long the head is, along the line"), true, |a| &mut a.head_length);
+    length(app, ui, &mut cur, tl!("Head thickness"), tl!("How far the head reaches from the line, on each side"), true, |a| {
+        &mut a.head_thickness
+    });
+    let input_label = ui.label(tl!("Heads"));
+    egui::ComboBox::from_id_salt(("stroke_arrow_heads", i))
+        .selected_text(tl!(a.heads.label()))
+        .show_ui(ui, |ui| {
+            for h in ArrowHeads::ALL {
+                if ui.selectable_label(h == a.heads, tl!(h.label())).clicked() {
+                    cur.heads = h;
+                }
+            }
+        })
+        .response
+        .labelled_by(input_label.id);
+    ui.end_row();
+    let input_label = ui.label(tl!("Drawn"));
+    egui::ComboBox::from_id_salt(("stroke_arrow_half", i))
+        .selected_text(tl!(a.half.label()))
+        .show_ui(ui, |ui| {
+            for h in ArrowHalf::ALL {
+                if ui.selectable_label(h == a.half, tl!(h.label())).clicked() {
+                    cur.half = h;
+                }
+            }
+        })
+        .response
+        .on_hover_text(tl!("The whole arrow, or only its half left or right of the line's direction"))
+        .labelled_by(input_label.id);
+    ui.end_row();
+    ui.label("");
+    ui.horizontal(|ui| {
+        let tip = tl!("Bend the arrow along a circle through the line's vertices; otherwise it runs straight. The preview above draws it straight, on one segment");
+        ui.checkbox(&mut cur.curved, tl!("Curved")).on_hover_text(tip);
+        let tip = tl!("One arrow per segment (curved, per two segments); otherwise one per part of the line, from its start to its end");
+        ui.checkbox(&mut cur.per_segment, tl!("Per segment")).on_hover_text(tip);
+    });
+    ui.end_row();
+    let outline_label = ui.label(tl!("Outline"));
+    ui.horizontal(|ui| {
+        let mut on = a.outline.is_some();
+        let resp = ui.checkbox(&mut on, "").on_hover_text(tl!("Outline the arrow, as wide as the stroke")).labelled_by(outline_label.id);
+        if resp.changed() {
+            cur.outline = on.then_some(rustgis_engine::map::Rgba::rgb(0, 0, 0));
+        }
+        if let Some(o) = a.outline {
+            // Its hue kept at an opacity of 0, so turning it up again brings it back.
+            let (resp, picked) = crate::widgets::rgba_button(ui, o);
+            if let Some(picked) = picked.filter(|_| on) {
+                crate::widgets::one_step_per_press(app, &resp);
+                cur.outline = Some(picked);
+            }
+        }
+    });
+    ui.end_row();
+    if cur != a {
+        set(app, LineStroke { arrow: Some(cur), ..st });
+    }
 }
 
 /// A stroke's markers as `layer.lineStrokes` takes them: an image with its base64, sent again
@@ -7287,8 +7921,15 @@ fn marker_rows(
     let input_label = ui.label(if m.mark == LineMark::Hash { tl!("Length") } else { tl!("Size") });
     let mut size = m.size;
     let resp = ui
-        .add(egui::DragValue::new(&mut size).update_while_editing(false).range(0.0..=MAX_LINE_MARKER_SIZE).speed(0.1).suffix(" pt"))
+        .add(
+            egui::DragValue::new(&mut size)
+                .update_while_editing(false)
+                .range(0.0..=MAX_LINE_MARKER_SIZE)
+                .speed(0.1)
+                .suffix(Unit::SymbolPt.suffix()),
+        )
         .labelled_by(input_label.id);
+    let resp = Unit::SymbolPt.hint(resp);
     if crate::widgets::changed(&resp) {
         crate::widgets::one_step_per_press(app, &resp);
         set(app, with(LineMarkers { size, ..m }));
@@ -7302,8 +7943,10 @@ fn marker_rows(
             .update_while_editing(false)
             .range(-MAX_STROKE_OFFSET..=MAX_STROKE_OFFSET)
             .speed(0.05)
-            .suffix(" pt");
-        let resp = ui.add(drag).on_hover_text(tl!("Shifts the mark right of the point (left when negative)")).labelled_by(input_label.id);
+            .suffix(Unit::SymbolPt.suffix());
+        let resp = Unit::SymbolPt
+            .hint_with(ui.add(drag), tl!("Shifts the mark right of the point (left when negative)"))
+            .labelled_by(input_label.id);
         if crate::widgets::changed(&resp) {
             crate::widgets::one_step_per_press(app, &resp);
             set(app, with(LineMarkers { offset_along: along, ..m }));
@@ -7333,8 +7976,9 @@ fn marker_rows(
                 .update_while_editing(false)
                 .range(MIN_MARKER_INTERVAL..=MAX_MARKER_INTERVAL)
                 .speed(0.2)
-                .suffix(" pt");
-            let resp = ui.add(drag).on_hover_text(tl!("The distance between two marks along the line")).labelled_by(input_label.id);
+                .suffix(Unit::SymbolPt.suffix());
+            let resp =
+                Unit::SymbolPt.hint_with(ui.add(drag), tl!("The distance between two marks along the line")).labelled_by(input_label.id);
             if crate::widgets::changed(&resp) {
                 crate::widgets::one_step_per_press(app, &resp);
                 set(app, with(LineMarkers { interval, ..m }));
@@ -7448,7 +8092,12 @@ fn marks_preview(p: &egui::Painter, centre: egui::Pos2, marks: &[LineStroke], ba
 /// How far a line's stacked `strokes` reach either side of it, in points (at least 1): their
 /// offsets and half widths (a marker's [`mark_reach`]).
 fn strokes_reach(strokes: &[LineStroke], base: &Symbol) -> f32 {
-    let reach = |st: &LineStroke| (st.resolve(base).1 / 2.0).max(st.markers.map_or(0.0, |m| mark_reach(st, &m, base)));
+    let reach = |st: &LineStroke| {
+        // An arrow's widest, and its outline past it (a stroke wide, for its mitred corners).
+        let outline = |a: &LineArrow| if a.outline.is_some_and(|o| o.a() > 0) { st.resolve(base).1.max(0.0) } else { 0.0 };
+        let arrow = st.arrow.map_or(0.0, |a| a.head_thickness.max(a.start_width / 2.0).max(a.end_width / 2.0) + outline(&a));
+        (st.resolve(base).1 / 2.0).max(st.markers.map_or(0.0, |m| mark_reach(st, &m, base))).max(arrow)
+    };
     strokes.iter().map(|st| st.offset.abs() + reach(st)).fold(1.0_f32, f32::max)
 }
 
@@ -7463,6 +8112,13 @@ fn strokes_preview(p: &egui::Painter, (x0, x1): (f32, f32), y: f32, strokes: &[L
     for (_, st) in &ordered {
         let (c, w) = st.resolve(base);
         let y = y + st.offset * k;
+        if let Some(a) = &st.arrow {
+            arrow_preview(p, a, (x0, x1), y, k, c32(c), a.outline.filter(|_| w > 0.0).map(|o| Stroke::new((w * k).max(0.5), c32(o))));
+            // Markers too are drawn over it, as on the map.
+            if st.markers.is_none() {
+                continue;
+            }
+        }
         if let Some(m) = &st.markers {
             // (Along a line, as on the map, hash marks of no width aren't drawn.)
             if !matches!(m.mark, LineMark::Hash) || w > 0.0 {
@@ -7504,6 +8160,68 @@ fn strokes_preview(p: &egui::Painter, (x0, x1): (f32, f32), y: f32, strokes: &[L
             p.line_segment([pos2(a, y), pos2(b, y)], Stroke::new(w, c32(c)));
         }
     }
+}
+
+/// A stroke's arrow along the preview's straight line from `x.0` to `x.1` at `y`, scaled by `k`: its
+/// body and head(s) as the map draws a straight arrow: filled a convex part at a time, outlined
+/// once round the whole, as the map outlines it.
+fn arrow_preview(p: &egui::Painter, a: &LineArrow, (x0, x1): (f32, f32), y: f32, k: f32, fill: egui::Color32, outline: Option<Stroke>) {
+    let (sw, w, hl, ht) = (a.start_width * k / 2.0, a.end_width * k / 2.0, (a.head_length * k).min((x1 - x0) / 2.0), a.head_thickness * k);
+    // Right of the direction is down on the screen; a half keeps its side and the line.
+    let (up, down) = match a.half {
+        ArrowHalf::Whole => (1.0, 1.0),
+        ArrowHalf::Right => (0.0, 1.0),
+        ArrowHalf::Left => (1.0, 0.0),
+    };
+    let quad = |xa: f32, ha: f32, xb: f32, hb: f32| {
+        vec![pos2(xa, y - ha * up), pos2(xb, y - hb * up), pos2(xb, y + hb * down), pos2(xa, y + ha * down)]
+    };
+    let head = |base: f32, tip: f32| vec![pos2(base, y - ht * up), pos2(tip, y), pos2(base, y + ht * down)];
+    let parts = match a.heads {
+        ArrowHeads::End => vec![quad(x0, sw, x1 - hl, w), head(x1 - hl, x1)],
+        ArrowHeads::Start => vec![head(x0 + hl, x0), quad(x0 + hl, w, x1, sw)],
+        ArrowHeads::Both => vec![head(x0 + hl, x0), quad(x0 + hl, w, x1 - hl, w), head(x1 - hl, x1)],
+    };
+    for pts in parts {
+        p.add(egui::Shape::convex_polygon(pts, fill, Stroke::NONE));
+    }
+    let Some(outline) = outline else { return };
+    // Round the whole: the upper side from the tail (or the start's tip) to the end's tip, the
+    // lower side back.
+    let (top, bottom) = (|h: f32| y - h * up, |h: f32| y + h * down);
+    let ring = match a.heads {
+        ArrowHeads::End => vec![
+            pos2(x0, top(sw)),
+            pos2(x1 - hl, top(w)),
+            pos2(x1 - hl, top(ht)),
+            pos2(x1, y),
+            pos2(x1 - hl, bottom(ht)),
+            pos2(x1 - hl, bottom(w)),
+            pos2(x0, bottom(sw)),
+        ],
+        ArrowHeads::Start => vec![
+            pos2(x0, y),
+            pos2(x0 + hl, top(ht)),
+            pos2(x0 + hl, top(w)),
+            pos2(x1, top(sw)),
+            pos2(x1, bottom(sw)),
+            pos2(x0 + hl, bottom(w)),
+            pos2(x0 + hl, bottom(ht)),
+        ],
+        ArrowHeads::Both => vec![
+            pos2(x0, y),
+            pos2(x0 + hl, top(ht)),
+            pos2(x0 + hl, top(w)),
+            pos2(x1 - hl, top(w)),
+            pos2(x1 - hl, top(ht)),
+            pos2(x1, y),
+            pos2(x1 - hl, bottom(ht)),
+            pos2(x1 - hl, bottom(w)),
+            pos2(x0 + hl, bottom(w)),
+            pos2(x0 + hl, bottom(ht)),
+        ],
+    };
+    p.add(egui::Shape::closed_line(ring, outline));
 }
 
 /// The field a point layer's markers turn by (`layer.markerRotation`): none, or one of its number
@@ -7602,16 +8320,184 @@ fn proportional_size_rows(app: &mut RustGisApp, ui: &mut Ui, id: u32, values: [f
         let most = rustgis_engine::map::symbol_by::MAX_SIZE;
         let input_label = ui.label(tl!("Sizes"));
         let resp = ui.add(pt_size(&mut small, most)).labelled_by(input_label.id);
+        let resp = Unit::SymbolPt.hint(resp);
         set(app, &resp, small < large, json!({"minSize": small}));
         ui.label(tl!("to"));
         let resp = ui.add(pt_size(&mut large, most)).labelled_by(input_label.id);
+        let resp = Unit::SymbolPt.hint(resp);
         set(app, &resp, small < large, json!({"maxSize": large}));
     });
 }
 
 /// A marker size in points, from 0 to `most`.
 fn pt_size(v: &mut f32, most: f32) -> egui::DragValue<'_> {
-    egui::DragValue::new(v).update_while_editing(false).range(0.0..=most).speed(0.5).suffix(" pt")
+    egui::DragValue::new(v).update_while_editing(false).range(0.0..=most).speed(0.5).suffix(Unit::SymbolPt.suffix())
+}
+
+/// Draft state for the Size-by / Width-by picker, with an optional cancellable background range
+/// scan so the Values fields populate with the chosen field's actual min/max instead of staying
+/// at 0-100 (#2643).
+#[derive(Clone)]
+struct SizeByDraft {
+    base: Option<rustgis_engine::map::symbol_by::SizeBy>,
+    by: rustgis_engine::map::symbol_by::SizeBy,
+    /// Weak allocation key of the layer's features when this draft's scan started, so an edit to
+    /// the layer invalidates stale scan results without holding a strong `Arc` copy.
+    rows: std::sync::Weak<rustgis_engine::data::Table>,
+    /// True once the user has typed or dragged either endpoint manually.
+    touched: bool,
+    scan: Option<std::sync::Arc<std::sync::Mutex<Option<Option<(f64, f64)>>>>>,
+    cancel: Option<std::sync::Arc<std::sync::atomic::AtomicBool>>,
+}
+
+impl SizeByDraft {
+    fn cancel_scan(&mut self) {
+        if let Some(flag) = self.cancel.take() {
+            flag.store(true, std::sync::atomic::Ordering::Relaxed);
+        }
+        self.scan = None;
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+const SIZE_BY_PARALLEL_MIN_ROWS: usize = 65_536;
+
+fn scan_numeric_chunk(column: &rustgis_engine::data::ColumnSnapshot, chunk: usize) -> (f64, f64) {
+    let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
+    column.for_each_in_chunk(chunk, |_, v| {
+        if let Some(v) = v.as_f64().filter(|v| v.is_finite()) {
+            // Normalize -0.0 to +0.0 so min/max reduction across parallel chunks matches serial
+            // output bit for bit regardless of chunk completion order.
+            let v = if v == 0.0 { 0.0 } else { v };
+            lo = lo.min(v);
+            hi = hi.max(v);
+        }
+        true
+    });
+    (lo, hi)
+}
+
+fn scan_numeric_range_with_threads(
+    column: &rustgis_engine::data::ColumnSnapshot,
+    cancel: Option<&std::sync::atomic::AtomicBool>,
+    threads: usize,
+) -> Option<(f64, f64)> {
+    use std::sync::atomic::Ordering;
+    let chunks = column.chunk_count();
+    let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
+    let mut cancelled = false;
+    #[cfg(not(target_arch = "wasm32"))]
+    let worker_count = if column.len() >= SIZE_BY_PARALLEL_MIN_ROWS && chunks > 1 { threads.min(chunks).max(1) } else { 1 };
+    #[cfg(target_arch = "wasm32")]
+    let worker_count = {
+        let _ = threads;
+        1usize
+    };
+    if worker_count <= 1 {
+        for chunk in 0..chunks {
+            if cancel.is_some_and(|c| c.load(Ordering::Relaxed)) {
+                cancelled = true;
+                break;
+            }
+            let (c_lo, c_hi) = scan_numeric_chunk(column, chunk);
+            lo = lo.min(c_lo);
+            hi = hi.max(c_hi);
+        }
+    } else {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            use std::sync::atomic::{AtomicBool, AtomicUsize};
+            let next = AtomicUsize::new(0);
+            let stopped = AtomicBool::new(false);
+            let run_worker = || -> (f64, f64) {
+                let (mut w_lo, mut w_hi) = (f64::INFINITY, f64::NEG_INFINITY);
+                loop {
+                    if stopped.load(Ordering::Relaxed) || cancel.is_some_and(|c| c.load(Ordering::Relaxed)) {
+                        stopped.store(true, Ordering::Relaxed);
+                        break;
+                    }
+                    let chunk = next.fetch_add(1, Ordering::Relaxed);
+                    if chunk >= chunks {
+                        break;
+                    }
+                    let (c_lo, c_hi) = scan_numeric_chunk(column, chunk);
+                    w_lo = w_lo.min(c_lo);
+                    w_hi = w_hi.max(c_hi);
+                }
+                (w_lo, w_hi)
+            };
+            let mut partials = Vec::with_capacity(worker_count);
+            std::thread::scope(|scope| {
+                let handles: Vec<_> = (1..worker_count)
+                    .filter_map(|_| std::thread::Builder::new().name("size-by-chunk".into()).spawn_scoped(scope, run_worker).ok())
+                    .collect();
+                partials.push(run_worker());
+                for h in handles {
+                    match h.join() {
+                        Ok(part) => partials.push(part),
+                        // A panicked worker took its chunks' range with it: end the scan as
+                        // incomplete rather than returning a silently too-narrow range.
+                        Err(_) => stopped.store(true, Ordering::Relaxed),
+                    }
+                }
+            });
+            cancelled = stopped.load(Ordering::Relaxed) || cancel.is_some_and(|c| c.load(Ordering::Relaxed));
+            for (c_lo, c_hi) in partials {
+                lo = lo.min(c_lo);
+                hi = hi.max(c_hi);
+            }
+        }
+    }
+    // Reject spans where `hi - lo` overflows to infinity (e.g. -1e308..1e308) so Size-by keeps
+    // usable 0..100 defaults rather than populating bounds `layer.sizeBy` rejects on Apply (#5064).
+    (!cancelled && lo.is_finite() && hi.is_finite() && hi > lo && (hi - lo).is_finite()).then_some((lo, hi))
+}
+
+fn scan_numeric_range(column: &rustgis_engine::data::ColumnSnapshot, cancel: Option<&std::sync::atomic::AtomicBool>) -> Option<(f64, f64)> {
+    scan_numeric_range_with_threads(column, cancel, rustgis_engine::data::threads::max())
+}
+
+type SizeByScan = (std::sync::Arc<std::sync::Mutex<Option<Option<(f64, f64)>>>>, Option<std::sync::Arc<std::sync::atomic::AtomicBool>>);
+
+fn start_size_by_scan(l: &rustgis_engine::map::Layer, field: &str, ctx: &egui::Context) -> Result<Option<SizeByScan>, String> {
+    if l.is_streamed() {
+        return Ok(None);
+    }
+    let Some(fi) = l.dataset.field_index(field) else {
+        return Ok(None);
+    };
+    let slot = std::sync::Arc::new(std::sync::Mutex::new(None));
+    // Snapshot only the single scanned column's chunks (no strong Arc<Table>, geometries, or
+    // other fields) so concurrent edits do not copy unrelated data (#2643).
+    let column = l.dataset.features.column_snapshot(fi);
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let out = slot.clone();
+        let ctx = ctx.clone();
+        let cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let stop = cancel.clone();
+        std::thread::Builder::new()
+            .name("size-by-range".into())
+            .spawn(move || {
+                let range = scan_numeric_range(&column, Some(&stop));
+                if !stop.load(std::sync::atomic::Ordering::Relaxed) {
+                    *out.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(range);
+                    ctx.request_repaint();
+                }
+            })
+            .map_err(|e| e.to_string())?;
+        Ok(Some((slot, Some(cancel))))
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = ctx;
+        if column.len() <= 8_192 {
+            *slot.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(scan_numeric_range(&column, None));
+            Ok(Some((slot, None)))
+        } else {
+            Ok(None)
+        }
+    }
 }
 
 /// The field a classified point layer's markers are sized by (`layer.sizeBy`), beside its classes'
@@ -7623,33 +8509,86 @@ fn size_by_rows(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::map::Laye
     let (most, small, large) = if lines { (MAX_SIZE, 0.5, 6.0) } else { (MAX_SIZE, 4.0, 24.0) };
     let cur = l.size_by.as_ref();
     let pending_id = egui::Id::unique(("size_by_pending", l.instance_id()));
-    let mut pending = ui.data_mut(|d| d.get_temp::<(Option<SizeBy>, SizeBy)>(pending_id));
+    let mut pending = ui.data_mut(|d| d.get_temp::<SizeByDraft>(pending_id));
+    let current_rows = l.dataset.features.allocation_key();
     // A command, undo or a completed worker supersedes a draft based on the old mapping.
-    if pending.as_ref().is_some_and(|(base, _)| base.as_ref() != cur) {
+    if pending.as_ref().is_some_and(|d| d.base.as_ref() != cur) {
+        if let Some(draft) = &mut pending {
+            draft.cancel_scan();
+        }
         pending = None;
+    }
+    // Land a finished background range scan unless the layer's features changed or the user
+    // already edited the endpoints. If the features changed, drop the stale scan, invalidate
+    // automatic bounds, and rescan.
+    if let Some(draft) = &mut pending {
+        if !draft.rows.ptr_eq(&current_rows) {
+            draft.cancel_scan();
+            draft.rows = current_rows.clone();
+            if !draft.touched {
+                draft.by.min = 0.0;
+                draft.by.max = 100.0;
+                match start_size_by_scan(l, &draft.by.field, ui.ctx()) {
+                    Ok(started) => {
+                        draft.scan = started.as_ref().map(|(s, _)| s.clone());
+                        draft.cancel = started.and_then(|(_, c)| c);
+                    }
+                    Err(e) => {
+                        app.session.notify(crate::i18n::fmt("Couldn't scan the field range: {e}", &[("e", &e)]), true);
+                    }
+                }
+            }
+        } else {
+            let found = draft.scan.as_ref().and_then(|slot| slot.lock().unwrap_or_else(std::sync::PoisonError::into_inner).take());
+            if let Some(found) = found {
+                draft.scan = None;
+                draft.cancel = None;
+                if !draft.touched
+                    && let Some((lo, hi)) = found
+                {
+                    draft.by.min = lo;
+                    draft.by.max = hi;
+                }
+            }
+        }
     }
     ui.horizontal(|ui| {
         let input_label = ui.label(if lines { tl!("Width by") } else { tl!("Size by") });
-        let selected = pending.as_ref().map(|(_, by)| by.clone()).or_else(|| cur.cloned());
+        let selected = pending.as_ref().map(|d| d.by.clone()).or_else(|| cur.cloned());
         let shown = selected.as_ref().map_or_else(|| tl!("None").to_string(), |s| s.field.clone());
         egui::ComboBox::from_id_salt(("size_by", l.id))
             .selected_text(shown)
             .show_ui(ui, |ui| {
                 if ui.selectable_label(selected.is_none(), tl!("None")).clicked() {
+                    if let Some(draft) = &mut pending {
+                        draft.cancel_scan();
+                    }
                     pending = None;
                     if cur.is_some() {
                         let _ = app.run("layer.sizeBy", json!({"layer": l.id, "field": null}));
                     }
                 }
                 for f in l.dataset.fields.iter().filter(|f| f.ty.is_numeric()) {
-                    let on = pending.as_ref().map(|(_, by)| by).or(cur).is_some_and(|s| s.field == f.name);
+                    let on = pending.as_ref().map(|d| &d.by).or(cur).is_some_and(|s| s.field == f.name);
                     if ui.selectable_label(on, &f.name).clicked() && !on {
+                        if let Some(draft) = &mut pending {
+                            draft.cancel_scan();
+                        }
                         pending = if cur.is_some_and(|by| by.field == f.name) {
                             None
                         } else {
-                            Some((
-                                cur.cloned(),
-                                SizeBy {
+                            let started = match start_size_by_scan(l, &f.name, ui.ctx()) {
+                                Ok(s) => s,
+                                Err(e) => {
+                                    app.session.notify(crate::i18n::fmt("Couldn't scan the field range: {e}", &[("e", &e)]), true);
+                                    None
+                                }
+                            };
+                            let scan = started.as_ref().map(|(s, _)| s.clone());
+                            let cancel = started.and_then(|(_, c)| c);
+                            Some(SizeByDraft {
+                                base: cur.cloned(),
+                                by: SizeBy {
                                     field: f.name.clone(),
                                     min: 0.0,
                                     max: 100.0,
@@ -7657,7 +8596,11 @@ fn size_by_rows(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::map::Laye
                                     max_size: cur.map_or(large, |by| by.max_size),
                                     scaling: cur.map_or(if lines { SizeScaling::Radius } else { SizeScaling::Area }, |by| by.scaling),
                                 },
-                            ))
+                                rows: current_rows.clone(),
+                                touched: false,
+                                scan,
+                                cancel,
+                            })
                         };
                     }
                 }
@@ -7671,8 +8614,8 @@ fn size_by_rows(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::map::Laye
             .labelled_by(input_label.id);
     });
     let is_pending = pending.is_some();
-    let Some(mut by) = pending.as_ref().map(|(_, by)| by.clone()).or_else(|| cur.cloned()) else {
-        ui.data_mut(|d| d.remove::<(Option<SizeBy>, SizeBy)>(pending_id));
+    let Some(mut by) = pending.as_ref().map(|d| d.by.clone()).or_else(|| cur.cloned()) else {
+        ui.data_mut(|d| d.remove::<SizeByDraft>(pending_id));
         return;
     };
     let field = by.field.clone();
@@ -7686,12 +8629,19 @@ fn size_by_rows(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::map::Laye
             let _ = app.run("layer.sizeBy", params);
         }
     };
+    let mut touched = pending.as_ref().is_some_and(|d| d.touched);
     ui.horizontal(|ui| {
         let input_label = ui.label(tl!("Values"));
         let resp = ui.add(egui::DragValue::new(&mut by.min).update_while_editing(false).speed(0.1)).labelled_by(input_label.id);
+        if is_pending && resp.changed() {
+            touched = true;
+        }
         set(app, &resp, json!({"min": by.min}));
         ui.label(tl!("to"));
         let resp = ui.add(egui::DragValue::new(&mut by.max).update_while_editing(false).speed(0.1)).labelled_by(input_label.id);
+        if is_pending && resp.changed() {
+            touched = true;
+        }
         set(app, &resp, json!({"max": by.max}));
     });
     ui.horizontal(|ui| {
@@ -7702,9 +8652,10 @@ fn size_by_rows(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::map::Laye
                     .update_while_editing(false)
                     .range(0.0..=most)
                     .speed(if lines { 0.1 } else { 1.0 })
-                    .suffix(" pt"),
+                    .suffix(Unit::SymbolPt.suffix()),
             )
             .labelled_by(input_label.id);
+        let resp = Unit::SymbolPt.hint(resp);
         set(app, &resp, json!({"minSize": by.min_size}));
         ui.label(tl!("to"));
         let resp = ui
@@ -7713,9 +8664,10 @@ fn size_by_rows(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::map::Laye
                     .update_while_editing(false)
                     .range(0.0..=most)
                     .speed(if lines { 0.1 } else { 1.0 })
-                    .suffix(" pt"),
+                    .suffix(Unit::SymbolPt.suffix()),
             )
             .labelled_by(input_label.id);
+        let resp = Unit::SymbolPt.hint(resp);
         set(app, &resp, json!({"maxSize": by.max_size}));
     });
     ui.horizontal(|ui| {
@@ -7762,7 +8714,11 @@ fn size_by_rows(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::map::Laye
             {
                 keep_pending = false;
             }
-            if ui.add_enabled(by.min.is_finite() && by.max.is_finite() && by.max > by.min, egui::Button::new(tl!("Apply"))).clicked() {
+            let scan_pending = !touched && pending.as_ref().is_some_and(|d| d.scan.is_some());
+            if ui
+                .add_enabled(!scan_pending && by.min.is_finite() && by.max.is_finite() && by.max > by.min, egui::Button::new(tl!("Apply")))
+                .clicked()
+            {
                 let _ = app.run(
                     "layer.sizeBy",
                     json!({"layer": l.id, "field": by.field, "min": by.min, "max": by.max,
@@ -7776,9 +8732,16 @@ fn size_by_rows(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::map::Laye
     }
     ui.data_mut(|d| {
         if keep_pending {
-            d.insert_temp(pending_id, (cur.cloned(), by));
+            let (scan, cancel, rows) = match pending {
+                Some(p) => (p.scan, p.cancel, p.rows),
+                None => (None, None, current_rows),
+            };
+            d.insert_temp(pending_id, SizeByDraft { base: cur.cloned(), by, rows, touched, scan, cancel });
         } else {
-            d.remove::<(Option<SizeBy>, SizeBy)>(pending_id);
+            if let Some(mut p) = pending {
+                p.cancel_scan();
+            }
+            d.remove::<SizeByDraft>(pending_id);
         }
     });
 }
@@ -7880,7 +8843,9 @@ pub(crate) fn expression_box(
         .inner;
     // Check syntax and fields while typing; the applying command validates area values once.
     let text = buf.trim();
-    let error = (text != cur.trim() && !text.is_empty()).then(|| rustgis_engine::data::query::parse_fields(text, ds).err()).flatten();
+    let error = (text != cur.trim() && !text.is_empty())
+        .then(|| rustgis_engine::data::query::parse_fields_with_diagnostics(text, ds).err())
+        .flatten();
     let mut apply = None;
     if r.lost_focus() {
         ui.data_mut(|d| d.remove::<(String, String)>(typing));
@@ -7900,7 +8865,7 @@ pub(crate) fn expression_box(
     // Not while a word is still being chosen from the list (`pop_`, with `pop_est` offered).
     let shown = (focused || r.lost_focus() || kept.is_some()) && !crate::exprcomplete::offering(ui, id);
     if let Some(e) = error.filter(|_| shown) {
-        ui.label(egui::RichText::new(crate::i18n::fmt("Invalid: {error}", &[("error", &e)])).small().color(t.red));
+        ui.push_id(id.with("diagnostic"), |ui| crate::diagnosticlog::invalid_expression(ui, &e, t));
     }
     apply
 }
@@ -8060,10 +9025,16 @@ fn line_strokes_editor(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::ma
                     }
                 });
             });
+            // What the rows sent this frame: each row's change is the fields it changed from the
+            // frame's stroke, laid over what rows before it sent, so two rows committed in one
+            // frame (a typed width and a click on Curved) both keep theirs.
+            let sent = std::cell::Cell::new(st);
             let set = |app: &mut RustGisApp, new: LineStroke| {
+                let merged = stroke_changes(sent.get(), st, new);
+                sent.set(merged);
                 let mut next = strokes.clone();
                 if let Some(slot) = next.get_mut(i) {
-                    *slot = new;
+                    *slot = merged;
                 }
                 set_strokes(app, class, &next);
             };
@@ -8072,29 +9043,35 @@ fn line_strokes_editor(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::ma
                 // A point's marks are markers.
                 if !points {
                     let input_label = ui.label(tl!("Draw"));
-                    let kind = |st: &LineStroke| match st.markers.map(|m| m.mark) {
-                        None => tl!("Line"),
-                        Some(LineMark::Hash) => tl!("Hash marks"),
-                        Some(LineMark::Marker(_)) => tl!("Markers"),
+                    let kind = |st: &LineStroke| match (st.markers.map(|m| m.mark), st.arrow) {
+                        (None, Some(_)) => tl!("Arrow"),
+                        (None, None) => tl!("Line"),
+                        (Some(LineMark::Hash), _) => tl!("Hash marks"),
+                        (Some(LineMark::Marker(_)), _) => tl!("Markers"),
                     };
                     egui::ComboBox::from_id_salt(("stroke_draw", i))
                         .selected_text(kind(&st))
                         .show_ui(ui, |ui| {
-                            let line = LineStroke { markers: None, ..st };
+                            let line = LineStroke { markers: None, arrow: None, ..st };
                             let markers = LineStroke {
                                 markers: Some(LineMarkers { mark: LineMark::Marker(Marker::Circle), ..st.markers.unwrap_or_default() }),
+                                arrow: None,
                                 ..st
                             };
-                            let hash =
-                                LineStroke { markers: Some(LineMarkers { mark: LineMark::Hash, ..st.markers.unwrap_or_default() }), ..st };
-                            for option in [line, markers, hash] {
+                            let hash = LineStroke {
+                                markers: Some(LineMarkers { mark: LineMark::Hash, ..st.markers.unwrap_or_default() }),
+                                arrow: None,
+                                ..st
+                            };
+                            let arrow = LineStroke { markers: None, arrow: Some(st.arrow.unwrap_or_default()), ..st };
+                            for option in [line, markers, hash, arrow] {
                                 if ui.selectable_label(kind(&option) == kind(&st), kind(&option)).clicked() && kind(&option) != kind(&st) {
                                     set(app, option);
                                 }
                             }
                         })
                         .response
-                        .on_hover_text(tl!("A line, or markers or hash marks along it"))
+                        .on_hover_text(tl!("A line, markers or hash marks along it, or an arrow"))
                         .labelled_by(input_label.id);
                     ui.end_row();
                 }
@@ -8115,9 +9092,12 @@ fn line_strokes_editor(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::ma
                 ui.label(tl!("Width"));
                 ui.horizontal(|ui| {
                     let mut ww = w;
-                    let drag =
-                        egui::DragValue::new(&mut ww).update_while_editing(false).range(0.0..=MAX_STROKE_WIDTH).speed(0.05).suffix(" pt");
-                    let resp = ui.add_enabled(st.width.is_some(), drag).on_hover_text(tl!("Width"));
+                    let drag = egui::DragValue::new(&mut ww)
+                        .update_while_editing(false)
+                        .range(0.0..=MAX_STROKE_WIDTH)
+                        .speed(0.05)
+                        .suffix(Unit::SymbolPt.suffix());
+                    let resp = Unit::SymbolPt.hint_with(ui.add_enabled(st.width.is_some(), drag), tl!("Width"));
                     if crate::widgets::changed(&resp) {
                         crate::widgets::one_step_per_press(app, &resp);
                         set(app, LineStroke { width: Some(ww), ..st });
@@ -8134,21 +9114,27 @@ fn line_strokes_editor(app: &mut RustGisApp, ui: &mut Ui, l: &rustgis_engine::ma
                     .update_while_editing(false)
                     .range(-MAX_STROKE_OFFSET..=MAX_STROKE_OFFSET)
                     .speed(0.05)
-                    .suffix(" pt");
+                    .suffix(Unit::SymbolPt.suffix());
                 let tip = if points {
                     tl!("Shifts the mark below the point (above when negative)")
                 } else {
                     tl!("Shifts the stroke sideways: positive to the right of the line's direction, negative to the left")
                 };
-                let resp = ui.add(drag).on_hover_text(tip);
+                let resp = Unit::SymbolPt.hint_with(ui.add(drag), tip);
                 if crate::widgets::changed(&resp) {
                     crate::widgets::one_step_per_press(app, &resp);
                     set(app, LineStroke { offset: off, ..st });
                 }
                 ui.end_row();
-                if let Some(m) = st.markers {
-                    if marker_rows(app, ui, i, st, m, points, &set) {
+                if st.markers.is_some() || st.arrow.is_some() {
+                    if let Some(m) = st.markers
+                        && marker_rows(app, ui, i, st, m, points, &set)
+                    {
                         crate::markerpick::pick(app, stroke_image(l.id, class, &strokes, i));
+                    }
+                    // Beside markers too (a file or a command may give a stroke both).
+                    if let Some(a) = st.arrow {
+                        arrow_rows(app, ui, i, st, a, &set);
                     }
                 } else {
                     let input_label = ui.label(tl!("Cap"));
@@ -8359,6 +9345,28 @@ fn history_menu(app: &mut RustGisApp, ui: &mut Ui, i: usize, h: &rustgis_engine:
     }
 }
 
+/// Writes the history script to the path picked, and says it opens the saved project.
+#[cfg(not(target_arch = "wasm32"))]
+fn history_script_saved(app: &mut RustGisApp, picked: Option<String>, bytes: Vec<u8>) -> Result<Value, String> {
+    let Some(path) = picked else { return Ok(Value::Null) };
+    if let Err(e) = rustgis_engine::data::io::write_atomic(std::path::Path::new(&path), &bytes) {
+        app.session.notify(e.to_string(), true);
+        return Ok(Value::Null);
+    }
+    app.session.notify(crate::i18n::fmt("Saved {path}", &[("path", &path)]), false);
+    // The script opens the project's saved file, which lacks what changed since.
+    if app.session.dirty() || app.session.path.is_none() {
+        app.session.notify(tl!("Save the project too: the script opens its saved file, without changes made since."), false);
+    }
+    Ok(Value::Null)
+}
+
+/// Asks where to save the history script on the desktop.
+#[cfg(not(target_arch = "wasm32"))]
+fn ask_history_script_path(app: &mut RustGisApp, name: &str, bytes: Vec<u8>) -> Result<Value, String> {
+    app.ask_save(name, &["py"], tl!("Python script"), move |app, picked| history_script_saved(app, picked, bytes))
+}
+
 /// Saves the history as a Python script (#539): downloaded in the browser, else where the user
 /// picks.
 fn save_history_script(app: &mut RustGisApp) {
@@ -8368,18 +9376,15 @@ fn save_history_script(app: &mut RustGisApp) {
             let bytes = v["text"].as_str().unwrap_or("").as_bytes().to_vec();
             if app.services.download.is_some() {
                 app.download_bytes(&name, bytes);
-            } else if let Some(path) = crate::dialogs::pick_save(&name, &["py"], tl!("Python script")) {
-                match rustgis_engine::data::io::write_atomic(std::path::Path::new(&path), &bytes) {
-                    Ok(()) => app.session.notify(crate::i18n::fmt("Saved {path}", &[("path", &path)]), false),
-                    Err(e) => return app.session.notify(e.to_string(), true),
+                // The script opens the project's saved file, which lacks what changed since.
+                if app.session.dirty() || app.session.path.is_none() {
+                    app.session.notify(tl!("Save the project too: the script opens its saved file, without changes made since."), false);
                 }
             } else {
-                // Cancelled: nothing was saved.
-                return;
-            }
-            // The script opens the project's saved file, which lacks what changed since.
-            if app.session.dirty() || app.session.path.is_none() {
-                app.session.notify(tl!("Save the project too: the script opens its saved file, without changes made since."), false);
+                #[cfg(not(target_arch = "wasm32"))]
+                let _ = ask_history_script_path(app, &name, bytes);
+                #[cfg(target_arch = "wasm32")]
+                let _ = (name, bytes);
             }
         }
         Err(e) => app.session.notify(e, true),
@@ -8519,17 +9524,25 @@ fn rows_source(rl: &rustgis_engine::map::RasterLayer) -> Vec<(&'static str, Stri
     ]
 }
 
+/// What a raster layer whose pixels are on their way ([`RasterLayer::loading`]) shows meanwhile:
+/// its overview read in place, or its file read off the window as its project opened.
+///
+/// [`RasterLayer::loading`]: rustgis_engine::map::RasterLayer::loading
+pub(crate) fn raster_reading(rl: &rustgis_engine::map::RasterLayer) -> &'static str {
+    if rl.reads_in_place() { tl!("Reading in place…") } else { tl!("Reading the file…") }
+}
+
 fn raster_details(ui: &mut Ui, rl: &rustgis_engine::map::RasterLayer, t: &Tokens) {
     let Some(d) = &rl.data else {
-        // Read in place, its overview is on its way until it lands, or fails (said why).
+        // Its pixels are on their way until they land, or fail (said why).
         match &rl.error {
-            None if rl.reads_in_place() => {
-                ui.label(egui::RichText::new(tl!("Reading in place…")).color(t.text_dim));
+            None if rl.loading() => {
+                ui.label(egui::RichText::new(raster_reading(rl)).color(t.text_dim));
             }
             error => {
                 ui.label(egui::RichText::new(tl!("The raster's data couldn't be read.")).color(t.red));
                 if let Some(e) = error {
-                    ui.label(egui::RichText::new(e).size(11.0));
+                    crate::diagnosticlog::error_line(ui, e, |text| text.size(11.0));
                 }
             }
         }
@@ -8682,12 +9695,12 @@ mod relief_row {
 }
 
 fn raster_symbology(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, t: &Tokens) {
-    ui.label(egui::RichText::new(&l.name).font(semibold(14.0)));
+    ui.label(egui::RichText::new(crate::i18n::shaped(&l.name)).font(semibold(14.0)));
     let Some(rl) = l.raster.clone() else { return };
     let Some(d) = rl.data.clone() else {
-        // Read in place, its overview is on its way until it lands, or fails (as Details says).
-        if rl.error.is_none() && rl.reads_in_place() {
-            ui.label(egui::RichText::new(tl!("Reading in place…")).color(t.text_dim));
+        // Its pixels are on their way until they land, or fail (as Details says).
+        if rl.loading() {
+            ui.label(egui::RichText::new(raster_reading(&rl)).color(t.text_dim));
         } else {
             ui.label(egui::RichText::new(tl!("The raster's data couldn't be read.")).color(t.red));
         }
@@ -8782,7 +9795,8 @@ fn raster_symbology(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, t: &Tokens) {
             }
         }
         RasterRenderer::Classify { band, method, ramp, breaks, classes, .. } => {
-            let k = if *classes > 0 { *classes } else { breaks.len() };
+            // Older projects kept only the breaks. With none, use one class as a mask change does.
+            let k = if *classes > 0 { *classes } else { breaks.len().max(1) };
             let (m, r) = (*method, ramp.name().to_string());
             let manual = m == ClassMethod::Manual;
             // Manual bounds go to another band without the one that closed them at this band's
@@ -8830,7 +9844,9 @@ fn raster_symbology(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, t: &Tokens) {
                 ui.horizontal(|ui| {
                     let input_label = ui.label(tl!("Classes"));
                     let mut kk = k;
-                    let resp = ui.add(egui::DragValue::new(&mut kk).update_while_editing(false).range(1..=32)).labelled_by(input_label.id);
+                    // Keep an oversized saved count in range even on focus loss. The command checks edits.
+                    let count = egui::DragValue::new(&mut kk).update_while_editing(false).range(1..=32.max(k));
+                    let resp = ui.add(count).labelled_by(input_label.id);
                     if crate::widgets::changed(&resp) {
                         crate::widgets::one_step_per_press(app, &resp);
                         let _ =
@@ -8871,6 +9887,9 @@ fn raster_symbology(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, t: &Tokens) {
             sun_color,
             shadow_color,
             adapt,
+            // Set by the command (#4000); the panel has no row for it yet, and its edits leave it as it is.
+            z_adjust: _,
+            tones: _,
         } => {
             use rustgis_engine::map::shadow::{SOFT_EDGE_MAX, SOFT_EDGE_MIN, soft_edge};
             let (az, alt, zf, sh, sk, fl) = (*azimuth, *altitude, *z_factor, *shadow, *sky, *fill);
@@ -9053,6 +10072,8 @@ fn raster_symbology(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, t: &Tokens) {
                     if tint {
                         p["ramp"] = json!("Terrain");
                         p["grey"] = json!(false);
+                        // A ramp colors the relief as tones do: it takes over.
+                        p["tones"] = Value::Null;
                     } else {
                         p["grey"] = json!(true);
                     }
@@ -9526,7 +10547,13 @@ fn coloured_light(
         .changed()
     {
         let (sun, shadow) = if on { (json!("#FFFBF3"), json!("#95A7BB")) } else { (Value::Null, Value::Null) };
-        send(app, &[("sunColor", sun), ("shadowColor", shadow)]);
+        // A light color colors the relief as tones do: turned on, it takes over.
+        let tones = Value::Null;
+        if on {
+            send(app, &[("sunColor", sun), ("shadowColor", shadow), ("tones", tones)]);
+        } else {
+            send(app, &[("sunColor", sun), ("shadowColor", shadow)]);
+        }
     }
     if !on {
         return;
@@ -10034,6 +11061,33 @@ pub(crate) fn layout_menu(app: &mut RustGisApp, ui: &mut Ui, n: &str) {
 pub(crate) mod tests {
     use super::*;
 
+    #[test]
+    fn lidar_grid_leaves_the_reference_optional_even_with_an_active_raster() {
+        use rustgis_engine::data::raster::{ColorHint, Crs, GeoTransform, Raster};
+        let mut app = RustGisApp::with_sample();
+        let gt = GeoTransform { origin_x: 0., origin_y: 1., pixel_width: 1., pixel_height: -1. };
+        let r = Raster::new("dem", 1, 1, vec![vec![1.]], gt, Crs::Epsg(32618), None, ColorHint::Gray, "Float32").unwrap();
+        let id = app.session.map_mut().add_raster("dem", rustgis_engine::map::RasterLayer::from_path(r, "dem.tif"));
+        app.session.active_layer = Some(id);
+        app.run("ui.gp.open", json!({"tool": "lidarGrid"})).unwrap();
+        let input = app.session.map().layer_by_name(&app.gp.values["input"]).unwrap();
+        assert_eq!(input.geometry_type(), GeometryType::Point);
+        assert!(!app.gp.values.contains_key("grid"));
+    }
+
+    /// Two rows of the stroke editor committed in one frame both keep theirs: each change is the
+    /// fields it changed from the frame's stroke, laid over what was sent before it.
+    #[test]
+    fn a_strokes_rows_committed_in_one_frame_both_keep_theirs() {
+        let was = LineStroke { width: Some(1.0), arrow: Some(LineArrow::default()), ..LineStroke::default() };
+        let wider = LineStroke { width: Some(3.0), ..was };
+        let sent = stroke_changes(was, was, wider);
+        let curved = LineStroke { arrow: Some(LineArrow { curved: !LineArrow::default().curved, ..LineArrow::default() }), ..was };
+        let both = stroke_changes(sent, was, curved);
+        assert_eq!(both.width, Some(3.0));
+        assert_eq!(both.arrow.map(|a| a.curved), Some(!LineArrow::default().curved));
+    }
+
     /// Rock is stored as opaque RGB: its real picker must not expose an alpha control whose
     /// premultiplied channels would turn black at zero. RGB edits still use the command/Undo path.
     #[test]
@@ -10151,6 +11205,47 @@ pub(crate) mod tests {
         assert_eq!(shown, "(linked, changed on disk)");
         assert!(detail.ends_with("\nChanged on disk."), "{detail}");
         assert_eq!(tint, Some(false));
+    }
+
+    /// A layer name is kept in logical order and painted in display form in a right-to-left
+    /// interface (#3329).
+    #[test]
+    fn a_layer_name_is_painted_in_display_form() {
+        let fa = crate::i18n::Lang::from_code("fa").unwrap();
+        let text = "بافر 500 m";
+        let mut app = RustGisApp::with_sample();
+        app.run("layer.rename", serde_json::json!({"layer": "Cities", "name": text})).unwrap();
+        let mut fonts = false;
+        let mut h = egui_kittest::Harness::builder().with_size(vec2(300.0, 700.0)).build_ui_state(
+            move |ui, app: &mut RustGisApp| {
+                // No Persian font is needed to read what is painted.
+                ui.ctx().set_missing_glyph_policy(egui::MissingGlyphPolicy::Tofu);
+                if !fonts {
+                    crate::theme::install_fonts(ui.ctx(), &[], None);
+                    fonts = true;
+                    return;
+                }
+                crate::i18n::set_current(fa);
+                contents(app, ui, &Tokens::light());
+                crate::i18n::set_current(crate::i18n::Lang::EN);
+            },
+            app,
+        );
+        h.run_steps(3);
+        let painted: Vec<&str> = h
+            .output()
+            .shapes
+            .iter()
+            .filter_map(|s| match &s.shape {
+                egui::Shape::Text(t) => Some(t.galley.text()),
+                _ => None,
+            })
+            .collect();
+        crate::i18n::set_current(fa);
+        let shown = crate::i18n::shaped(text);
+        crate::i18n::set_current(crate::i18n::Lang::EN);
+        assert_ne!(shown, text);
+        assert!(painted.contains(&shown.as_str()) && !painted.contains(&text), "{painted:?}");
     }
 
     /// A right-click on the map's entry at the top of the layer list opens the map's menu, whose
@@ -10763,6 +11858,31 @@ pub(crate) mod tests {
         ));
     }
 
+    #[test]
+    fn the_form_keeps_invalid_snap_distances_for_validation() {
+        for tool in ["traceNetwork", "serviceArea", "odCostMatrix"] {
+            let snap = |v| tool_form_number(tool, "snapDistance", v);
+            for text in ["NaN", "inf", "-inf", "1e400", "abc"] {
+                assert_eq!(snap(text), json!(text), "{tool}");
+            }
+            assert_eq!(snap("0"), json!(0.0));
+            assert_eq!(snap(" 12.5 "), json!(12.5));
+        }
+        assert_eq!(tool_form_number("odCostMatrix", "cutoff", "NaN"), Value::Null);
+        assert_eq!(tool_form_number("plugin.example", "snapDistance", "inf"), Value::Null);
+    }
+
+    #[test]
+    fn trace_network_starts_without_barriers() {
+        let mut app = RustGisApp::with_sample();
+        app.session.active_layer = app.session.map().layer_by_name("Cities").map(|l| l.id);
+        app.run("ui.gp.open", json!({"tool":"traceNetwork"})).unwrap();
+        assert_eq!(app.gp.values.get("starts").map(String::as_str), Some("Cities"));
+        assert!(!app.gp.values.contains_key("barriers"));
+        let layer = app.session.map().layer_by_name(&app.gp.values["network"]).unwrap();
+        assert_eq!(layer.geometry_type(), GeometryType::Polyline);
+    }
+
     /// An external tool's optional layer inputs stay empty until they're picked, and its required
     /// ones start at the active layer; a built-in tool's optional one still follows it (#1517).
     #[cfg(not(target_arch = "wasm32"))]
@@ -10954,6 +12074,78 @@ pub(crate) mod tests {
         assert_eq!((&steps[0].params["tool"], &steps[0].params["params"]["input"]), (&json!("buffer"), &json!("Cities")));
     }
 
+    /// A tool's coded failure says its cause in plain words in the Failed box, the whole message
+    /// under Technical details; an uncoded failure is shown as it is.
+    #[test]
+    fn a_coded_tool_failure_says_its_cause_without_the_code() {
+        use egui_kittest::kittest::Queryable;
+        let coded = "[error.memory-budget-exceeded] Trace Network: too many points. Select fewer points";
+        for (message, shown, details) in [
+            (coded, "Trace Network: too many points. Select fewer points", true),
+            ("Buffer: no layer named Rivers", "Buffer: no layer named Rivers", false),
+        ] {
+            let mut app = RustGisApp::with_sample();
+            let _ = app.run("ui.gp.open", json!({"tool": "buffer"}));
+            app.gp.last = Some((false, vec![message.to_string()]));
+            let mut fonts = false;
+            let mut h = egui_kittest::Harness::builder().with_size(egui::vec2(420.0, 1000.0)).build_ui_state(
+                move |ui, app: &mut RustGisApp| {
+                    if !fonts {
+                        crate::theme::install_fonts(ui.ctx(), &[], None);
+                        fonts = true;
+                        return;
+                    }
+                    geoprocessing(app, ui, &Tokens::light());
+                },
+                app,
+            );
+            h.run();
+            assert!(h.query_by_label(shown).is_some(), "{message}");
+            assert!(h.query_by_label_contains("[error.").is_none(), "{message}");
+            assert_eq!(h.query_by_label("Technical details").is_some(), details, "{message}");
+        }
+    }
+
+    /// A layer row's tip says a coded read error by its cause, and an uncoded one as it is.
+    #[test]
+    fn a_layer_tip_says_a_coded_read_error_by_its_cause() {
+        assert_eq!(tip_cause("[error.file-not-found] /data/dem.tif: i/o: No such file"), "Couldn't find dem.tif.");
+        let denied = rustgis_engine::data::DataError::from(std::io::Error::new(
+            std::io::ErrorKind::PermissionDenied,
+            "Permission denied (os error 13)",
+        ))
+        .with_context("/data/dem.tif");
+        assert_eq!(tip_cause(&denied), "The system refused access to dem.tif.");
+        let ambiguous = "[error.file-not-found] /tmp/i: i/o: terrain.tif: i/o: No such file";
+        let meaning = rustgis_engine::data::error::ErrorCode::FileNotFound.spec().meaning;
+        assert_eq!(tip_cause(ambiguous), format!("/tmp/i: i/o: terrain.tif: {meaning}"));
+        assert_eq!(tip_cause("GeoTIFF: format error"), "GeoTIFF: format error");
+    }
+
+    /// A background tool that fails once another tool's form is open is said once: `gp.finish`
+    /// says it as it lands, with its code, so the pane adds no second notice of the same failure.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn a_tool_failing_under_another_form_is_said_once() {
+        let mut app = RustGisApp::with_sample();
+        let _ = app.run("ui.gp.open", json!({"tool": "buffer"}));
+        let ctx = egui::Context::default();
+        start_tool_run(&mut app, "buffer", &json!({"input": "Cities", "distance": "abc"}), &ctx);
+        assert!(app.gp.tool_run.is_some(), "{:?}", app.gp.last);
+        let _ = app.run("ui.gp.open", json!({"tool": "clip"}));
+        let mark = app.session.notice_mark();
+        let end = std::time::Instant::now() + std::time::Duration::from_secs(60);
+        while app.gp.tool_run.is_some() {
+            assert!(std::time::Instant::now() < end, "the run never landed");
+            std::thread::sleep(std::time::Duration::from_millis(10)); // test-wait: the background tool lands
+            poll_tool_run(&mut app, &ctx);
+        }
+        let errors: Vec<_> = app.session.notices_since(mark).iter().filter(|n| n.error).map(|n| n.text.clone()).collect();
+        assert_eq!(errors.len(), 1, "{errors:?}");
+        assert!(errors[0].starts_with("[error.invalid-parameter] "), "{errors:?}");
+        assert!(app.gp.last.is_none(), "not under the other tool's form");
+    }
+
     /// The tool running stays in view, with its Cancel button, when the pane goes back to the
     /// list of tools.
     #[cfg(not(target_arch = "wasm32"))]
@@ -10982,6 +12174,77 @@ pub(crate) mod tests {
         h.get_by_label("Cancel").click();
         h.run_steps(2);
         assert!(control.is_cancelled());
+    }
+
+    /// A shell without the Tools pane (the phone) shows a running tool's name, progress and
+    /// Cancel in its busy strip.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn a_tool_run_shows_in_the_shell_busy_strip_and_cancels() {
+        use egui_kittest::kittest::Queryable;
+        fn noop(_: &mut RustGisApp, _: &mut egui::Ui) {}
+        let mut app = RustGisApp::with_sample();
+        app.chrome = Some(noop);
+        let run = rustgis_engine::cmd::gp::tool_start(&mut app.session, "checkGeometry", &json!({"input": "Cities"})).unwrap();
+        let control = rustgis_engine::analysis::control::Control::stoppable();
+        app.gp.tool_run = Some(ToolJob { id: run.id, tool: run.tool, slot: crate::Slot::default(), control: control.clone() });
+        assert!(app.background_busy());
+        let mut fonts = false;
+        let mut h = egui_kittest::Harness::builder().with_size(egui::vec2(420.0, 120.0)).build_ui_state(
+            move |ui, app: &mut RustGisApp| {
+                if !fonts {
+                    crate::theme::install_fonts(ui.ctx(), &[], None);
+                    fonts = true;
+                    return;
+                }
+                ui.horizontal_centered(|ui| app.background_status(ui));
+            },
+            app,
+        );
+        // Its spinner keeps repainting: steps, not run.
+        h.run_steps(3);
+        assert!(h.query_by_label("Check Geometry").is_some());
+        h.get_by_label("Cancel").click();
+        h.run_steps(2);
+        assert!(control.is_cancelled());
+    }
+
+    /// Starting a tool from Needs attention while a plugin tool runs refuses the second run and
+    /// notifies in a shell interface.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn check_again_in_a_shell_warns_while_a_plugin_tool_runs() {
+        fn noop(_: &mut RustGisApp, _: &mut egui::Ui) {}
+        let mut app = RustGisApp::with_sample();
+        app.chrome = Some(noop);
+        app.gp.plugin_run = Some(PluginJob {
+            id: 1,
+            tool: "plugin.demo",
+            slot: crate::Slot::default(),
+            control: std::sync::Arc::new(rustgis_engine::plugins::tools::Control::default()),
+        });
+        let mark = app.session.notice_mark();
+        let ctx = egui::Context::default();
+        run_tool_now(&mut app, "checkGeometry", json!({"input": "Cities"}), &ctx);
+        assert!(app.gp.tool_run.is_none());
+        let errors: Vec<&str> = app.session.notices_since(mark).iter().filter(|n| n.error).map(|n| n.text.as_str()).collect();
+        assert_eq!(errors, ["Another tool is running. Try again when it has finished."]);
+    }
+
+    /// A tool finishing while a shell interface hides the desktop Tools pane notifies instead of
+    /// writing into a hidden form's result slot.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn a_tool_finishing_under_a_shell_notifies_even_with_its_desktop_form_open() {
+        fn noop(_: &mut RustGisApp, _: &mut egui::Ui) {}
+        let mut app = RustGisApp::with_sample();
+        app.chrome = Some(noop);
+        app.gp.tool = Some("checkGeometry");
+        let mark = app.session.notice_mark();
+        finished(&mut app, "checkGeometry", Err("layer missing".into()), mark);
+        assert!(app.gp.last.is_none());
+        let errors: Vec<&str> = app.session.notices_since(mark).iter().filter(|n| n.error).map(|n| n.text.as_str()).collect();
+        assert_eq!(errors, ["layer missing"]);
     }
 
     #[test]
@@ -12127,7 +13390,17 @@ pub(crate) mod tests {
             h.query_all_by_role(egui::accesskit::Role::ComboBox).find(|n| n.value().as_deref() == Some("None")).unwrap().click();
             h.run_steps(3);
             h.get_by_label("pop_max").click();
-            h.run_steps(3);
+            let pending_id = egui::Id::unique(("size_by_pending", h.state().session.map().layer(id).unwrap().instance_id()));
+            let end = std::time::Instant::now() + std::time::Duration::from_secs(10);
+            loop {
+                h.step();
+                if h.ctx.data(|d| d.get_temp::<SizeByDraft>(pending_id)).is_some_and(|d| d.scan.is_none()) {
+                    break;
+                }
+                assert!(std::time::Instant::now() < end, "size-by range scan never finished");
+                std::thread::sleep(std::time::Duration::from_millis(5)); // test-wait: background size-by range scan lands asynchronously
+            }
+            h.run_steps(2);
             let bounds: Vec<_> = h.query_all_by_label("Values").filter_map(|n| n.value()).collect();
             assert_eq!(bounds, ["0.0", "100.0"]);
             assert!(h.state().session.map().layer(id).unwrap().size_by.is_none());
@@ -12305,6 +13578,77 @@ pub(crate) mod tests {
         assert_eq!(choice(&h).as_deref(), Some("64"));
     }
 
+    /// A style imported with more classes than the pane can create still lets its Method choice
+    /// reclassify the layer, at the same upper bound as the adjacent Classes control.
+    #[test]
+    fn the_graduated_method_choice_bounds_an_imported_class_count() {
+        use egui::accesskit::Role;
+        use egui_kittest::kittest::Queryable;
+
+        let mut app = RustGisApp::with_sample();
+        let id = layer(&app, "Countries");
+        app.session.active_layer = Some(id);
+        app.run("layer.symbology", json!({"layer": id, "type": "graduated", "field": "pop_est", "method": "equalInterval", "classes": 12}))
+            .unwrap();
+        let Renderer::Graduated { breaks, symbols, classes, .. } = &mut app.session.map_mut().layer_mut(id).unwrap().renderer else {
+            panic!("graduated renderer expected");
+        };
+        // An imported style that remembers 20 classes over 11 bounds: Manual keeps the 11.
+        breaks.remove(1);
+        symbols.remove(1);
+        *classes = 20;
+        assert_eq!(breaks.len(), 11);
+        let kept = breaks.clone();
+        assert_eq!(graduated_pane_class_count(&app.session.map().layer(id).unwrap().renderer), 12);
+        let mut fonts = false;
+        let mut h = egui_kittest::Harness::builder().with_size(vec2(600.0, 900.0)).with_max_steps(16).build_ui_state(
+            move |ui, app: &mut RustGisApp| {
+                if !fonts {
+                    crate::theme::install_fonts(ui.ctx(), &[], None);
+                    fonts = true;
+                    return;
+                }
+                symbology(app, ui, &Tokens::light());
+            },
+            app,
+        );
+        h.run_steps(3);
+        let mark = h.state().session.notice_mark();
+        h.get_by_role_and_label(Role::ComboBox, "Method").click();
+        h.run_steps(3);
+        h.get_by_label("Manual").click();
+        h.run_steps(3);
+        let renderer = &h.state().session.map().layer(id).unwrap().renderer;
+        assert!(matches!(renderer, Renderer::Graduated { method: ClassMethod::Manual, breaks, .. } if *breaks == kept), "{renderer:?}");
+        let notices = h.state().session.notices_since(mark);
+        assert!(notices.is_empty(), "{notices:?}");
+
+        h.state_mut().run("edit.undo", json!({})).unwrap();
+        h.run_steps(3);
+        let renderer = &h.state().session.map().layer(id).unwrap().renderer;
+        assert!(matches!(renderer, Renderer::Graduated { method: ClassMethod::EqualInterval, .. }), "{renderer:?}");
+        assert_eq!(renderer.classes_asked(), 20);
+
+        let mark = h.state().session.notice_mark();
+        h.get_by_role_and_label(Role::ComboBox, "Method").click();
+        h.run_steps(3);
+        h.get_by_label("Quantile").click();
+        h.run_steps(3);
+        let renderer = &h.state().session.map().layer(id).unwrap().renderer;
+        assert!(matches!(renderer, Renderer::Graduated { method: ClassMethod::Quantile, .. }), "{renderer:?}");
+        assert_eq!(renderer.classes_asked(), 12);
+        let notices = h.state().session.notices_since(mark);
+        assert_eq!(notices.len(), 1, "{notices:?}");
+        assert_eq!(notices[0].text, "Countries: its style's 20 classes were asked for as 12, the most Graduated Colors takes");
+
+        let mark = h.state().session.notice_mark();
+        h.get_by_role_and_label(Role::ComboBox, "Method").click();
+        h.run_steps(3);
+        h.get_by_label("Equal Interval").click();
+        h.run_steps(3);
+        assert!(h.state().session.notices_since(mark).is_empty());
+    }
+
     /// The classes' fingerprint is worked out again only when the session's revision moves on,
     /// not on every frame (#3586 review).
     #[test]
@@ -12358,6 +13702,24 @@ pub(crate) mod tests {
             h.run_steps(3);
         };
         let renderer = |h: &egui_kittest::Harness<'static, RustGisApp>| h.state().session.map().layer(id).unwrap().renderer.clone();
+        enter(&mut h, "(c_valid > 1");
+        h.get_by_label("Invalid: The expression is missing a closing parenthesis.");
+        assert_eq!((renderer(&h).expression(), h.state().session.undo_depth()), (None, steps));
+        h.get_by_label("Technical details").click();
+        h.run();
+        h.get_by_label("Copy diagnostics").click();
+        let original =
+            rustgis_engine::data::query::parse_fields_with_diagnostics("(c_valid > 1", &h.state().session.map().layer(id).unwrap().dataset)
+                .unwrap_err();
+        let copied = (0..8).any(|_| {
+            h.step();
+            h.output()
+                .platform_output
+                .commands
+                .iter()
+                .any(|command| matches!(command, egui::OutputCommand::CopyText(text) if text == &original))
+        });
+        assert!(copied, "Copy diagnostics retains the complete parser result");
         enter(&mut h, "nosuch + 1");
         assert!(h.query_by_label_contains("Invalid:").is_some(), "says why");
         assert_eq!((renderer(&h).expression(), h.state().session.undo_depth()), (None, steps), "not applied");
@@ -13383,13 +14745,7 @@ pub(crate) mod tests {
         assert_eq!(drag(true), Some(vec![[0, 0], [255, 200]]), "the command's points survive the release");
     }
 
-    /// A raster Classify's bounds typed by hand (#4074) are edited in its style pane as Graduated
-    /// Colors' are: each bound has its field, Split the widest class adds one, and Manual is among
-    /// the methods, keeping the breaks of the method before it. Another band takes the bounds over.
-    #[test]
-    fn the_classify_pane_edits_manual_breaks() {
-        use egui::accesskit::Role;
-        use egui_kittest::kittest::Queryable;
+    fn classify_pane(edit: impl FnOnce(&mut RustGisApp, u32)) -> (egui_kittest::Harness<'static, RustGisApp>, u32) {
         use rustgis_engine::data::raster::{ColorHint, Crs, GeoTransform, Raster};
         let mut app = RustGisApp::with_sample();
         let gt = GeoTransform { origin_x: 0.0, origin_y: 1.0, pixel_width: 0.5, pixel_height: -0.5 };
@@ -13397,7 +14753,7 @@ pub(crate) mod tests {
         let r = Raster::new("pm25", 2, 2, bands, gt, Crs::LonLat, None, ColorHint::Gray, "Float32").unwrap();
         let id = app.session.map_mut().add_raster("pm25", rustgis_engine::map::RasterLayer::from_path(r, "pm25.tif"));
         app.session.active_layer = Some(id);
-        app.run("raster.symbology", json!({"layer": id, "type": "classify", "breaks": [5]})).unwrap();
+        edit(&mut app, id);
         let mut fonts = false;
         let mut h = egui_kittest::Harness::builder().with_size(vec2(420.0, 900.0)).build_ui_state(
             move |ui, app: &mut RustGisApp| {
@@ -13412,6 +14768,79 @@ pub(crate) mod tests {
             app,
         );
         h.run_steps(3);
+        (h, id)
+    }
+
+    #[test]
+    fn the_classify_pane_does_not_trim_an_oversized_count_on_open() {
+        use egui::accesskit::Role;
+        use egui_kittest::kittest::Queryable;
+        let (mut h, id) = classify_pane(|app, id| {
+            app.run("raster.symbology", json!({"layer": id, "type": "classify", "method": "equalInterval"})).unwrap();
+            let rl = app.session.map_mut().layer_mut(id).unwrap().raster.as_mut().unwrap();
+            let RasterRenderer::Classify { classes, .. } = &mut rl.style.renderer else { panic!("expected Classify") };
+            *classes = 40;
+        });
+        let check = |h: &egui_kittest::Harness<'_, RustGisApp>| {
+            let rl = h.state().session.map().layer(id).unwrap().raster.as_ref().unwrap();
+            assert!(matches!(rl.style.renderer, RasterRenderer::Classify { classes: 40, band: 0, .. }));
+        };
+        check(&h);
+        // Focusing the count and leaving it untouched must not apply a new class count either.
+        h.get_by_role_and_label(Role::SpinButton, "Classes").click();
+        h.run_steps(3);
+        h.get_by_label("Primary symbology").click();
+        h.run_steps(3);
+        check(&h);
+        let mark = h.state().session.notice_mark();
+        h.get_by_role_and_label(Role::ComboBox, "Band").click();
+        h.run_steps(3);
+        h.get_by_label("Band 2").click();
+        h.run_steps(3);
+        check(&h);
+        let [notice] = h.state().session.notices_since(mark) else { panic!("expected one class count error") };
+        assert!(notice.error);
+        assert_eq!(notice.text, "classes 40: Classify takes a whole number of classes from 1 to 32");
+    }
+
+    #[test]
+    fn the_classify_pane_changes_band_and_method_with_no_saved_count_or_breaks() {
+        use egui::accesskit::Role;
+        use egui_kittest::kittest::Queryable;
+        for (control, choice, band, method) in
+            [("Band", "Band 2", 1, ClassMethod::EqualInterval), ("Method", "Quantile", 0, ClassMethod::Quantile)]
+        {
+            let (mut h, id) = classify_pane(|app, id| {
+                app.run("raster.symbology", json!({"layer": id, "type": "classify", "method": "equalInterval"})).unwrap();
+                let rl = app.session.map_mut().layer_mut(id).unwrap().raster.as_mut().unwrap();
+                let RasterRenderer::Classify { classes, breaks, .. } = &mut rl.style.renderer else { panic!("expected Classify") };
+                *classes = 0;
+                breaks.clear();
+            });
+            let renderer = |h: &egui_kittest::Harness<'_, RustGisApp>| {
+                h.state().session.map().layer(id).unwrap().raster.as_ref().unwrap().style.renderer.clone()
+            };
+            // Just showing the pane must not reclassify the raster.
+            assert!(matches!(renderer(&h), RasterRenderer::Classify { classes: 0, breaks, .. } if breaks.is_empty()));
+            h.get_by_role_and_label(Role::ComboBox, control).click();
+            h.run_steps(3);
+            h.get_by_label(choice).click();
+            h.run_steps(3);
+            let RasterRenderer::Classify { band: got, method: how, classes, .. } = renderer(&h) else { panic!("expected Classify") };
+            assert_eq!((got, how, classes), (band, method, 1), "{control}");
+        }
+    }
+
+    /// A raster Classify's bounds typed by hand (#4074) are edited in its style pane as Graduated
+    /// Colors' are: each bound has its field, Split the widest class adds one, and Manual is among
+    /// the methods, keeping the breaks of the method before it. Another band takes the bounds over.
+    #[test]
+    fn the_classify_pane_edits_manual_breaks() {
+        use egui::accesskit::Role;
+        use egui_kittest::kittest::Queryable;
+        let (mut h, id) = classify_pane(|app, id| {
+            app.run("raster.symbology", json!({"layer": id, "type": "classify", "breaks": [5]})).unwrap();
+        });
         let classes = |h: &egui_kittest::Harness<'_, RustGisApp>| match h.state().session.map().layer(id).and_then(|l| l.raster.as_ref()) {
             Some(rl) => match &rl.style.renderer {
                 RasterRenderer::Classify { method, breaks, .. } => (*method, breaks.clone()),
@@ -14505,6 +15934,89 @@ mod install_completion_tests {
         assert_eq!(color_of_1(h.state()), orig_color, "second undo never restores uncommitted preview colour");
     }
 
+    /// A background tool that lands while a class colour is dragged (`poll_tool_run` ->
+    /// `finish_gp`) keeps the preview colour out of its Undo step (#4604): after the release,
+    /// Undo twice leaves the colour the one from before the drag.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn tool_landing_during_class_color_drag_keeps_preview_out_of_undo() {
+        use rustgis_engine::data::raster::{ColorHint, Crs, GeoTransform, Raster};
+        use rustgis_engine::map::raster::{RasterLayer, unique_values};
+        use rustgis_engine::map::{Ramp, Rgba};
+
+        let gt = GeoTransform { origin_x: 0.0, origin_y: 10.0, pixel_width: 1.0, pixel_height: -1.0 };
+        let r = Raster::new("Hazard", 3, 1, vec![vec![0.0, 1.0, 2.0]], gt, Crs::LonLat, None, ColorHint::Gray, "Float32").unwrap();
+        let mut rl = RasterLayer::from_path(r, "hazard.tif");
+        rl.style.renderer = unique_values(rl.data.as_ref().unwrap(), 0, Ramp::Harbour);
+        let RasterRenderer::UniqueValues { values: orig_values, .. } = &rl.style.renderer else { panic!("unique expected") };
+        let orig_color = orig_values[1].1;
+        let before_color = RasterClassColorBefore::capture(&rl, &ClassRef::Value("1".into())).unwrap();
+
+        let mut app = RustGisApp::with_sample();
+        let id = app.session.map_mut().add_raster("Hazard", rl);
+        let run = rustgis_engine::cmd::gp::tool_start(&mut app.session, "buffer", &json!({"input": "Cities", "distance": 50})).unwrap();
+        let job_id = run.id;
+        let control = rustgis_engine::analysis::control::Control::stoppable();
+        let done = run.run(&control);
+        let slot = crate::Slot::default();
+        *slot.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(done);
+        app.gp.tool_run = Some(ToolJob { id: job_id, tool: "buffer", slot, control });
+        let layers = app.session.map().layers.len();
+        let preview_color = Rgba::rgb(11, 22, 33);
+        let committed_color = Rgba::rgb(200, 50, 40);
+
+        let mut h = egui_kittest::Harness::builder().with_size(vec2(360.0, 400.0)).build_ui_state(
+            move |ui, app: &mut RustGisApp| {
+                finish_class_color_drag(app, ui);
+            },
+            app,
+        );
+        let opened = h.state().session.opened;
+        let map_id = h.state().session.map().instance_id();
+        h.state_mut()
+            .session
+            .map_mut()
+            .layer_mut(id)
+            .unwrap()
+            .raster
+            .as_mut()
+            .unwrap()
+            .set_class_style(&ClassRef::Value("1".into()), Some(preview_color), None)
+            .unwrap();
+        h.state_mut().class_color_drag = Some(ClassColorDrag {
+            opened,
+            map: map_id,
+            layer: id,
+            class: ClassRef::Value("1".into()),
+            preview: preview_color,
+            params: json!({"layer": id, "value": "1", "color": committed_color.hex8()}),
+            before: ClassColorBefore::Raster(before_color),
+            viewport: egui::ViewportId::ROOT,
+        });
+        let color_of_1 = |app: &RustGisApp| -> Rgba {
+            let rl = app.session.map().layer(id).unwrap().raster.as_ref().unwrap();
+            let RasterRenderer::UniqueValues { values, .. } = &rl.style.renderer else { panic!("unique expected") };
+            values[1].1
+        };
+
+        // The tool lands while the picker is still held.
+        poll_tool_run(h.state_mut(), &egui::Context::default());
+        assert!(h.state().gp.tool_run.is_none(), "the run landed");
+        assert_eq!(h.state().session.map().layers.len(), layers + 1, "the tool's layer was added");
+        assert!(h.state().class_color_drag.is_some(), "the drag stays active");
+        assert_eq!(color_of_1(h.state()), preview_color, "the live preview stays visible");
+
+        // Release: the drag commits as its own step.
+        h.step();
+        assert_eq!(color_of_1(h.state()), committed_color);
+        h.state_mut().run("edit.undo", json!({})).unwrap();
+        assert_eq!(color_of_1(h.state()), orig_color, "first undo restores the pre-drag colour");
+        assert_eq!(h.state().session.map().layers.len(), layers + 1);
+        h.state_mut().run("edit.undo", json!({})).unwrap();
+        assert_eq!(h.state().session.map().layers.len(), layers, "second undo takes the tool back");
+        assert_eq!(color_of_1(h.state()), orig_color, "second undo never restores the preview colour");
+    }
+
     /// Desktop autosave recovery copies serialize committed class colours rather than any live
     /// drag preview, while keeping the preview visible in the live project.
     #[test]
@@ -14798,5 +16310,115 @@ mod install_completion_tests {
         h.run_steps(2);
         let rl = h.state().session.map().layer(id).unwrap().raster.as_ref().unwrap();
         assert_eq!(rl.style.renderer.class_label_for_value(2.0), Some("Medium Plus"));
+    }
+
+    /// `ParamKind::LineLayer` accepts only polyline layers, and `SizeByDraft` populates values
+    /// from the field range scan while dropping stale results when features are edited (#2643).
+    #[test]
+    fn line_layer_chooser_and_size_by_draft_range_scan() {
+        let mut app = RustGisApp::with_sample();
+        let map = app.session.map();
+        let rivers = map.layer_by_name("Rivers").unwrap();
+        let cities = map.layer_by_name("Cities").unwrap();
+        let countries = map.layer_by_name("Countries").unwrap();
+        assert!(takes_layer(ParamKind::LineLayer, rivers));
+        assert!(!takes_layer(ParamKind::LineLayer, cities));
+        assert!(!takes_layer(ParamKind::LineLayer, countries));
+        // Background range scan returns actual numeric min/max of Cities' first numeric field.
+        let cities_id = cities.id;
+        let pop_field = cities.dataset.fields.iter().find(|f| f.ty.is_numeric()).unwrap().name.clone();
+        let pop_fi = cities.dataset.field_index(&pop_field).unwrap();
+        let snap = cities.dataset.features.column_snapshot(pop_fi);
+        let expected = scan_numeric_range(&snap, None).expect("Cities numeric field has a range");
+        assert!(expected.1 > expected.0, "expected real numeric range, got {expected:?}");
+        // Cancelled scan returns None cleanly.
+        let cancel = std::sync::atomic::AtomicBool::new(true);
+        assert!(scan_numeric_range(&snap, Some(&cancel)).is_none());
+        // Overflowing numeric span (e.g. -1e308..1e308 where `hi - lo` is infinite) is rejected
+        // so Size-by keeps usable 0..100 defaults (#5064).
+        let mut extreme = rustgis_engine::data::Dataset::new(
+            "Extreme",
+            rustgis_engine::data::GeometryType::Point,
+            vec![rustgis_engine::data::Field::new("v", rustgis_engine::data::FieldType::Double)],
+        );
+        extreme.push(None, vec![rustgis_engine::data::Value::Float(-1e308)]);
+        extreme.push(None, vec![rustgis_engine::data::Value::Float(1e308)]);
+        assert!(scan_numeric_range(&extreme.features.column_snapshot(0), None).is_none());
+        // Parallel chunk scan over >= SIZE_BY_PARALLEL_MIN_ROWS matches 1-thread output bit for
+        // bit, including signed-zero normalization when -0.0 and +0.0 appear in different chunks.
+        let mut big = rustgis_engine::data::Dataset::new(
+            "Big",
+            rustgis_engine::data::GeometryType::Point,
+            vec![rustgis_engine::data::Field::new("v", rustgis_engine::data::FieldType::Double)],
+        );
+        for i in 0..(SIZE_BY_PARALLEL_MIN_ROWS + 500) {
+            let v = match i {
+                0 => -0.0,
+                5000 => 0.0,
+                _ => (i as f64) * 0.5,
+            };
+            big.push(None, vec![rustgis_engine::data::Value::Float(v)]);
+        }
+        let big_snap = big.features.column_snapshot(0);
+        let serial = scan_numeric_range_with_threads(&big_snap, None, 1);
+        let parallel = scan_numeric_range_with_threads(&big_snap, None, 4);
+        assert_eq!(serial.map(|(a, b)| (a.to_bits(), b.to_bits())), parallel.map(|(a, b)| (a.to_bits(), b.to_bits())));
+        assert_eq!(
+            serial.map(|(a, b)| (a.to_bits(), b.to_bits())),
+            Some((0.0_f64.to_bits(), (((SIZE_BY_PARALLEL_MIN_ROWS + 499) as f64) * 0.5).to_bits()))
+        );
+        assert!(scan_numeric_range_with_threads(&big_snap, Some(&cancel), 4).is_none());
+        // A pending SizeByDraft drops a stale scan result if the layer's features changed.
+        let stale_rows = app.session.map().layer(cities_id).unwrap().dataset.features.allocation_key();
+        let stale_slot = std::sync::Arc::new(std::sync::Mutex::new(Some(Some((1.0, 2.0)))));
+        app.run("edit.setValue", json!({"layer": cities_id, "row": 0, "field": pop_field, "value": 999_999_999.0})).unwrap();
+        let fresh_rows = app.session.map().layer(cities_id).unwrap().dataset.features.allocation_key();
+        assert!(!stale_rows.ptr_eq(&fresh_rows));
+        let pending_id = egui::Id::unique(("size_by_pending", app.session.map().layer(cities_id).unwrap().instance_id()));
+        let mut h = egui_kittest::Harness::builder().with_size(vec2(360.0, 300.0)).with_max_steps(8).build_ui_state(
+            move |ui, app: &mut RustGisApp| {
+                let layer = app.session.map().layer(cities_id).unwrap().clone();
+                size_by_rows(app, ui, &layer);
+            },
+            app,
+        );
+        h.ctx.data_mut(|d| {
+            d.insert_temp(
+                pending_id,
+                SizeByDraft {
+                    base: None,
+                    by: rustgis_engine::map::symbol_by::SizeBy {
+                        field: pop_field.clone(),
+                        min: 0.0,
+                        max: 100.0,
+                        min_size: 4.0,
+                        max_size: 24.0,
+                        scaling: rustgis_engine::map::symbol_by::SizeScaling::Area,
+                    },
+                    rows: stale_rows,
+                    touched: false,
+                    scan: Some(stale_slot),
+                    cancel: None,
+                },
+            );
+        });
+        h.step();
+        // Wait for the fresh background scan to land and verify it does NOT adopt the stale (1, 2) range.
+        let end = std::time::Instant::now() + std::time::Duration::from_secs(10);
+        loop {
+            h.step();
+            let draft = h.ctx.data(|d| d.get_temp::<SizeByDraft>(pending_id)).unwrap();
+            if draft.scan.is_none() {
+                assert_ne!((draft.by.min, draft.by.max), (1.0, 2.0), "stale scan must be discarded after feature edit");
+                assert!(
+                    draft.by.max >= 999_999_999.0,
+                    "fresh scan must reflect the edited feature value: {:?}",
+                    (draft.by.min, draft.by.max)
+                );
+                break;
+            }
+            assert!(std::time::Instant::now() < end, "fresh size-by range scan never landed");
+            std::thread::sleep(std::time::Duration::from_millis(5)); // test-wait: background size-by range scan lands asynchronously
+        }
     }
 }

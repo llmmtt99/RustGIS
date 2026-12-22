@@ -445,7 +445,7 @@ fn handed(s: &mut Session, p: &Value) -> Result<Option<(u64, Vec<u8>)>, String> 
     }
     let Some(id) = f(p, "ran").filter(|v| *v >= 0.0 && v.fract() == 0.0).map(|v| v as u64) else { return Ok(None) };
     let i = s.downloaded.iter().position(|(d, _)| *d == id).ok_or("no such read (it was dropped when another project opened)")?;
-    Ok(Some((id, s.downloaded.remove(i).1)))
+    Ok(Some((id, std::sync::Arc::unwrap_or_clone(s.downloaded.remove(i).1))))
 }
 
 /// Earth Index's points in the view, coloured by their principal components.
@@ -1722,8 +1722,8 @@ mod tests {
         };
         assert_eq!(refused(json!("Roads")), "Roads: points is a point layer, and it is a polyline layer");
         assert_eq!(refused(json!("Grid")), "Grid: points is a point layer, and it is a raster layer");
-        assert_eq!(refused(json!("Nowhere")), "no layer named 'Nowhere'");
-        assert_eq!(refused(json!(99)), "no layer with id 99");
+        assert_eq!(refused(json!("Nowhere")), "[error.layer-not-found] no layer named 'Nowhere'");
+        assert_eq!(refused(json!(99)), "[error.layer-not-found] no layer with id 99");
         for other in [json!(true), json!({"layer": "Samples"})] {
             assert!(refused(other).contains("or a point layer's name or id"));
         }

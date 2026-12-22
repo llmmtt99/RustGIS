@@ -33,6 +33,7 @@ pub(crate) type Allocations = Vec<Key>;
 
 /// Row identities and the cost of large owned buffers in a snapshot. Cache the latter so
 /// trimming and publishing do not revisit the contents of saved commands and models.
+#[cfg_attr(test, derive(Clone))]
 pub(crate) struct SnapshotMemory {
     rows: Allocations,
     owned_bytes: usize,
@@ -41,6 +42,13 @@ pub(crate) struct SnapshotMemory {
 impl SnapshotMemory {
     pub(crate) fn of(project: &Project) -> Self {
         Self { rows: allocations(project), owned_bytes: owned_buffer_bytes(project) }
+    }
+
+    #[cfg(test)]
+    pub(crate) fn same(&self, other: &Self) -> bool {
+        self.owned_bytes == other.owned_bytes
+            && self.rows.len() == other.rows.len()
+            && self.rows.iter().zip(&other.rows).all(|(a, b)| a.id() == b.id() && a.is_held() == b.is_held())
     }
 }
 
@@ -82,6 +90,7 @@ fn labeling_buffers(labels: &rustgis_map::Labeling) -> usize {
             class.by.size.as_ref(),
             class.by.color.as_ref(),
             class.by.angle.as_ref(),
+            class.priority.as_ref(),
             class.square_to.as_ref().map(|square| &square.layer),
             class.guide.as_ref().map(|guide| &guide.layer),
             class.guide.as_ref().and_then(|guide| guide.field.as_ref()),
@@ -90,6 +99,9 @@ fn labeling_buffers(labels: &rustgis_map::Labeling) -> usize {
         .flatten()
         {
             add(block(text.capacity()));
+        }
+        for name in class.callout_from.iter().flatten() {
+            add(block(name.capacity()));
         }
         add(tree_bytes(&class.abbreviations));
         for (word, abbreviation) in &class.abbreviations {
@@ -651,6 +663,19 @@ impl Budget {
         }
     }
 
+    /// Whether an edit copying `copy` bytes of rows fits beside what is held now and `beside` bytes
+    /// more (reads kept for tools, which aren't part of what is held), with no history set aside:
+    /// [`Budget::make_room`]'s first check. Always where the memory isn't known.
+    pub(crate) fn fits_as_is(&mut self, live: &Project, undo: &[Step], redo: &[Step], copy: u64, beside: u64, state: u64) -> bool {
+        let Some(memory) = self.memory else { return true };
+        let Some(usable) = rustgis_data::memory::usable(Some(memory)) else { return true };
+        let running = self.in_flight.load(Ordering::Relaxed);
+        let free = (self.free)();
+        let live_buffers = self.live_buffer_bytes(live, state);
+        let held = self.held_with_live_buffers(live, undo, redo, live_buffers);
+        copy_fits(usable, running, rustgis_data::memory::margin(memory), free, held.saturating_add(beside), copy)
+    }
+
     /// Makes room for an edit that copies `copy` bytes of rows (#2431 fix 3): when what the session
     /// holds, the copies of edits still running in the background and this copy pass the memory
     /// it plans to use ([`rustgis_data::memory::usable`]), or the copy passes what the computer has
@@ -687,7 +712,7 @@ impl Budget {
         // What is set aside is added to what is free before the margin is taken off, so it
         // doesn't make up for less free than the margin.
         let fits = |held: u64, bytes: u64| {
-            planned(held, bytes) && free.is_none_or(|free| bytes <= free.saturating_add(before.saturating_sub(held)).saturating_sub(margin))
+            copy_fits(usable, running, margin, free.map(|free| free.saturating_add(before.saturating_sub(held))), held, bytes)
         };
         if fits(before, copy) {
             return Ok((None, copy));
@@ -747,9 +772,16 @@ impl Budget {
     }
 
     /// The size of `features`' rows: the most an edit of them copies while a snapshot shares
-    /// them (one that rewrites every column); an edit of some values copies only their parts.
+    /// them (one that rewrites every column, or removes rows, which rebuilds a chunk kept as
+    /// numbers as values: [`Piece::rebuilt_bytes`]); an edit of some values copies only their parts.
     pub(crate) fn rows_bytes(&mut self, features: &Features) -> u64 {
-        self.private_bytes(&features.pieces().collect(), &mut HashSet::new()) as u64
+        let mut seen = HashSet::new();
+        features.pieces().fold(0usize, |sum, key| {
+            if !seen.insert(key.id()) {
+                return sum;
+            }
+            sum.saturating_add(self.piece_bytes(&key).max(key.rebuilt_bytes()))
+        }) as u64
     }
 
     /// Cached allocation size of a shared chunk, including heap storage owned by its cells.
@@ -774,6 +806,12 @@ impl Budget {
             sum.saturating_add(self.piece_bytes(key))
         })
     }
+}
+
+/// Whether a copy of `bytes` fits beside `held` and the copies `running`, within the `usable` memory
+/// MappaGIS plans to use and what is `free` (`None`: not known) less the `margin`.
+fn copy_fits(usable: u64, running: u64, margin: u64, free: Option<u64>, held: u64, bytes: u64) -> bool {
+    held.saturating_add(running).saturating_add(bytes) <= usable && free.is_none_or(|free| bytes <= free.saturating_sub(margin))
 }
 
 /// Undo and Redo steps set aside to make room for an edit ([`Budget::make_room`]), oldest first.
@@ -826,9 +864,10 @@ impl Drop for Reservation {
     }
 }
 
-/// The pixels and embedded files of the rasters in `projects`, and the SVG texts of their north
-/// arrows (one text an arrow and every copy of its project share), each shared allocation once,
-/// leaving out those already in `seen`.
+/// The pixels and embedded files of the rasters in `projects`, the SVG texts of their north arrows
+/// (one text an arrow and every copy of its project share) and their layers' exclusions from Needs
+/// attention (a table every copy shares until an Exclude or Include changes it, which then copies
+/// it), each shared allocation once, leaving out those already in `seen`.
 fn raster_bytes<'a>(projects: impl Iterator<Item = &'a Project>, seen: &mut HashSet<usize>) -> u64 {
     let mut bytes = 0u64;
     let projects: Vec<&Project> = projects.collect();
@@ -841,12 +880,16 @@ fn raster_bytes<'a>(projects: impl Iterator<Item = &'a Project>, seen: &mut Hash
             bytes = bytes.saturating_add(block(text.len()) as u64);
         }
     }
-    let rasters = projects
+    let layers = projects
         .into_iter()
         .flat_map(|project| project.maps.iter().chain(project.offline_areas.iter().map(|area| &area.data)))
-        .flat_map(|map| map.layers.iter())
-        .filter_map(|layer| layer.raster.as_ref());
-    for raster in rasters {
+        .flat_map(|map| map.layers.iter());
+    for layer in layers {
+        let exclusions = &layer.exclusions;
+        if !exclusions.is_empty() && seen.insert(exclusions.allocation()) {
+            bytes = bytes.saturating_add(exclusions.held_bytes() as u64);
+        }
+        let Some(raster) = layer.raster.as_ref() else { continue };
         if let Some(data) = raster.data.as_ref().filter(|data| seen.insert(std::sync::Arc::as_ptr(data) as usize)) {
             let pixels = data.bands.iter().fold(0usize, |n, band| n.saturating_add(band.data.capacity().saturating_mul(size_of::<f32>())));
             bytes = bytes.saturating_add(pixels as u64);
@@ -1090,26 +1133,25 @@ mod tests {
                     (4, 0)
                 }
                 "reports" => {
-                    project.reports.push(Report {
-                        name: text(),
-                        title: text(),
-                        layer: text(),
-                        where_clause: text(),
-                        fields: vec![text()],
-                        groups: vec![text()],
-                        sort: Some(text()),
-                        stats: vec![Stat { field: text(), kind: Default::default() }],
-                        picture_field: Some(text()),
-                        attachments_field: Some(text()),
-                        chart: Some(ReportChart { category: text(), value: Some(text()) }),
-                        sections: vec![
-                            Section::Page { title: text(), text: text(), end: false },
-                            Section::Layout { layout: text(), end: false },
-                            Section::Related { report: text() },
-                            Section::Subreport { relationship: text(), fields: vec![text()] },
-                        ],
-                        ..Default::default()
-                    });
+                    let mut report = Report::default();
+                    report.name = text();
+                    report.title = text();
+                    report.layer = text();
+                    report.where_clause = text();
+                    report.fields = vec![text()];
+                    report.groups = vec![text()];
+                    report.sort = Some(text());
+                    report.stats = vec![Stat { field: text(), kind: Default::default() }];
+                    report.picture_field = Some(text());
+                    report.attachments_field = Some(text());
+                    report.chart = Some(ReportChart { category: text(), value: Some(text()) });
+                    report.sections = vec![
+                        Section::Page { title: text(), text: text(), end: false },
+                        Section::Layout { layout: text(), end: false },
+                        Section::Related { report: text() },
+                        Section::Subreport { relationship: text(), fields: vec![text()] },
+                    ];
+                    project.reports.push(report);
                     (18, 0)
                 }
                 "shared" => {
@@ -1171,8 +1213,10 @@ mod tests {
                     class.wrap_char = Some(text());
                     class.by =
                         rustgis_map::label_by::LabelBy { text: Some(text()), size: Some(text()), color: Some(text()), angle: Some(text()) };
+                    class.priority = Some(text());
                     class.square_to = Some(rustgis_map::symbology::SquareTo { layer: text(), within: 1.0, side: Default::default() });
                     class.guide = Some(rustgis_map::symbology::LabelGuide { layer: text(), field: Some(text()) });
+                    class.callout_from = Some([text(), text()]);
                     class.abbreviations.insert(text(), text());
                     labels.classes.push(labels.default.clone());
                     let symbol = Symbol::default_for(GeometryType::Point, 0);
@@ -1214,9 +1258,10 @@ mod tests {
                         renderer,
                         labels,
                         transparency: 0.0,
+                        stroke_repairs: Default::default(),
                         levels_unread: 0,
                     });
-                    (if family == "graduated" { 32 } else { 38 }, 256 * size_of::<(f64, Rgba)>())
+                    (if family == "graduated" { 36 } else { 42 }, 256 * size_of::<(f64, Rgba)>())
                 }
             };
             let added = super::owned_buffer_bytes(&project) - before;
@@ -1381,7 +1426,7 @@ mod tests {
         let picture_bytes = image.len();
         assert!(picture_bytes > 32 << 10);
         let mut layout = Layout::new("Picture", 100.0, 100.0);
-        layout.add("Embedded", (0.0, 0.0, 50.0, 50.0), ElementKind::Picture { image, source: None });
+        layout.add("Embedded", (0.0, 0.0, 50.0, 50.0), ElementKind::picture(image, None));
         (layout, picture_bytes)
     }
 
@@ -1435,6 +1480,37 @@ mod tests {
         }
         let total = session.undo_memory.held(&session.project, &session.undo, &session.redo);
         assert!(total.saturating_sub(open) < svg.len() as u64, "the text held once: {open} then {total}");
+    }
+
+    /// Each Exclude makes the layer a new exclusions table, which Undo keeps: each distinct table
+    /// is counted once, and the copies that share one cost nothing more.
+    #[test]
+    fn exclusions_held_by_undo_steps_count_once_a_table() {
+        let mut session = session(1);
+        // Room for every step, so none is dropped.
+        session.undo_memory.limit = 1 << 30;
+        let fingerprints: Vec<String> = (1..=4000u128).map(|n| format!("{n:032x}")).collect();
+        let exclude = |session: &mut Session, from: usize, reason: &str| {
+            let p = json!({"layer": "rows", "kind": "geometry-invalid", "scope": "feature", "fingerprints": fingerprints[from..from + 2000], "reason": reason});
+            session.run("attention.exclude", &p).unwrap();
+        };
+        let open = session.undo_memory.held(&session.project, &[], &[]);
+        exclude(&mut session, 0, "drawn this way on purpose");
+        let one = session.map().layers[0].exclusions.held_bytes() as u64;
+        assert!(one >= 48_000, "{one}");
+        let held = session.undo_memory.held(&session.project, &session.undo, &session.redo);
+        assert!(held - open >= one, "the live table: {open} then {held}");
+        exclude(&mut session, 2000, "checked on site");
+        let two = session.map().layers[0].exclusions.held_bytes() as u64;
+        let held = session.undo_memory.held(&session.project, &session.undo, &session.redo);
+        // The live table and the first one the Undo step keeps; the step before it held none.
+        assert!(held - open >= one + two, "both tables: {open} then {held}");
+        // Steps that leave the table as it was share it: a visibility change adds no copy.
+        for visible in [false, true, false] {
+            session.run("layer.visibility", &json!({"layer": "rows", "visible": visible})).unwrap();
+        }
+        let after = session.undo_memory.held(&session.project, &session.undo, &session.redo);
+        assert!(after.saturating_sub(held) < one, "shared tables counted once: {held} then {after}");
     }
 
     #[test]
@@ -1659,14 +1735,14 @@ mod tests {
                 let added = features(&s, table);
                 assert_eq!(added.width(), 2);
                 assert_eq!(added.value(0, 1), &Value::Null);
-                assert!(std::ptr::eq(added.value(0, 0), before.value(0, 0)));
+                assert!(std::ptr::eq(added.value(0, 0).as_str().unwrap(), before.value(0, 0).as_str().unwrap()));
                 s.run("edit.undo", &json!({})).unwrap();
                 assert!(features(&s, table).shares(&before));
                 s.run("edit.redo", &json!({})).unwrap();
                 target["field"] = json!("added");
                 s.run("edit.deleteField", &target).unwrap();
                 assert_eq!(features(&s, table).width(), 1);
-                assert!(std::ptr::eq(features(&s, table).value(0, 0), before.value(0, 0)));
+                assert!(std::ptr::eq(features(&s, table).value(0, 0).as_str().unwrap(), before.value(0, 0).as_str().unwrap()));
                 s.run("edit.undo", &json!({})).unwrap();
                 assert_eq!(features(&s, table).width(), 2);
             }
@@ -1748,7 +1824,7 @@ mod tests {
 
         let features = &s.map().layers[0].dataset.features;
         assert_eq!(features.value(0, field), &Value::Float(2.5));
-        assert!(std::ptr::eq(features.value(0, 0), before.value(0, 0)));
+        assert!(std::ptr::eq(features.value(0, 0).as_str().unwrap(), before.value(0, 0).as_str().unwrap()));
         s.run("edit.undo", &json!({})).unwrap();
         assert!(s.map().layers[0].dataset.features.shares(&before));
         s.run("edit.redo", &json!({})).unwrap();

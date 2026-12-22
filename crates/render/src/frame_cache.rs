@@ -1201,7 +1201,7 @@ mod tests {
         }
         assert!(!RECOMBINED.get(), "the layer with marks left out was kept");
         let said: Vec<String> = crate::approximations::take().into_iter().map(|n| n.text).collect();
-        let capped = "marked: 1 line(s) have more marks than are drawn, as a stroke draws at most 20,000 marks on a line, those past the map's edge for a drop shadow or outer glow included; zooming in, or a longer interval between marks placed at an interval, may draw them all";
+        let capped = "marked: 1 line(s) have more marks or arrows than are drawn, as a stroke draws at most 20,000 of them on a line (fewer arrows along huge curves), those past the map's edge for a drop shadow or outer glow included; zooming in, or a longer interval between marks placed at an interval, may draw them all";
         assert_eq!(said, vec![capped.to_string()]);
         for t in [50.0, 60.0, 70.0] {
             set(&mut map, t, 5.0);
@@ -1483,6 +1483,61 @@ mod tests {
         }
         let (_, scene) = draw_gpu(&mut map, &view);
         assert_eq!(opacities(&scene), vec![100], "the raster, the squares and the points in one picture");
+    }
+
+    #[test]
+    fn two_tiles_with_the_same_name_and_repair_report_once_each_across_frames() {
+        let (mut map, view, _, _) = map();
+        crate::tiles::tests::serve();
+        for (path, overlay) in [("repaired.json", false), ("other-repaired.json", true)] {
+            let mut tile = rustgis_map::TileLayer::new("Rows", rustgis_map::TileKind::Raster, format!("https://tiles.test/{path}"));
+            assert!(tile.id.is_empty());
+            tile.overlay = overlay;
+            map.tiles.push(tile);
+        }
+        crate::render_complete(&mut map, &view).expect("tiles loaded");
+        let _ = crate::approximations::take();
+        render(&mut map, &view).expect("first frame");
+        render(&mut map, &view).expect("second frame");
+        let repairs: Vec<_> = crate::approximations::take()
+            .into_iter()
+            .filter(|n| n.loss == Some(rustgis_data::loss::LossCode::ChangedRepaired))
+            .map(|n| n.text)
+            .collect();
+        assert_eq!(repairs, ["Rows: source raster: took minzoom -5 as 0"; 2]);
+    }
+
+    #[test]
+    fn a_kept_basemap_reports_the_same_source_repair_after_notices_are_taken() {
+        let (mut map, view, _, above) = map();
+        crate::tiles::tests::serve();
+        map.tiles.push(rustgis_map::TileLayer::new("Fixed", rustgis_map::TileKind::Raster, "https://tiles.test/repaired.json"));
+        map.tiles.push(rustgis_map::TileLayer::new("Clean", rustgis_map::TileKind::Raster, "https://tiles.test/red/{z}/{x}/{y}.png"));
+        crate::render_complete(&mut map, &view).expect("tiles loaded");
+        let repairs = || {
+            crate::approximations::take()
+                .into_iter()
+                .filter(|n| n.loss == Some(rustgis_data::loss::LossCode::ChangedRepaired))
+                .map(|n| n.text)
+                .collect::<Vec<_>>()
+        };
+        let _ = repairs();
+        PICTURES.with_borrow_mut(Vec::clear);
+        render(&mut map, &view).expect("cold frame");
+        let cold = repairs();
+        assert_eq!(cold, ["Fixed: source raster: took minzoom -5 as 0"]);
+        // Tiles arriving in another test invalidate the cache. Check an actual reuse.
+        for step in 0..50u8 {
+            let layer = map.layer_mut(above).unwrap();
+            layer.renderer = Renderer::Single(rustgis_map::Symbol { fill: Rgba::rgb(step, 200, 30), ..layer.symbol(0) });
+            render(&mut map, &view).expect("redrawn");
+            let current = repairs();
+            if STARTED.get() == Some(1) {
+                assert_eq!(current, cold);
+                return;
+            }
+        }
+        panic!("no frame reused the basemap");
     }
 
     /// Drawing again gives no more of a tile layer whose server has none of its tiles in view, so a

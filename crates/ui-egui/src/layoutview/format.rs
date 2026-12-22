@@ -10,12 +10,14 @@ mod legend_breaks;
 mod north;
 mod picture;
 mod scalebar;
+mod shadow;
 mod shapes;
 mod table;
 mod text;
 
 use super::*;
 use crate::RustGisApp;
+use crate::points::Unit;
 use crate::theme::{Tokens, semibold};
 use crate::widgets::Dragged;
 use anchor::*;
@@ -28,11 +30,12 @@ use north::*;
 use picture::*;
 use rustgis_engine::map::layout::{
     Element, ElementKind, FrameShape, INK, LAYOUT_TEXT_SIZE, Layout, MAX_BACKGROUND_PADDING, MAX_BACKGROUND_RADIUS, MAX_BACKGROUND_WIDTH,
-    Orientation,
+    Orientation, PictureClip,
 };
 use rustgis_engine::map::symbology::Dash;
 use scalebar::*;
 use serde_json::{Value, json};
+use shadow::*;
 use shapes::*;
 use std::sync::Arc;
 use table::*;
@@ -60,6 +63,11 @@ pub(super) enum Field {
     Own(&'static str),
     /// A legend's own text for a layer, or for one of that layer's classes (#3436).
     Label { layer: Arc<str>, class: Option<Arc<str>> },
+    /// A map frame's grid's coordinate system, by the grid's instance, not its place (#4353).
+    Grid(u64),
+    /// A section line's name box, by the line's instance and the name it has: a line renamed
+    /// from outside drops the text, as one removed does.
+    Section(u64, Arc<str>),
 }
 
 impl From<&'static str> for Field {
@@ -83,37 +91,29 @@ pub(super) fn legend_text(kind: &ElementKind, layer: &str, class: Option<&str>) 
     text.cloned().unwrap_or_default()
 }
 
-/// A section line's place among its frame's, for the name box `field` is.
-pub(super) fn section_place(field: &Field) -> Option<usize> {
-    match field {
-        Field::Own(f) => SECTION_NAMES.iter().position(|n| n == f),
-        Field::Label { .. } => None,
-    }
-}
-
 /// The Filter box of a map frame shaped by a layer's polygons (#3457): it is sent inside the
 /// frame's `shape`, with its layer.
 pub(super) const SHAPE_FILTER: &str = "shape filter";
 
-/// The coordinate system boxes of a frame's grids, by the grid's place (#4019).
-pub(super) const GRID_CRS: [&str; rustgis_engine::map::layout::MAX_GRIDS] = ["crs", "crs1", "crs2", "crs3"];
+/// A frame's grid with that instance, and its place.
+pub(super) fn grid_at(kind: &ElementKind, instance: u64) -> Option<(usize, &rustgis_engine::map::layout::Grid)> {
+    kind.grid_list().enumerate().find(|(_, g)| g.instance.id() == instance)
+}
 
-/// A grid's place among its frame's, for the coordinate system box `field` is.
-pub(super) fn grid_place(field: &Field) -> Option<usize> {
-    match field {
-        Field::Own(f) => GRID_CRS.iter().position(|n| n == f),
-        Field::Label { .. } => None,
-    }
+/// A frame's section line with that instance, while it has that name.
+pub(super) fn section_of<'a>(kind: &'a ElementKind, instance: u64, name: &str) -> Option<&'a rustgis_engine::map::layout::Section> {
+    let ElementKind::MapFrame { sections, .. } = kind else { return None };
+    sections.iter().find(|s| s.instance.id() == instance && s.name == name)
 }
 
 /// The `layout.update` parameters giving `field`, whose value is `current`, the text `text`.
-pub(super) fn field_change(field: &Field, current: &str, text: String) -> Value {
-    let grid = grid_place(field);
+/// `place` is a grid's among its frame's, as it is now; `None` for any other field.
+pub(super) fn field_change(field: &Field, current: &str, text: String, place: Option<usize>) -> Value {
     match field {
-        // A section line is told by its name; a grid's coordinate system is as the box sends it.
-        Field::Own(_) if section_place(field).is_some() => json!({"section": {"name": current, "newName": text}}),
+        // A section line is told by its name.
+        Field::Section(..) => json!({"section": {"name": current, "newName": text}}),
         // Trimmed again: the command reads the text as given, and `save_fields` already trimmed it.
-        Field::Own(_) if grid.is_some() => match grid {
+        Field::Grid(_) => match place {
             Some(n @ 1..) => json!({"grid": {"crs": text.trim(), "index": n}}),
             _ => json!({"grid": {"crs": text.trim()}}),
         },
@@ -159,7 +159,8 @@ pub(super) fn send(app: &mut RustGisApp, key: &DraftKey, current: &str, text: St
     // A blank label where the legend has none of its own changes nothing either.
     let unchanged = match &key.2 {
         Field::Own("name") => text.trim() == current || text.trim().is_empty(),
-        Field::Own(f) => SECTION_NAMES.contains(f) && text.trim() == current,
+        Field::Section(..) => text.trim() == current,
+        Field::Own(_) | Field::Grid(_) => false,
         Field::Label { .. } => current.is_empty() && text.trim().is_empty(),
     };
     if text == current || unchanged {
@@ -249,12 +250,9 @@ pub(super) fn outline_rows(
         let input_label = ui.label(tl!("Line width"));
         let mut w = line.width;
         let drag = Dragged::lend(ui, line.drag, &mut w);
-        let mut r = ui
-            .add(egui::DragValue::new(&mut w).update_while_editing(false).range(line.range).speed(0.05).max_decimals(2).suffix(" pt"))
+        let r = Unit::SymbolPt
+            .add_with(ui, egui::DragValue::new(&mut w).update_while_editing(false).range(line.range).speed(0.05).max_decimals(2), hint)
             .labelled_by(input_label.id);
-        if let Some(hint) = hint {
-            r = r.on_hover_text(hint);
-        }
         if drag.settled(ui, &r, &mut w) && (w - line.width).abs() > 1e-6 {
             update(app, json!({line.key: {"width": w}}));
         }
@@ -266,6 +264,13 @@ pub(super) fn outline_rows(
 /// screen: in its own window, or in the view unless Model Designer is there. Otherwise it waits
 /// for a selection.
 pub fn format(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
+    // Not changed while another project is read to open: what changed would keep it from landing,
+    // and an edit refused meanwhile would be left only in the field.
+    let frozen = crate::reading_a_project(app);
+    ui.add_enabled_ui(!frozen, |ui| element_format(app, ui, t));
+}
+
+fn element_format(app: &mut RustGisApp, ui: &mut Ui, t: &Tokens) {
     let on_screen = app.session.active_layout.filter(|_| !app.mb.shown() || super::window::detached(app));
     let layout = on_screen.and_then(|li| Some((li, shown_layout(app, li)?)));
     let selected = layout.as_ref().and_then(|(li, l)| Some((*li, app.layout.selected.filter(|id| l.element(*id).is_some())?)));
@@ -411,7 +416,7 @@ pub(super) fn properties(app: &mut RustGisApp, ui: &mut Ui, layout: &Layout, li:
                     ElementKind::Colorbar { .. } => colorbar_rows(app, ui, layout, li, &e, &update),
                     ElementKind::MapFrame { .. } => frame_rows(app, ui, li, &e, &update),
                     ElementKind::NorthArrow { .. } => north_arrow_rows(app, ui, &e, &update),
-                    ElementKind::Picture { .. } => picture_rows(app, ui, &e, &update),
+                    ElementKind::Picture { .. } => picture_rows(app, ui, li, &e, &update),
                     ElementKind::ScaleBar { .. } => scale_bar_rows(app, ui, layout, li, &e, &update),
                     ElementKind::Chart { .. } => chart_rows(app, ui, layout, li, &e, &update),
                     ElementKind::Table { .. } => table_look(app, ui, li, &e, &update),
@@ -473,10 +478,10 @@ pub(super) fn properties(app: &mut RustGisApp, ui: &mut Ui, layout: &Layout, li:
                         }
                         ui.end_row();
                     }
-                    for (label, key, drag_id, current, max, suffix) in [
-                        ("Outline width", "width", "background_width", b.width, MAX_BACKGROUND_WIDTH, " pt"),
-                        ("Corner radius", "radius", "background_radius", b.radius, MAX_BACKGROUND_RADIUS, " mm"),
-                        ("Padding", "padding", "background_padding", b.padding, MAX_BACKGROUND_PADDING, " mm"),
+                    for (label, key, drag_id, current, max, unit) in [
+                        ("Outline width", "width", "background_width", b.width, MAX_BACKGROUND_WIDTH, Unit::SymbolPt),
+                        ("Corner radius", "radius", "background_radius", b.radius, MAX_BACKGROUND_RADIUS, Unit::Other(" mm")),
+                        ("Padding", "padding", "background_padding", b.padding, MAX_BACKGROUND_PADDING, Unit::Other(" mm")),
                     ] {
                         let input_label = ui.label(tl!(label));
                         let mut v = current;
@@ -488,9 +493,10 @@ pub(super) fn properties(app: &mut RustGisApp, ui: &mut Ui, layout: &Layout, li:
                                     .range(0.0..=max)
                                     .speed(0.1)
                                     .max_decimals(1)
-                                    .suffix(suffix),
+                                    .suffix(unit.suffix()),
                             )
                             .labelled_by(input_label.id);
+                        let r = unit.hint(r);
                         if drag.settled(ui, &r, &mut v) && (v - current).abs() > 1e-6 {
                             update(app, json!({"background": {key: v}}));
                         }
@@ -500,6 +506,8 @@ pub(super) fn properties(app: &mut RustGisApp, ui: &mut Ui, layout: &Layout, li:
             );
         });
     }
+    // Its soft shadow (#3458), for every element that casts one.
+    shadow_section(app, ui, li, &e, &update);
     ui.add_space(8.0);
     if let ElementKind::MapFrame { .. } = e.kind {
         ui.toggle_value(&mut app.layout.navigate, tl!("Pan and Zoom Map"))
@@ -546,10 +554,10 @@ pub(super) fn dash_picked(ui: &mut Ui, salt: (&str, u32), dash: Option<Dash>, wi
 pub(super) fn choice(ui: &mut Ui, salt: (&str, u32), label: egui::Id, current: &str, items: &[(String, bool, Value)]) -> Option<Value> {
     let mut picked = None;
     egui::ComboBox::from_id_salt(salt)
-        .selected_text(current)
+        .selected_text(crate::i18n::shaped(current))
         .show_ui(ui, |ui| {
             for (text, set, value) in items {
-                if ui.selectable_label(*set, text.as_str()).clicked() && !*set {
+                if ui.selectable_label(*set, crate::i18n::shaped(text)).clicked() && !*set {
                     picked = Some(value.clone());
                 }
             }
@@ -590,14 +598,18 @@ pub(super) fn first_ink(layout: &Layout, e: &Element) -> rustgis_engine::map::Rg
 /// Whether `e` is a map or a picture covering a page point (mm): what lies under it there doesn't
 /// show, and it has no one colour of its own. A map covers its shape, a picture its image as drawn,
 /// fitted and centred in its box (transparent pixels counted as covering), or the whole box where
-/// it doesn't decode and a placeholder is drawn. Only a picture whose box holds the point is
-/// decoded.
+/// it doesn't decode and a placeholder is drawn; a picture cut to a shape (#5200) covers that
+/// shape, with its image or its placeholder, turned as the picture is. Only an uncut picture whose
+/// box holds the point is decoded.
 fn hides(e: &Element, (x, y): (f64, f64)) -> bool {
+    // A turned picture is drawn turned about its centre, so the point is read in its unturned box.
+    let (x, y) = e.unturned(x, y);
     // The point in the box's unit square, and from the box's centre in millimetres.
     let (u, v) = ((x - e.x) / e.w, (y - e.y) / e.h);
     let (dx, dy) = (x - e.x - e.w / 2.0, y - e.y - e.h / 2.0);
     let in_box = (0.0..=1.0).contains(&u) && (0.0..=1.0).contains(&v);
     match &e.kind {
+        ElementKind::Picture { clip, radius, .. } if *clip != PictureClip::Rectangle => clip.holds((e.x, e.y, e.w, e.h), *radius, (x, y)),
         ElementKind::Picture { image, .. } => {
             in_box
                 && rustgis_engine::render::picture_drawn_size(image).is_none_or(|(iw, ih)| {
@@ -635,12 +647,20 @@ fn winds_around(points: &[(f64, f64)], (x, y): (f64, f64)) -> bool {
 }
 
 /// The fills `e` draws at a page point (mm), the lower first: its background's, rounded corners
-/// counted as square, then a rectangle's or an ellipse's own. Maps, pictures, text and lines have
-/// no one fill to read.
+/// counted as square (a cut picture's along its shape, #5200), then a rectangle's or an ellipse's
+/// own. Maps, pictures, text and lines have no one fill to read.
 fn fills_at(e: &Element, (x, y): (f64, f64)) -> impl Iterator<Item = rustgis_engine::map::Rgba> {
     let (x, y) = e.unturned(x, y);
     let inside = |(bx, by, bw, bh): (f64, f64, f64, f64)| x >= bx && x <= bx + bw && y >= by && y <= by + bh;
-    let background = e.background.filter(|_| inside(e.background_box())).map(|b| b.fill);
+    let holds = |b: &rustgis_engine::map::layout::Background| match e.kind.picture_clip() {
+        Some((clip, radius)) if clip != PictureClip::Rectangle => {
+            // As the page draws it: the clip's corners grown by the padding, or the background's own.
+            let corner = if radius > 0.0 { radius + b.padding } else { 0.0 };
+            clip.holds(e.background_box(), b.radius.max(corner), (x, y))
+        }
+        _ => inside(e.background_box()),
+    };
+    let background = e.background.filter(holds).map(|b| b.fill);
     // The point from the box's centre, in half widths and half heights: within 1 of it, the ellipse.
     let from_centre = (((x - e.x) / e.w) * 2.0 - 1.0).hypot(((y - e.y) / e.h) * 2.0 - 1.0);
     let shape = match e.kind {
@@ -654,28 +674,26 @@ fn fills_at(e: &Element, (x, y): (f64, f64)) -> impl Iterator<Item = rustgis_eng
 /// A row of a layout element's text size in points, within [`LAYOUT_TEXT_SIZE`], labelled `label`
 /// (#2581): the size it settles on when it differs from `current`.
 pub(super) fn text_size_row(ui: &mut egui::Ui, label: impl Into<egui::WidgetText>, key: egui::Id, current: f64) -> Option<f64> {
-    points_row(ui, label, key, current, LAYOUT_TEXT_SIZE, None)
+    points_row(ui, label, key, current, LAYOUT_TEXT_SIZE, Unit::TextPt, None)
 }
 
-/// A row of a length in points, within `range`, labelled `label` and with `hover` over its box:
-/// the value it settles on when it differs from `current`.
+/// A row of a length in points, `unit`'s, within `range`, labelled `label` and with `hover` over
+/// its box: the value it settles on when it differs from `current`.
 pub(super) fn points_row(
     ui: &mut egui::Ui,
     label: impl Into<egui::WidgetText>,
     key: egui::Id,
     current: f64,
     range: std::ops::RangeInclusive<f64>,
+    unit: Unit,
     hover: Option<&str>,
 ) -> Option<f64> {
     let input_label = ui.label(label);
     let mut pt = current;
     let drag = Dragged::lend(ui, key, &mut pt);
-    let mut r = ui
-        .add(egui::DragValue::new(&mut pt).update_while_editing(false).range(range).speed(0.1).max_decimals(1).suffix(" pt"))
+    let r = unit
+        .add_with(ui, egui::DragValue::new(&mut pt).update_while_editing(false).range(range).speed(0.1).max_decimals(1), hover)
         .labelled_by(input_label.id);
-    if let Some(hover) = hover {
-        r = r.on_hover_text(hover);
-    }
     let settled = drag.settled(ui, &r, &mut pt) && (pt - current).abs() > 1e-6;
     ui.end_row();
     settled.then_some(pt)

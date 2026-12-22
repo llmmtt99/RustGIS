@@ -14,6 +14,7 @@ This guide walks through RustGIS by task. Each page covers one part of the app:
 | [Analysis](analysis.md) | Selection and SQL queries, geoprocessing, the GeoLibre tools, guided workflows, imagery, data cubes and time series |
 | [Expressions](expressions.md) | The expression language of queries, filters and Calculate Field: grammar, operators, functions |
 | [Data Loss Codes](loss-codes.md) | What each data loss code means, where it is said and what to do about it |
+| [Known Limitations](known-limitations.md) | The size, sampling, web app and datum grid limits in one place, with links to the full rules |
 | [Layouts and Reports](layouts.md) | Page layouts, map series, reports, presentations and notebooks |
 | [Sharing](sharing.md) | Exports, packages and open-format web maps, layers, styles and scenes |
 | [Workspace](workspace.md) | Linked views, the Browser view, animation, profiles, offline areas, customizing the ribbon |
@@ -136,33 +137,122 @@ ribbon, arrows at its ends scroll it.
 ### Messages
 
 Open **View › Windows › Messages**, click the status-bar notice or **Messages** button,
-or search for **Messages** in Command Search (`ui.pane.diagnosticLog`). This troubleshooting
-history is separate from **Help › Diagnostic Monitor**, which still shows performance metrics.
+or search for **Messages** in Command Search (`ui.pane.diagnosticLog`). The pane is separate from
+**Help › Diagnostic Monitor**, which shows performance metrics.
 
-Messages are collected even while the pane is closed. The newest entries appear first. A
-command's messages sit under its name, what it worked on (a layer or table) and the UTC time of its
-latest message; a message no command said shows its own time and source (such as Network).
+#### Needs attention
 
-A message that reports lost data is laid out like a compiler's: its severity and [loss
-code](loss-codes.md) (`Warning [changed.truncated] data changed`), the message, then **What
-happened** and **What to do** for that code. Both are built into RustGIS, so they read offline;
-**More in the guide** opens the code's entry. **Undo to before this** takes the project back to
-before that command, and the changes after it, while Undo still reaches it. Expand **Technical
-details** for failed requests: their address, method, observed HTTP status and duration when
-available. Native connection failures and timeouts are identified when the transport knows them; an
-opaque browser failure does not claim a status or a specific DNS, CORS, or connection cause.
+**Needs attention** lists what in the project needs your attention now, such as a layer whose
+data couldn't be read. The status-bar badge (**2 need attention**) shows how many and opens this
+tab; with nothing to attend to, the badge is hidden. Each row names the layer and says why,
+with actions for that layer: **Repair Data Source…** on desktop repairs a link to a local file, and
+**Select layer** finds the layer in Contents; the browser opens uploaded data again with
+**Add Data**. Under the cause, a line says what to do (the error code's advice when there is
+one, else the entry below's), and **Learn more** opens that advice's guide entry. Expand
+**Details** for the exact text: the error code when there is one, the full source path and the
+system's message. Rows that cleared during this session appear under **Resolved**. The tab says what
+needs attention now; **History** keeps what happened, such as the failed read when the project
+opened. Scripts and agents get the same rows, with what to do, from `project.needsAttention`.
 
-Use **All**, **Errors**, **Warnings**, **Info**, **Network failures** or **Data losses** to filter the history
-(**Network failures** also lists the notes below about omitted absences). **Copy diagnostics**
-copies the filtered entries and their technical details, including folded details, as plain
-text: oldest entry first, with UTC Unix-millisecond timestamps, where the pane shows the newest
-first and a UTC date and time. **Clear** clears all entries, not just the selected filter. Closing
-or reopening the pane does not clear it.
+##### A layer's data source can't be read { #source-unreadable }
+
+RustGIS couldn't read the file or table this layer's data comes from, so the layer stays in the
+project without its data. The file may have moved, been renamed or deleted, or not be readable
+as its format.
+
+**What to do:** Use Repair Data Source… to point the layer at a readable copy of the data, or
+restore the file and open the project again.
+
+For a layer from a database or service: Check that its database or service can be reached, then
+open the project again. If it needs a login, use Log In… on its connection in Data Sources.
+
+For data kept in the project: Add the layer's data to the map again from its original file.
+
+In the browser, which can't reach a file by its path, add the file again with **Add Data**.
+
+##### Features with invalid geometry { #geometry-invalid }
+
+Check Geometry found features in this layer whose shapes break the rules for valid geometry,
+such as a ring that crosses itself or isn't closed, or that it couldn't finish checking. Tools
+that read their shapes may give wrong results for them or leave them out.
+
+A feature flagged only as too complex to check wasn't shown to break a rule, though other problems
+listed with it were. If the check ran out of memory, run it on that feature alone; if it reached
+the work limit, which applies to each feature, simplify the feature instead.
+
+**What to do:** Use Repair Geometry on the layer, or edit the features listed, then run Check
+Geometry again to confirm they're fixed.
+
+The row appears when you run **Check Geometry** on a layer, never on its own: one row for the
+layer, with how many features it flagged and of what kinds. **Select flagged** selects them.
+**Repair Geometry…** opens that tool's form with the layer filled in: choose its settings and run
+it there. It writes a new layer and leaves the flagged one as it is, so run Check Geometry on the
+repaired layer, or edit the original features and then use **Check again**. **Check again** runs
+the check on the layer whatever is selected; its definition query and the processing extent, if
+set, still limit which features it reads.
+**Show features** lists them a page at a time, each with what is wrong in plain words and
+**Zoom to** and **Select** for that feature. When the check read only some of the layer's
+features (a selection, its definition query or the processing extent), the row says how many it
+covered; the others weren't checked. A later check of only some features updates the row for
+those features alone: the others keep what the earlier check found.
+A very large feature (more than about 500 vertices) is listed with the names of its problems
+rather than a description of where they are. An edit to the layer's shapes after the check marks
+the row **Needs rechecking**, and Undo of the edit makes it current again. Until you use **Check
+again**, the list shows what the check found, without comparing it with the features now, and
+**Select flagged**, **Zoom to** and **Select** wait for the check. A check of only some features
+then leaves the row as it was and says so: check the whole layer. Check results last for the
+session: after the project is opened again, nothing is listed until the check runs again. Scripts
+and agents list the features with `attention.features`.
+
+When a flagged feature is fine as it is (drawn that way on purpose, or checked on site), use
+**Exclude…** on the feature, or on the row for every feature it lists or for the whole layer, and
+say why in the field that appears: the reason is required and saved with the project. Excluded
+features leave the row's count and the badge; the row says how many are excluded, and goes when
+all of them are. **Show excluded**, under the rows, lists each layer's exclusions by reason, with
+how many features the latest check flagged of them and **Include** to bring them back. Undo takes
+back an Exclude or Include. A feature is matched by its shape: once you edit it, the next check
+flags it again. After the project is opened again, a layer with excluded features shows **Not
+checked** until you use **Check again**, which applies the exclusions to what it finds; it isn't
+counted in the badge. A copy of the layer (Duplicate Map, Copy and Paste) keeps its exclusions; an
+export of its features doesn't carry them. A project with exclusions needs this version of RustGIS
+or later to open. Scripts and agents use `attention.exclude`, `attention.include` and
+`attention.exclusions`. On the phone the rows show, without Exclude yet.
+
+#### History
+
+Messages are collected even while the pane is closed. The newest entries appear first, one line
+each: a mark for its severity (a red disc for an error, an amber triangle for a warning, a blue
+ring for information) and what happened in plain words. A command's messages sit under a line
+with the UTC time, the command's name and what it worked on (a layer or table); a message no
+command said shows its own time. Hover over a time for its date.
+
+Click a line to open it. An entry that has a code shows **What happened** and **What to do** for
+that code (built into RustGIS, so they read offline) and **Learn more**, which opens the code's
+entry in the guide; then the [loss code](loss-codes.md) and what it did to the data (`changed.truncated`
+data changed), where the message came from, and the message exactly as it was said, with its
+error code, paths and the system's words. Failed requests also show their address, method,
+observed HTTP status and duration when available. Native connection failures and timeouts are
+identified when the transport knows them; an opaque browser failure does not claim a status or a
+specific DNS, CORS, or connection cause. **Undo to before this** takes the project back to before
+that command, and the changes after it, while Undo still reaches it.
+
+An error also shows briefly in the map's corner: the command it came from and the cause in a
+line or two. **Show in Messages** opens its entry here, and the status bar keeps the same short
+form until the next message. A message over 2 KB is cut here; **Copy whole message** beside **Show
+in Messages** copies all of it.
+
+Use **Show** at the top for **All**, **Errors**, **Warnings**, **Info**, **Network failures** or
+**Data losses** (**Network failures** also lists the notes below about omitted absences).
+**More › Copy diagnostics** copies the shown entries and their technical details, including
+folded details, as plain text: oldest entry first, with UTC Unix-millisecond timestamps, where
+the pane shows the newest first. **More › Report a Problem…** opens Report a Problem, and
+**More › Clear history** clears all entries, not just the ones shown. Closing or reopening the pane does not
+clear it.
 
 A map tile a server doesn't have (HTTP 404, or 410 where it is gone) is routine, as is a Zarr
 store's absent chunk, so each isn't listed. One **Network** note per server says that such
 absences are omitted, naming the first address. Past 64 servers one more note says that further
-servers aren't listed. A note that has left the 500 entries, or a **Clear**, lets its server be
+servers aren't listed. A note that has left the 500 entries, or **Clear history**, lets its server be
 noted again.
 
 The last 500 entries are kept in memory for this session, including across project changes;
@@ -179,7 +269,9 @@ Review copied diagnostics for private layer names or file paths before sharing t
 **Help › Report a Problem** (also in the Messages pane, and the Help menu on macOS) shows, in
 one window, what a bug report needs from this session: the RustGIS version, the system, the
 graphics the map is drawn with, whether the last run closed normally, each bug met this session
-with its incident reference and where in RustGIS it happened, the last 50 commands from the
+with its incident reference and where in RustGIS it happened, what needs attention in the
+project (each row's kind, layer, count and status, with the error code and file of a source that
+couldn't be read), the last 50 commands from the
 [session log](workspace.md#session-log) as Script pane lines that run them again, and the whole Messages history. A command that
 failed says its error; one whose parameters were cut or had a secret taken out, or that a script
 can't run, says so in a comment. Logins and secrets are removed as in Messages, with the same

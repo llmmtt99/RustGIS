@@ -50,6 +50,10 @@ pub enum ElementKind {
         /// Left out when not, so layouts saved before keep their bytes.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         extent_numbers: bool,
+        /// Whether the frame leaves out its map's own graticule (#3261), the map view keeping it.
+        /// Left out when not, so layouts saved before keep their bytes.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        hide_graticule: bool,
         /// The outline drawn round the frame, along its shape: its colour and width (points), 0
         /// for none (#2557). Dark grey and 0.8 unless set, and left out then, so layouts saved
         /// before keep their bytes.
@@ -224,6 +228,10 @@ pub enum ElementKind {
         /// gives them. Left out when empty, so layouts saved before keep their bytes.
         #[serde(default, skip_serializing_if = "HiddenClasses::is_empty")]
         hidden_classes: HiddenClasses,
+        /// Its own patches for layers and classes (#3735), drawn in place of their symbols' colours,
+        /// width and form. Left out when empty, so layouts saved before keep their bytes.
+        #[serde(default, skip_serializing_if = "LegendPatches::is_empty")]
+        patches: LegendPatches,
         /// Whether its rows end in the number of features each stands for (#3237). Left out when
         /// not, so layouts saved before keep their bytes.
         #[serde(default, skip_serializing_if = "FeatureCounts::is_hidden")]
@@ -271,11 +279,12 @@ pub enum ElementKind {
         halo: TextHalo,
     },
     /// The colour scale of a raster layer in a frame's map: a gradient bar for a stretch, steps
-    /// for classes, a block per value for unique values and colour tables (#326).
+    /// for classes, a block per value for unique values and colour tables (#326); or a vector
+    /// layer's Graduated Colors classes, a box each (#5197).
     Colorbar {
         frame: u32,
-        /// The raster layer (by name); `None` is the frame map's top shown raster with a colour scale
-        /// that isn't drawn by classes ([`colorbar_layer`]).
+        /// The raster or Graduated Colors layer (by name); `None` is the frame map's top shown
+        /// raster with a colour scale that isn't drawn by classes ([`colorbar_layer`]).
         #[serde(default)]
         layer: Option<String>,
         /// Drawn beside the bar, e.g. the units: `Elevation (m)`.
@@ -321,6 +330,13 @@ pub enum ElementKind {
         /// Where each line sits across the element.
         #[serde(default, skip_serializing_if = "is_left")]
         align: TextAlign,
+        /// Justified (#5198): each line its wrap breaks off a paragraph spread to the box's width
+        /// by widening its spaces only; a paragraph's last line, and a line without a space, sit
+        /// at the left whatever `align` says, so a text that doesn't wrap draws at the left. The
+        /// commands set `align` to left with it. Left out when off, so layouts saved before keep
+        /// their bytes.
+        #[serde(default, skip_serializing_if = "is_false")]
+        justify: bool,
         /// Space added between letters, in points (spaced-out ocean names); negative tightens.
         #[serde(default, skip_serializing_if = "is_zero")]
         letter_spacing: f64,
@@ -376,6 +392,16 @@ pub enum ElementKind {
         /// Left out when none, so layouts saved before keep their bytes.
         #[serde(default, deserialize_with = "de_picture_source", skip_serializing_if = "picture_source_unkept")]
         source: Option<String>,
+        /// The shape its image is cut to (#5200): a rectangle, the default, fits the whole image
+        /// in its box as pictures always drew; any other shape is covered by the image, centred
+        /// and cut, never stretched. Left out when a rectangle, so layouts saved before keep their
+        /// bytes.
+        #[serde(default, skip_serializing_if = "is_default")]
+        clip: PictureClip,
+        /// Its corners rounded by this much, in millimetres, when `clip` is rounded (0: square
+        /// corners; drawn at most half its shorter side). Left out when 0.
+        #[serde(default, skip_serializing_if = "is_zero")]
+        radius: f64,
     },
     /// The attribute table of a layer in a frame's map.
     Table {
@@ -588,7 +614,7 @@ pub struct TableListing<'a> {
     layer: &'a crate::Layer,
     look: TableRows<'a>,
     /// The definition query's answer, a byte a row; none when no query filters the rows.
-    kept: Option<Vec<bool>>,
+    kept: Option<std::sync::Arc<[bool]>>,
     /// The selected rows it keeps, each once, in the layer's order; none when not only those are
     /// listed.
     selected: Option<Vec<usize>>,
@@ -602,7 +628,7 @@ pub struct TableListing<'a> {
 /// set one.
 pub fn table_listing<'a>(layer: &'a crate::Layer, look: TableRows<'a>, env: &rustgis_data::query::Env) -> TableListing<'a> {
     // The frame's rows have passed the definition query already.
-    let kept = look.shown.map(<[bool]>::to_vec).or_else(|| layer.query_rows_with(&layer.dataset, env));
+    let kept = look.shown.map(std::sync::Arc::from).or_else(|| layer.query_rows_with(&layer.dataset, env));
     let selected = look.selected_only.then(|| {
         let listed = |r: &usize| *r < layer.dataset.features.len() && is_kept(kept.as_deref(), *r);
         let mut rows: Vec<usize> = layer.selection.iter().copied().filter(listed).collect();
@@ -623,7 +649,7 @@ fn stopped_at(read: usize) -> bool {
 
 /// A feature in a table's order: by its value, then by its place in the layer.
 struct Sorted<'a> {
-    value: &'a rustgis_data::Value,
+    value: rustgis_data::ValueRef<'a>,
     /// A text value in lowercase, once its row is kept: a kept row is compared many times, and
     /// lowering both texts each time took seconds over many rows (#3493). A row only weighed
     /// against the last kept one holds none, and is lowered no further than their first
@@ -642,7 +668,7 @@ fn lowered(text: &str) -> impl Iterator<Item = char> + '_ {
 impl Sorted<'_> {
     /// The same, ready to be compared many times.
     fn with_lowered(mut self) -> Self {
-        if let rustgis_data::Value::Text(text) = self.value {
+        if let rustgis_data::ValueRef::Text(text) = self.value {
             self.lowered = Some(lowered(text).collect());
         }
         self
@@ -657,21 +683,21 @@ impl Ord for Sorted<'_> {
     ///
     /// [`Value`]: rustgis_data::Value
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        use rustgis_data::Value;
-        let kind = |v: &Value| match v {
-            Value::Null => 0,
-            Value::Float(f) if f.is_nan() => 0,
-            Value::Bool(_) => 1,
-            Value::Int(_) | Value::Float(_) => 2,
-            Value::Date(_) | Value::DateTime(_) => 3,
-            Value::Text(_) => 4,
+        use rustgis_data::ValueRef;
+        let kind = |v: ValueRef<'_>| match v {
+            ValueRef::Null => 0,
+            ValueRef::Float(f) if f.is_nan() => 0,
+            ValueRef::Bool(_) => 1,
+            ValueRef::Int(_) | ValueRef::Float(_) => 2,
+            ValueRef::Date(_) | ValueRef::DateTime(_) => 3,
+            ValueRef::Text(_) => 4,
         };
         let by_value = kind(self.value).cmp(&kind(other.value)).then_with(|| match kind(self.value) {
             // Two empty values, a NaN among them, are equal.
             0 => std::cmp::Ordering::Equal,
             _ => match (self.value, other.value) {
                 // As `cmp_values` orders text, from the lowercase already held.
-                (Value::Text(a), Value::Text(b)) => match (&self.lowered, &other.lowered) {
+                (ValueRef::Text(a), ValueRef::Text(b)) => match (&self.lowered, &other.lowered) {
                     (Some(x), Some(y)) => x.cmp(y),
                     (None, Some(y)) => lowered(a).cmp(y.chars()),
                     (Some(x), None) => x.chars().cmp(lowered(b)),
@@ -764,6 +790,7 @@ impl ElementKind {
             bold,
             italic: false,
             align: TextAlign::Left,
+            justify: false,
             letter_spacing: 0.0,
             font: FontFamily::Sans,
             font_name: None,
@@ -825,6 +852,11 @@ impl ElementKind {
         valign.kept() != TextVAlign::Top || case.kept() != TextCase::None || line_spacing_in_range(*line_spacing) != LINE_SPACING
     }
 
+    /// Whether this is a justified text (#5198): what a layout file needs a newer reader for.
+    pub fn text_justifies(&self) -> bool {
+        matches!(self, ElementKind::Text { justify: true, .. })
+    }
+
     /// Whether this is a legend whose fit is not manual, whose layer names are left off, or whose
     /// columns are more than [`LEGEND_COLUMNS_BEFORE_FIT`], once brought into range as
     /// [`Layout::clamp`] does: what a layout file needs a newer reader for.
@@ -847,6 +879,12 @@ impl ElementKind {
     pub fn legend_hides_classes(&self) -> bool {
         let ElementKind::Legend { hidden_classes, .. } = self else { return false };
         hidden_classes.by_layer.values().any(|classes| !classes.is_empty())
+    }
+
+    /// Whether this is a legend that gives a layer or class a patch of its own (#3735).
+    pub fn legend_has_patches(&self) -> bool {
+        let ElementKind::Legend { patches, .. } = self else { return false };
+        patches.changes_any()
     }
 
     /// Whether this is a legend that shows feature counts: what a layout file needs a newer reader
@@ -963,10 +1001,15 @@ impl ElementKind {
         !matches!(self, ElementKind::MapFrame { .. })
     }
 
-    /// Whether an element of this kind draws the soft shadow it is given (#3458): a rectangle and an
-    /// ellipse so far, which cast the shadow of their fill and outline.
+    /// Whether an element of this kind draws the soft shadow it is given of its own shape (#3458): a
+    /// rectangle and an ellipse, of their fill and outline; a map frame, along its shape and
+    /// border; a picture, along its opaque pixels. A text casts the shadow of its background
+    /// instead, when it has one ([`Element::casts_shadow`](crate::layout::Element::casts_shadow)).
     pub fn casts_shadow(&self) -> bool {
-        matches!(self, ElementKind::Rectangle { .. } | ElementKind::Ellipse { .. })
+        matches!(
+            self,
+            ElementKind::Rectangle { .. } | ElementKind::Ellipse { .. } | ElementKind::MapFrame { .. } | ElementKind::Picture { .. }
+        )
     }
 
     /// Whether an element of this kind turns about its centre: all but a map frame, which has its
@@ -1110,6 +1153,11 @@ impl ElementKind {
     /// Whether it is a map frame that outlines more than one other frame (#3394).
     pub fn has_more_extents(&self) -> bool {
         matches!(self, ElementKind::MapFrame { more_extents, .. } if !more_extents.is_empty())
+    }
+
+    /// Whether a map frame leaves out its map's own graticule (#3261).
+    pub fn hides_graticule(&self) -> bool {
+        matches!(self, ElementKind::MapFrame { hide_graticule: true, .. })
     }
 
     /// Whether it is a map frame that numbers its extent indicators (#3394).

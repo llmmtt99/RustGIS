@@ -171,12 +171,14 @@ impl PublicationLegend {
                     labels: &labels,
                     class_labels: &rustgis_map::layout::ClassLabels::NONE,
                     hidden_classes: &rustgis_map::layout::HiddenClasses::NONE,
+                    patches: &rustgis_map::layout::LegendPatches::NONE,
                     show_counts: false,
                     sizes: Default::default(),
                     patch: (rustgis_map::layout::LEGEND_PATCH_WIDTH_PT, rustgis_map::layout::LEGEND_PATCH_HEIGHT_PT),
                     font: Default::default(),
                     styles: Default::default(),
                     wrap: None,
+                    ground: None,
                 };
                 [legend_size_asked_mm(map, scale, &asked, columns)?; PUBLICATION_LEGEND_COLUMNS]
             }

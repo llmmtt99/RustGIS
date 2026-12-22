@@ -26,11 +26,11 @@
 //! `.prj` and `.cpg` where the edits allow; sidecars MappaGIS doesn't write (`.shp.xml`) are left.
 
 use crate::dbf::{Column, RawTable};
-use crate::io::{DbfStyle, ShapefileParts};
+use crate::io::DbfStyle;
 use crate::raster::Crs;
 use crate::sidecar::Sidecars;
 use crate::sync::{FileSync, Synced};
-use crate::{DataError, Dataset, FieldType, Geometry, Result, Value};
+use crate::{DataError, Dataset, FieldType, Geometry, Result, Value, ValueRef};
 use std::path::{Path, PathBuf};
 
 mod json;
@@ -170,22 +170,28 @@ impl Original {
         Ok(Original { shp, shx, dbf, prj, cpg })
     }
 
-    /// Its parts as the reader takes them.
-    fn parts(&self) -> ShapefileParts {
-        ShapefileParts {
-            shp: self.shp.clone(),
-            shx: self.shx.clone(),
-            dbf: self.dbf.clone(),
-            prj: self.prj.as_ref().and_then(|p| String::from_utf8(p.clone()).ok()),
-            cpg: self.cpg.as_ref().map(|(_, b)| b.clone()),
-        }
+    /// Reads the original parts directly from borrowed slices without cloning `.shp`/`.shx`/`.dbf`.
+    fn read_as(&self, name: &str, crs: Option<Crs>, override_name: Option<&str>) -> Result<(Dataset, crate::ReadReport)> {
+        crate::io::read_shapefile_slices_with_encoding(
+            &self.shp,
+            self.shx.as_deref(),
+            &self.dbf,
+            self.prj_text(),
+            self.cpg.as_ref().map(|(_, b)| b.as_slice()),
+            name,
+            crs,
+            override_name,
+        )
+    }
+
+    fn prj_text(&self) -> Option<&str> {
+        std::str::from_utf8(self.prj.as_deref()?).ok()
     }
 
     /// The coordinate system its `.prj` names, as the reader takes it (`None` for none, one it
     /// can't read).
     fn crs(&self) -> Option<Crs> {
-        let text = std::str::from_utf8(self.prj.as_deref()?).ok()?;
-        crate::raster::wkt::read_wkt(text).ok().map(|(c, _)| c)
+        crate::raster::wkt::read_wkt_noted(self.prj_text()?).ok().map(|(c, _)| c)
     }
 }
 
@@ -236,7 +242,7 @@ pub fn shapefile(ds: &Dataset, path: &Path, synced: &Synced) -> Result<Published
     // A `.prj` a record from an older MappaGIS couldn't speak for.
     let unverified_prj: Vec<String> =
         synced.files.unverified_among(&now).into_iter().filter(|n| n.to_ascii_lowercase().ends_with(".prj")).collect();
-    let original = Original::read(&files)?;
+    let mut original = Original::read(&files)?;
     let crs = ds.crs.filter(|c| *c != Crs::LonLat);
     let written_crs = crs.unwrap_or(Crs::LonLat);
     let mut notes = crate::loss::Notes::default();
@@ -252,25 +258,22 @@ pub fn shapefile(ds: &Dataset, path: &Path, synced: &Synced) -> Result<Published
             format!("{} of its records are marked deleted, and writing it again would remove them from the file", table.deleted),
         ));
     }
-    let mut encoding_notes = crate::loss::Notes::new();
     let ldid = original.dbf.get(29).copied().unwrap_or(0);
-    let style = DbfStyle {
-        encoding: match ds.dbf_encoding.as_deref() {
-            Some(label) => crate::dbf::DbfEncoding::parse(label)?,
-            None => crate::dbf::encoding(original.cpg.as_ref().map(|(_, b)| b.as_slice()), ldid, &mut encoding_notes),
-        },
-        ldid,
-        columns: table.columns.clone(),
+    let mut encoding_notes = crate::loss::Notes::new();
+    let encoding = match ds.dbf_encoding.as_deref() {
+        Some(label) => crate::dbf::DbfEncoding::parse(label)?,
+        None => crate::dbf::encoding(original.cpg.as_ref().map(|(_, b)| b.as_slice()), ldid, &mut encoding_notes),
     };
     // A code page MappaGIS can't write (one it reads as UTF-8 for want of a decoder): edited text
     // would be written in UTF-8 under the file's language driver.
     if let Some(note) = encoding_notes.first() {
         return Err(refused(path, format!("{}, so its text can't be written in its own code page", note.as_str())));
     }
+    let style = DbfStyle { encoding, ldid, columns: table.columns.clone() };
 
     // 1. It reads as the layer was read: in the layer's system, and in the file's own
     // coordinates (the system taken for longitude/latitude, which converts nothing).
-    let (as_read, _) = crate::io::read_shapefile_parts_with_encoding(original.parts(), &name, ds.crs, ds.dbf_encoding.as_deref())?;
+    let (as_read, _) = original.read_as(&name, ds.crs, ds.dbf_encoding.as_deref())?;
     let reads_as_recorded = synced.digest_of(&as_read)? == synced.digest();
     if !reads_as_recorded || !unverified_prj.is_empty() {
         // The reader preserves native coordinates even with an override. Interpret the same
@@ -293,42 +296,54 @@ pub fn shapefile(ds: &Dataset, path: &Path, synced: &Synced) -> Result<Published
         }
     }
     let raw = match crs {
-        Some(_) => {
-            Some(crate::io::read_shapefile_parts_with_encoding(original.parts(), &name, Some(Crs::LonLat), ds.dbf_encoding.as_deref())?.0)
-        }
+        Some(_) => Some(original.read_as(&name, Some(Crs::LonLat), ds.dbf_encoding.as_deref())?.0),
         None => None,
     };
-    let as_held = raw.as_ref().map(|raw| (&as_read, raw));
+    fn part_slice<'a>(parts: &'a [(&str, Vec<u8>)], ext: &str) -> &'a [u8] {
+        parts.iter().find(|(e, _)| *e == ext).map(|(_, b)| b.as_slice()).unwrap_or(&[])
+    }
 
     // 2. The file as read, written again, is the file.
-    crate::progress::begin(as_read.features.len());
-    let file_read = in_file(&as_read, crs, as_held)?;
-    let (mut again, _, _) = crate::io::shapefile_parts_styled(&file_read, written_crs, Some(&style))?;
-    retain_source_numbers(&mut again, &table, raw.as_ref().unwrap_or(&as_read), &file_read)?;
-    drop(file_read);
-    let part = |parts: &[(&str, Vec<u8>)], ext: &str| parts.iter().find(|(e, _)| *e == ext).map(|(_, b)| b.clone()).unwrap_or_default();
-    if let Some(why) = same_shapes(&original.shp, &part(&again, "shp"), 0.0) {
-        return Err(refused(path, format!("written again, its shapes wouldn't be the same: {why}")));
+    {
+        let as_held = raw.as_ref().map(|raw| (&as_read, raw));
+        crate::progress::begin(as_read.features.len());
+        let file_read = in_file(&as_read, crs, as_held)?;
+        let (mut again, _, _) = crate::io::shapefile_parts_styled(&file_read, written_crs, Some(&style))?;
+        retain_source_numbers(&mut again, &table, raw.as_ref().unwrap_or(&as_read), &file_read)?;
+        drop(file_read);
+        if let Some(why) = same_shapes(&original.shp, part_slice(&again, "shp"), 0.0) {
+            return Err(refused(path, format!("written again, its shapes wouldn't be the same: {why}")));
+        }
+        if let Some(why) = same_table(&table, part_slice(&again, "dbf")) {
+            return Err(refused(path, format!("written again, its table wouldn't be the same: {why}")));
+        }
     }
-    if let Some(why) = same_table(&table, &part(&again, "dbf")) {
-        return Err(refused(path, format!("written again, its table wouldn't be the same: {why}")));
-    }
+    // `.shp` and `.shx` are no longer needed once step 2 proves the original shapes round-trip.
+    original.shp = Vec::new();
+    original.shx = None;
 
     // 3. The layer, written, reads back as the layer.
     if let Some(note) = crate::io::shapefile_names_note(&ds.fields, &name) {
         return Err(refused(path, note.text));
     }
-    crate::progress::begin(ds.features.len());
-    let file_layer = in_file(ds, crs, as_held)?;
-    let (mut parts, left_out, widened) = crate::io::shapefile_parts_styled(&file_layer, written_crs, Some(&style))?;
-    if left_out > 0 {
-        return Err(refused(
-            path,
-            format!("{left_out} of the layer's features have no shape a Shapefile of its kind holds (none, or one of another kind)"),
-        ));
-    }
-    retain_source_numbers(&mut parts, &table, raw.as_ref().unwrap_or(&as_read), &file_layer)?;
-    drop(file_layer);
+    let (mut parts, widened) = {
+        let as_held = raw.as_ref().map(|raw| (&as_read, raw));
+        crate::progress::begin(ds.features.len());
+        let file_layer = in_file(ds, crs, as_held)?;
+        let (mut parts, left_out, widened) = crate::io::shapefile_parts_styled(&file_layer, written_crs, Some(&style))?;
+        if left_out > 0 {
+            return Err(refused(
+                path,
+                format!("{left_out} of the layer's features have no shape a Shapefile of its kind holds (none, or one of another kind)"),
+            ));
+        }
+        retain_source_numbers(&mut parts, &table, raw.as_ref().unwrap_or(&as_read), &file_layer)?;
+        (parts, widened)
+    };
+    // Release the original `.dbf` and read datasets before allocating the read-back dataset.
+    original.dbf = Vec::new();
+    drop(raw);
+    drop(as_read);
     // The `.cpg` as the file had it, unless the layer was read with an encoding given for it: the
     // `.dbf` is written in that one, so the `.cpg` names it (one is added if the file had none),
     // and the file reads back as it was written without the encoding given again.
@@ -341,14 +356,16 @@ pub fn shapefile(ds: &Dataset, path: &Path, synced: &Synced) -> Result<Published
         }
         _ => original.cpg.clone(),
     };
-    let back = ShapefileParts {
-        shp: part(&parts, "shp"),
-        shx: Some(part(&parts, "shx")),
-        dbf: part(&parts, "dbf"),
-        prj: None,
-        cpg: cpg.as_ref().map(|(_, b)| b.clone()),
-    };
-    let (read_back, _) = crate::io::read_shapefile_parts_with_encoding(back, &name, crs, ds.dbf_encoding.as_deref())?;
+    let (read_back, _) = crate::io::read_shapefile_slices_with_encoding(
+        part_slice(&parts, "shp"),
+        Some(part_slice(&parts, "shx")),
+        part_slice(&parts, "dbf"),
+        None,
+        cpg.as_ref().map(|(_, b)| b.as_slice()),
+        &name,
+        crs,
+        ds.dbf_encoding.as_deref(),
+    )?;
     // Compared as they are when the layer holds its coordinates in the system the file is read
     // back in (its own): written unconverted, they read back exactly. Otherwise both in
     // longitude/latitude, so compared alike whatever systems the two hold them in.
@@ -376,7 +393,7 @@ pub fn shapefile(ds: &Dataset, path: &Path, synced: &Synced) -> Result<Published
     // The file's columns no field of the layer has now (deleted or renamed): left out, and said.
     let kept_names = crate::io::shapefile_column_names(&ds.fields);
     let gone: Vec<String> =
-        table.columns.iter().filter(|c| !kept_names.iter().any(|n| n.as_bytes() == c.name.as_slice())).map(column).collect();
+        style.columns.iter().filter(|c| !kept_names.iter().any(|n| n.as_bytes() == c.name.as_slice())).map(column).collect();
     if !gone.is_empty() {
         let shown: Vec<&str> = gone.iter().take(5).map(String::as_str).collect();
         let more = if gone.len() > 5 { format!(" and {} more", gone.len() - 5) } else { String::new() };
@@ -432,6 +449,9 @@ pub fn shapefile(ds: &Dataset, path: &Path, synced: &Synced) -> Result<Published
             return Err(refused(path, format!("the layer is in {}, which a .prj can't describe", written_crs.label())));
         };
         notes.push(format!("{}: its .prj now says {}, the system the layer is in", path.display(), written_crs.label()));
+        // The old one's vertical system goes with it.
+        let vertical = original.prj_text().and_then(crate::raster::wkt::vertical_note);
+        notes.extend(vertical.map(|n| n.prefixed(&format!("{}: its old .prj is replaced", path.display()))));
         parts.push(("prj", prj.into_bytes()));
     }
     let mut targets: Vec<(PathBuf, Vec<u8>)> = parts.into_iter().map(|(e, bytes)| (files.path(e), bytes)).collect();
@@ -560,26 +580,63 @@ fn in_file<'a>(ds: &'a Dataset, crs: Option<Crs>, as_held: Option<(&Dataset, &Da
         _ => (Vec::new(), Vec::new()),
     };
     // File reads number rows anew; persistent layer ids can have gaps after a deletion.
-    // Exact geometry keys retain correspondence without trusting those regenerated ids.
-    let key = |f: crate::RowRef<'_>| serde_json::to_vec(&f.geometry()).map_err(|e| DataError::Format(e.to_string()));
-    let mut at: std::collections::HashMap<Vec<u8>, (usize, bool)> = std::collections::HashMap::new();
+    // Hash-keyed buckets with exact geometry verification retain correspondence without storing a
+    // full serialized copy of every geometry. The single-entry variant stays inline so distinct
+    // geometries need no per-row heap allocation.
+    enum RowBucket {
+        One {
+            first: usize,
+            ambiguous: bool,
+        },
+        #[expect(clippy::box_collection, reason = "keeps RowBucket at 16 bytes so non-colliding entries stay inline")]
+        Many(Box<Vec<(usize, bool)>>),
+    }
+    let mut at: std::collections::HashMap<u64, RowBucket> = std::collections::HashMap::with_capacity(read.len());
     for (i, f) in read.iter().enumerate() {
         crate::progress::check()?;
-        at.entry(key(*f)?)
-            .and_modify(|(first, ambiguous)| {
-                *ambiguous |= raw.get(*first).zip(raw.get(i)).is_some_and(|(a, b)| a.geometry() != b.geometry())
-            })
-            .or_insert((i, false));
+        let hash = number_geometry_key(f.geometry())?;
+        match at.entry(hash) {
+            std::collections::hash_map::Entry::Vacant(slot) => {
+                slot.insert(RowBucket::One { first: i, ambiguous: false });
+            }
+            std::collections::hash_map::Entry::Occupied(mut slot) => match slot.get_mut() {
+                RowBucket::One { first, ambiguous } => {
+                    if read.get(*first).is_some_and(|r| r.geometry() == f.geometry()) {
+                        *ambiguous |= raw.get(*first).zip(raw.get(i)).is_some_and(|(a, b)| a.geometry() != b.geometry());
+                    } else {
+                        let existing = (*first, *ambiguous);
+                        *slot.get_mut() = RowBucket::Many(Box::new(vec![existing, (i, false)]));
+                    }
+                }
+                RowBucket::Many(bucket) => {
+                    if let Some((first, ambiguous)) =
+                        bucket.iter_mut().find(|(first, _)| read.get(*first).is_some_and(|r| r.geometry() == f.geometry()))
+                    {
+                        *ambiguous |= raw.get(*first).zip(raw.get(i)).is_some_and(|(a, b)| a.geometry() != b.geometry());
+                    } else {
+                        bucket.push((i, false));
+                    }
+                }
+            },
+        }
     }
     let mut rows = Vec::with_capacity(ds.features.len());
     for f in ds.features.rows() {
         // A shape taken as the file holds it is quick, but a layer of many is not.
         crate::progress::check()?;
-        let matched = at.get(&key(f)?);
-        if matched.is_some_and(|(_, ambiguous)| *ambiguous) {
+        let hash = number_geometry_key(f.geometry())?;
+        let matched = at.get(&hash).and_then(|bucket| match bucket {
+            RowBucket::One { first, ambiguous } => {
+                read.get(*first).is_some_and(|r| r.geometry() == f.geometry()).then_some((*first, *ambiguous))
+            }
+            RowBucket::Many(items) => {
+                items.iter().copied().find(|(first, _)| read.get(*first).is_some_and(|r| r.geometry() == f.geometry()))
+            }
+        });
+        if matched.is_some_and(|(_, ambiguous)| ambiguous) {
             return Err(DataError::Format("several source shapes read as the same geometry but have different native coordinates; their correspondence is ambiguous, so nothing was written".into()));
         }
-        let held = matched.and_then(|&(i, _)| raw.get(i));
+        let held = matched.and_then(|(i, _)| raw.get(i));
         let mut row = f.to_feature();
         match held {
             Some(h) => row.geometry = h.geometry().cloned(),
@@ -614,10 +671,12 @@ fn number_geometry_key(geometry: Option<&Geometry>) -> Result<u64> {
 }
 
 /// Restores a source number's bytes only for an unchanged, exactly representable decimal in
-/// an unambiguously matched source shape and an unchanged physical column. Edited cells use
-/// the ordinary writer. Unknown/overflow markers and numbers a read rounded remain subject to
+/// an unambiguously matched source shape and an unchanged physical column, and an unchanged
+/// empty number written as asterisks ([`starred`]), so it isn't written blank. Edited cells use
+/// the ordinary writer. Other unreadable cells and numbers a read rounded remain subject to
 /// the existing loss refusal. Matching by geometry survives reordered, deleted and renumbered
-/// rows; it retains one small key per source row, not another geometry or attribute copy.
+/// rows, and a shape several records share falls back to the record at the same place; it
+/// retains one small key per source row, not another geometry or attribute copy.
 fn retain_source_numbers(parts: &mut [(&str, Vec<u8>)], original: &RawTable<'_>, source: &Dataset, written: &Dataset) -> Result<()> {
     if source.features.len() != original.records.len() {
         return Ok(());
@@ -642,9 +701,14 @@ fn retain_source_numbers(parts: &mut [(&str, Vec<u8>)], original: &RawTable<'_>,
     }
     for (row_index, row) in written.features.rows().enumerate() {
         crate::progress::check()?;
-        let Some(Some(index)) = by_shape.get(&number_geometry_key(row.geometry())?) else { continue };
-        let Some(before) = source.features.row(*index).filter(|before| before.geometry() == row.geometry()) else { continue };
-        let Some(record) = original.records.get(*index) else { continue };
+        // A shape several records hold (stacked parcels) is matched to the record at the same place.
+        let index = match by_shape.get(&number_geometry_key(row.geometry())?) {
+            Some(Some(index)) => *index,
+            Some(None) => row_index,
+            None => continue,
+        };
+        let Some(before) = source.features.row(index).filter(|before| before.geometry() == row.geometry()) else { continue };
+        let Some(record) = original.records.get(index) else { continue };
         let mut offset = 1usize;
         for (column_index, column) in columns.iter().enumerate() {
             let start = header.checked_add(row_index.saturating_mul(stride)).and_then(|v| v.checked_add(offset));
@@ -652,19 +716,20 @@ fn retain_source_numbers(parts: &mut [(&str, Vec<u8>)], original: &RawTable<'_>,
             let Some(Some(source_column)) = source_of.get(column_index).copied() else { continue };
             let Some(old) = before.get(source_column) else { continue };
             let Some(current) = row.get(column_index) else { continue };
-            if old != current || !matches!(old, Value::Int(_) | Value::Float(_)) {
+            if old != current {
                 continue;
             }
             let Some(cell_bytes) = record.get(source_column) else { continue };
             // Do not hide an earlier read loss: only canonical decimal digits that this value
             // represents are eligible. Padding and redundant trailing zeroes are harmless.
             let text = match old {
-                Value::Float(value) => value.to_string(),
-                Value::Int(value) => value.to_string(),
+                ValueRef::Float(value) => value.to_string(),
+                ValueRef::Int(value) => value.to_string(),
+                ValueRef::Null if starred(cell_bytes) => String::new(),
                 _ => continue,
             };
             let stored = cell(column.ty, cell_bytes);
-            if !matches!(stored, Cell::Number(..)) || stored != cell(column.ty, text.as_bytes()) {
+            if !text.is_empty() && (!matches!(stored, Cell::Number(..)) || stored != cell(column.ty, text.as_bytes())) {
                 continue;
             }
             if let Some(destination) = start.and_then(|at| bytes.get_mut(at..at.saturating_add(cell_bytes.len()))) {
@@ -673,6 +738,14 @@ fn retain_source_numbers(parts: &mut [(&str, Vec<u8>)], original: &RawTable<'_>,
         }
     }
     Ok(())
+}
+
+/// Whether a number's cell is all asterisks (`*****`), how GDAL and shapelib write an empty
+/// number, and how some writers mark a number too wide for its field. Either way it reads as no
+/// value, and kept as it is, it says what it said.
+fn starred(bytes: &[u8]) -> bool {
+    let text = bytes.trim_ascii();
+    !text.is_empty() && text.iter().all(|b| *b == b'*')
 }
 
 /// The first few names, quoted, and how many more.
@@ -729,9 +802,56 @@ fn same_coords(a: &[Vec<(f64, f64)>], b: &[Vec<(f64, f64)>], tolerance: f64) -> 
 /// each, of the same kind, with the same coordinates within `tolerance`. Counts each kind of
 /// difference and names the first shape of it.
 fn same_shapes(a: &[u8], b: &[u8], tolerance: f64) -> Option<String> {
-    let read = |bytes: &[u8]| -> std::result::Result<Vec<shapefile::Shape>, String> {
-        let mut reader = shapefile::ShapeReader::new(std::io::Cursor::new(bytes)).map_err(|e| e.to_string())?;
+    /// Views a `.shp` slice with a patched 100-byte header without copying the rest of the file.
+    struct PatchedShp<'a> {
+        header: [u8; 100],
+        tail: &'a [u8],
+        pos: usize,
+    }
+    impl std::io::Read for PatchedShp<'_> {
+        fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+            let src = if let Some(rest) = self.header.get(self.pos..)
+                && !rest.is_empty()
+            {
+                rest
+            } else {
+                let tail_pos = self.pos.saturating_sub(self.header.len());
+                self.tail.get(tail_pos..).unwrap_or(&[])
+            };
+            let n = src.len().min(buf.len());
+            if let (Some(dst), Some(slice)) = (buf.get_mut(..n), src.get(..n)) {
+                dst.copy_from_slice(slice);
+            }
+            self.pos = self.pos.saturating_add(n);
+            Ok(n)
+        }
+    }
+    impl std::io::Seek for PatchedShp<'_> {
+        fn seek(&mut self, from: std::io::SeekFrom) -> std::io::Result<u64> {
+            let len = self.header.len().saturating_add(self.tail.len());
+            let target: i128 = match from {
+                std::io::SeekFrom::Start(n) => i128::from(n),
+                std::io::SeekFrom::Current(d) => i128::try_from(self.pos).unwrap_or(i128::MAX) + i128::from(d),
+                std::io::SeekFrom::End(d) => i128::try_from(len).unwrap_or(i128::MAX) + i128::from(d),
+            };
+            if target < 0 {
+                return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "invalid seek to a negative position"));
+            }
+            self.pos = usize::try_from(target).unwrap_or(usize::MAX);
+            Ok(u64::try_from(target).unwrap_or(u64::MAX))
+        }
+    }
+    fn read_all<R: std::io::Read + std::io::Seek>(r: R) -> std::result::Result<Vec<shapefile::Shape>, String> {
+        let mut reader = shapefile::ShapeReader::new(r).map_err(|e| e.to_string())?;
         reader.iter_shapes().collect::<std::result::Result<Vec<_>, _>>().map_err(|e| e.to_string())
+    }
+    let read = |bytes: &[u8]| -> std::result::Result<Vec<shapefile::Shape>, String> {
+        if let (Some(mut header), Some(tail)) = (bytes.get(..100).and_then(|h| <[u8; 100]>::try_from(h).ok()), bytes.get(100..))
+            && crate::io::patch_shp_header_length(&mut header, bytes.len())
+        {
+            return read_all(PatchedShp { header, tail, pos: 0 });
+        }
+        read_all(std::io::Cursor::new(bytes))
     };
     let (a, b) = match (read(a), read(b)) {
         (Ok(a), Ok(b)) => (a, b),
@@ -935,14 +1055,14 @@ fn same_table(a: &RawTable, b: &[u8]) -> Option<String> {
 /// Whether two values of a field of type `ty` are the same once written to a `.dbf` and read:
 /// numbers by their value (a whole number reads back as an integer), empty text and no value
 /// alike (a `.dbf` can't tell them apart), a date-time by its text.
-fn same_value(ty: FieldType, a: &Value, b: &Value) -> bool {
-    let text = |v: &Value| match v {
-        Value::Null => String::new(),
+fn same_value(ty: FieldType, a: ValueRef<'_>, b: ValueRef<'_>) -> bool {
+    let text = |v: ValueRef<'_>| match v {
+        ValueRef::Null => String::new(),
         v => v.to_string(),
     };
     match (a, b) {
         _ if a == b => true,
-        (Value::Int(_) | Value::Float(_), Value::Int(_) | Value::Float(_)) => a.as_f64() == b.as_f64(),
+        (ValueRef::Int(_) | ValueRef::Float(_), ValueRef::Int(_) | ValueRef::Float(_)) => a.as_f64() == b.as_f64(),
         _ if matches!(ty, FieldType::Text | FieldType::DateTime) => text(a) == text(b),
         _ => false,
     }
@@ -1018,7 +1138,7 @@ fn same_rows(ds: &Dataset, back: &Dataset, tolerance: f64) -> Option<String> {
         for (field, (a, b)) in ds.fields.iter().zip(f.values().zip(g.values())) {
             if !same_value(field.ty, a, b) {
                 values += 1;
-                first_value.get_or_insert((k, field.name.clone(), a.clone(), b.clone()));
+                first_value.get_or_insert((k, field.name.clone(), a.to_value(), b.to_value()));
             }
         }
         // Points are compared as parts of one point each, so a point and a multipoint of one agree.
@@ -1203,6 +1323,47 @@ mod tests {
         // Only the reusable lock sidecar remains; no staged or backup parts.
         let names: Vec<_> = std::fs::read_dir(dir.path()).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
         assert!(names.iter().all(|n| !n.starts_with('.') || n == ".parcels.shp.rustgis-lock"), "{names:?}");
+    }
+
+    /// A `.prj` with a vertical system after its own (#4785), or a compound system (#4859), names
+    /// the layer's system, so an edit keeps the file's `.prj` as it is. One replaced by another
+    /// system's says what it loses.
+    #[test]
+    fn an_edit_keeps_a_prj_with_a_vertical_system_after_its_own() {
+        for compound in [false, true] {
+            an_edit_keeps_a_prj_with_heights(compound);
+        }
+    }
+
+    fn an_edit_keeps_a_prj_with_heights(compound: bool) {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("parcels.shp");
+        crate::io::write_path_in(&parcels(), &path, Crs::Epsg(32615)).unwrap();
+        let mut prj = std::fs::read(path.with_extension("prj")).unwrap();
+        if compound {
+            let mut whole = br#"COMPD_CS["UTM 15N + NAVD_1988","#.to_vec();
+            whole.extend_from_slice(&prj);
+            whole.extend_from_slice(br#",VERT_CS["NAVD_1988",VERT_DATUM["North_American_Vertical_Datum_1988",2005],UNIT["Meter",1.0]]]"#);
+            prj = whole;
+        } else {
+            prj.extend_from_slice(br#",VERTCS["NAVD_1988",VDATUM["North_American_Vertical_Datum_1988"],UNIT["Meter",1.0]]"#);
+        }
+        std::fs::write(path.with_extension("prj"), &prj).unwrap();
+        let (mut ds, sync) = read(&path);
+        assert_eq!(ds.crs, Some(Crs::Epsg(32615)));
+        let mut rows: Vec<_> = ds.features.iter().cloned().collect();
+        rows[0].attrs[0] = Value::Text("Smyth".into());
+        ds.features = rows.into();
+        let published = shapefile(&ds, &path, &sync).unwrap();
+        assert!(published.notes.is_empty(), "{:?}", published.notes);
+        assert_eq!(std::fs::read(path.with_extension("prj")).unwrap(), prj);
+
+        let (ds, sync) = read(&path);
+        assert_eq!(ds.value(0, 0), &Value::Text("Smyth".into()));
+        let defined = crate::io::define_projection(&ds, Crs::WebMercator).unwrap();
+        let published = shapefile(&defined, &path, &sync).unwrap();
+        let lost: Vec<_> = published.notes.iter().filter(|n| n.loss == Some(crate::loss::LossCode::DroppedVerticalCrs)).collect();
+        assert!(matches!(lost[..], [n] if n.contains("'NAVD_1988'")), "{:?}", published.notes);
     }
 
     /// A shortest decimal padded with zeros must not acquire binary floating-point digits
@@ -2471,26 +2632,46 @@ mod tests {
         }
     }
 
-    /// An unedited numeric overflow marker must not silently become an empty cell.
+    /// A number written as asterisks (`*****`, how GDAL writes an empty one) reads as no value,
+    /// and an edit elsewhere keeps it as it was rather than writing it blank or refusing, in a
+    /// record whose shape another holds too; an edit of it writes the new number.
     #[test]
-    fn an_overflow_cell_is_refused_without_changing_the_source() {
+    fn a_starred_number_is_kept_as_it_was() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("parcels.shp");
-        crate::io::write_path(&parcels(), &path).unwrap();
-        let mut dbf = std::fs::read(path.with_extension("dbf")).unwrap();
+        // Stacked parcels: both records hold one shape.
+        let mut stacked = parcels();
+        let mut rows: Vec<_> = stacked.features.iter().cloned().collect();
+        rows[1].geometry = rows[0].geometry.clone();
+        stacked.features = rows.into();
+        crate::io::write_path(&stacked, &path).unwrap();
+        let dbf_path = path.with_extension("dbf");
+        let mut dbf = std::fs::read(&dbf_path).unwrap();
         let table = crate::dbf::raw_table(&dbf).unwrap();
         let header = usize::from(u16::from_le_bytes([dbf[8], dbf[9]]));
-        let at = header + 1 + usize::from(table.columns[0].len) + usize::from(table.columns[1].len);
-        dbf[at..at + 18].fill(b'*');
-        std::fs::write(path.with_extension("dbf"), &dbf).unwrap();
+        let stride = usize::from(u16::from_le_bytes([dbf[10], dbf[11]]));
+        // UNITS, an N(18,0) column, in the first record.
+        let at = |row: usize| header + row * stride + 1 + usize::from(table.columns[0].len) + usize::from(table.columns[1].len);
+        dbf[at(0)..at(0) + 18].fill(b'*');
+        std::fs::write(&dbf_path, &dbf).unwrap();
         let (mut ds, sync) = read(&path);
-        assert_eq!(ds.features.first().unwrap().attrs[2], Value::Null);
+        assert_eq!(ds.value(0, 2), &Value::Null);
         let mut rows: Vec<_> = ds.features.iter().cloned().collect();
         rows[1].attrs[0] = Value::Text("Jonas".into());
         ds.features = rows.into();
-        let error = shapefile(&ds, &path, &sync).err().expect("overflow marker must be refused").to_string();
-        assert!(error.contains("table wouldn't be the same") && error.contains("UNITS") && error.contains("***"), "{error}");
-        assert!(sync.files.changed(&path).unwrap().is_empty());
+        let published = shapefile(&ds, &path, &sync).unwrap();
+        assert!(published.notes.is_empty(), "{:?}", published.notes);
+        assert_eq!(&std::fs::read(&dbf_path).unwrap()[at(0)..at(0) + 18], &[b'*'; 18]);
+
+        let (mut ds, sync) = read(&path);
+        assert_eq!(ds.value(0, 2), &Value::Null);
+        let mut rows: Vec<_> = ds.features.iter().cloned().collect();
+        rows[0].attrs[2] = Value::Int(7);
+        ds.features = rows.into();
+        let published = shapefile(&ds, &path, &sync).unwrap();
+        assert!(published.notes.is_empty(), "{:?}", published.notes);
+        assert_eq!(&std::fs::read(&dbf_path).unwrap()[at(0)..at(0) + 18], format!("{:>18}", 7).as_bytes());
+        assert_eq!(crate::io::read_path(&path).unwrap().0.value(0, 2).as_f64(), Some(7.0));
     }
 
     /// A number past what an `f64` holds exactly, in a column that wasn't edited, is refused
@@ -3121,5 +3302,26 @@ mod tests {
              untested; a more exact projection can do this: try other moves",
             exact.len()
         );
+    }
+
+    /// `same_shapes` compares a stale-header `.shp` against a clean rewrite without copying the
+    /// whole `.shp`, matching identical shapes and still catching a moved coordinate.
+    #[test]
+    fn same_shapes_handles_stale_shp_header() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("pts.shp");
+        let mut ds = Dataset::new("pts", GeometryType::Point, vec![Field::new("id", FieldType::Integer)]);
+        for i in 1..=5i32 {
+            ds.push(Some(Geometry::Point(Coord::new(f64::from(i), f64::from(i) * 2.0))), vec![Value::Int(i64::from(i))]);
+        }
+        crate::io::write_path(&ds, &path).unwrap();
+        let clean = std::fs::read(&path).unwrap();
+        let mut stale = clean.clone();
+        stale[24..28].copy_from_slice(&50i32.to_be_bytes());
+        assert!(same_shapes(&stale, &clean, 0.0).is_none());
+        let mut moved = clean.clone();
+        // First point's X coordinate (after 100-byte header + 8-byte record header + 4-byte shape type).
+        moved[112..120].copy_from_slice(&99.0f64.to_le_bytes());
+        assert!(same_shapes(&stale, &moved, 0.0).is_some());
     }
 }

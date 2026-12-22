@@ -26,6 +26,11 @@ Before picking work, read [ROADMAP.md](ROADMAP.md) (check Underway) and
   alone doesn't count. Unusable results are errors.
 - Test both ways: lossy input gives the notice and its code, clean input none. Existing silent
   losses are bugs.
+- For the readers in `crates/engine/tests/integration/reading_loss_table.rs`, a loss code their
+  read path names needs a row there, with a case in `never_silent_reading.rs`, one GDAL writes in
+  `reading_loss_gdal.rs` (checked where GDAL runs), or a reason it has none; `UNCHECKED` counts the
+  rows without a case: a new case lowers it, and a row added without one raises it, which the pull
+  request shows.
 - A file or setting from a newer RustGIS is refused or kept unchanged, never saved again without
   what this version couldn't read; a reader checks the version it is given
   ([saved files](docs/maintaining.md#saved-files-and-settings)).
@@ -194,8 +199,9 @@ The engine test `command_surface_matches_the_snapshot` fails on any difference b
 commands and `crates/engine/command-surface.txt` (each command id with its parameter keys and optional
 marks, not the help text): a pull request that adds, removes or renames a command or a parameter runs
 `cargo xtask commands` and commits the file. A removal or rename is a coordinate-first change.
-`cargo xtask memory` (in CI on Linux) fails when a command line workflow's peak memory grows past
-its limit in `xtask/memory-limits.txt`; a change that lowers one commits the lower limit with it.
+`cargo xtask memory` (in CI on Linux) fails when what a command line workflow adds to loading's peak
+memory, or that peak itself, grows past its limit in MiB in `xtask/memory-limits.txt`; a change that
+lowers one commits the lower limit with it.
 `cargo xtask rows` (also in CI) fails when code outside `rustgis-data` reads or sets a `Feature`'s
 fields directly: `xtask/row-uses.txt` allows none, as a layer's rows are kept in columns (#2431). Use
 the accessors on `Features` (`row`, `rows`, `value`, `set_value`, …) and `Feature::new`/`into_parts`.
@@ -217,8 +223,8 @@ holds fails it too. The UI dispatch test `ui_commands_handle_hostile_params` run
 stub the effect or explain which cases the test skips and why.
 The tests `every_control_can_be_reached_*` (`crates/ui-egui/src/layout_reach/desktop.rs`, and the phone's in
 `crates/ui-touch/src/layout_reach.rs`; Linux) show each ribbon tab, Workflows section and listed pane, dialog and
-main view, and each of the phone's sheets, with every English word 40% longer (labels that hold a placeholder, and
-text that isn't passed through `tl!`, `tl_raw!`, `t_raw` or `fmt`, keep their length), at 1280×720 and the smallest window (360×760
+main view, and each of the phone's sheets and coded error toasts, with every English word 40% longer (labels that hold a
+placeholder, and text that isn't passed through `tl!`, `tl_raw!`, `t_raw` or `fmt`, keep their length), at 1280×720 and the smallest window (360×760
 and 800×360 on the phone). They open each menu, list and context menu on them in turn, and fail on a control that
 lies on another or that scrolling doesn't bring into view, and on text painted on other text: let the row wrap,
 scroll or shrink rather than listing it. `KNOWN` holds the problems there are; take lines out, don't add them. A
@@ -231,6 +237,9 @@ changed file such as `Cargo.lock` is outside every package and nothing includes 
 A new dependency must have a licence `deny.toml` allows (CI runs `cargo deny check licenses`); after
 changing dependencies, run `cargo xtask notices` to refresh the `THIRD-PARTY-LICENSES.txt` files the
 packages ship (the release build fails on stale ones).
+`server.json` lists the MCP server in the MCP Registry, published from CI for each release:
+`mcp-registry.yml` checks it on pull requests that change it or `packaging/docker/cli.Dockerfile`, whose
+`io.modelcontextprotocol.server.name` label must equal its `name`, or the release's listing is refused.
 Pull requests and pushes to `main` run CI on Linux (plus the Android and iOS builds when a pull
 request touches `apps/rustgis-mobile`); the daily `nightly.yml` run tests every platform (Linux,
 macOS, Windows x64 and ARM64), builds the mobile and release apps, runs the full multi-platform
@@ -256,6 +265,10 @@ runs start the tests immediately; label-gated build jobs in `ci.yml` start from 
   CI's `Preflight` job (`No defect left for the release quality pass` step) fails, on each push and in the merge queue, when the marker answers
   a `bug`, `security` or `agents-md` finding, or one edited since it was posted. A maintainer
   overrides it for one finding by ending a reply in its thread with `<!-- deferral-approved -->`.
+
+The same check reports advisory missing review outcomes for categorized defects and human
+deferrals; record fixed evidence, a rejection reason, or a verified issue link as described in
+[Review outcomes](docs/maintaining.md#review-outcomes).
 
 ## Looking at the app
 - `cargo run --release -p rustgis` (opens the World Atlas sample).

@@ -466,7 +466,7 @@ fn build_package(
         for (l, fi) in map.layers.iter().filter(|l| copied.contains(&l.id)).flat_map(|l| photos_fields(l).map(move |fi| (l, fi))) {
             for value in l.dataset.features.column(fi) {
                 progress::check().map_err(|e| e.to_string())?;
-                if let rustgis_data::Value::Text(t) = value {
+                if let rustgis_data::ValueRef::Text(t) = value {
                     named += t.split(';').filter(|p| !p.trim().is_empty()).count();
                 }
             }
@@ -642,7 +642,7 @@ pub(crate) fn export_work(s: &Session, p: &Value) -> Result<super::exports::Work
         let before = (copy.project.origin_id.clone(), area_ids(&copy.project));
         let staged = package_output(&mut copy, &p).and_then(|(area, bytes, notes)| {
             let answer = packaged(&path, &area, bytes.len());
-            let file = rustgis_data::io::stage_atomic(Path::new(&path), &bytes).map_err(|e| format!("{path}: {e}"))?;
+            let file = rustgis_data::io::stage_atomic(Path::new(&path), &bytes).map_err(|e| super::exports::io_error(&e, &path))?;
             // A concurrent sync can advance a home area's generation. A return from the
             // field owns its snapshot without any home update.
             let outbound = copy.project.offline_areas.iter().any(|saved| saved.name.eq_ignore_ascii_case(&area));
@@ -667,7 +667,7 @@ pub(crate) fn export_work(s: &Session, p: &Value) -> Result<super::exports::Work
             {
                 let _probe = rustgis_analysis::control::install_progress(control);
                 not_the_project(s, file.destination())?;
-                file.commit().map_err(|e| format!("{path}: {e}"))?;
+                file.commit().map_err(|e| super::exports::io_error(&e, &path))?;
             }
             if let Some((origin, areas)) = change {
                 field_edit(s, "Prepare home project for field package", |s| {
@@ -956,7 +956,7 @@ fn rewrite_photos_until(
         for fi in fields {
             for row in 0..features.len() {
                 go_on()?;
-                let rustgis_data::Value::Text(held) = features.value(row, fi) else { continue };
+                let rustgis_data::ValueRef::Text(held) = features.value(row, fi) else { continue };
                 if let Some(out) = rewrite_paths(held, &mut rewrite) {
                     let _ = features.set_value(row, fi, rustgis_data::Value::Text(out));
                 }
@@ -1069,7 +1069,7 @@ fn collect_photos(map: &rustgis_map::Map, budget: &mut u64, most_entries: usize)
         for value in l.dataset.features.column(fi) {
             // Reading a field's paths can look at the disk (a path with a `;` in it).
             rustgis_data::progress::check().map_err(|e| e.to_string())?;
-            let rustgis_data::Value::Text(held) = value else { continue };
+            let rustgis_data::ValueRef::Text(held) = value else { continue };
             for r in photo_paths(held) {
                 let Some(path) = held.get(r) else { continue };
                 if let Some(name) = path.strip_prefix(&format!("{PHOTOS}/")) {
@@ -1169,7 +1169,7 @@ fn take_photos(map: &mut rustgis_map::Map, budget: &mut u64, package: &str, most
     let mut taken = std::collections::HashSet::new();
     for (l, fi) in map.layers.iter().filter(|l| !l.is_raster()).flat_map(|l| photos_fields(l).map(move |fi| (l, fi))) {
         for value in l.dataset.features.column(fi) {
-            let rustgis_data::Value::Text(held) = value else { continue };
+            let rustgis_data::ValueRef::Text(held) = value else { continue };
             for name in held.split(';').filter_map(|p| p.trim().strip_prefix(&format!("{PHOTOS}/"))) {
                 taken.insert(name.to_ascii_lowercase());
             }
@@ -1623,7 +1623,7 @@ pub(crate) fn bring_back(s: &mut Session, p: &Value) -> Result<Value, String> {
         let prefix = format!("{PHOTOS}/");
         for (layer, field) in edited.layers.iter().filter(|l| !l.is_raster()).flat_map(|l| photos_fields(l).map(move |fi| (l, fi))) {
             for value in layer.dataset.features.column(field) {
-                let rustgis_data::Value::Text(text) = value else { continue };
+                let rustgis_data::ValueRef::Text(text) = value else { continue };
                 for span in photo_paths(text) {
                     if let Some(name) = text.get(span).and_then(|path| path.strip_prefix(&prefix)) {
                         unused.remove(name);
@@ -2062,14 +2062,22 @@ pub(crate) fn project_in(text: &str, dir: &Path) -> Result<Project, String> {
     project_in_within(text, dir, crate::render::rustgis_tiles::address::Reach::Local, false).map(|(p, _)| p)
 }
 
+/// Removes the offline areas with the given ids that a field package just made, when it wasn't
+/// saved after all (the save was cancelled or failed). Says so; areas made by another action
+/// meanwhile (even with the same name) stay.
+pub fn forget_areas(s: &mut Session, made: &[String]) {
+    for id in made {
+        let Some(pos) = s.project.offline_areas.iter().position(|area| area.id == *id) else { continue };
+        let name = s.project.offline_areas.remove(pos).name;
+        s.notify(format!("The field package wasn't saved, so its offline area '{name}' was removed too"), false);
+    }
+}
+
 /// Removes the offline areas past the first `had` of this project: those a field package just made,
 /// when it wasn't saved after all (the save was cancelled or failed). Says so.
 pub fn forget_new_areas(s: &mut Session, had: usize) {
-    let made: Vec<String> = s.project.offline_areas.iter().skip(had).map(|a| a.name.clone()).collect();
-    for name in made {
-        s.project.offline_areas.retain(|a| a.name != name);
-        s.notify(format!("The field package wasn't saved, so its offline area '{name}' was removed too"), false);
-    }
+    let made: Vec<String> = s.project.offline_areas.iter().skip(had).map(|a| a.id.clone()).collect();
+    forget_areas(s, &made);
 }
 
 /// Refuses `path` when it is the open project's own file (or the field package it was opened
@@ -2341,6 +2349,7 @@ mod tests {
 
     /// The phone receives the style document; its web sources still need a connection.
     #[test]
+    #[cfg_attr(not(unix), expect(clippy::single_element_loop, reason = "the second name is made on Unix only"))]
     fn field_package_carries_a_local_style_file() {
         for (file_name, packed_name) in [
             ("style.json", "style.json"),
@@ -2586,6 +2595,22 @@ mod tests {
         let mark = s.notice_mark();
         package(&mut s, &json!({"name": "Alone"})).unwrap();
         assert!(s.notices_since(mark).iter().all(|n| !n.text.contains("stayed in this project")));
+    }
+
+    #[test]
+    fn forgetting_the_areas_a_package_made_keeps_another_area_with_the_same_name() {
+        let mut s = sample();
+        package(&mut s, &json!({"name": "Cancelled"})).unwrap();
+        let made: Vec<String> = s.project.offline_areas.iter().filter(|a| a.name == "Cancelled").map(|a| a.id.clone()).collect();
+        // Remove the area, then make a later package with the same name.
+        s.run("offline.remove", &json!({"name": "Cancelled"})).unwrap();
+        package(&mut s, &json!({"name": "Cancelled"})).unwrap();
+        let later = s.project.offline_areas.iter().find(|a| a.name == "Cancelled").map(|a| a.id.clone()).unwrap();
+        assert!(!made.contains(&later));
+        let mark = s.notice_mark();
+        forget_areas(&mut s, &made);
+        assert!(s.project.offline_areas.iter().any(|a| a.id == later), "the later package's area stays");
+        assert!(s.notices_since(mark).is_empty(), "the old area was already gone");
     }
 
     #[test]

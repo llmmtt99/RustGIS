@@ -162,9 +162,9 @@ fn hashes(ds: &crate::Dataset, lonlat: bool, native: bool, order: Option<&[usize
         h.0 = (h.0 ^ 0xff).wrapping_mul(0x0100_0000_01b3);
     }
     /// The rows' values past their geometry: a number that isn't finite by its bits.
-    fn non_finite<'a>(h: &mut Fnv, attrs: impl Iterator<Item = &'a crate::Value>) {
+    fn non_finite<'a>(h: &mut Fnv, attrs: impl Iterator<Item = crate::ValueRef<'a>>) {
         for (index, value) in attrs.enumerate() {
-            if let crate::Value::Float(number) = value
+            if let crate::ValueRef::Float(number) = value
                 && !number.is_finite()
             {
                 put(h, &("non-finite", index, number.to_bits()));
@@ -211,7 +211,9 @@ fn hashes(ds: &crate::Dataset, lonlat: bool, native: bool, order: Option<&[usize
         put(&mut b, &("held in", &held));
     }
     // A digest, not data placed: not a missing grid's loss ([`crate::raster::Reprojection::unnoted`]).
-    let to = if lonlat {
+    // A local engineering drawing has no longitude/latitude (#1971), and no release before it
+    // held one: its rows as held.
+    let to = if lonlat && held != crate::raster::Crs::Engineering {
         Some(ds.lonlat_conversion().map(crate::raster::Reprojection::unnoted).map_err(crate::DataError::Format)?)
     } else {
         None

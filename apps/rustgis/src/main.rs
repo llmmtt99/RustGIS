@@ -246,6 +246,28 @@ mod prefs {
                     }
                 }
             })),
+            update_pref_checked: Some(Box::new(|key: &str, value: &mut dyn FnMut(Option<&str>) -> Result<Option<String>, ()>| {
+                use rustgis_engine::prefs::Updated;
+                use rustgis_ui_egui::PrefUpdate;
+                match rustgis_engine::prefs::update_checked(key, |held| value(held).map_err(|()| Updated::Newer)) {
+                    Ok(Updated::Saved(set_aside)) => {
+                        saved(Ok(set_aside));
+                        PrefUpdate::Saved
+                    }
+                    Ok(Updated::Unchanged) => PrefUpdate::Unchanged,
+                    Ok(Updated::Busy) => PrefUpdate::Busy,
+                    Ok(Updated::Newer) => {
+                        log::warn!(
+                            "kept stored preference \"{key}\" because it changed concurrently, is unreadable, or is from a newer MappaGIS"
+                        );
+                        PrefUpdate::Refused
+                    }
+                    Err(error) => {
+                        saved(Err(error));
+                        PrefUpdate::Failed
+                    }
+                }
+            })),
             // A value left to save is newer than the file's, as for `load_pref`.
             load_access_pref: Some(Box::new(|key: &str| match rustgis_engine::prefs::pending(key) {
                 Some(value) => Some(value),
@@ -822,10 +844,15 @@ fn recovery_store(data: Option<std::path::PathBuf>) -> Result<Box<dyn rustgis_ui
 /// other file as data. Returns what didn't open, one message per file.
 fn open_files(app: &mut RustGisApp, files: &[&String]) -> Vec<String> {
     let mut errors = Vec::new();
+    // The project first, whatever the order given, so data named with it goes into it, as a drop does.
+    let mut files = files.to_vec();
+    files.sort_by_key(|f| rustgis_engine::project::open_command(f) != "project.open");
     for f in files {
         // Typed in a shell (or given by the system as a full path): read from its working folder,
         // not from the folder of a project named before it (#3390).
         let path = rustgis_engine::cmd::given_paths::from_working_folder(f);
+        // Read on their own threads once the window shows: data named after a project waits for it
+        // and goes into it.
         if let Err(e) = app.run(rustgis_engine::project::open_command(f), json!({"path": path})) {
             errors.push(format!("{f}: {e}"));
         }
@@ -845,6 +872,61 @@ fn flag<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
         }
     }
     None
+}
+
+/// Command-line arguments that name files, excluding options and the value after `--backend`.
+fn file_arguments(args: &[String]) -> Vec<&String> {
+    args.iter()
+        .enumerate()
+        .filter(|(i, a)| !(a.starts_with("--") || *i > 0 && args.get(i - 1).is_some_and(|p| p == "--backend")))
+        .map(|(_, a)| a)
+        .collect()
+}
+
+/// Keeps command-line arguments MappaGIS can use and gives unreadable file names display text.
+/// `--name=value` options that aren't UTF-8 are kept as lossy text so they aren't mistaken for
+/// file names. Other unreadable arguments, including ones beginning with `--`, are reported.
+/// A value after bare `--backend` keeps its position even when it isn't UTF-8: [`flag`] consumes
+/// it, rather than consuming the file after it as the value.
+fn command_line(raw: impl IntoIterator<Item = std::ffi::OsString>) -> (Vec<String>, Vec<String>) {
+    let mut args = Vec::new();
+    let mut unreadable = Vec::new();
+    let mut backend_value = false;
+    for argument in raw {
+        let argument = argument.into_string();
+        if backend_value {
+            args.push(argument.unwrap_or_else(|argument| argument.to_string_lossy().into_owned()));
+            backend_value = false;
+        } else {
+            match argument {
+                Ok(argument) => {
+                    backend_value = argument == "--backend";
+                    args.push(argument);
+                }
+                Err(argument) => {
+                    let argument = argument.to_string_lossy().into_owned();
+                    if argument.starts_with("--") && argument.contains('=') {
+                        args.push(argument);
+                    } else {
+                        unreadable.push(argument);
+                    }
+                }
+            }
+        }
+    }
+    (args, unreadable)
+}
+
+/// One translated notice for command-line arguments whose names could not be read.
+fn unreadable_arguments_notice(unreadable: &[String]) -> Option<String> {
+    match unreadable {
+        [] => None,
+        [name] => Some(rustgis_ui_egui::i18n::fmt("{name}: its name isn't valid UTF-8, so it wasn't opened.", &[("name", name)])),
+        names => Some(rustgis_ui_egui::i18n::fmt(
+            "{n} command-line arguments have names that aren't valid UTF-8, so they weren't opened: {names}",
+            &[("n", &names.len().to_string()), ("names", &names.join(", "))],
+        )),
+    }
 }
 
 /// The graphics backends the window may open with: `--backend` (a comma-separated list of `dx12`,
@@ -879,7 +961,7 @@ fn run_installer(app: &RustGisApp) {
 
 /// Run the desktop event loop, retaining native document callbacks and the crash marker until exit.
 fn main() -> eframe::Result {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let (args, unreadable_arguments) = command_line(std::env::args_os().skip(1));
     if args.iter().any(|a| a == "--version" || a == "-V") {
         println!("{} {}", crate::brand::BRAND_SHORT_NAME, env!("CARGO_PKG_VERSION"));
         return Ok(());
@@ -901,15 +983,11 @@ fn main() -> eframe::Result {
     let (_documents, document_inbox) = macos_documents::Registration::install().map_err(|e| eframe::Error::AppCreation(e.into()))?;
     let backend = flag(&args, "--backend");
     // Options and the value after `--backend` aren't files.
-    let files: Vec<&String> = args
-        .iter()
-        .enumerate()
-        .filter(|(i, a)| !(a.starts_with("--") || *i > 0 && args.get(i - 1).is_some_and(|p| p == "--backend")))
-        .map(|(_, a)| a)
-        .collect();
+    let files = file_arguments(&args);
     // Installed plugins, before the first session lists commands and tools.
     let plugin_errors = rustgis_engine::cmd::plugins::load_installed();
-    let mut app = if args.iter().any(|a| a == "--sample") || files.is_empty() {
+    // An unreadable argument was still an attempted file: start blank as for one that fails to open.
+    let mut app = if args.iter().any(|a| a == "--sample") || (files.is_empty() && unreadable_arguments.is_empty()) {
         RustGisApp::with_sample()
     } else {
         RustGisApp::new(Session::new(Project::default()))
@@ -963,7 +1041,11 @@ fn main() -> eframe::Result {
     // Linked local files changed by another program are reported, with Reload Data (#1477).
     app.watch_files = true;
     // Settings › Start-up; `--sample` still opens the sample.
-    let blank = if args.iter().any(|a| a == "--sample") { Some(false) } else { (!files.is_empty()).then_some(true) };
+    let blank = if args.iter().any(|a| a == "--sample") {
+        Some(false)
+    } else {
+        (!files.is_empty() || !unreadable_arguments.is_empty()).then_some(true)
+    };
     if let Err(e) = app.start(&rustgis_ui_egui::Start { blank, after_crash: unclean, ..Default::default() }) {
         log::warn!("start-up: {e}");
     }
@@ -986,6 +1068,13 @@ fn main() -> eframe::Result {
     for e in plugin_errors {
         log::warn!("{e}");
         app.session.notify(e, true);
+    }
+    if !unreadable_arguments.is_empty() {
+        rustgis_ui_egui::i18n::set_current(app.chosen_lang());
+        if let Some(notice) = unreadable_arguments_notice(&unreadable_arguments) {
+            log::warn!("{notice}");
+            app.session.notify(notice, true);
+        }
     }
     // Help › Check for Updates' Install and Restart, last time: did the update arrive? Not asked
     // by a second copy, started while the first is still open: it would take the note of an
@@ -1049,6 +1138,7 @@ fn main() -> eframe::Result {
         options,
         Box::new(move |cc| {
             app.enable_native_font_downloads(&cc.egui_ctx);
+            app.enable_desktop_file_pickers(&cc.egui_ctx);
             // The menu's choices wake the app: egui draws only on events.
             #[cfg(target_os = "macos")]
             menu::listen(menus.chosen.clone(), cc.egui_ctx.clone());
@@ -1070,8 +1160,91 @@ fn main() -> eframe::Result {
 #[expect(clippy::disallowed_methods, reason = "a thread the system refuses fails the test, as it should")]
 #[cfg(test)]
 mod tests {
-    use super::{backends, crash, flag, prefs, running};
+    use super::{backends, crash, flag, prefs, running, unreadable_arguments_notice};
+    #[cfg(unix)]
+    use super::{command_line, file_arguments};
     use eframe::wgpu::Backends;
+
+    #[cfg(unix)]
+    #[test]
+    fn command_line_keeps_valid_arguments_and_sets_aside_an_invalid_one() {
+        use std::os::unix::ffi::OsStringExt as _;
+
+        let raw = [
+            std::ffi::OsString::from("--sample"),
+            std::ffi::OsString::from_vec(vec![b'a', 0xff, b'.', b'g', b'e', b'o', b'j', b's', b'o', b'n']),
+            std::ffi::OsString::from("places.csv"),
+        ];
+        let (args, unreadable) = command_line(raw);
+        assert_eq!(args, ["--sample", "places.csv"]);
+        assert_eq!(unreadable, ["a�.geojson"]);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn unreadable_backend_value_keeps_its_argument_position() {
+        use std::os::unix::ffi::OsStringExt as _;
+
+        let invalid = std::ffi::OsString::from_vec(vec![b'n', 0xff]);
+        let (args, unreadable) = command_line(["--backend".into(), invalid, "a.geojson".into()]);
+        let files = file_arguments(&args);
+
+        assert_eq!(flag(&args, "--backend"), Some("n�"));
+        assert_eq!(files.iter().map(|file| file.as_str()).collect::<Vec<_>>(), ["a.geojson"]);
+        assert!(unreadable.is_empty());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn unreadable_option_is_not_set_aside_as_a_file() {
+        use std::os::unix::ffi::OsStringExt as _;
+
+        let invalid = std::ffi::OsString::from_vec(vec![b'-', b'-', b'b', b'a', b'c', b'k', b'e', b'n', b'd', b'=', 0xff]);
+        let (args, unreadable) = command_line([invalid, "a.geojson".into()]);
+        let files = file_arguments(&args);
+
+        assert_eq!(flag(&args, "--backend"), Some("�"));
+        assert_eq!(files.iter().map(|file| file.as_str()).collect::<Vec<_>>(), ["a.geojson"]);
+        assert!(unreadable.is_empty());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn unreadable_argument_starting_with_dashes_is_reported() {
+        use std::os::unix::ffi::OsStringExt as _;
+
+        let invalid = std::ffi::OsString::from_vec(vec![b'-', b'-', 0xff, b'.', b'g', b'e', b'o', b'j', b's', b'o', b'n']);
+        let (args, unreadable) = command_line([invalid]);
+
+        assert!(args.is_empty());
+        assert_eq!(unreadable, ["--�.geojson"]);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn unreadable_argument_before_backend_is_still_set_aside() {
+        use std::os::unix::ffi::OsStringExt as _;
+
+        let invalid = std::ffi::OsString::from_vec(vec![b'a', 0xff]);
+        let (args, unreadable) = command_line([invalid, "--backend".into(), "gl".into()]);
+
+        assert_eq!(args, ["--backend", "gl"]);
+        assert_eq!(unreadable, ["a�"]);
+    }
+
+    #[test]
+    fn unreadable_arguments_notice_text() {
+        rustgis_ui_egui::i18n::set_current(rustgis_ui_egui::i18n::Lang::EN);
+        assert_eq!(
+            unreadable_arguments_notice(&["a�.geojson".into()]),
+            Some("a�.geojson: its name isn't valid UTF-8, so it wasn't opened.".into())
+        );
+        assert_eq!(
+            unreadable_arguments_notice(&["a�.geojson".into(), "b�.csv".into()]),
+            Some("2 command-line arguments have names that aren't valid UTF-8, so they weren't opened: a�.geojson, b�.csv".into())
+        );
+        assert_eq!(unreadable_arguments_notice(&[]), None);
+    }
 
     /// The autosave store opens before `with_services` reads the preference: the startup choice
     /// must already be the saved one. The worker's use of the language it is given is covered by
@@ -1332,6 +1505,24 @@ mod tests {
         assert!(errors.is_empty(), "{errors:?}");
         assert_eq!(app.session.project.maps.len(), maps);
         assert!(app.session.path.is_none(), "a package opens unsaved, so Save asks where to write a project");
+    }
+
+    /// Data named before a project on the command line goes into the project, as data named after it does.
+    #[test]
+    fn data_named_before_a_project_goes_into_it() {
+        let dir = std::env::temp_dir().join(format!("rustgis-args-order-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let _cleanup = TempDir(dir.clone());
+        let project = dir.join("other.rgis").display().to_string();
+        rustgis_engine::Session::new(rustgis_engine::Project::new("Other")).project.save(std::path::Path::new(&project)).unwrap();
+        let data = dir.join("sites.csv").display().to_string();
+        std::fs::write(&data, "name,lon,lat\nA,8.5,47.4\n").unwrap();
+        let mut app = super::RustGisApp::new(rustgis_engine::Session::new(rustgis_engine::Project::default()));
+        let errors = super::open_files(&mut app, &[&data, &project]);
+        assert!(errors.is_empty(), "{errors:?}");
+        assert_eq!(app.session.path.as_deref(), Some(std::path::Path::new(&project)));
+        assert!(app.session.map().layer_by_name("sites").is_some(), "the data went into the project opened");
     }
 
     /// A recovery folder that can't be made (a file in its way) or no app-data folder at all gives

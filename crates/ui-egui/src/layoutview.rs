@@ -8,6 +8,7 @@ use crate::RustGisApp;
 use crate::theme::{Tokens, regular, semibold};
 use egui::{Align2, Color32, CornerRadius, Pos2, Rect, Sense, Stroke, Ui, pos2, vec2};
 use rustgis_engine::map::layout::{ElementKind, FrameShape, Layout, PT_PER_MM, frame_camera, line_length};
+use rustgis_engine::render::layout::{frame_map_preview_with, without_graticule};
 use serde_json::json;
 
 mod actions;
@@ -114,13 +115,13 @@ pub(crate) fn preview_waits(kept: &str) -> bool {
     kept.contains("#shadows@")
 }
 
-/// A busy indicator centred at `at`: an arc turned an eighth on each repaint the page's wait asks
-/// for. Not [`egui::Spinner`], which repaints the window every frame for as long as a slow server
-/// takes.
-fn busy_mark(ui: &mut Ui, at: Pos2) {
+/// A busy indicator centred at `at`, named `name`: an arc turned an eighth on each repaint the
+/// wait asks for. Not [`egui::Spinner`], which repaints the window every frame for as long as a
+/// slow server takes.
+pub(crate) fn busy_mark(ui: &mut Ui, at: Pos2, name: &str) {
     let rect = Rect::from_center_size(at, vec2(18.0, 18.0));
     let response = ui.allocate_rect(rect, Sense::hover());
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::accesskit::Role::ProgressIndicator, true, tl!("Page still loading")));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::accesskit::Role::ProgressIndicator, true, name));
     let turn = (ui.input(|i| i.time) / FRAMES_REDRAW_S).floor() as f32 * std::f32::consts::FRAC_PI_4;
     let points = (0..=24).map(|i| at + 7.0 * egui::Vec2::angled(turn + i as f32 * (4.2 / 24.0))).collect();
     ui.painter().add(egui::Shape::line(points, Stroke::new(3.0, ui.visuals().strong_text_color())));
@@ -333,6 +334,18 @@ pub(crate) fn follow_project(app: &mut RustGisApp) {
         let sent = std::mem::take(&mut app.layout.sent);
         app.layout.sent = sent.into_iter().filter_map(|(key, text)| Some((follow(key)?, text))).collect();
     }
+    // Text typed for a grid or a section line goes with it (#4353), not to the one in its place,
+    // and not to it again if an undo brings it back.
+    let still_there = |(l, id, field): &format::DraftKey| {
+        let kind = || layouts.get(*l).and_then(|x| x.element(*id)).map(|e| &e.kind);
+        match field {
+            format::Field::Grid(g) => kind().is_some_and(|k| format::grid_at(k, *g).is_some()),
+            format::Field::Section(s, name) => kind().is_some_and(|k| format::section_of(k, *s, name).is_some()),
+            _ => true,
+        }
+    };
+    app.layout.typing.retain(|key, _| still_there(key));
+    app.layout.sent.retain(|key, _| still_there(key));
 }
 
 /// How much map a pan's preview draws past each side of the frame, in frame widths and heights.
@@ -375,11 +388,12 @@ fn pan_pixmap(
     id: u32,
     (w, h, ppp): (f64, f64, f64),
 ) -> Option<rustgis_engine::render::Pixmap> {
-    let ElementKind::MapFrame { map, center, scale, bearing, pitch, .. } = &layout.element(id)?.kind else { return None };
+    let kind = &layout.element(id)?.kind;
+    let ElementKind::MapFrame { map, center, scale, bearing, pitch, .. } = kind else { return None };
     let env = rustgis_engine::render::layout::series_env(layout, maps).ok()?;
     let m = maps.iter_mut().find(|m| m.name.eq_ignore_ascii_case(map))?;
     let cam = frame_camera(m, *center, *scale, *bearing, *pitch);
-    rustgis_engine::render::layout::frame_map_preview_with(m, cam, w, h, ppp, &env)
+    without_graticule(m, kind.hides_graticule(), |m| frame_map_preview_with(m, cam, w, h, ppp, &env))
 }
 
 fn pan_texture(ctx: &egui::Context, pm: &rustgis_engine::render::Pixmap) -> egui::TextureHandle {
@@ -872,7 +886,7 @@ pub fn show(app: &mut RustGisApp, ui: &mut Ui) {
     // The page is short of something still on its way (`page_wait`): a busy mark in the view's
     // corner, so it doesn't pass for the whole page.
     if (app.layout.page_wait.is_some() && app.layout.page_error.is_none()) || app.layout.worker.drawing() {
-        busy_mark(ui, area.right_top() + vec2(-20.0, inset + 20.0));
+        busy_mark(ui, area.right_top() + vec2(-20.0, inset + 20.0), tl!("Page still loading"));
     }
     // Status: page size, zoom and hint.
     let hint = match app.layout.tool {
@@ -952,7 +966,7 @@ pub(crate) fn save_drafts(app: &mut RustGisApp) {
     app.layout.sent.retain(|(l, id, field), sent| {
         let drawn = std::mem::take(&mut sent.drawn);
         let kept = match field {
-            format::Field::Own(_) => drawn,
+            format::Field::Own(_) | format::Field::Grid(_) | format::Field::Section(..) => drawn,
             format::Field::Label { layer, class } => layouts
                 .get(*l)
                 .and_then(|x| x.element(*id))
@@ -987,7 +1001,12 @@ fn save_fields(app: &mut RustGisApp, keys: Vec<format::DraftKey>) {
     use format::Field;
     for key in keys {
         let (l, id, field) = &key;
-        let place = format::grid_place(field);
+        let grid = match field {
+            Field::Grid(g) => app.session.project.layouts.get(*l).and_then(|x| x.element(*id)).and_then(|e| format::grid_at(&e.kind, *g)),
+            _ => None,
+        };
+        let place = grid.map(|(n, _)| n);
+        let grid_crs = grid.map(|(_, g)| g.crs.clone().unwrap_or_default());
         let current = app.session.project.layouts.get(*l).and_then(|x| x.element(*id)).and_then(|e| match (field, &e.kind) {
             (Field::Own("name"), _) => Some(e.name.clone()),
             (Field::Own("text"), ElementKind::Text { text, .. }) => Some(text.clone()),
@@ -996,26 +1015,23 @@ fn save_fields(app: &mut RustGisApp, keys: Vec<format::DraftKey>) {
             (Field::Own("title"), ElementKind::Chart { title, .. }) => title.clone(),
             (Field::Own("unitLabel"), ElementKind::ScaleBar { unit_label, .. }) => Some(unit_label.clone().unwrap_or_default()),
             (Field::Label { layer, class }, kind @ ElementKind::Legend { .. }) => Some(format::legend_text(kind, layer, class.as_deref())),
-            (_, kind) if place.is_some() => place.and_then(|n| kind.grid_list().nth(n)).map(|g| g.crs.clone().unwrap_or_default()),
+            (Field::Grid(_), _) => grid_crs.clone(),
             (Field::Own(format::SHAPE_FILTER), ElementKind::MapFrame { shape: FrameShape::Layer { filter, .. }, .. }) => {
                 Some(filter.clone().unwrap_or_default())
             }
-            (field, ElementKind::MapFrame { sections, .. }) => {
-                format::section_place(field).and_then(|i| sections.get(i)).map(|s| s.name.clone())
-            }
+            (Field::Section(instance, name), kind) => format::section_of(kind, *instance, name).map(|line| line.name.clone()),
             _ => None,
         });
-        // A field with no value here (a chart's automatic title, a section line that is gone, a
-        // grid that is off) stays being typed.
+        // A field with no value here (a chart's automatic title) stays being typed.
         let Some(current) = current else { continue };
         let Some(text) = app.layout.typing.remove(&key) else { continue };
         // The CRS box sends its text trimmed, so an untouched box sends nothing.
-        let text = if place.is_some() { text.trim().to_string() } else { text };
+        let text = if matches!(field, Field::Grid(_)) { text.trim().to_string() } else { text };
         // A shape's filter goes with its layer, as the Filter box sends it.
         let shape_layer = match field {
             Field::Own(format::SHAPE_FILTER) => {
                 app.session.project.layouts.get(*l).and_then(|x| x.element(*id)).and_then(|e| match &e.kind {
-                    ElementKind::MapFrame { shape: FrameShape::Layer { layer, .. }, .. } => Some(layer.clone()),
+                    ElementKind::MapFrame { shape: FrameShape::Layer { layer, buffer, .. }, .. } => Some((layer.clone(), *buffer)),
                     _ => None,
                 })
             }
@@ -1023,8 +1039,8 @@ fn save_fields(app: &mut RustGisApp, keys: Vec<format::DraftKey>) {
         };
         if let Some(text) = format::send(app, &key, &current, text) {
             let mut p = match shape_layer {
-                Some(layer) => json!({"shape": {"layer": layer, "where": text}}),
-                None => format::field_change(&key.2, &current, text),
+                Some((layer, buffer)) => json!({"shape": {"layer": layer, "where": text, "buffer": buffer}}),
+                None => format::field_change(&key.2, &current, text, place),
             };
             p["layout"] = json!(key.0);
             p["element"] = json!(key.1);

@@ -157,6 +157,8 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
     let locator_map = publication_locator_map(s, p, &locators)?;
     let colorbar = publication_colorbar(p)?;
     let may_veil = publication_veil(p)?;
+    // Whether every map frame of the sheet leaves out its map's own graticule (#3261).
+    let hide = crate::cmd::layout::frame::map_graticule_off(p)?.unwrap_or(false);
     let context_in_legend = publication_flag(p, "contextInLegend")?.unwrap_or(false);
     let (north_arrow, mut arrow_kind) = publication_north_arrow(p)?;
     let legend = publication_legend(p, s.map())?;
@@ -1235,6 +1237,7 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
             extent_fill: None,
             more_extents: Vec::new(),
             extent_numbers: false,
+            hide_graticule: false,
             border_color: rustgis_map::layout::FRAME_BORDER_COLOR,
             // A map that runs to the page's edges has no border.
             border_width: if edge { 0.0 } else { rustgis_map::layout::FRAME_BORDER_WIDTH },
@@ -1278,6 +1281,7 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
         None => (0.3 * fw.min(fh)).clamp(18.0, 45.0),
     };
     let mut locator_cut = None;
+    let mut locator_losses: Vec<rustgis_data::loss::Note> = Vec::new();
     let globe_locator = match locators.contains(&Locator::Globe) {
         false => None,
         true => {
@@ -1312,12 +1316,13 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
             // so the project keeps a sketch of the layers for it, not a second full copy of them.
             let tolerance_m = globe * 1e-4;
             // What Simplify left alone or changed beyond simplifying in what the sketch keeps (a
-            // latitude past a pole taken as the pole, a polygon left as it was): said in the
-            // warnings, one per kind (#1811).
+            // latitude past a pole taken as the pole, a polygon left as it was, a valid polygon made
+            // invalid, #4520): said in the warnings, one per kind (#1811).
             let notes = std::cell::Cell::new(rustgis_analysis::SimplifyNotes::default());
             // On the locator, sub-tolerance rings keep their outline rather than becoming triangles.
             let sketch = |g: &rustgis_data::Geometry| {
                 let (mut simple, mut said) = rustgis_analysis::simplify_geometry(g, tolerance_m);
+                let mut restored = false;
                 if let (rustgis_data::Geometry::Polygon(original), rustgis_data::Geometry::Polygon(reduced)) = (g, &mut simple) {
                     for (original, reduced) in original.iter().flatten().zip(reduced.iter_mut().flatten()) {
                         let mut extent = Extent::EMPTY;
@@ -1334,8 +1339,14 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
                             // The ring as it was: its vertices past a pole stay where they were.
                             said.past_pole = said.past_pole.saturating_sub(rustgis_analysis::past_pole(original.iter()));
                             *reduced = original.clone();
+                            restored = true;
                         }
                     }
+                }
+                // What it keeps is counted again for validity (#4520): a ring put back may undo a
+                // problem, or meet a simplified one.
+                if restored {
+                    said.recount_invalid(g, &simple);
                 }
                 match &simple {
                     rustgis_data::Geometry::Polygon(polys) if polys.iter().flatten().all(|ring| ring.len() >= 4) => {
@@ -1376,7 +1387,7 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
                     // Sized once: the layer keeps these rows, so no spare capacity is left behind.
                     let mut features = rustgis_data::Features::from(Vec::with_capacity(lonlat.features.len()));
                     for f in lonlat.features.rows() {
-                        features.push_parts(f.id(), f.geometry().map(sketch), f.values().cloned().collect());
+                        features.push_parts(f.id(), f.geometry().map(sketch), f.values().map(|v| v.to_value()).collect());
                     }
                     layer.dataset.features = features;
                     layer.touch_geometry();
@@ -1386,7 +1397,15 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
                 })
                 .collect::<Result<_, String>>()?;
             // All but reaching beyond 85.05°, which any world map does (`without_polar`).
-            warnings.extend(notes.get().without_polar().messages("the globe locator, simplifying its polygons"));
+            // Route coded losses through `Session::say` alone (not `warnings` too) so `--strict`,
+            // Python, MCP and desktop see each loss once with its code (#4520).
+            for note in notes.get().without_polar().notes("the globe locator, simplifying its polygons") {
+                if note.loss.is_some() {
+                    locator_losses.push(note);
+                } else {
+                    warnings.push(note.text);
+                }
+            }
             let name = m.name.clone();
             match orphan.and_then(|i| s.project.maps.get_mut(i)) {
                 Some(old) => {
@@ -1592,12 +1611,12 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
     if let Some(known) = sizes.filter(|_| column.is_none() && content_h > 0.0) {
         let need = |room: (f64, f64)| known.iter().position(|size| whole(*size).0 <= room.0 && whole(*size).1 <= room.1);
         let flat = s.map().flat();
-        let at = flat.forward_checked(center).filter(|_| !plane.is_empty());
+        let at = flat.forward_checked_unnoted(center).filter(|_| !plane.is_empty());
         if let Some(at) = at.filter(|_| coverage.as_ref().is_some_and(|c| need(free_room(c)).is_none())) {
             let (centred, asked_scale) = (center, scale);
-            let ground_at = flat.ground_per_unit(at);
+            let ground_at = s.map().plane_ground_per_unit(at);
             let continuous = coverage.as_ref().is_some_and(|(gw, gh, cells)| {
-                let mm = 1000.0 * flat.ground_per_unit(plane.center()) * s.map().body().ratio() / asked_scale;
+                let mm = 1000.0 * s.map().plane_ground_per_unit(plane.center()) * s.map().body().ratio() / asked_scale;
                 let (half_w, half_h) = (plane.width() * mm / 2.0, plane.height() * mm / 2.0);
                 let (gw, gh) = (*gw as usize, *gh as usize);
                 let (mut inside, mut inside_drawn, mut outside, mut outside_drawn) = (0usize, 0usize, 0usize, 0usize);
@@ -1641,7 +1660,7 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
                 passes.into_iter().filter(|(factor, veil)| (!*veil || continuous) && (*factor == 1.0 || (sheet && fixed_scale.is_none())))
             {
                 let tried = if factor == 1.0 { asked_scale } else { round_scale(asked_scale * factor) };
-                let mm = 1000.0 * flat.ground_per_unit(plane.center()) * s.map().body().ratio() / tried;
+                let mm = 1000.0 * s.map().plane_ground_per_unit(plane.center()) * s.map().body().ratio() / tried;
                 // How far the extent, centred, can go each way and stay inside that side's margin
                 // (a figure labels only its left and bottom edges, so they differ).
                 let (half_w, half_h) = (plane.width() * mm / 2.0, plane.height() * mm / 2.0);
@@ -1729,7 +1748,7 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
                         continue;
                     }
                     let (cx, cy) = (at.x - dx / mm, at.y + dy / mm);
-                    let there = if still { Some(centred) } else { flat.inverse(Coord::new(cx, cy)) };
+                    let there = if still { Some(centred) } else { flat.inverse_unnoted(Coord::new(cx, cy)) };
                     let Some(there) = there else { continue };
                     // A frame is drawn at its own centre's ground scale, which a move changes where
                     // the projection stretches (Web Mercator's, with the latitude; a conic's, a
@@ -1744,8 +1763,8 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
                     // A sheet then goes on to the scales tried after this one (zooming out, said); a
                     // figure keeps its scale, so with no move left the legend is laid out where the
                     // map is, as at any place no move makes room (#3514).
-                    let ground_here = flat.ground_per_unit(Coord::new(cx, cy));
-                    let here_mm = mm * ground_here / flat.ground_per_unit(plane.center());
+                    let ground_here = s.map().plane_ground_per_unit(Coord::new(cx, cy));
+                    let here_mm = mm * ground_here / s.map().plane_ground_per_unit(plane.center());
                     let clip = (
                         fx + fw / 2.0 + (plane.min_x - cx) * here_mm,
                         fy + fh / 2.0 - (plane.max_y - cy) * here_mm,
@@ -2168,6 +2187,7 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
                     extent_fill: None,
                     more_extents: Vec::new(),
                     extent_numbers: false,
+                    hide_graticule: false,
                     border_color: rustgis_map::layout::FRAME_BORDER_COLOR,
                     border_width: rustgis_map::layout::FRAME_BORDER_WIDTH,
                     bearing: 0.0,
@@ -2226,9 +2246,11 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
             covered(r) == 0.0
                 // A measured grid's lines aren't traced, so the box stays under one.
                 && grid.as_ref().is_none_or(|_| {
-                    step.is_some_and(|step| !graticule_crosses(s, center, scale, (fw, fh), (r.0 - fx, r.1 - fy, r.2, r.3), step))
+                    step.is_some_and(|step| !graticule_crosses(s, center, scale, (fw, fh), (r.0 - fx, r.1 - fy, r.2, r.3), (step, step_y.unwrap_or(step))))
                 })
-                && crate::render::layout::frame_plain_under(s.map_mut(), center, scale, (fw, fh), (r.0 - fx, r.1 - fy, r.2, r.3), 384)
+                && crate::render::layout::without_graticule(s.map_mut(), hide, |map| {
+                    crate::render::layout::frame_plain_under(map, center, scale, (fw, fh), (r.0 - fx, r.1 - fy, r.2, r.3), 384)
+                })
         });
     // A bare legend was proved to lie over a light, plain map colour, so it uses dark ink.
     let legend_ink = if legend_bare { None } else { surround_ink };
@@ -2305,6 +2327,7 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
                     show_layer_names: LayerNames::Shown,
                     class_labels: Default::default(),
                     hidden_classes: Default::default(),
+                    patches: Default::default(),
                     show_counts: Default::default(),
                     subtitle: Default::default(),
                     sizes: Default::default(),
@@ -2412,6 +2435,11 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
             Err(why) => warnings.push(format!("the coverage image isn't written: {why}")),
         }
     }
+    for e in &mut l.elements {
+        if let ElementKind::MapFrame { hide_graticule, .. } = &mut e.kind {
+            *hide_graticule = hide;
+        }
+    }
     // Every element by name and id, for `layout.update`.
     let elements = element_list(&l);
     s.project.layouts.push(l);
@@ -2419,6 +2447,9 @@ pub(in crate::cmd::layout) fn publication(s: &mut Session, p: &Value) -> CmdResu
     s.active_layout = Some(i);
     for cut in [name_cut, locator_cut].into_iter().flatten() {
         s.notify(cut, false);
+    }
+    for note in locator_losses {
+        s.say(note);
     }
     if mosaic {
         for said in panel_ignored_keys(p) {
@@ -2628,10 +2659,10 @@ pub(in crate::cmd::layout) fn publication_legend_box(p: &Value) -> Result<bool, 
     }
 }
 
-/// Whether a line of a graticule every `step` degrees crosses `under` (mm from the top left of a
+/// Whether a graticule line crosses `under` (mm from the top left of a
 /// frame `size` mm wide and tall showing the active map at 1:`scale` around `center`): the
 /// rectangle's longitudes or latitudes, read on a grid of points over it, run past a multiple of
-/// the step. A point off the projection, or longitudes over half the globe apart, count as
+/// their respective step. A point off the projection, or longitudes over half the globe apart, count as
 /// crossed.
 pub(in crate::cmd::layout) fn graticule_crosses(
     s: &Session,
@@ -2639,23 +2670,32 @@ pub(in crate::cmd::layout) fn graticule_crosses(
     scale: f64,
     (fw, fh): (f64, f64),
     under: Rect,
-    step: f64,
+    (step, step_y): (f64, f64),
 ) -> bool {
     const N: usize = 8;
     let flat = s.map().flat();
-    let Some(at) = flat.forward_checked(center) else { return true };
-    let paper_mm_per_unit = 1000.0 * flat.ground_per_unit(at) * s.map().body().ratio() / scale;
+    let Some(at) = flat.forward_checked_unnoted(center) else { return true };
+    let paper_mm_per_unit = 1000.0 * s.map().plane_ground_per_unit(at) * s.map().body().ratio() / scale;
     let (mut lon, mut lat) = ((f64::INFINITY, f64::NEG_INFINITY), (f64::INFINITY, f64::NEG_INFINITY));
     for i in 0..=N {
         for j in 0..=N {
             let x = under.0 + under.2 * i as f64 / N as f64 - fw / 2.0;
             let y = under.1 + under.3 * j as f64 / N as f64 - fh / 2.0;
-            let Some(ll) = flat.inverse(Coord::new(at.x + x / paper_mm_per_unit, at.y - y / paper_mm_per_unit)) else { return true };
+            let Some(ll) = flat.inverse_unnoted(Coord::new(at.x + x / paper_mm_per_unit, at.y - y / paper_mm_per_unit)) else {
+                return true;
+            };
             (lon, lat) = ((lon.0.min(ll.x), lon.1.max(ll.x)), (lat.0.min(ll.y), lat.1.max(ll.y)));
         }
     }
-    let crossed = |(lo, hi): (f64, f64)| (lo / step).floor() != (hi / step).floor() || (lo / step).fract() == 0.0;
-    !step.is_finite() || step <= 0.0 || lon.1 - lon.0 > 180.0 || crossed(lon) || crossed(lat)
+    let crossed = |(lo, hi): (f64, f64), step: f64| {
+        if !step.is_finite() || step <= 0.0 {
+            return true;
+        }
+        // Match the minimum interval in graticule_lines on both axes.
+        let step = step.max(0.001);
+        (lo / step).floor() != (hi / step).floor() || (lo / step).fract() == 0.0
+    };
+    lon.1 - lon.0 > 180.0 || crossed(lon, step) || crossed(lat, step_y)
 }
 
 /// Whether the publication may veil what lies outside the extent when nothing else leaves its

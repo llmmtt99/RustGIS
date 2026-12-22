@@ -97,7 +97,7 @@ pub fn pane(app: &mut RustGisApp, ui: &mut egui::Ui) {
     let area = if st.here { view } else { None };
     let shown = cubes::select(&all, Some(st.theme.as_str()), area, Some(st.query.as_str())).unwrap_or_default();
     if let Some(e) = &st.error {
-        ui.label(egui::RichText::new(e.as_str()).color(egui::Color32::from_rgb(0xC0, 0x30, 0x30)).small());
+        crate::diagnosticlog::error_line(ui, e, |text| text.color(egui::Color32::from_rgb(0xC0, 0x30, 0x30)).small());
     }
     if let Some(i) = &st.info {
         ui.label(egui::RichText::new(i.as_str()).weak());
@@ -122,12 +122,14 @@ pub fn pane(app: &mut RustGisApp, ui: &mut egui::Ui) {
                 if e.credit.is_empty() { e.license.clone() } else { crate::i18n::fmt("Credit: {credit}", &[("credit", &e.credit)]) };
             ui.label(egui::RichText::new(format!("{source} · {terms}")).small().color(t.text_dim));
             ui.horizontal_wrapped(|ui| {
-                // A cube is read on the desktop: the browser can't add one yet, nor work out a
-                // trend over a collection.
+                // A cube is added to the time slider on the desktop: the browser can't add one
+                // yet. It works out a STAC cube's trend (#3883), not a Zarr variable's.
                 let desktop = !cfg!(target_arch = "wasm32");
                 let why = tl!("The desktop app adds data cubes");
                 // A STAC cube is read where the map is; a Zarr variable whole.
                 let stac = matches!(e.source, Source::Stac { .. });
+                let trends = desktop || stac;
+                let trend_why = tl!("The desktop app works out a Zarr cube's trend");
                 let (add_tip, trend_tip) = if stac {
                     (
                         tl!("Adds the cube where the map is, following the time slider through its dates"),
@@ -148,9 +150,9 @@ pub fn pane(app: &mut RustGisApp, ui: &mut egui::Ui) {
                     action = Some((false, (*e).clone()));
                 }
                 if ui
-                    .add_enabled(desktop, egui::Button::new(tl!("Trend Analysis…")))
+                    .add_enabled(trends, egui::Button::new(tl!("Trend Analysis…")))
                     .on_hover_text(trend_tip)
-                    .on_disabled_hover_text(why)
+                    .on_disabled_hover_text(trend_why)
                     .clicked()
                 {
                     action = Some((true, (*e).clone()));
@@ -203,16 +205,23 @@ fn jaxa_line(ui: &mut egui::Ui, t: &crate::theme::Tokens) {
             }
         }
         jaxa::Status::Failed(why) => {
+            let cause = crate::diagnosticlog::plain_cause(&why);
             ui.horizontal_wrapped(|ui| {
                 ui.label(
-                    egui::RichText::new(crate::i18n::fmt("JAXA Earth's catalog couldn't be read: {why}", &[("why", &why)]))
-                        .small()
-                        .color(egui::Color32::from_rgb(0xC0, 0x30, 0x30)),
+                    egui::RichText::new(crate::i18n::fmt(
+                        "JAXA Earth's catalog couldn't be read: {why}",
+                        &[("why", cause.as_deref().unwrap_or(&why))],
+                    ))
+                    .small()
+                    .color(egui::Color32::from_rgb(0xC0, 0x30, 0x30)),
                 );
                 if ui.small_button(tl!("Try again")).clicked() {
                     jaxa::retry();
                 }
             });
+            if cause.is_some() {
+                ui.push_id("jaxa_failed", |ui| crate::diagnosticlog::message_details(ui, &why));
+            }
         }
     }
 }

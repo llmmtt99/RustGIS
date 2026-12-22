@@ -16,8 +16,8 @@ use crate::{CmdResult, CommandSpec as C, Session};
 fn need_raster(s: &Session) -> Option<&'static str> {
     match s.active_layer.and_then(|id| s.map().layer(id)) {
         Some(l) if l.is_raster() => None,
-        Some(_) => Some("this works on raster layers"),
-        None => Some("select a layer in the Layers pane first"),
+        Some(_) => Some(super::RASTER_LAYER_REQUIRED),
+        None => Some(super::NO_ACTIVE_LAYER),
     }
 }
 
@@ -25,20 +25,22 @@ fn need_polygons(s: &Session) -> Option<&'static str> {
     match s.active_layer.and_then(|id| s.map().layer(id)) {
         Some(l) if l.geometry_type() == GeometryType::Polygon => None,
         Some(_) => Some("this works on polygon layers"),
-        None => Some("select a layer in the Layers pane first"),
+        None => Some(super::NO_ACTIVE_LAYER),
     }
 }
 
 /// The most rows [`weighs_nothing`] reads a field for: about 20 ms on the window's thread at
 /// most (measured: 17 ms for a million failed number parses), where it runs with
-/// `layer.aggregation`, a project's opening and a service refresh.
+/// `layer.aggregation`, `labels.placement`'s priority (#4826), a project's opening and a service
+/// refresh.
 pub(crate) const WEIGHT_ROWS_READ: usize = 1_000_000;
 
 /// The most rows an expression weight is worked out for by [`weighs_nothing`]: an expression
 /// costs more a row than reading a field.
 pub(crate) const WEIGHT_EXPRESSION_ROWS: usize = 100_000;
 
-/// What [`weighs_nothing`] finds of a heat map's weight; a weight is named quoted, for a message.
+/// What [`weighs_nothing`] finds of a heat map's weight, or of a label class's priority; either is
+/// named quoted, for a message.
 #[derive(Debug, PartialEq)]
 pub(crate) enum Weighing {
     /// A row gives a number, or the weight isn't judged (a numeric field, an empty or new layer,
@@ -247,7 +249,8 @@ fn heat_map(s: &Session, p: &Value, id: u32, mut heat: HeatMap) -> Result<(HeatM
         Some(Value::String(t)) if t.trim().is_empty() => heat.weight = None,
         Some(Value::String(t)) => {
             let ds = &s.map().layer(id).ok_or("no such layer")?.dataset;
-            let e = rustgis_data::query::parse_fields(t, ds).map_err(|e| format!("weight doesn't read: {e}"))?;
+            let e = rustgis_data::query::parse_fields_with_diagnostics(t, ds)
+                .map_err(|e| rustgis_data::error::ErrorCode::with_context(&e, "weight doesn't read"))?;
             // A field it reads whose name another field shares ignoring case is refused, as other
             // settings kept by a field's name are (#1955).
             for (i, f) in ds.fields.iter().enumerate() {
@@ -411,14 +414,14 @@ pub fn commands() -> Vec<C> {
             .effects(crate::policy::Effects::NONE)
             .when(need_layer)
             .params(
-                r##"{"layer"?, "dx"?: points across, -100 to 100 (default 1), "dy"?: points down, -100 to 100 (default 1.5), "blur"?: points the edge spreads, 0 to 50 (default 2; 0: a hard edge), "color"?: "#RRGGBB" (default black), "opacity"?: 0 to 1 (default 0.5), "off"?: bool} (a soft shadow drawn under a vector layer, cast by its features, not its labels; a key left out or null keeps the layer's shadow's value, or the default when it has none; "off": true removes the shadow and takes no other key; a raster layer takes only that)"##,
+                r##"{"layer"?, "dx"?: points (1/96 inch) across, -100 to 100 (default 1), "dy"?: points (1/96 inch) down, -100 to 100 (default 1.5), "blur"?: points (1/96 inch) the edge spreads, 0 to 50 (default 2; 0: a hard edge), "color"?: "#RRGGBB" (default black), "opacity"?: 0 to 1 (default 0.5), "off"?: bool} (a soft shadow drawn under a vector layer, cast by its features, not its labels; a key left out or null keeps the layer's shadow's value, or the default when it has none; "off": true removes the shadow and takes no other key; a raster layer takes only that)"##,
             ),
         C::new("layer.glow", "Outer Glow", "Style › Effects", set_beneath::<OuterGlow>)
             .roles(&[])
             .effects(crate::policy::Effects::NONE)
             .when(need_layer)
             .params(
-                r##"{"layer"?, "spread"?: points the features are widened by before the blur, 0 to 50 (default 1), "blur"?: points the edge spreads, 0 to 50 (default 3; 0: a hard edge), "color"?: "#RRGGBB" (default white), "opacity"?: 0 to 1 (default 0.9), "off"?: bool} (a soft glow drawn round a vector layer, under it and over its drop shadow, cast by its features, not its labels; a key left out or null keeps the layer's glow's value, or the default when it has none; "off": true removes the glow and takes no other key; a raster layer takes only that)"##,
+                r##"{"layer"?, "spread"?: points (1/96 inch) the features are widened by before the blur, 0 to 50 (default 1), "blur"?: points (1/96 inch) the edge spreads, 0 to 50 (default 3; 0: a hard edge), "color"?: "#RRGGBB" (default white), "opacity"?: 0 to 1 (default 0.9), "off"?: bool} (a soft glow drawn round a vector layer, under it and over its drop shadow, cast by its features, not its labels; a key left out or null keeps the layer's glow's value, or the default when it has none; "off": true removes the glow and takes no other key; a raster layer takes only that)"##,
             ),
         C::new("layer.mask", "Masking", "Style › Drawing", |s, p| {
             let id = s.layer_id(p)?;
@@ -542,7 +545,7 @@ pub fn commands() -> Vec<C> {
         .effects(crate::policy::Effects::NONE)
         .when(need_feature_layer)
         .params(
-            r#"{"layer"?, "shape": "hexagon"|"square"|"heatmap"|"cluster"|"displacement"|"none", "size"?: points (bins: 4 to 400, default 24), "distance"?: points (cluster and displacement: how near on the page a point must lie to a group's first point, across and down, to join it; 1 to 200, default 11.3, QGIS's 3 mm), "placement"?: "ring"|"rings"|"grid" (displacement: a group's points on one ring around its middle, on rings around its center symbol, or on a grid; default "ring"), "ring"?: colour|bool|null (displacement: the ring's, or a grid's lines', colour, default #7d7d7d; true: shown, in that colour when it was off; false or null: none), "ringWidth"?: points (displacement: 0 to 20, default 1.5, QGIS's 0.4 mm), "gap"?: points (displacement: more room between the middle and the ring, or between a grid's places; 0 to 100, default 0), "center"?: colour|bool|null (displacement: the center symbol's fill, a circle at the group's middle, default red; true: shown, in red when it was off; false or null: none), "centerSize"?: points (displacement: the center symbol's diameter, 0 to 100, default 7.6, QGIS's 2 mm), "centerOutline"?: colour|bool|null (displacement: the center symbol's outline, default #232323; true: shown, dark grey when it was off; false or null: none, and a center clear with none draws nothing but keeps its room), "symbolSize"?: points (cluster: its circle's diameter; 4 to 100, default 15.1, QGIS's 4 mm), "fill"?: colour|null (cluster: its circle's fill; null: its points' own colour where they all have one, else the layer's first symbol's), "outline"?: colour (cluster: its circle's outline, default #232323), "count"?: colour|bool|null (cluster: the colour the number of its points is written in, default white; false or null: none), "radius"?: (heatmap: the kernel's radius; 1 to 200 points, or 0.01 to 1000000 metres; default 20 points), "radiusUnit"?: "points"|"metres" (heatmap: points stay the same size on the screen at every zoom, metres cover the same ground), "weight"?: expression|null (heatmap: each point's weight, in the language of queries: a numeric field's name, quoted when it holds a space ("\"Pop total\""), or an expression of fields; a weight that gives no number for any point is refused (said instead on a layer too large to read whole); a point whose weight is no number, or below 0, adds nothing; null: 1 each), "max"?: number|null (heatmap: the density drawn at the ramp's end, a lone point of weight 1 giving 1 at its centre; null: the densest place in the view), "ramp"?: colour ramp name (heatmap: default Inferno)} (heatmap, cluster and displacement: a key left out keeps the layer's current setting (displacement switched to from clusters starts from their distance), except that "radiusUnit" given without "radius" and changing the unit takes that unit's default radius (20 points or 1000 metres), and a stored value out of range (a file edited by hand) is saved as drawn: a radius, distance, symbolSize, ringWidth, gap or centerSize held to its range, a maximum not above 0 as null; "shape" left out removes the aggregation; a key of another shape (bins' "size", a heat map's, clusters' or displacement's keys, which "none" or no "shape" doesn't take either), given other than null, is refused)"#,
+            r#"{"layer"?, "shape": "hexagon"|"square"|"heatmap"|"cluster"|"displacement"|"none", "size"?: points (1/96 inch; bins: 4 to 400, default 24), "distance"?: points (1/96 inch; cluster and displacement: how near on the page a point must lie to a group's first point, across and down, to join it; 1 to 200, default 11.3, QGIS's 3 mm), "placement"?: "ring"|"rings"|"grid" (displacement: a group's points on one ring around its middle, on rings around its center symbol, or on a grid; default "ring"), "ring"?: colour|bool|null (displacement: the ring's, or a grid's lines', colour, default #7d7d7d; true: shown, in that colour when it was off; false or null: none), "ringWidth"?: points (1/96 inch; displacement: 0 to 20, default 1.5, QGIS's 0.4 mm), "gap"?: points (1/96 inch; displacement: more room between the middle and the ring, or between a grid's places; 0 to 100, default 0), "center"?: colour|bool|null (displacement: the center symbol's fill, a circle at the group's middle, default red; true: shown, in red when it was off; false or null: none), "centerSize"?: points (1/96 inch; displacement: the center symbol's diameter, 0 to 100, default 7.6, QGIS's 2 mm), "centerOutline"?: colour|bool|null (displacement: the center symbol's outline, default #232323; true: shown, dark grey when it was off; false or null: none, and a center clear with none draws nothing but keeps its room), "symbolSize"?: points (1/96 inch; cluster: its circle's diameter; 4 to 100, default 15.1, QGIS's 4 mm), "fill"?: colour|null (cluster: its circle's fill; null: its points' own colour where they all have one, else the layer's first symbol's), "outline"?: colour (cluster: its circle's outline, default #232323), "count"?: colour|bool|null (cluster: the colour the number of its points is written in, default white; false or null: none), "radius"?: (heatmap: the kernel's radius; 1 to 200 points of 1/96 inch, or 0.01 to 1000000 metres; default 20 points), "radiusUnit"?: "points"|"metres" (heatmap: points, of 1/96 inch, stay the same size on the screen at every zoom, metres cover the same ground), "weight"?: expression|null (heatmap: each point's weight, in the language of queries: a numeric field's name, quoted when it holds a space ("\"Pop total\""), or an expression of fields; a weight that gives no number for any point is refused (said instead on a layer too large to read whole); a point whose weight is no number, or below 0, adds nothing; null: 1 each), "max"?: number|null (heatmap: the density drawn at the ramp's end, a lone point of weight 1 giving 1 at its centre; null: the densest place in the view), "ramp"?: colour ramp name (heatmap: default Inferno)} (heatmap, cluster and displacement: a key left out keeps the layer's current setting (displacement switched to from clusters starts from their distance), except that "radiusUnit" given without "radius" and changing the unit takes that unit's default radius (20 points of 1/96 inch or 1000 metres), and a stored value out of range (a file edited by hand) is saved as drawn: a radius, distance, symbolSize, ringWidth, gap or centerSize held to its range, a maximum not above 0 as null; "shape" left out removes the aggregation; a key of another shape (bins' "size", a heat map's, clusters' or displacement's keys, which "none" or no "shape" doesn't take either), given other than null, is refused)"#,
         ),
         C::new("layer.extrusion", "Layer Extrusion", "Style › Extrusion", extrusion)
             .roles(&[])
@@ -597,7 +600,7 @@ fn display_filters(s: &mut Session, p: &Value) -> CmdResult {
     super::at_most("filters", "a layer", list, 50)?;
     for v in list {
         let w = v.get("where").and_then(Value::as_str).map(str::trim).filter(|w| !w.is_empty()).ok_or("each filter has a where clause")?;
-        rustgis_data::query::parse(w, ds)?;
+        rustgis_data::query::parse_with_diagnostics(w, ds)?;
         let scale = |k: &str| v.get(k).and_then(Value::as_f64).filter(|x| x.is_finite() && *x > 0.0);
         filters.push(DisplayFilter {
             name: super::within("name", "a display filter's name", v.get("name").and_then(Value::as_str).unwrap_or("Filter"), 100)?,
@@ -851,6 +854,30 @@ fn mask_layer<'a>(map: &'a rustgis_map::Map, name: &str, values: bool, id: Optio
         Some(other) if values => Ok(other),
         _ => Err("a layer can't mask itself".into()),
     }
+}
+
+/// A tile layer's `mask` (#2530), checked as `layer.mask` checks a polygon mask: `None` when it is
+/// left out, `Some(None)` for null or "" (no mask), the polygon layer's own name otherwise. A
+/// raster's values don't mask a tile layer.
+pub(super) fn tile_mask(map: &rustgis_map::Map, p: &Value) -> Result<Option<Option<String>>, String> {
+    match p.get("mask") {
+        None => Ok(None),
+        Some(Value::Null) => Ok(Some(None)),
+        Some(Value::String(n)) if n.trim().is_empty() => Ok(Some(None)),
+        Some(Value::String(n)) => Ok(Some(Some(mask_layer(map, n, false, None)?.name.clone()))),
+        Some(_) => Err("a tile layer's mask is a polygon layer's name, or null for none".into()),
+    }
+}
+
+/// The layer a tile layer's `mask` names (#2530), bound as `layer.mask` binds a polygon mask's.
+pub(super) fn tile_mask_inputs(map: &rustgis_map::Map, p: &Value, inputs: &mut super::Inputs) -> Result<(), String> {
+    let Some(name) = ps(p, "mask").filter(|n| !n.trim().is_empty()) else { return Ok(()) };
+    if map.layer_by_name(name).is_some() {
+        inputs.extend(super::Inputs::layers([(map, mask_layer(map, name, false, None)?)]));
+    } else {
+        inputs.extend(super::Inputs::named(map, [name])?);
+    }
+    Ok(())
 }
 
 /// Resolves and validates the literal mask against the actual execution map: a polygon layer's

@@ -208,8 +208,8 @@ pub struct Element {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub anchor: Option<Anchor>,
     /// The soft shadow it casts on what is under it (#3458); none by default, so a layout saved
-    /// before keeps its look and its bytes. Only a rectangle and an ellipse draw one so far
-    /// ([`ElementKind::casts_shadow`]).
+    /// before keeps its look and its bytes. A rectangle, an ellipse, a map frame, a picture and a
+    /// text with a background draw one ([`Element::casts_shadow`]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub shadow: Option<Shadow>,
     pub kind: ElementKind,
@@ -436,6 +436,12 @@ impl Element {
         (self.x - pad, self.y - pad, self.w + 2.0 * pad, self.h + 2.0 * pad)
     }
 
+    /// Whether it draws the soft shadow it is given (#3458): a kind that casts one of its own shape
+    /// ([`ElementKind::casts_shadow`]), or a text with a background, which casts the background's.
+    pub fn casts_shadow(&self) -> bool {
+        self.kind.casts_shadow() || (matches!(self.kind, ElementKind::Text { .. }) && self.background.is_some())
+    }
+
     /// How far it is turned about its centre, in degrees clockwise: a text's `rotation`, 0 for a
     /// map frame or a line, which don't turn, else the element's own.
     pub fn rotation(&self) -> f64 {
@@ -598,7 +604,7 @@ pub fn require_series_index(layer: &Layer) -> Result<(), IncompleteSeriesIndex<'
 pub fn series_page_name(layer: &Layer, fi: Option<usize>, row: usize) -> String {
     fi.map(|i| layer.dataset.value(row, i))
         .filter(|v| !v.is_null())
-        .map(ToString::to_string)
+        .map(|v| v.to_string())
         .filter(|name| !name.trim().is_empty())
         .unwrap_or_else(|| (row + 1).to_string())
 }
@@ -658,10 +664,25 @@ pub struct Layout {
     instance: Instance,
 }
 
-/// Identifies a live layout, whatever its name or place among the project's layouts (#2802). Not
-/// part of the layout's value: layouts that differ only by it are equal.
-#[derive(Clone, Copy, Debug)]
-struct Instance(u64);
+/// Identifies a live layout, whatever its name or place among the project's layouts (#2802), or
+/// one of a frame's grids or section lines (#4353). Not part of the value: values that differ only
+/// by it are equal and print alike.
+#[derive(Clone, Copy)]
+pub struct Instance(u64);
+
+impl std::fmt::Debug for Instance {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Instance")
+    }
+}
+
+impl Instance {
+    /// The number that tells a layout, a grid or a section line apart. A copy of a frame keeps its
+    /// grids' and lines' numbers, so theirs are compared only within one frame.
+    pub fn id(self) -> u64 {
+        self.0
+    }
+}
 
 impl Default for Instance {
     fn default() -> Self {
@@ -875,7 +896,9 @@ impl Layout {
             let mut before = Element {
                 name: e.name.clone(),
                 kind: match &e.kind {
-                    ElementKind::Picture { source, .. } => ElementKind::Picture { image: String::new(), source: source.clone() },
+                    ElementKind::Picture { source, clip, radius, .. } => {
+                        ElementKind::Picture { image: String::new(), source: source.clone(), clip: *clip, radius: *radius }
+                    }
                     kind => kind.clone(),
                 },
                 ..*e
@@ -973,6 +996,9 @@ impl Layout {
                             *shape = FrameShape::Rectangle;
                         }
                     }
+                    if let FrameShape::Layer { buffer, .. } = shape {
+                        *buffer = finite_or(*buffer, 0.0).clamp(-MAX_FRAME_SHAPE_BUFFER, MAX_FRAME_SHAPE_BUFFER);
+                    }
                     // A file with `grids` alone (only a hand-edited one): its first is `grid`, so
                     // what is required of several is required of two.
                     if grid.is_none() && !grids.is_empty() {
@@ -1040,6 +1066,7 @@ impl Layout {
                     show_layer_names,
                     class_labels,
                     hidden_classes,
+                    patches,
                     show_counts,
                     subtitle,
                     sizes,
@@ -1067,6 +1094,7 @@ impl Layout {
                         .map(|w| w.clamp(*LEGEND_WRAP_RANGE.start(), *LEGEND_WRAP_RANGE.end()));
                     cut |= class_labels.clamp();
                     cut |= hidden_classes.clamp();
+                    cut |= patches.clamp();
                     *text_size = layout_text_in_range(*text_size, LEGEND_TEXT_PT);
                     // A file's unknown name or wrong kind of value is read as a marker: back to the
                     // default.
@@ -1211,11 +1239,14 @@ impl Layout {
             // A map frame draws its map and its paper itself: a background on one (a hand-edited
             // file) is dropped.
             e.background = e.background.filter(|_| e.kind.takes_background()).map(Background::clamped);
-            // A shadow on a kind that doesn't cast one yet (a hand-edited or imported file) would
-            // draw nothing: it goes. One out of range is brought into it, as it draws. Both counted.
-            e.shadow = e.shadow.filter(|_| e.kind.casts_shadow()).map(|s| s.drawn());
+            // A shadow on an element that casts none (a line, a text without a background; a
+            // hand-edited or imported file) would draw nothing: it goes. One out of range is brought into it, as it draws. Both counted.
+            e.shadow = e.shadow.filter(|_| e.casts_shadow()).map(|s| s.drawn());
             let kind_changed = match (&e.kind, &before.kind) {
-                (ElementKind::Picture { source, .. }, ElementKind::Picture { source: was, .. }) => source != was,
+                // Its image isn't copied for this: its file, clip and radius are (#5200).
+                (ElementKind::Picture { source, clip, radius, .. }, ElementKind::Picture { source: was, clip: c, radius: r, .. }) => {
+                    (source, clip) != (was, c) || radius.to_bits() != r.to_bits()
+                }
                 (kind, was) => kind != was,
             };
             changed.push((

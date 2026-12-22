@@ -6,7 +6,7 @@ use rustgis_map::view::{ColorVision, Weather};
 use serde_json::{Value, json};
 
 use super::layer::with;
-use super::{b, f, need_layer, ps};
+use super::{b, f, kept, need_layer, ps};
 use crate::{CmdResult, CommandSpec as C, Session};
 
 pub fn commands() -> Vec<C> {
@@ -54,7 +54,7 @@ pub fn commands() -> Vec<C> {
         C::new("map.exportOrbit", "Export Orbit", "View › Scene", |s, p| super::exports::write_here(s, p, "map.exportOrbit")).inputs(orbit_inputs).roles(&[]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Files))
             .export("Export Orbit", orbit_work)
             .view()
-            .params(r#"{"path": "*.gif" | "*.zip" (PNG frames), "frames"?: 1 to 2000 (default 60), "turn"?: degrees the bearing turns by over the frames (default 360, once round; negative turns the other way), "width"?, "height"?: points, 64 to 4096 (default 640 × 400), "dpi"?: 48 to 600 (default 96), "speed"?: milliseconds a GIF frame shows for (default 50; a GIF keeps it to the hundredth of a second)}"#),
+            .params(r#"{"path": "*.gif" | "*.zip" (PNG frames), "frames"?: 1 to 2000 (default 60), "turn"?: degrees the bearing turns by over the frames (default 360, once round; negative turns the other way), "width"?, "height"?: points (pixels at 96 dpi), 64 to 4096 (default 640 × 400), "dpi"?: 48 to 600 (default 96), "speed"?: milliseconds a GIF frame shows for (default 50; a GIF keeps it to the hundredth of a second)}"#),
         C::new("map.exportBlock", "Export Block", "View › Scene", |s, p| super::exports::write_here(s, p, "map.exportBlock")).inputs(orbit_inputs).roles(&[]).effects(crate::policy::Effects::NONE.with(crate::policy::Effect::Files))
             .export("Export Block", super::block_model::export_work)
             .view()
@@ -105,6 +105,10 @@ pub fn commands() -> Vec<C> {
                 m => return Err(format!("unknown view '{m}'")),
             };
             let m = s.map_mut();
+            // A local engineering drawing is shown only flat, on its own map (#1971).
+            if let Some(why) = super::navigate::projection_refused(m, &next) {
+                return Err(why);
+            }
             let before = m.projection.code();
             m.set_projection(next);
             let out = json!({"projection": m.projection.code(), "label": m.projection.label()});
@@ -156,14 +160,20 @@ fn effects(s: &mut Session, p: &Value) -> CmdResult {
             *slot = v;
         }
     }
-    for (k, slot, lo) in [
-        ("brightness", &mut fx.brightness, -100.0),
-        ("contrast", &mut fx.contrast, -100.0),
-        ("saturation", &mut fx.saturation, -100.0),
-        ("sepia", &mut fx.sepia, 0.0),
-    ] {
-        if let Some(v) = f(p, k) {
-            *slot = v.clamp(lo, 100.0);
+    let (br, co, sa, se) = (
+        f(p, "brightness").map(|v| v.clamp(-100.0, 100.0)),
+        f(p, "contrast").map(|v| v.clamp(-100.0, 100.0)),
+        f(p, "saturation").map(|v| v.clamp(-100.0, 100.0)),
+        f(p, "sepia").map(|v| v.clamp(0.0, 100.0)),
+    );
+    // A value past its range, or not a number, is refused before any is set (#4578).
+    kept(p, "brightness", br, "brightness takes -100 to 100")?;
+    kept(p, "contrast", co, "contrast takes -100 to 100")?;
+    kept(p, "saturation", sa, "saturation takes -100 to 100")?;
+    kept(p, "sepia", se, "sepia takes 0 to 100")?;
+    for (slot, val) in [(&mut fx.brightness, br), (&mut fx.contrast, co), (&mut fx.saturation, sa), (&mut fx.sepia, se)] {
+        if let Some(v) = val {
+            *slot = v;
         }
     }
     let out = serde_json::to_value(&fx).map_err(|e| e.to_string())?;
@@ -181,8 +191,9 @@ fn camera(s: &mut Session, p: &Value) -> CmdResult {
         }
         super::navigate::go_to_xy(s, &q)?;
     }
-    let c = s.map().center_lonlat();
-    Ok(json!({"lon": c.x, "lat": c.y, "scale": s.scale(), "projection": s.map().projection.label()}))
+    // A local engineering drawing's map shows no place on the globe (#1971).
+    let c = (s.map().projection != rustgis_map::Projection::Engineering).then(|| s.map().center_lonlat());
+    Ok(json!({"lon": c.map(|c| c.x), "lat": c.map(|c| c.y), "scale": s.scale(), "projection": s.map().projection.label()}))
 }
 
 /// The most degrees an orbit export turns by: ten times round.
@@ -271,6 +282,14 @@ pub(crate) fn orbit_work(s: &Session, p: &Value) -> Result<super::exports::Work,
     let n = frames as usize;
     let (mut map, view_size) = (s.map().detached(), s.view_size);
     let start = map.camera.bearing;
+    // Its frames turn but keep their scale: all hold as much of the view (#4600).
+    let middle = super::share::middle_only(
+        "The orbit",
+        &format!("{w:.0} × {h:.0} frames"),
+        "they show",
+        super::share::view_held(map.camera, view_size, Some(w), Some(h)),
+        false,
+    );
     Ok(Box::new(move || {
         let mut shadows = Vec::new();
         let written = (|| {
@@ -283,7 +302,8 @@ pub(crate) fn orbit_work(s: &Session, p: &Value) -> Result<super::exports::Work,
             let bytes = made?;
             // What the frames said of their cast shadows, once for the export.
             shadows = super::share::shadow_warnings("The orbit", said);
-            rustgis_data::io::write_atomic(std::path::Path::new(&path), &bytes).map_err(|e| format!("{path}: {e}"))?;
+            shadows.extend(middle);
+            rustgis_data::io::write_atomic(std::path::Path::new(&path), &bytes).map_err(|e| super::exports::io_error(&e, &path))?;
             Ok(json!({"path": path, "frames": n, "turn": turn, "bytes": bytes.len()}))
         })();
         super::exports::drawn_with_notes(std::slice::from_ref(&map), Vec::new(), shadows, written, path)
@@ -308,8 +328,9 @@ fn walk(s: &mut Session, p: &Value) -> CmdResult {
     if up != 0.0 {
         m.camera.zoom_at(0.8f64.powf(up), w / 2.0, h / 2.0, w, h);
     }
-    let c = m.center_lonlat();
-    Ok(json!({"lon": c.x, "lat": c.y}))
+    // A local engineering drawing's map shows no place on the globe (#1971).
+    let c = (m.projection != rustgis_map::Projection::Engineering).then(|| m.center_lonlat());
+    Ok(json!({"lon": c.map(|c| c.x), "lat": c.map(|c| c.y)}))
 }
 
 /// The keys of `map.terrain`'s `"block"` object, which its refusals list (and the help reads).
@@ -601,6 +622,21 @@ fn terrain_water(s: &Session, w: &serde_json::Map<String, Value>) -> Result<rust
     Ok(rustgis_map::view::TerrainWater { layer: l.name.clone(), level, glint, shore })
 }
 
+/// The notice for an exaggeration brought into the range the terrain takes, as `map.terrain` and an
+/// opening project say it (#4527, #4561): what was given, the range and what is drawn.
+pub(crate) fn exaggeration_clamped(asked: f64, drawn: f64) -> crate::notice_text::NoticeText {
+    use rustgis_map::view::MAX_EXAGGERATION;
+    let key = if asked > MAX_EXAGGERATION {
+        "Terrain: exaggeration {asked} is above the most the terrain takes (0 to {max}): drawn at {drawn}"
+    } else {
+        "Terrain: exaggeration {asked} is below the least the terrain takes (0 to {max}): drawn at {drawn}"
+    };
+    crate::notice_text::NoticeText::format(
+        key,
+        [("asked", asked.to_string().into()), ("max", MAX_EXAGGERATION.to_string().into()), ("drawn", drawn.to_string().into())],
+    )
+}
+
 /// Sets the map's terrain: the relief a tilted view drapes the map over, from a DEM raster layer
 /// or elevation tiles, or turns it off. Parameters are checked before anything changes.
 ///
@@ -626,11 +662,16 @@ fn terrain(s: &mut Session, p: &Value) -> CmdResult {
         Some(Value::Object(w)) => Some(Some(terrain_water(s, w)?)),
         Some(_) => return Err(format!("water is an object ({}), or false to take it off", WATER_KEYS.join(", "))),
     };
-    let exaggeration = match p.get("exaggeration").filter(|v| !v.is_null()) {
+    let (exaggeration, clamped_exaggeration) = match p.get("exaggeration").filter(|v| !v.is_null()) {
         Some(_) => {
-            Some(f(p, "exaggeration").filter(|v| v.is_finite()).ok_or("exaggeration must be a number")?.clamp(0.0, MAX_EXAGGERATION))
+            let given = f(p, "exaggeration").filter(|v| v.is_finite()).ok_or("exaggeration must be a number")?;
+            let clamped = given.clamp(0.0, MAX_EXAGGERATION);
+            // Stores +0.0 for a given -0.0. They compare equal, so the notice check below ignores the sign.
+            let kept = if clamped == 0.0 { 0.0 } else { clamped };
+            let clamped_note = (kept != given).then_some((given, kept));
+            (Some(kept), clamped_note)
         }
-        None => None,
+        None => (None, None),
     };
     let source = match (super::given_layer_name(s.map(), p, "layer")?, ps(p, "tiles")) {
         (Some(_), Some(_)) => return Err("give a layer or tiles, not both".into()),
@@ -898,7 +939,7 @@ fn terrain(s: &mut Session, p: &Value) -> CmdResult {
                 return Err(format!("block's water field '{f}' isn't numeric (depths in metres)"));
             }
             let keep = l.query_rows(&l.dataset);
-            let missing = |(row, v): &(usize, &rustgis_data::Value)| {
+            let missing = |(row, v): &(usize, rustgis_data::ValueRef<'_>)| {
                 keep.as_ref().is_none_or(|k| k.get(*row).copied().unwrap_or(false)) && v.as_f64().is_none_or(|d| !d.is_finite() || d <= 0.0)
             };
             let n = if bw.depth.is_some() { 0 } else { l.dataset.features.column(i).enumerate().filter(missing).count() };
@@ -948,6 +989,9 @@ fn terrain(s: &mut Session, p: &Value) -> CmdResult {
     let water_layer = t.water.as_ref().filter(|_| water.is_some()).map(|w| w.layer.clone());
     let t_bed = t.block.as_ref().and_then(|b| b.water.as_ref()).and_then(|w| w.bed.clone());
     m.view.terrain = Some(t);
+    if let Some((asked, drawn)) = clamped_exaggeration {
+        s.notify_text(exaggeration_clamped(asked, drawn), false);
+    }
     // A polygon block's outline simplified past a third of the finest mesh cell, or short of its
     // smallest rings, to stay under 65 535 sides: said, with how far.
     for said in outline.iter().flat_map(|(layer, o)| outline_simplified(layer, o, "block")) {

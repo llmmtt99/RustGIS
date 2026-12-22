@@ -1,17 +1,27 @@
 //! The app's own folders on this computer: settings, app data and cache, each in the platform's
-//! usual place unless an environment variable names it (a portable install, a test).
+//! usual place unless an environment variable names it (a portable install, a test), and the
+//! folder ArcGIS packages are unpacked to, among the user's documents.
 //!
 //! | Folder | Override | Windows | macOS | Linux |
 //! |---|---|---|---|---|
 //! | [`config_dir`] | `RUSTGIS_CONFIG_DIR` | `%APPDATA%\MappaGIS` | `~/Library/Application Support/MappaGIS` | `$XDG_CONFIG_HOME/rustgis` (`~/.config/rustgis`) |
 //! | [`app_data_dir`] | `RUSTGIS_APP_DATA_DIR` | `%LOCALAPPDATA%\MappaGIS` | `~/Library/Application Support/MappaGIS` | `$XDG_DATA_HOME/rustgis` (`~/.local/share/rustgis`) |
 //! | [`cache_dir`] | `RUSTGIS_CACHE_DIR` | `%LOCALAPPDATA%\MappaGIS\cache` | `~/Library/Caches/MappaGIS` | `$XDG_CACHE_HOME/rustgis` (`~/.cache/rustgis`) |
+//! | [`packages_dir`] | `RUSTGIS_PACKAGES_DIR` | `%USERPROFILE%\Documents\MappaGIS\Packages` | `~/Documents/MappaGIS/Packages` | `$XDG_DOCUMENTS_DIR/MappaGIS/Packages` (`~/Documents/MappaGIS/Packages`) |
+//!
+//! The packages folder is among the user's documents, not the cache, because a saved project
+//! points into it and a cache may be cleared; it is the user's to keep, move or delete, as ArcGIS
+//! Pro's own `Documents\ArcGIS\Packages` is. On Linux the documents folder is `$XDG_DOCUMENTS_DIR`
+//! from the environment, else the one the desktop's `user-dirs.dirs` names (in `$XDG_CONFIG_HOME`,
+//! `~/.config`), else `~/Documents`. On Windows it is `%USERPROFILE%\Documents`: a Documents
+//! folder moved elsewhere (to OneDrive, say) isn't followed, which would take the system's
+//! known-folder call.
 //!
 //! An override is used as is. There are none in the browser, where these give `None`.
 //!
 //! An app whose system gives it one folder of its own and no environment to name it in (Android)
-//! calls [`set_root`] once at start-up: the folders are then `config`, `data` and `cache` in it,
-//! unless an override names one.
+//! calls [`set_root`] once at start-up: the folders are then `config`, `data`, `cache` and
+//! `packages` in it, unless an override names one.
 
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
@@ -39,6 +49,8 @@ pub const CONFIG_ENV: &str = "RUSTGIS_CONFIG_DIR";
 pub const APP_DATA_ENV: &str = "RUSTGIS_APP_DATA_DIR";
 /// The environment variable that names the cache folder.
 pub const CACHE_ENV: &str = "RUSTGIS_CACHE_DIR";
+/// The environment variable that names the folder ArcGIS packages are unpacked to.
+pub const PACKAGES_ENV: &str = "RUSTGIS_PACKAGES_DIR";
 
 /// One of the app's folders.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -46,6 +58,7 @@ enum Kind {
     Config,
     AppData,
     Cache,
+    Packages,
 }
 
 /// The operating systems with their own conventions; every other one follows Linux's.
@@ -79,6 +92,12 @@ pub fn cache_dir() -> Option<PathBuf> {
     rooted(Kind::Cache, OS, &env, ROOT.get().map(PathBuf::as_path))
 }
 
+/// Where ArcGIS packages are unpacked, each to a folder of its own (`rustgis_data::package`):
+/// among the user's documents, as ArcGIS Pro does.
+pub fn packages_dir() -> Option<PathBuf> {
+    rooted(Kind::Packages, OS, &env, ROOT.get().map(PathBuf::as_path))
+}
+
 /// An environment variable, unless it is unset or empty.
 fn env(name: &str) -> Option<OsString> {
     std::env::var_os(name).filter(|v| !v.is_empty())
@@ -90,6 +109,7 @@ fn override_name(kind: Kind) -> &'static str {
         Kind::Config => CONFIG_ENV,
         Kind::AppData => APP_DATA_ENV,
         Kind::Cache => CACHE_ENV,
+        Kind::Packages => PACKAGES_ENV,
     }
 }
 
@@ -101,6 +121,7 @@ fn rooted(kind: Kind, os: Os, env: &dyn Fn(&str) -> Option<OsString>, root: Opti
             Kind::Config => "config",
             Kind::AppData => "data",
             Kind::Cache => "cache",
+            Kind::Packages => "packages",
         })),
         _ => resolve(kind, os, env),
     }
@@ -118,20 +139,70 @@ fn resolve(kind: Kind, os: Os, env: &dyn Fn(&str) -> Option<OsString>) -> Option
             Kind::Config => var("APPDATA").map(|d| d.join(crate::brand::BRAND_SETTINGS_DIR)),
             Kind::AppData => var("LOCALAPPDATA").or_else(|| var("APPDATA")).map(|d| d.join(crate::brand::BRAND_SETTINGS_DIR)),
             Kind::Cache => var("LOCALAPPDATA").map(|d| d.join(crate::brand::BRAND_SETTINGS_DIR).join("cache")),
+            Kind::Packages => var("USERPROFILE").map(|d| d.join("Documents").join("MappaGIS").join("Packages")),
         },
         Os::Mac => home().map(|h| match kind {
             Kind::Config | Kind::AppData => h.join(format!("Library/Application Support/{}", crate::brand::BRAND_SETTINGS_DIR)),
             Kind::Cache => h.join(format!("Library/Caches/{}", crate::brand::BRAND_SETTINGS_DIR)),
+            Kind::Packages => h.join("Documents/MappaGIS/Packages"),
         }),
         Os::Other => {
-            let (xdg, fallback) = match kind {
-                Kind::Config => ("XDG_CONFIG_HOME", ".config"),
-                Kind::AppData => ("XDG_DATA_HOME", ".local/share"),
-                Kind::Cache => ("XDG_CACHE_HOME", ".cache"),
+            let (xdg, fallback, ours) = match kind {
+                Kind::Config => ("XDG_CONFIG_HOME", ".config", crate::brand::BRAND_SHORT_NAME),
+                Kind::AppData => ("XDG_DATA_HOME", ".local/share", crate::brand::BRAND_SHORT_NAME),
+                Kind::Cache => ("XDG_CACHE_HOME", ".cache", crate::brand::BRAND_SHORT_NAME),
+                Kind::Packages => ("XDG_DOCUMENTS_DIR", "Documents", "MappaGIS/Packages"),
             };
-            var(xdg).or_else(|| home().map(|h| h.join(fallback))).map(|d| d.join(crate::brand::BRAND_SHORT_NAME))
+            // The documents folder is usually named in the desktop's `user-dirs.dirs`, not the
+            // environment.
+            let named = || {
+                if kind != Kind::Packages {
+                    return None;
+                }
+                let home = home()?;
+                let config = var("XDG_CONFIG_HOME").filter(|d| is_rooted(d)).unwrap_or_else(|| home.join(".config"));
+                let text = read_small(&config.join("user-dirs.dirs"))?;
+                documents_in(&text, &home)
+            };
+            // A relative folder in an XDG variable is to be ignored (the XDG Base Directory spec).
+            var(xdg).filter(|d| is_rooted(d)).or_else(named).or_else(|| home().map(|h| h.join(fallback))).map(|d| d.join(ours))
         }
     }
+}
+
+/// Whether `path` starts at the root, as Linux and the other systems that follow its conventions
+/// write one: `/`. (Tests on Windows ask for those systems' folders too.)
+fn is_rooted(path: &Path) -> bool {
+    path.to_string_lossy().starts_with('/')
+}
+
+/// A small text file's contents: at most 64 KiB, or nothing.
+fn read_small(path: &Path) -> Option<String> {
+    use std::io::Read;
+    let mut text = String::new();
+    std::fs::File::open(path).ok()?.take(64 << 10).read_to_string(&mut text).ok()?;
+    Some(text)
+}
+
+/// The documents folder a `user-dirs.dirs` file names (`XDG_DOCUMENTS_DIR="$HOME/Documents"`), for
+/// the home folder `home`: `$HOME` expanded, and only an absolute folder; a line that doesn't
+/// parse is passed over.
+fn documents_in(text: &str, home: &Path) -> Option<PathBuf> {
+    let value = text
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.starts_with('#'))
+        .filter_map(|l| l.strip_prefix("XDG_DOCUMENTS_DIR="))
+        .next_back()?
+        .trim()
+        .strip_prefix('"')?
+        .strip_suffix('"')?;
+    let path = match value.strip_prefix("$HOME") {
+        Some("") => home.to_path_buf(),
+        Some(rest) => home.join(rest.strip_prefix('/')?),
+        None => PathBuf::from(value),
+    };
+    (path.is_absolute() && !value.contains(['\\', '`']) && !path.to_string_lossy().contains('$')).then_some(path)
 }
 
 #[cfg(test)]
@@ -160,7 +231,7 @@ mod tests {
         assert_eq!(r[2], Some(PathBuf::from(r"C:\U\Local").join(crate::brand::BRAND_SETTINGS_DIR).join("cache")));
         // Without LOCALAPPDATA, app data falls back to the roaming folder, the cache to nothing.
         let r = all(Os::Windows, &with(&[("APPDATA", r"C:\U\Roaming")]));
-        assert_eq!(r[1], Some(PathBuf::from(r"C:\U\Roaming").join("MappaGIS")));
+        assert_eq!(r[1], Some(PathBuf::from(r"C:\U\Roaming").join(crate::brand::BRAND_SETTINGS_DIR)));
         assert_eq!(r[2], None);
 
         let mac = with(&[("HOME", "/Users/a")]);
@@ -193,6 +264,13 @@ mod tests {
         );
 
         assert_eq!(all(Os::Other, &with(&[])), [None, None, None]);
+        // A relative XDG folder is ignored.
+        let relative = with(&[("HOME", "/home/a"), ("XDG_CONFIG_HOME", "conf"), ("XDG_DOCUMENTS_DIR", "Docs")]);
+        assert_eq!(
+            resolve(Kind::Config, Os::Other, &relative),
+            Some(PathBuf::from(format!("/home/a/.config/{}", crate::brand::BRAND_SHORT_NAME)))
+        );
+        assert_eq!(resolve(Kind::Packages, Os::Other, &relative), Some(PathBuf::from("/home/a/Documents/MappaGIS/Packages")));
         assert_eq!(all(Os::Mac, &with(&[("HOME", "")])), [None, None, None]);
     }
 
@@ -215,6 +293,72 @@ mod tests {
             resolve(Kind::Config, Os::Other, &env),
             Some(PathBuf::from(format!("/home/a/.config/{}", crate::brand::BRAND_SHORT_NAME)))
         );
+    }
+
+    #[test]
+    fn packages_go_among_the_documents_unless_overridden() {
+        let packages = |os, env: &dyn Fn(&str) -> Option<OsString>| resolve(Kind::Packages, os, env);
+        assert_eq!(
+            packages(Os::Windows, &with(&[("USERPROFILE", r"C:\U"), ("LOCALAPPDATA", r"C:\U\Local")])),
+            Some(PathBuf::from(r"C:\U").join("Documents").join("MappaGIS").join("Packages"))
+        );
+        assert_eq!(packages(Os::Mac, &with(&[("HOME", "/Users/a")])), Some(PathBuf::from("/Users/a/Documents/MappaGIS/Packages")));
+        assert_eq!(packages(Os::Other, &with(&[("HOME", "/home/a")])), Some(PathBuf::from("/home/a/Documents/MappaGIS/Packages")));
+        assert_eq!(
+            packages(Os::Other, &with(&[("HOME", "/home/a"), ("XDG_DOCUMENTS_DIR", "/home/a/Docs")])),
+            Some(PathBuf::from("/home/a/Docs/MappaGIS/Packages"))
+        );
+        assert_eq!(packages(Os::Other, &with(&[])), None);
+
+        // From the desktop's `user-dirs.dirs`, when the environment doesn't name it.
+        let home = tempfile::tempdir().unwrap();
+        let config = home.path().join(".config");
+        std::fs::create_dir_all(&config).unwrap();
+        std::fs::write(config.join("user-dirs.dirs"), "# made by xdg-user-dirs\nXDG_DOCUMENTS_DIR=\"$HOME/Dokumente\"\n").unwrap();
+        let home_text = home.path().to_string_lossy().into_owned();
+        let vars = [("HOME", home_text.as_str())];
+        let env = with(&vars);
+        assert_eq!(packages(Os::Other, &env), Some(home.path().join("Dokumente/MappaGIS/Packages")));
+
+        for os in [Os::Windows, Os::Mac, Os::Other] {
+            assert_eq!(
+                packages(os, &with(&[("HOME", "/h"), ("USERPROFILE", "/h"), (PACKAGES_ENV, "/p/packages")])),
+                Some(PathBuf::from("/p/packages"))
+            );
+        }
+        // On a phone, in the app's own folder.
+        assert_eq!(
+            rooted(Kind::Packages, Os::Other, &with(&[]), Some(Path::new("/app/files"))),
+            Some(PathBuf::from("/app/files/packages"))
+        );
+    }
+
+    #[test]
+    fn a_user_dirs_file_is_read_with_care() {
+        // Real absolute folders, so that the test holds where `/home/a` isn't one (Windows).
+        let home_dir = tempfile::tempdir().unwrap();
+        let home = home_dir.path();
+        let read = |text: &str| documents_in(text, home);
+        assert_eq!(read("XDG_DOCUMENTS_DIR=\"$HOME/Docs\""), Some(home.join("Docs")));
+        assert_eq!(read("XDG_DOCUMENTS_DIR=\"$HOME\""), Some(home.to_path_buf()));
+        // An absolute folder named outright, written with `/` (the file refuses `\`).
+        let elsewhere = tempfile::tempdir().unwrap();
+        let elsewhere = elsewhere.path().to_string_lossy().replace('\\', "/");
+        assert_eq!(read(&format!("XDG_DOCUMENTS_DIR=\"{elsewhere}\"")), Some(PathBuf::from(&elsewhere)));
+        // The last of several, as a shell would take it.
+        assert_eq!(read("XDG_DOCUMENTS_DIR=\"$HOME/A\"\nXDG_DOCUMENTS_DIR=\"$HOME/B\""), Some(home.join("B")));
+        for bad in [
+            "",
+            "# XDG_DOCUMENTS_DIR=\"$HOME/Docs\"",
+            "XDG_DOCUMENTS_DIR=$HOME/Docs",
+            "XDG_DOCUMENTS_DIR=\"Docs\"",
+            "XDG_DOCUMENTS_DIR=\"$HOMEDocs\"",
+            "XDG_DOCUMENTS_DIR=\"$OTHER/Docs\"",
+            "XDG_DOCUMENTS_DIR=\"$HOME/$(rm -rf)\"",
+            "XDG_DOWNLOAD_DIR=\"$HOME/Downloads\"",
+        ] {
+            assert_eq!(read(bad), None, "{bad:?}");
+        }
     }
 
     #[test]

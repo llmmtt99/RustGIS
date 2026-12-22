@@ -5,7 +5,7 @@ use super::{
 use crate::RustGisApp;
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, vec2};
 use rustgis_engine::map::Rgba;
-use rustgis_engine::map::layout::{Background, ElementKind, FrameShape, INK, Layout};
+use rustgis_engine::map::layout::{Background, ElementKind, FrameShape, INK, Layout, PictureClip};
 use serde_json::json;
 use std::{cell::Cell, rc::Rc};
 
@@ -148,13 +148,89 @@ fn ink_reads_each_shape_as_drawn() {
     assert_eq!(inked(PAGE, None, turned(0.0), nothing), INK);
 }
 
+/// A picture cut to a shape (#5200) hides what lies under it only inside its shape, with its image
+/// or its placeholder: the element's centre (30, 30) near the corner of the box is outside it.
+#[test]
+fn ink_reads_a_cut_picture_by_its_shape() {
+    let picture = |rect, clip: PictureClip, image: &'static str| {
+        move |l: &mut Layout| {
+            let mut kind = ElementKind::picture(image.into(), None);
+            if let ElementKind::Picture { clip: c, radius, .. } = &mut kind {
+                (*c, *radius) = (clip, 20.0);
+            }
+            l.add("Picture", rect, kind);
+        }
+    };
+    let wide = "iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAIAAAB2XpiaAAAAC0lEQVR4nGP4jwQATb8L9davaZUAAAAASUVORK5CYII=";
+    let corner = (28.0, 28.0, 60.0, 60.0);
+    let over_dark = |rect, clip, image| {
+        let under = move |l: &mut Layout| {
+            covering(DARK)(l);
+            picture(rect, clip, image)(l);
+        };
+        inked(PAGE, None, under, nothing)
+    };
+    assert_eq!(over_dark(corner, PictureClip::Rectangle, ""), INK, "hidden by the uncut placeholder");
+    for clip in [PictureClip::Circle, PictureClip::Ellipse, PictureClip::Rounded] {
+        for image in ["", wide] {
+            assert_eq!(over_dark(corner, clip, image), PAGE, "outside the {clip:?} {image:?}");
+        }
+        // The 4 × 1 image, fitted, would leave (30, 30) bare in a 100 mm box; cut, it covers it.
+        assert_eq!(over_dark((0.0, 0.0, 100.0, 100.0), clip, wide), INK, "inside the {clip:?}");
+    }
+    assert_eq!(over_dark((0.0, 0.0, 100.0, 100.0), PictureClip::Rectangle, wide), PAGE, "beside the fitted image");
+}
+
+/// A turned cut picture (#5200) is read as it is drawn, turned about its centre: an ellipse 80 by
+/// 20 mm centred 16 mm below the table's centre, turned a quarter, covers that centre.
+#[test]
+fn ink_reads_a_turned_cut_picture_as_drawn() {
+    let under = |rotation: f64| {
+        move |l: &mut Layout| {
+            covering(DARK)(l);
+            let mut kind = ElementKind::picture(String::new(), None);
+            if let ElementKind::Picture { clip, .. } = &mut kind {
+                *clip = PictureClip::Ellipse;
+            }
+            let id = l.add("Picture", (-10.0, 36.0, 80.0, 20.0), kind);
+            if let Some(e) = l.elements.iter_mut().find(|e| e.id == id) {
+                e.set_rotation(rotation);
+            }
+        }
+    };
+    assert_eq!(inked(PAGE, None, under(0.0), nothing), PAGE, "beside the unturned ellipse, over the dark");
+    assert_eq!(inked(PAGE, None, under(90.0), nothing), INK, "inside the turned ellipse");
+}
+
+/// A cut picture's background (#5200) is read along its shape, grown by its padding: a dark one
+/// 3 mm round a picture at (32, 32) has the element's centre (30, 30) in its box, not its shape.
+#[test]
+fn ink_reads_a_cut_pictures_background_by_its_shape() {
+    let picture = |clip: PictureClip, background: Option<Background>| {
+        move |l: &mut Layout| {
+            let mut kind = ElementKind::picture(String::new(), None);
+            if let ElementKind::Picture { clip: c, radius, .. } = &mut kind {
+                (*c, *radius) = (clip, 20.0);
+            }
+            let id = l.add("Picture", (32.0, 32.0, 40.0, 40.0), kind);
+            l.element_mut(id).unwrap().background = background;
+        }
+    };
+    let ring = Some(Background { padding: 3.0, ..Background::filled(DARK) });
+    let on = |clip| inked(PAGE, None, picture(clip, ring), nothing);
+    assert_eq!(on(PictureClip::Rectangle), PAGE, "on the uncut picture's background");
+    for clip in [PictureClip::Circle, PictureClip::Ellipse, PictureClip::Rounded] {
+        assert_eq!(on(clip), INK, "outside the {clip:?}'s background");
+    }
+}
+
 /// A map or a picture under an element has no one fill to read, and hides whatever lies under it
 /// where it covers: the page decides, as before.
 #[test]
 fn ink_reads_no_map_or_picture() {
     let picture = |rect| {
         move |l: &mut Layout| {
-            l.add("Picture", rect, ElementKind::Picture { image: String::new(), source: None });
+            l.add("Picture", rect, ElementKind::picture(String::new(), None));
         }
     };
     let map = |rect, shape: FrameShape| {
@@ -186,7 +262,7 @@ fn ink_reads_no_map_or_picture() {
     // tall, and leaving it bare in one 100 mm tall.
     let image = |h: f64, data: &'static str| {
         move |l: &mut Layout| {
-            l.add("Picture", (0.0, 0.0, 100.0, h), ElementKind::Picture { image: data.into(), source: None });
+            l.add("Picture", (0.0, 0.0, 100.0, h), ElementKind::picture(data.into(), None));
         }
     };
     let wide = "iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAIAAAB2XpiaAAAAC0lEQVR4nGP4jwQATb8L9davaZUAAAAASUVORK5CYII=";
@@ -209,7 +285,7 @@ fn ink_reads_no_map_or_picture() {
     let reversed = FrameShape::Polygon(vec![(0.0, 0.0), (0.0, 1.0), (1.0, 0.0)]);
     assert_eq!(boxed(Box::new(map(full, reversed))), INK, "inside a polygon wound the other way");
     // A shape from a layer's polygons (#3457) is only placed as the frame is drawn: its box counts.
-    let shaped = FrameShape::Layer { layer: "Area".into(), filter: None };
+    let shaped = FrameShape::Layer { layer: "Area".into(), filter: None, buffer: 0.0 };
     assert_eq!(boxed(Box::new(map(corner, shaped))), INK, "a frame shaped by a layer, by its box");
     let hidden = |l: &mut Layout| {
         map(full, FrameShape::Rectangle)(l);
@@ -1327,6 +1403,123 @@ fn the_format_pane_dashes_an_outline() {
     h.get_by_label("Solid").click();
     h.run_steps(2);
     assert_eq!(dash(&h), None);
+}
+
+/// The Format pane's Shadow box gives a rectangle the default shadow in one undo step, shows its
+/// options while it is on, and takes it away; a text's box is greyed until it has a background
+/// (#3458).
+#[test]
+fn the_format_pane_gives_a_shadow() {
+    use egui::accesskit::{Role, Toggled};
+    use egui_kittest::kittest::{NodeT, Queryable};
+    use rustgis_engine::map::layout::Shadow;
+    let mut app = RustGisApp::with_sample();
+    app.run("layout.new", json!({"name": "Shadows", "template": "blank"})).unwrap();
+    let li = app.session.active_layout.unwrap();
+    let add = |app: &mut RustGisApp, kind: &str| {
+        let p = json!({"layout": li, "kind": kind, "x": 20, "y": 20, "w": 60, "h": 40});
+        app.run("layout.addElement", p).unwrap()["element"].as_u64().unwrap() as u32
+    };
+    let rect = add(&mut app, "rectangle");
+    let text = add(&mut app, "text");
+    app.layout.selected = Some(rect);
+    let mut h = egui_kittest::Harness::builder().with_size(vec2(420.0, 1400.0)).build_ui_state(
+        move |ui, app: &mut RustGisApp| {
+            let layout = app.session.project.layouts[li].clone();
+            egui::ScrollArea::vertical().show(ui, |ui| super::properties(app, ui, &layout, li));
+        },
+        app,
+    );
+    h.run_steps(2);
+    let shadow = |h: &egui_kittest::Harness<'_, RustGisApp>, id: u32| h.state().session.project.layouts[li].element(id).unwrap().shadow;
+    assert!(h.query_all_by_label("Softness").next().is_none(), "no options while it is off");
+    let depth = h.state().session.undo_depth();
+    h.get_by_role_and_label(Role::CheckBox, "Shadow").click();
+    h.run_steps(3);
+    assert_eq!(shadow(&h, rect), Some(Shadow::default()));
+    assert_eq!(h.state().session.undo_depth(), depth + 1, "one undo step");
+    assert_eq!(h.get_by_role_and_label(Role::CheckBox, "Shadow").accesskit_node().toggled(), Some(Toggled::True));
+    for label in ["Offset across", "Offset down", "Softness", "Opacity", "Color"] {
+        assert!(h.query_all_by_label(label).next().is_some(), "{label} shown");
+    }
+    h.get_by_role_and_label(Role::CheckBox, "Shadow").click();
+    h.run_steps(3);
+    assert_eq!(shadow(&h, rect), None);
+    assert_eq!(h.state().session.undo_depth(), depth + 2);
+    // A text without a background can't cast one: its box is greyed.
+    h.state_mut().layout.selected = Some(text);
+    h.run_steps(3);
+    assert!(h.get_by_role_and_label(Role::CheckBox, "Shadow").accesskit_node().is_disabled());
+    h.state_mut().run("layout.update", json!({"layout": li, "element": text, "background": {}})).unwrap();
+    h.run_steps(3);
+    assert!(!h.get_by_role_and_label(Role::CheckBox, "Shadow").accesskit_node().is_disabled());
+    h.get_by_role_and_label(Role::CheckBox, "Shadow").click();
+    h.run_steps(3);
+    assert_eq!(shadow(&h, text), Some(Shadow::default()));
+}
+
+/// The Format pane's Shadow colour button starts from the raw RGB even when the colour is fully
+/// transparent, and a picked RGB keeps the alpha the shadow already had, beside its separate
+/// Opacity field (#5276).
+#[test]
+fn a_shadow_colour_pick_keeps_its_alpha_and_starts_from_its_raw_rgb() {
+    use egui::accesskit::{Action, ActionData, ActionRequest, Role};
+    use egui_kittest::kittest::{NodeT, Queryable};
+    use rustgis_engine::map::Rgba;
+    for alpha in [0u8, 0x80] {
+        let mut app = RustGisApp::with_sample();
+        app.run("layout.new", json!({"name": "Shadow colour", "template": "blank"})).unwrap();
+        let li = app.session.active_layout.unwrap();
+        let before = Rgba::new(0x33, 0x66, 0x99, alpha);
+        let rect = app
+            .run(
+                "layout.addElement",
+                json!({"layout": li, "kind": "rectangle", "x": 20, "y": 20, "w": 60, "h": 40, "shadow": {"color": before.hex()}}),
+            )
+            .unwrap()["element"]
+            .as_u64()
+            .unwrap() as u32;
+        app.run("ui.pane.format", json!({})).unwrap();
+        app.layout.selected = Some(rect);
+        let mut fonts = false;
+        let mut h = egui_kittest::Harness::builder().with_size(vec2(1200.0, 900.0)).build_ui_state(
+            move |ui, app: &mut RustGisApp| {
+                if !fonts {
+                    crate::theme::install_fonts(ui.ctx(), &[], None);
+                    fonts = true;
+                    return;
+                }
+                with_format(app, ui);
+            },
+            app,
+        );
+        h.run_steps(3);
+        let shadow_color =
+            |h: &egui_kittest::Harness<'_, RustGisApp>| h.state().session.project.layouts[li].element(rect).unwrap().shadow.unwrap().color;
+        assert_eq!(shadow_color(&h), before, "showing the control keeps the colour");
+        let undo = h.state().session.undo_depth();
+        let pane_numbers = h.query_all_by_role(Role::SpinButton).count();
+        let wells: Vec<_> = h.query_all_by_role(Role::ColorWell).collect();
+        assert_eq!(wells.len(), 3, "fill, outline and shadow");
+        assert_eq!(wells[2].value().as_deref(), Some("#336699ff"), "the shadow's swatch starts from its raw RGB");
+        wells[2].click();
+        h.run_steps(3);
+        assert_eq!(shadow_color(&h), before, "opening the picker picks nothing");
+        assert_eq!(h.state().session.undo_depth(), undo);
+        assert_eq!(h.query_all_by_role(Role::SpinButton).count(), pane_numbers + 3, "RGB, with no opacity field");
+        let (node, tree) = h.query_all_by_role(Role::SpinButton).nth(pane_numbers).unwrap().accesskit_node().locate();
+        h.event(egui::Event::AccessKitActionRequest(ActionRequest {
+            action: Action::SetValue,
+            target_tree: tree,
+            target_node: node,
+            data: Some(ActionData::NumericValue(210.0)),
+        }));
+        h.run_steps(3);
+        assert_eq!(shadow_color(&h), Rgba::new(210, 0x66, 0x99, alpha), "the picked RGB, the other channels and alpha {alpha} kept");
+        assert_eq!(h.state().session.undo_depth(), undo + 1, "one undo step");
+        h.state_mut().run("edit.undo", json!(null)).unwrap();
+        assert_eq!(shadow_color(&h), before);
+    }
 }
 
 /// The selected element's Bring to Front and Send to Back buttons move it in the drawing
@@ -3600,6 +3793,64 @@ fn a_legends_class_box_leaves_the_class_out() {
     assert!(!ticked(&h, &classes[0]) && ticked(&h, &classes[1]));
 }
 
+/// Each class of a legend's layer has a patch colour button beside its label (#3735); with a patch
+/// of its own, Reset beside it gives the class its symbol again, one undo step.
+#[test]
+fn a_legends_class_has_a_patch_colour_and_a_reset() {
+    use egui_kittest::kittest::Queryable;
+    let (mut h, li, legend) = countries_open(0, json!({}));
+    let countries = h.state().session.map().layers.iter().find(|l| l.name == "Countries").unwrap();
+    let classes = rustgis_engine::render::layout::class_row_labels(countries);
+    let patches = |h: &egui_kittest::Harness<'_, RustGisApp>| {
+        let kind = serde_json::to_value(&h.state().session.project.layouts[li].element(legend).unwrap().kind).unwrap();
+        kind["Legend"]["patches"].clone()
+    };
+    for c in &classes {
+        assert!(h.query_by_label(&format!("Patch colour of {c} in Countries")).is_some(), "{c}");
+    }
+    let reset = format!("Reset the patch of {}", classes[0]);
+    assert!(h.query_by_label(&reset).is_none(), "no reset without a patch");
+    h.state_mut()
+        .run("layout.update", json!({"element": legend, "patches": {"Countries": {classes[0].clone(): {"fill": "#8C8C8C"}}}}))
+        .unwrap();
+    h.run_steps(3);
+    let depth = h.state().session.undo_depth();
+    h.get_by_label(&reset).click();
+    h.run_steps(3);
+    assert_eq!(patches(&h), serde_json::Value::Null);
+    assert_eq!(h.state().session.undo_depth(), depth + 1);
+    assert!(h.query_by_label(&reset).is_none());
+    // Size-by rows also get a patch colour button (#3735).
+    {
+        let cities = h.state_mut().session.map_mut().layers.iter_mut().find(|l| l.name == "Cities").unwrap();
+        let field = cities
+            .dataset
+            .fields
+            .iter()
+            .find(|f| matches!(f.ty, rustgis_engine::data::FieldType::Double | rustgis_engine::data::FieldType::Integer))
+            .unwrap()
+            .name
+            .clone();
+        cities.size_by = Some(rustgis_engine::map::symbol_by::SizeBy {
+            field,
+            min: 0.0,
+            max: 100.0,
+            min_size: 4.0,
+            max_size: 16.0,
+            scaling: Default::default(),
+        });
+    }
+    h.run_steps(2);
+    h.get_by_label("Show the labels of Cities").click();
+    h.run_steps(3);
+    let cities = h.state().session.map().layers.iter().find(|l| l.name == "Cities").unwrap();
+    let sized = rustgis_engine::render::layout::class_row_labels(cities);
+    assert!(!sized.is_empty(), "expected size-by rows");
+    for c in &sized {
+        assert!(h.query_by_label(&format!("Patch colour of {c} in Cities")).is_some(), "{c}");
+    }
+}
+
 /// What the box labelled `label` holds.
 fn box_text(h: &egui_kittest::Harness<'_, RustGisApp>, label: &str) -> String {
     use egui_kittest::kittest::Queryable;
@@ -4460,6 +4711,25 @@ fn a_capture_keeps_the_text_being_typed() {
     assert_eq!(text, "Typed");
 }
 
+/// The draft field of the name box of the frame's section line called `name`.
+///
+/// A name no line has (one removed before the field is built) gets 0, which no line ever has:
+/// instances count from 1.
+fn section_field(app: &RustGisApp, li: usize, frame: u32, name: &str) -> super::format::Field {
+    let kind = &app.session.project.layouts[li].element(frame).unwrap().kind;
+    let instance = match kind {
+        super::ElementKind::MapFrame { sections, .. } => sections.iter().find(|s| s.name == name).map(|s| s.instance.id()),
+        _ => None,
+    };
+    super::format::Field::Section(instance.unwrap_or_default(), name.into())
+}
+
+/// The draft field of the coordinate system box of the frame's grid at place `n`.
+fn grid_field(app: &RustGisApp, li: usize, frame: u32, n: usize) -> super::format::Field {
+    let kind = &app.session.project.layouts[li].element(frame).unwrap().kind;
+    super::format::Field::Grid(kind.grid_list().nth(n).unwrap().instance.id())
+}
+
 /// A map frame with a measured grid and two section lines, A and B, in a new layout.
 fn frame_with_grid_and_sections() -> (RustGisApp, usize, u32) {
     let mut app = RustGisApp::with_sample();
@@ -4492,8 +4762,8 @@ fn a_section_lines_typed_name_and_a_grids_crs_are_saved_when_their_element_goes(
     let (names, _) = names_and_crs(&app, li, frame);
     assert_eq!(names.len(), 2, "{names:?}");
     let (depth, accepted) = (app.session.undo_depth(), app.session.notice_mark());
-    app.layout.typing.insert((li, frame, "section A".into()), " North ".into());
-    app.layout.typing.insert((li, frame, "crs".into()), " EPSG:25832 ".into());
+    app.layout.typing.insert((li, frame, section_field(&app, li, frame, "A")), " North ".into());
+    app.layout.typing.insert((li, frame, grid_field(&app, li, frame, 0)), " EPSG:25832 ".into());
     app.layout.drawn = None;
     super::save_drafts(&mut app);
     let (saved, crs) = names_and_crs(&app, li, frame);
@@ -4504,15 +4774,15 @@ fn a_section_lines_typed_name_and_a_grids_crs_are_saved_when_their_element_goes(
     assert!(app.session.notices_since(accepted).iter().all(|n| !n.error), "an accepted save raises no error");
 
     // Unchanged text sends nothing.
-    app.layout.typing.insert((li, frame, "section A".into()), "North".into());
-    app.layout.typing.insert((li, frame, "crs".into()), "EPSG:25832".into());
+    app.layout.typing.insert((li, frame, section_field(&app, li, frame, "North")), "North".into());
+    app.layout.typing.insert((li, frame, grid_field(&app, li, frame, 0)), "EPSG:25832".into());
     super::save_drafts(&mut app);
     assert_eq!(app.session.undo_depth(), depth + 2, "unchanged");
 
     // A refused name (another section line's, in any case) leaves the name and says why.
     let mark = app.session.notice_mark();
     let other = saved[1].to_lowercase();
-    app.layout.typing.insert((li, frame, "section A".into()), other);
+    app.layout.typing.insert((li, frame, section_field(&app, li, frame, "North")), other);
     super::save_drafts(&mut app);
     assert_eq!(names_and_crs(&app, li, frame).0, saved);
     assert_eq!(app.session.notices_since(mark).iter().filter(|n| n.error).count(), 1);
@@ -4520,14 +4790,14 @@ fn a_section_lines_typed_name_and_a_grids_crs_are_saved_when_their_element_goes(
 
     // A CRS the command refuses stays unchanged and says why, once.
     let mark = app.session.notice_mark();
-    app.layout.typing.insert((li, frame, "crs".into()), "not a coordinate system".into());
+    app.layout.typing.insert((li, frame, grid_field(&app, li, frame, 0)), "not a coordinate system".into());
     super::save_drafts(&mut app);
     assert_eq!(names_and_crs(&app, li, frame).1.as_deref(), Some("EPSG:25832"));
     assert_eq!(app.session.notices_since(mark).iter().filter(|n| n.error).count(), 1);
     assert!(app.layout.typing.is_empty());
 
     // Emptied, the CRS goes back to the default; the frame being shown keeps its box's text.
-    app.layout.typing.insert((li, frame, "crs".into()), "".into());
+    app.layout.typing.insert((li, frame, grid_field(&app, li, frame, 0)), "".into());
     app.layout.drawn = Some((li, frame));
     super::save_drafts(&mut app);
     assert_eq!(names_and_crs(&app, li, frame).1.as_deref(), Some("EPSG:25832"), "still being typed");
@@ -4542,12 +4812,13 @@ fn a_typed_section_name_or_crs_with_no_box_left_is_dropped() {
     let (mut app, li, frame) = frame_with_grid_and_sections();
     super::follow_project(&mut app);
     let (names, _) = names_and_crs(&app, li, frame);
+    let gone = grid_field(&app, li, frame, 0);
     app.session.run("layout.update", &json!({"layout": li, "element": frame, "section": {"name": names[1], "remove": true}})).unwrap();
     app.session.run("layout.update", &json!({"layout": li, "element": frame, "grid": false})).unwrap();
     let before = (names_and_crs(&app, li, frame), app.session.undo_depth());
-    app.layout.typing.insert((li, frame, "section B".into()), "Gone".into());
-    app.layout.typing.insert((li, frame, "section Z".into()), "Nowhere".into());
-    app.layout.typing.insert((li, frame, "crs".into()), "EPSG:25832".into());
+    app.layout.typing.insert((li, frame, section_field(&app, li, frame, "B")), "Gone".into());
+    app.layout.typing.insert((li, frame, section_field(&app, li, frame, "Z")), "Nowhere".into());
+    app.layout.typing.insert((li, frame, gone), "EPSG:25832".into());
     app.layout.drawn = None;
     super::save_drafts(&mut app);
     assert_eq!((names_and_crs(&app, li, frame), app.session.undo_depth()), before);
@@ -5029,6 +5300,41 @@ fn a_text_element_has_no_picture_rows() {
     h.get_by_label("Name");
     assert!(h.query_by_label("Choose File…").is_none());
     assert!(h.query_by_label("No file").is_none());
+    assert!(h.query_by_label("Shape").is_none());
+}
+
+/// A picture's Shape row cuts it to a circle or a rounded rectangle (#5200), one undo step each;
+/// Corner radius shows only for a rounded one, and starts at 3 mm.
+#[test]
+fn a_pictures_shape_is_picked_in_the_format_pane() {
+    use base64::Engine as _;
+    use egui_kittest::kittest::Queryable;
+    use rustgis_engine::map::layout::PictureClip;
+    let mut app = RustGisApp::with_sample();
+    app.run("layout.new", json!({"name": "Photos", "template": "blank"})).unwrap();
+    let li = app.session.active_layout.unwrap();
+    let image = base64::engine::general_purpose::STANDARD.encode(png_bytes([0x30, 0x90, 0x40]));
+    let added = app.run("layout.addElement", json!({"layout": li, "kind": "picture", "image": image})).unwrap();
+    let id = added["element"].as_u64().unwrap() as u32;
+    app.layout.selected = Some(id);
+    let clip = |app: &RustGisApp| app.session.project.layouts[li].element(id).unwrap().kind.picture_clip();
+    let mut h = format_harness(app);
+    h.run_steps(3);
+    let depth = h.state().session.undo_depth();
+    assert!(h.query_by_label("Corner radius").is_none(), "a rectangle has no corner radius");
+    for (label, expected, steps) in [("Circle", (PictureClip::Circle, 0.0), 1), ("Rounded rectangle", (PictureClip::Rounded, 3.0), 2)] {
+        h.get_by_label("Shape").click();
+        h.run_steps(2);
+        h.get_by_label(label).click();
+        h.run_steps(3);
+        assert_eq!(clip(h.state()), Some(expected), "{label}");
+        assert_eq!(h.state().session.undo_depth(), depth + steps, "{label}");
+    }
+    h.get_by_label("Corner radius");
+    h.state_mut().run("edit.undo", json!({})).unwrap();
+    h.run_steps(3);
+    assert_eq!(clip(h.state()), Some((PictureClip::Circle, 0.0)));
+    assert!(h.query_by_label("Corner radius").is_none());
 }
 
 /// The layout view says the pictures it draws as a grey box once, again only when that changes,
@@ -5041,7 +5347,7 @@ fn the_layout_view_says_a_picture_drawn_as_a_grey_box_once() {
     let mut app = RustGisApp::with_sample();
     let mut grey = Layout::new("Grey", 297.0, 210.0);
     let source = Some("/data/logos/north.png".to_string());
-    grey.add("North", (10.0, 10.0, 30.0, 15.0), ElementKind::Picture { image: String::new(), source });
+    grey.add("North", (10.0, 10.0, 30.0, 15.0), ElementKind::picture(String::new(), source));
     app.run("layout.import", json!({"text": serde_json::to_string(&grey).unwrap()})).unwrap();
     let li = app.session.project.layouts.iter().position(|l| l.name == "Grey").unwrap();
     // What the view says of the layout's pictures when its page is drawn twice as it is.
@@ -5060,7 +5366,7 @@ fn the_layout_view_says_a_picture_drawn_as_a_grey_box_once() {
     assert!(!first[0].contains("/data/logos"), "never the folders: {first:?}");
     assert!(app.layout.picture_warning.is_some());
     // A second grey picture: the text changes, so it is said again, once.
-    app.session.project.layouts[li].add("Blank", (50.0, 10.0, 30.0, 15.0), ElementKind::Picture { image: String::new(), source: None });
+    app.session.project.layouts[li].add("Blank", (50.0, 10.0, 30.0, 15.0), ElementKind::picture(String::new(), None));
     let second = said(&mut app);
     assert_eq!(second.len(), 1, "{second:?}");
     assert!(second[0].starts_with("2 layout picture(s) have no image"), "{second:?}");
@@ -5082,7 +5388,7 @@ fn the_layout_view_checks_its_pictures_once_a_change() {
     let mut app = RustGisApp::with_sample();
     let mut grey = Layout::new("Grey", 297.0, 210.0);
     let source = Some("/data/logos/north.png".to_string());
-    grey.add("North", (10.0, 10.0, 30.0, 15.0), ElementKind::Picture { image: String::new(), source });
+    grey.add("North", (10.0, 10.0, 30.0, 15.0), ElementKind::picture(String::new(), source));
     app.run("layout.import", json!({"text": serde_json::to_string(&grey).unwrap()})).unwrap();
     let li = app.session.project.layouts.iter().position(|l| l.name == "Grey").unwrap();
     let id = app.session.project.layouts[li].elements.iter().find(|e| e.name == "North").unwrap().id;
@@ -6038,4 +6344,247 @@ fn removing_a_grid_keeps_what_is_typed_for_another() {
     let grids: Vec<_> =
         h.state().session.project.layouts[li].element(frame).unwrap().kind.grid_list().map(|g| (g.step, g.crs.clone())).collect();
     assert_eq!(grids, [(500.0, Some("EPSG:25832".to_string()))]);
+}
+
+/// The frame of [`frame_with_grid_and_sections`] with three grids alike and a third section line.
+fn frame_with_three_grids_and_sections() -> (RustGisApp, usize, u32) {
+    let (mut app, li, frame) = frame_with_grid_and_sections();
+    for n in 1..3 {
+        app.run("layout.update", json!({"layout": li, "element": frame, "grid": {"index": n, "type": "measured"}})).unwrap();
+    }
+    app.run("layout.addElement", json!({"layout": li, "kind": "section", "frame": frame})).unwrap();
+    super::follow_project(&mut app);
+    (app, li, frame)
+}
+
+fn grid_crs(app: &RustGisApp, li: usize, frame: u32) -> Vec<Option<String>> {
+    app.session.project.layouts[li].element(frame).unwrap().kind.grid_list().map(|g| g.crs.clone()).collect()
+}
+
+/// A grid removed from outside the pane: what was typed for another grid never lands on the one
+/// that took its place (#4353).
+#[test]
+fn a_typed_crs_does_not_move_to_another_grid() {
+    // Typed for the grid removed, then for the one after it.
+    for typed in [0, 1] {
+        let (mut app, li, frame) = frame_with_three_grids_and_sections();
+        app.layout.typing.insert((li, frame, grid_field(&app, li, frame, typed)), "EPSG:25832".into());
+        app.run("layout.addElement", json!({"layout": li, "kind": "grid", "frame": frame, "index": 0, "off": true})).unwrap();
+        app.layout.drawn = None;
+        super::save_drafts(&mut app);
+        let crs = grid_crs(&app, li, frame);
+        // Typed for the removed grid, no other one gets it; the last is never typed into.
+        let untouched = if typed == 0 { &crs[..] } else { &crs[1..] };
+        assert!(untouched.iter().all(Option::is_none), "typed in grid {typed}: {crs:?}");
+        // The second grid's text followed it.
+        assert_eq!(crs[0].as_deref(), (typed == 1).then_some("EPSG:25832"), "typed in grid {typed}: {crs:?}");
+    }
+}
+
+/// An undo that puts a removed grid back: the text stays off the restored grid (#4353).
+#[test]
+fn a_typed_crs_does_not_move_to_a_grid_an_undo_restores() {
+    let (mut app, li, frame) = frame_with_three_grids_and_sections();
+    app.run("layout.addElement", json!({"layout": li, "kind": "grid", "frame": frame, "index": 0, "off": true})).unwrap();
+    super::follow_project(&mut app);
+    app.layout.typing.insert((li, frame, grid_field(&app, li, frame, 0)), "EPSG:25832".into());
+    app.run("edit.undo", json!({})).unwrap();
+    app.layout.drawn = None;
+    super::save_drafts(&mut app);
+    assert_eq!(grid_crs(&app, li, frame), [None, Some("EPSG:25832".to_string()), None]);
+}
+
+/// A line renamed from outside keeps that name: what was typed for it is dropped, for good.
+#[test]
+fn a_typed_section_name_is_dropped_when_its_line_is_renamed_from_outside() {
+    let (mut app, li, frame) = frame_with_three_grids_and_sections();
+    app.layout.typing.insert((li, frame, section_field(&app, li, frame, "A")), "North".into());
+    app.run("layout.update", json!({"layout": li, "element": frame, "section": {"name": "A", "newName": "Z"}})).unwrap();
+    super::follow_project(&mut app);
+    app.layout.drawn = None;
+    super::save_drafts(&mut app);
+    assert_eq!(names_and_crs(&app, li, frame).0, ["Z", "B", "C"]);
+    app.run("edit.undo", json!({})).unwrap();
+    super::save_drafts(&mut app);
+    assert_eq!(names_and_crs(&app, li, frame).0, ["A", "B", "C"]);
+}
+
+/// What was typed for a grid removed from outside is not saved to it when an undo brings it back.
+#[test]
+fn a_dropped_crs_does_not_come_back_with_its_grid() {
+    let (mut app, li, frame) = frame_with_three_grids_and_sections();
+    app.layout.typing.insert((li, frame, grid_field(&app, li, frame, 0)), "EPSG:25832".into());
+    app.run("layout.addElement", json!({"layout": li, "kind": "grid", "frame": frame, "index": 0, "off": true})).unwrap();
+    super::follow_project(&mut app);
+    app.run("edit.undo", json!({})).unwrap();
+    app.layout.drawn = None;
+    super::save_drafts(&mut app);
+    assert_eq!(grid_crs(&app, li, frame), [None, None, None]);
+}
+
+/// A line removed and another given its name before the pane looks again, as one script does.
+#[test]
+fn a_typed_section_name_does_not_rename_a_new_line_of_the_same_name() {
+    let (mut app, li, frame) = frame_with_three_grids_and_sections();
+    app.layout.typing.insert((li, frame, section_field(&app, li, frame, "A")), "North".into());
+    app.session.run("layout.update", &json!({"layout": li, "element": frame, "section": {"name": "A", "remove": true}})).unwrap();
+    app.session.run("layout.addElement", &json!({"layout": li, "kind": "section", "frame": frame})).unwrap();
+    app.layout.drawn = None;
+    super::save_drafts(&mut app);
+    assert_eq!(names_and_crs(&app, li, frame).0, ["B", "C", "A"]);
+}
+
+/// A section line removed from outside the pane: the name typed for it renames no other (#4353).
+#[test]
+fn a_typed_section_name_does_not_rename_another_line() {
+    let (mut app, li, frame) = frame_with_three_grids_and_sections();
+    let (names, _) = names_and_crs(&app, li, frame);
+    app.layout.typing.insert((li, frame, section_field(&app, li, frame, "A")), "North".into());
+    app.run("layout.update", json!({"layout": li, "element": frame, "section": {"name": names[0], "remove": true}})).unwrap();
+    app.layout.drawn = None;
+    super::save_drafts(&mut app);
+    assert_eq!(names_and_crs(&app, li, frame).0, names[1..]);
+}
+
+/// In the Format pane itself: the keys stay in the grid's or the line's box when an earlier one is
+/// removed from outside, and what is typed is saved to it (#4353).
+#[test]
+fn the_box_being_typed_in_follows_its_grid_or_section_line() {
+    use egui::accesskit::Role;
+    use egui_kittest::kittest::Queryable;
+    for (section, moved) in [(false, false), (true, false), (false, true), (true, true)] {
+        let (mut app, li, frame) = frame_with_three_grids_and_sections();
+        // A layout before it, to take away while its box is typed in.
+        let li = if moved {
+            app.run("layout.new", json!({"name": "Before"})).unwrap();
+            app.run("layout.move", json!({"name": "Before", "to": 0})).unwrap();
+            app.session.active_layout = Some(li + 1);
+            li + 1
+        } else {
+            li
+        };
+        app.run("ui.pane.format", json!({})).unwrap();
+        app.layout.selected = Some(frame);
+        let mut fonts = false;
+        let mut h = egui_kittest::Harness::builder().with_size(vec2(1200.0, 6000.0)).build_ui_state(
+            move |ui, app: &mut RustGisApp| {
+                if !fonts {
+                    crate::theme::install_fonts(ui.ctx(), &[], None);
+                    fonts = true;
+                    return;
+                }
+                with_format(app, ui);
+            },
+            app,
+        );
+        h.run_steps(3);
+        // The second grid's box, or line B's name.
+        if section {
+            h.query_all_by_role(Role::TextInput).find(|n| n.value().as_deref() == Some("B")).unwrap().focus();
+        } else {
+            h.query_all_by_role_and_label(Role::TextInput, "Coordinate system").nth(1).unwrap().focus();
+        }
+        h.run_steps(2);
+        let focused = |h: &egui_kittest::Harness<'_, RustGisApp>, text: &str| {
+            h.query_all_by_role(Role::TextInput).find(|n| n.is_focused()).unwrap().type_text(text)
+        };
+        focused(&h, if section { "1" } else { "EPSG:" });
+        h.run_steps(2);
+        if moved {
+            h.state_mut().run("layout.remove", json!({"name": "Before"})).unwrap();
+        } else if section {
+            let off = json!({"layout": li, "element": frame, "section": {"name": "A", "remove": true}});
+            h.state_mut().run("layout.update", off).unwrap();
+        } else {
+            h.state_mut().run("layout.addElement", json!({"layout": li, "kind": "grid", "frame": frame, "index": 0, "off": true})).unwrap();
+        }
+        let li = if moved { li - 1 } else { li };
+        h.run_steps(3);
+        if !section {
+            focused(&h, "2056");
+            h.run_steps(2);
+        }
+        h.key_press(egui::Key::Enter);
+        h.run_steps(3);
+        if section {
+            let names = names_and_crs(h.state(), li, frame).0;
+            let at = names.iter().position(|n| n.contains('1'));
+            assert_eq!(at, Some(if moved { 1 } else { 0 }), "moved {moved}: {names:?}");
+        } else {
+            let crs = grid_crs(h.state(), li, frame);
+            let at = crs.iter().position(|c| c.as_deref() == Some("EPSG:2056"));
+            assert_eq!(at, Some(if moved { 1 } else { 0 }), "moved {moved}: {crs:?}");
+        }
+    }
+}
+
+/// Unticking Show grid with a coordinate system half typed saves it first, so an undo gives the
+/// grid back with it (#4353).
+#[test]
+fn unticking_show_grid_saves_the_crs_being_typed_first() {
+    use egui::accesskit::Role;
+    use egui_kittest::kittest::Queryable;
+    let (mut app, li, frame) = frame_with_grid_and_sections();
+    app.run("ui.pane.format", json!({})).unwrap();
+    app.layout.selected = Some(frame);
+    let mut fonts = false;
+    let mut h = egui_kittest::Harness::builder().with_size(vec2(1200.0, 3000.0)).build_ui_state(
+        move |ui, app: &mut RustGisApp| {
+            if !fonts {
+                crate::theme::install_fonts(ui.ctx(), &[], None);
+                fonts = true;
+                return;
+            }
+            with_format(app, ui);
+        },
+        app,
+    );
+    h.run_steps(3);
+    h.get_by_role_and_label(Role::TextInput, "Coordinate system").focus();
+    h.run_steps(2);
+    h.get_by_role_and_label(Role::TextInput, "Coordinate system").type_text("EPSG:2056");
+    h.run_steps(2);
+    h.get_by_label("Show grid").click();
+    h.run_steps(3);
+    assert_eq!(grid_crs(h.state(), li, frame), []);
+    h.state_mut().run("edit.undo", json!({})).unwrap();
+    assert_eq!(grid_crs(h.state(), li, frame), [Some("EPSG:2056".to_string())]);
+}
+
+/// The number being typed for the second grid is still typed when the first is removed from
+/// outside and the headers go (#4353).
+#[test]
+fn an_interval_being_typed_stays_when_its_grid_is_left_alone() {
+    use egui::accesskit::Role;
+    use egui_kittest::kittest::Queryable;
+    let (mut app, li, frame) = frame_with_grid_and_sections();
+    app.run("layout.update", json!({"layout": li, "element": frame, "grid": {"index": 1, "type": "measured"}})).unwrap();
+    app.run("ui.pane.format", json!({})).unwrap();
+    app.layout.selected = Some(frame);
+    let mut fonts = false;
+    let mut h = egui_kittest::Harness::builder().with_size(vec2(1200.0, 6000.0)).build_ui_state(
+        move |ui, app: &mut RustGisApp| {
+            if !fonts {
+                crate::theme::install_fonts(ui.ctx(), &[], None);
+                fonts = true;
+                return;
+            }
+            with_format(app, ui);
+        },
+        app,
+    );
+    h.run_steps(3);
+    h.query_all_by_role_and_label(Role::SpinButton, "Interval").nth(1).unwrap().focus();
+    h.run_steps(2);
+    h.event(egui::Event::Text("50".into()));
+    h.run_steps(2);
+    let off = json!({"layout": li, "kind": "grid", "frame": frame, "index": 0, "off": true});
+    h.state_mut().run("layout.addElement", off).unwrap();
+    h.run_steps(3);
+    h.event(egui::Event::Text("0".into()));
+    h.run_steps(2);
+    h.key_press(egui::Key::Enter);
+    h.run_steps(3);
+    let kind = &h.state().session.project.layouts[li].element(frame).unwrap().kind;
+    assert_eq!(kind.grid_list().map(|g| g.step).collect::<Vec<_>>(), [500.0]);
 }

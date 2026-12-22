@@ -12,12 +12,12 @@ fn a_vector_input_is_staged_with_its_fields_in_the_layers_order() {
     let mut ds = Dataset::new("fields", rustgis_data::GeometryType::Point, names.map(|n| Field::new(n, FieldType::Integer)).to_vec());
     ds.push(Some(Geometry::Point(Coord::new(-81.0, 42.0))), (1..=4).map(rustgis_data::Value::Int).collect());
     let properties = r#""properties":{"name":1,"zeta":2,"Beta":3,"alpha":4}"#;
-    let (bytes, lost) = vector_bytes(&ds, &[], Crs::LonLat, &Crs::LonLat.transformer().unwrap()).unwrap();
+    let (bytes, lost) = vector_bytes(&ds, &[], Crs::LonLat, &Crs::LonLat.transformer().unwrap(), &mut Default::default()).unwrap();
     let text = String::from_utf8(bytes).unwrap();
     assert_eq!(lost, 0);
     assert!(text.starts_with(r#"{"type":"FeatureCollection","#) && text.contains(properties), "{text}");
     let utm = Crs::from_epsg(32617).unwrap();
-    let (bytes, lost) = vector_bytes(&ds, &[], utm, &utm.transformer().unwrap()).unwrap();
+    let (bytes, lost) = vector_bytes(&ds, &[], utm, &utm.transformer().unwrap(), &mut Default::default()).unwrap();
     let text = String::from_utf8(bytes).unwrap();
     assert_eq!(lost, 0);
     let declared = r#"{"crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:EPSG::32617"}},"type":"FeatureCollection","#;
@@ -200,9 +200,9 @@ fn outputs_are_named_by_the_output_field() {
         assert_eq!(named(p.clone()).unwrap(), ["Contours From Raster"], "{p}");
     }
     let given = job(json!({"input": "dem", "output": " Contours 10 m "})).unwrap();
-    assert_eq!(given.outputs, [("output.geojson".to_string(), "Contours 10 m".to_string())]);
+    assert_eq!(given.outputs, [("output.parquet".to_string(), "Contours 10 m".to_string())]);
     // The file the runner writes doesn't change: the name is only the layer's.
-    assert_eq!(given.argv("/work"), ["--input=/work/in0-dem.tif", "--output=/work/output.geojson"]);
+    assert_eq!(given.argv("/work"), ["--input=/work/in0-dem.tif", "--output=/work/output.parquet"]);
     assert!(given.notes.is_empty(), "{:?}", given.notes);
     // A layer has the name already: numbered, and said.
     let taken = job(json!({"input": "dem", "output": "pts"})).unwrap();
@@ -497,6 +497,121 @@ fn output_named_parameters_get_their_types() {
     assert_eq!(prepare_with(&spec, &meta, &f, &json!({"output_mode": "nodes"})).unwrap().argv("/work"), ["--output=/work/output.tif"]);
 }
 
+/// Numeric parameters guessed as input rasters in 1.8.3's manifests become optional numbers, and
+/// only while the manifest still gives that guess (#4499).
+#[test]
+fn input_raster_guessed_numbers_get_their_types() {
+    let f = Fixture::new();
+    let guessed_raster = |name: &str| {
+        json!({
+            "name": name,
+            "io_role": "input",
+            "data_kind": "raster",
+            "required": false,
+            "schema": {"kind": "input", "dataset": {"kind": "raster"}}
+        })
+    };
+    let field_of = |m: &Value, name: &str| spec_of(m).unwrap().0.params.iter().find(|p| p.name == name);
+
+    // All 11 tools whose `cell_size` is guessed as an input raster in 1.8.3.
+    let cell_size_tools = [
+        "ordinary_kriging",
+        "simple_kriging",
+        "universal_kriging",
+        "local_kriging",
+        "spacetime_kriging",
+        "getis_ord_gi_star_raster",
+        "local_morans_i_lisa_raster",
+        "geographically_weighted_regression_raster",
+        "inhomogeneous_intensity_raster",
+        "spatial_error_regression_raster",
+        "spatial_lag_regression_raster",
+    ];
+    for id in cell_size_tools {
+        let manifest = json!({
+            "id": id,
+            "display_name": label_of(id),
+            "category": "Raster",
+            "params": [
+                {"name": "input", "io_role": "input", "data_kind": "vector", "required": true, "schema": {"kind": "input"}},
+                {"name": "base_raster", "io_role": "input", "data_kind": "raster", "required": false, "schema": {"kind": "input"}},
+                guessed_raster("cell_size"),
+                {"name": "output", "io_role": "output", "data_kind": "raster", "required": false, "schema": {"kind": "output"}}
+            ]
+        });
+        let field = field_of(&manifest, "cell_size").unwrap();
+        assert_eq!((field.kind, field.required), (ParamKind::Number, false), "{id}");
+        let (spec, meta) = spec_of(&manifest).unwrap();
+        // Both JSON numbers and form text reach the runner as `--cell_size=1000`, with no `base_raster`.
+        for value in [json!(1000), json!("1000"), json!(" 1000 ")] {
+            let params = rustgis_analysis::resolve_params(&spec, &json!({"input": "pts", "cell_size": value})).unwrap();
+            let job = prepare_with(&spec, &meta, &f, &params).unwrap();
+            let argv = job.argv("/work");
+            assert!(argv.contains(&"--cell_size=1000".to_string()), "{id} {value}: {argv:?}");
+            assert_eq!(job.files.len(), 1, "{id}: only the vector input is staged");
+        }
+    }
+
+    // `piecewise_contrast_stretch`'s `greytones` is also guessed as an input raster.
+    let stretch = json!({
+        "id": "piecewise_contrast_stretch",
+        "display_name": "Piecewise Contrast Stretch",
+        "category": "Raster",
+        "params": [
+            {"name": "input", "io_role": "input", "data_kind": "raster", "required": true, "schema": {"kind": "input"}},
+            guessed_raster("greytones"),
+            {"name": "output", "io_role": "output", "data_kind": "raster", "required": false, "schema": {"kind": "output"}}
+        ]
+    });
+    let field = field_of(&stretch, "greytones").unwrap();
+    assert_eq!((field.kind, field.required), (ParamKind::Number, false));
+    let (spec, meta) = spec_of(&stretch).unwrap();
+    for value in [json!(256), json!("256"), json!(" 256 ")] {
+        let params = rustgis_analysis::resolve_params(&spec, &json!({"input": "dem", "greytones": value})).unwrap();
+        let job = prepare_with(&spec, &meta, &f, &params).unwrap();
+        let argv = job.argv("/work");
+        assert!(argv.contains(&"--greytones=256".to_string()), "{value}: {argv:?}");
+        assert_eq!(job.files.len(), 1, "only the raster input is staged");
+    }
+
+    // Guard: a manifest already declaring `cell_size` or `greytones` as a number is unaffected,
+    // and one declaring another type (such as string) keeps that type rather than being overridden.
+    let declared_number = json!({
+        "id": "ordinary_kriging",
+        "display_name": "Ordinary Kriging",
+        "category": "Raster",
+        "params": [
+            {"name": "input", "io_role": "input", "data_kind": "vector", "required": true, "schema": {"kind": "input"}},
+            {"name": "cell_size", "data_kind": "number", "required": false, "schema": {"kind": "number"}},
+            {"name": "output", "io_role": "output", "data_kind": "raster", "required": false, "schema": {"kind": "output"}}
+        ]
+    });
+    assert!(misread("ordinary_kriging", "cell_size", Some("input"), Some("number")).is_none());
+    let (spec, meta) = spec_of(&declared_number).unwrap();
+    assert_eq!(spec.params.iter().find(|p| p.name == "cell_size").map(|p| (p.kind, p.required)), Some((ParamKind::Number, false)));
+    let job = prepare_with(&spec, &meta, &f, &json!({"input": "pts", "cell_size": 1000})).unwrap();
+    assert!(job.argv("/work").contains(&"--cell_size=1000".to_string()));
+
+    let mut declared_string = declared_number;
+    declared_string["params"][1] = json!({"name": "cell_size", "data_kind": "string", "required": false, "schema": {"kind": "string"}});
+    assert_eq!(field_of(&declared_string, "cell_size").map(|p| p.kind), Some(ParamKind::Text));
+
+    let mut stretch_declared = stretch.clone();
+    stretch_declared["params"][1] = json!({"name": "greytones", "data_kind": "number", "required": false, "schema": {"kind": "number"}});
+    assert!(misread("piecewise_contrast_stretch", "greytones", Some("input"), Some("number")).is_none());
+    assert_eq!(field_of(&stretch_declared, "greytones").map(|p| p.kind), Some(ParamKind::Number));
+    stretch_declared["params"][1] = json!({"name": "greytones", "data_kind": "string", "required": false, "schema": {"kind": "string"}});
+    assert_eq!(field_of(&stretch_declared, "greytones").map(|p| p.kind), Some(ParamKind::Text));
+
+    // Another tool's input-raster parameter of these names keeps the runner's reading.
+    let other = json!({
+        "id": "other_tool",
+        "params": [guessed_raster("cell_size"), guessed_raster("greytones")]
+    });
+    assert_eq!(field_of(&other, "cell_size").map(|p| p.kind), Some(ParamKind::RasterLayer));
+    assert_eq!(field_of(&other, "greytones").map(|p| p.kind), Some(ParamKind::RasterLayer));
+}
+
 #[test]
 fn composite_bands_runner_preserves_selected_band_order() {
     let Some(mut f) = setup() else { return };
@@ -590,12 +705,61 @@ fn staging_refuses_a_missing_preview_source_instead_of_writing_its_placeholder()
         args: Vec::new(),
         outputs: Vec::new(),
         crs: Crs::LonLat,
+        own: None,
+        first: None,
         notes: Vec::new(),
         staging: None,
     };
-    let error = stage(&inputs, "preview", Data::Raster, &tf, &mut job).unwrap_err();
+    let error = stage(&inputs, "preview", Data::Raster, Crs::LonLat, &tf, &mut job, &mut Default::default()).unwrap_err();
     assert!(error.contains("no longer there"), "{error}");
     assert!(job.files.is_empty(), "placeholder must not be staged as a TIFF");
+}
+
+/// A raster mosaic's source is its JSON tile list, not a raster the runner can read. Even after
+/// that list is deleted, its held pixels may be a coarse overview and must not be staged instead.
+#[test]
+fn staging_refuses_a_raster_mosaic_after_its_list_is_gone() {
+    struct Mosaic {
+        grid: Raster,
+        path: String,
+    }
+    impl Inputs for Mosaic {
+        fn dataset(&self, _: &str) -> Option<&Dataset> {
+            None
+        }
+        fn selection(&self, _: &str) -> &[usize] {
+            &[]
+        }
+        fn raster(&self, layer: &str) -> Option<RasterInput<'_>> {
+            (layer == "mosaic").then_some(RasterInput { raster: &self.grid, path: Some(&self.path), embedded: None, header_only: false })
+        }
+    }
+    let dir = Scratch::new("mosaic-stage");
+    let path = dir.file("mosaic.GeoJSON");
+    std::fs::write(&path, r#"{"type":"FeatureCollection","features":[]}"#).unwrap();
+    std::fs::remove_file(&path).unwrap();
+    let gt = GeoTransform { origin_x: 0.0, origin_y: 2.0, pixel_width: 1.0, pixel_height: -1.0 };
+    let grid = Raster::new("mosaic", 1, 1, vec![vec![1.0]], gt, Crs::LonLat, None, ColorHint::Gray, "Float32").unwrap();
+    let inputs = Mosaic { grid, path };
+    let tf = Crs::LonLat.transformer().unwrap();
+    let mut job = Job {
+        tool: "slope".into(),
+        name: "Slope".into(),
+        files: Vec::new(),
+        args: Vec::new(),
+        outputs: Vec::new(),
+        crs: Crs::LonLat,
+        own: None,
+        first: None,
+        notes: Vec::new(),
+        staging: None,
+    };
+    let error = stage(&inputs, "mosaic", Data::Raster, Crs::LonLat, &tf, &mut job, &mut Default::default()).unwrap_err();
+    assert_eq!(
+        error,
+        "mosaic: a raster mosaic's path is its tile list, not a raster file: join its downloaded tile GeoTIFFs with Analyze › Workflows › Mosaic Rasters (raster.mosaic), or run the tool on one tile; Export Raster writes the held overview when the layer is one"
+    );
+    assert!(job.files.is_empty(), "the tile list or overview must not be staged");
 }
 
 /// A raster layer given for vector data or a table is refused, its pixels read or not, rather
@@ -660,10 +824,12 @@ fn staging_refuses_a_raster_where_features_are_taken_or_its_pixels_are_missing()
             args: Vec::new(),
             outputs: Vec::new(),
             crs: Crs::LonLat,
+            own: None,
+            first: None,
             notes: Vec::new(),
             staging: None,
         };
-        let staged = stage(&inputs, layer, data, &tf, &mut job);
+        let staged = stage(&inputs, layer, data, Crs::LonLat, &tf, &mut job, &mut Default::default());
         let names: Vec<&str> = job.files.iter().map(|(name, _)| name.as_str()).collect();
         match expected {
             Ok(file) => {
@@ -864,6 +1030,33 @@ fn bad_inputs_are_errors_not_crashes() {
     }
 }
 
+/// A repeated layer contributes its changed field names once, even when staged twice.
+#[test]
+fn geojson_input_renames_reach_the_geolibre_result() {
+    let manifest = json!({
+        "id":"test_inputs", "display_name":"Test inputs", "category":"Vector", "summary":"",
+        "params":[{"name":"input","io_role":"input","data_kind":"vector","required":true,
+                   "schema":{"kind":"input","cardinality":"multiple"}}]
+    });
+    let (spec, meta) = spec_of(&manifest).unwrap();
+    let mut f = Fixture::new();
+    for second in ["v_2", "v"] {
+        let fields = ["v", second, "v_1"].map(|n| Field::new(n, FieldType::Integer)).to_vec();
+        f.points = Dataset::new("pts", rustgis_data::GeometryType::Point, fields);
+        f.points.push(Some(Geometry::Point(Coord::new(-81., 42.))), (3..=5).map(rustgis_data::Value::Int).collect());
+        let job = prepare_with(&spec, &meta, &TakenNames(&f, &["PTS"]), &json!({"input":"pts;PTS"})).unwrap();
+        assert_eq!(job.files.len(), 2);
+        let fc: Value = serde_json::from_slice(&job.files[0].1).unwrap();
+        assert_eq!(fc["features"][0]["properties"], json!({"v":3,"v_2":4,"v_1":5}));
+        let result = finish(&job, &mut [], &[], None);
+        let changed: Vec<_> = result.losses.iter().filter(|m| m.code == LossCode::ChangedFieldName).collect();
+        assert_eq!(changed.len(), usize::from(second == "v"));
+        if second == "v" {
+            assert!(changed[0].text.contains("1 field name was") && changed[0].text.contains("'v' → 'v_2'"));
+        }
+    }
+}
+
 /// The browser's path, with no runner: prepare a run, then finish it from files a runner
 /// would have written.
 #[test]
@@ -897,27 +1090,31 @@ fn prepare_and_finish_without_a_runner() {
             "--input=/work/in0-pts.geojson",
             "--others=/work/in1-dem.tif;/work/in2-dem.tif",
             "--distance=250",
-            "--output=/work/output.geojson"
+            "--output=/work/output.parquet"
         ]
     );
     // Whole numbers go as integers (the form sends numbers as floats).
     assert_eq!(option_value(&json!(3.0), Data::Number), json!(3));
     assert_eq!(option_value(&json!("2.5"), Data::Number), json!(2.5));
-    assert!(job.argv("C:\\scratch").iter().any(|a| a == "--output=C:\\scratch\\output.geojson"), "Windows folders");
+    assert!(job.argv("C:\\scratch").iter().any(|a| a == "--output=C:\\scratch\\output.parquet"), "Windows folders");
     // A scan has no coordinates to hand a tool: refused before anything is staged.
     let scan = rustgis_analysis::resolve_params(&spec, &json!({"input": "pts", "others": "scan", "distance": "250"})).unwrap();
     let e = prepare_with(&spec, &meta, &f, &scan).unwrap_err();
+    assert_eq!(rustgis_data::error::ErrorCode::from_message(&e), Some(rustgis_data::error::ErrorCode::MissingGeoreferencing));
+    assert!(e.contains("The raster 'dem' has no map location."), "{e}");
+    assert!(e.contains("scan: dem has no coordinates"), "{e}");
     assert!(e.contains("no coordinates"), "{e}");
 
-    // Finish from what a runner returns: the output in UTM, and a JSON results line.
+    // Finish from what a runner returns: the output in UTM (GeoJSON text, which a `.parquet` output
+    // is read as too), and a JSON results line.
     let utm = Crs::from_epsg(32617).unwrap().transformer().unwrap();
     let c = utm.from_lonlat(f.points.extent().center()).unwrap();
     let out = format!(
         r#"{{"type":"FeatureCollection","features":[{{"type":"Feature","properties":{{"id":1}},"geometry":{{"type":"Point","coordinates":[{},{}]}}}}]}}"#,
         c.x, c.y
     );
-    let lines = vec!["working…".to_string(), r#"{"output":"/work/output.geojson","log":"/work/my_output.geojson","count":1}"#.to_string()];
-    let r = finish(&job, &mut [("output.geojson".into(), out.clone().into_bytes())], &lines, None);
+    let lines = vec!["working…".to_string(), r#"{"output":"/work/output.parquet","log":"/work/my_output.geojson","count":1}"#.to_string()];
+    let r = finish(&job, &mut [("output.parquet".into(), out.clone().into_bytes())], &lines, None);
     let Output::Layers(layers) = r.output else { panic!("layers") };
     let Some(OutputLayer::Vector(ds)) = layers.first() else { panic!("a vector: {layers:?}") };
     assert_eq!(ds.name, "Test Buffer");
@@ -934,14 +1131,14 @@ fn prepare_and_finish_without_a_runner() {
         r#"{"type":"FeatureCollection","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:EPSG::32617"}},"#,
         1,
     );
-    let again = finish(&job, &mut [("output.geojson".into(), named.into_bytes())], &[], None);
+    let again = finish(&job, &mut [("output.parquet".into(), named.into_bytes())], &[], None);
     let Output::Layers(layers) = again.output else { panic!("layers") };
     let Some(OutputLayer::Vector(ds)) = layers.first() else { panic!("a vector: {layers:?}") };
     assert_eq!(ds.coord_crs(), Crs::Epsg(32617));
     assert_eq!(ds.features[0].geometry, Some(Geometry::Point(c)));
     assert!(r.messages.contains(&"working…".to_string()));
     assert!(r.messages.iter().any(|m| m == "Count: 1"), "results, without the output path: {:?}", r.messages);
-    assert!(!r.messages.iter().any(|m| m.contains("/work/output.geojson")), "the output came back as a layer");
+    assert!(!r.messages.iter().any(|m| m.contains("/work/output.parquet")), "the output came back as a layer");
     assert!(r.messages.iter().any(|m| m.contains("my_output.geojson")), "another file isn't mistaken for it");
     // No files back: a message, not a crash.
     let empty = finish(&job, &mut [], &[], None);
@@ -984,6 +1181,8 @@ fn packed_colour_outputs_come_back_as_rgb_bands() {
         args: Vec::new(),
         outputs: vec![("output.tif".into(), "Sharpened".into())],
         crs: Crs::from_epsg(32723).unwrap(),
+        own: None,
+        first: None,
         notes: Vec::new(),
         staging: None,
     };
@@ -1143,6 +1342,8 @@ fn a_json_read_from_a_tif_is_named_as_written() {
         args: Vec::new(),
         outputs: vec![("output.tif".into(), "Flowpaths".into())],
         crs: Crs::from_epsg(32632).unwrap(),
+        own: None,
+        first: None,
         notes: Vec::new(),
         staging: None,
     };
@@ -1165,6 +1366,8 @@ fn a_vector_written_into_a_tif_comes_back_as_a_vector() {
         args: Vec::new(),
         outputs: vec![("output.tif".into(), "Flowpaths".into())],
         crs: Crs::from_epsg(32632).unwrap(),
+        own: None,
+        first: None,
         notes: Vec::new(),
         staging: None,
     };
@@ -1301,6 +1504,8 @@ fn a_vector_output_with_no_features_is_said_and_not_added_as_a_table() {
         args: Vec::new(),
         outputs: vec![("output.geojson".into(), "PR".into())],
         crs: Crs::from_epsg(31983).unwrap(),
+        own: None,
+        first: None,
         notes: Vec::new(),
         staging: None,
     };
@@ -1342,6 +1547,129 @@ fn a_vector_output_with_no_features_is_said_and_not_added_as_a_table() {
         r.output
     );
     assert!(r.messages.iter().all(|m| !m.contains("has no features")), "{:?}", r.messages);
+}
+
+/// Runner 1.8.3 calls these CSV outputs `file`, so category-based extension guesses are wrong
+/// (#4525). The keys, rather than a free-text description, define the compatibility exception.
+const FILE_CSV: [(&str, &str, &str); 5] = [
+    ("calculate_distance_band", "output", "Vector"),
+    ("band_collection_statistics", "output", "Raster"),
+    ("extract_spectra_from_image", "output", "Raster"),
+    ("presence_only_prediction", "report", "Raster"),
+    ("storage_capacity", "output", "Raster"),
+];
+
+fn file_output_manifest(id: &str, name: &str, category: &str) -> Value {
+    json!({"id": id, "display_name": label_of(id), "category": category, "params": [
+        {"name": name, "io_role": "output", "data_kind": "file", "required": false, "schema": {"kind": "output"}}
+    ]})
+}
+
+#[test]
+fn file_csv_outputs_use_explicit_tool_and_parameter_pairs() {
+    let f = Fixture::new();
+    let got: Vec<_> = FILE_CSV
+        .iter()
+        .map(|&(id, name, category)| {
+            let (spec, meta) = spec_of(&file_output_manifest(id, name, category)).unwrap();
+            prepare_with(&spec, &meta, &f, &json!({})).unwrap().argv("/work")
+        })
+        .collect();
+    let expected: Vec<_> = FILE_CSV.iter().map(|&(_, name, _)| vec![format!("--{name}=/work/{name}.csv")]).collect();
+    assert_eq!(got, expected);
+    // Other parameters and tools still follow their declared kind/category. Even these known
+    // names must respect an explicit raster declaration if a later runner changes its contract.
+    for (id, name, category) in FILE_CSV {
+        for (tool, param, kind, ext) in [
+            (id, "other", "file", if category == "Vector" { "geojson" } else { "tif" }),
+            ("another_tool", name, "file", if category == "Vector" { "geojson" } else { "tif" }),
+            (id, name, "raster", "tif"),
+        ] {
+            let mut manifest = file_output_manifest(tool, param, category);
+            manifest["params"][0]["data_kind"] = json!(kind);
+            let (spec, meta) = spec_of(&manifest).unwrap();
+            let job = prepare_with(&spec, &meta, &f, &json!({})).unwrap();
+            assert_eq!(job.argv("/work"), [format!("--{param}=/work/{param}.{ext}")], "{tool}.{param}");
+        }
+    }
+}
+
+#[test]
+fn file_csv_outputs_finish_as_tables_without_parse_errors() {
+    let f = Fixture::new();
+    // Synthetic CSV in the distance-band format, with 200 per-feature rows.
+    let mut csv = String::from("feature_id,kth_neighbor_distance\n");
+    for i in 0..200 {
+        csv.push_str(&format!("{i},{}\n", 100.5 + f64::from(i)));
+    }
+    for (id, name, category) in FILE_CSV {
+        let (spec, meta) = spec_of(&file_output_manifest(id, name, category)).unwrap();
+        let job = prepare_with(&spec, &meta, &f, &json!({"output": "Distances"})).unwrap();
+        let file = job.outputs[0].0.clone();
+        let result = finish(&job, &mut [(file, csv.as_bytes().to_vec())], &[], None);
+        assert!(result.messages.is_empty() && result.losses.is_empty(), "{id}.{name}: {:?} {:?}", result.messages, result.losses);
+        let Output::Layers(layers) = result.output else { panic!("{id}.{name}: expected a table") };
+        let [OutputLayer::Table(table)] = layers.as_slice() else { panic!("{id}.{name}: {layers:?}") };
+        assert_eq!(table.name, "Distances");
+        assert_eq!(table.fields.iter().map(|f| f.name.as_str()).collect::<Vec<_>>(), ["feature_id", "kth_neighbor_distance"]);
+        assert_eq!(table.features.len(), 200);
+        assert_eq!(table.features.value(199, 0), &rustgis_data::Value::Int(199));
+        assert_eq!(table.features.value(199, 1), &rustgis_data::Value::Float(299.5));
+    }
+}
+
+/// End-to-end checks when a supported runner is installed, as for the other runner tests.
+#[test]
+fn file_csv_outputs_run_distance_band_and_band_statistics() {
+    if runner::find().is_none() {
+        eprintln!("skipped: no GeoLibre runner (set {})", runner::ENV);
+        return;
+    }
+    let mut f = Fixture::new();
+    f.dem = Raster::new("dem", 40, 40, vec![f.dem.bands[0].data.clone(); 2], f.dem.transform, f.dem.crs, None, ColorHint::Gray, "Float32")
+        .unwrap();
+    f.tiff = rustgis_data::raster::geotiff::write_all(&f.dem).unwrap();
+    f.points = Dataset::new("pts", rustgis_data::GeometryType::Point, vec![Field::new("id", FieldType::Integer)]);
+    let tf = f.dem.crs.transformer().unwrap();
+    for i in 0..200 {
+        let point = tf.to_lonlat(Coord::new(500_000.0 + f64::from(i % 20) * 100.0, 4_650_000.0 + f64::from(i / 20) * 100.0)).unwrap();
+        f.points.push(Some(Geometry::Point(point)), vec![rustgis_data::Value::Int(i64::from(i))]);
+    }
+    for (tool, params, rows, fields) in [
+        (
+            "geolibre:calculate_distance_band",
+            json!({"input":"pts", "neighbors":5, "output":"Distances"}),
+            200,
+            vec!["feature_id", "kth_neighbor_distance"],
+        ),
+        (
+            "geolibre:band_collection_statistics",
+            json!({"inputs":"embedded", "detail":"brief", "output":"Statistics"}),
+            2,
+            vec!["band", "count", "min", "max", "mean", "std"],
+        ),
+    ] {
+        // The relevant 1.8.3 manifest fields; avoid global discovery, whose full manifest list
+        // exceeds the deliberately small subprocess-output cap of this test build.
+        let id = tool.strip_prefix(PREFIX).unwrap();
+        let is_distance = id == "calculate_distance_band";
+        let mut manifest = file_output_manifest(id, "output", if is_distance { "Vector" } else { "Raster" });
+        manifest["params"].as_array_mut().unwrap().extend([
+            json!({"name": if is_distance { "input" } else { "inputs" }, "io_role":"input",
+                "data_kind": if is_distance { "vector" } else { "raster" }, "required":true, "schema":{"kind":"input"}}),
+            json!({"name":"neighbors", "data_kind":"number", "schema":{"kind":"scalar"}}),
+            json!({"name":"detail", "data_kind":"string", "schema":{"kind":"string"}}),
+        ]);
+        let (spec, meta) = spec_of(&manifest).unwrap();
+        let job = prepare_with(&spec, &meta, &f, &params).unwrap();
+        let result = native::run(&job).unwrap();
+        let Output::Layers(layers) = result.output else { panic!("{tool}: expected table, {:?}", result.messages) };
+        let [OutputLayer::Table(table)] = layers.as_slice() else { panic!("{tool}: {layers:?}, {:?}", result.messages) };
+        assert_eq!(table.name, params["output"].as_str().unwrap());
+        assert_eq!(table.features.len(), rows, "{tool}");
+        assert_eq!(table.fields.iter().map(|f| f.name.as_str()).collect::<Vec<_>>(), fields, "{tool}");
+        assert!(result.losses.is_empty(), "{tool}: {:?}", result.losses);
+    }
 }
 
 /// The table outputs #4247 reports: the runner (1.8.3) writes each with its vector writer, which
@@ -1425,6 +1753,8 @@ fn reproject_job(epsg: Value) -> Job {
         args: vec![("epsg".into(), Arg::Value(epsg))],
         outputs: vec![("output.geojson".into(), "points_3035".into())],
         crs: Crs::from_epsg(32630).unwrap(),
+        own: None,
+        first: None,
         notes: Vec::new(),
         staging: None,
     }
@@ -1542,10 +1872,12 @@ fn features_passed_without_geometry_keep_their_code_to_the_result() {
         args: Vec::new(),
         outputs: Vec::new(),
         crs,
+        own: None,
+        first: None,
         notes: Vec::new(),
         staging: None,
     };
-    stage(&f, "pts", Data::Vector, &tf, &mut job).unwrap();
+    stage(&f, "pts", Data::Vector, crs, &tf, &mut job, &mut Default::default()).unwrap();
     assert!(job.notes.is_empty(), "a clean layer says nothing: {:?}", job.notes);
     // A point with no place in the zone (no coordinates to give it).
     f.points.features.push_row(Feature {
@@ -1553,7 +1885,7 @@ fn features_passed_without_geometry_keep_their_code_to_the_result() {
         geometry: Some(Geometry::Point(Coord::new(f64::NAN, f64::NAN))),
         attrs: vec![rustgis_data::Value::Int(2)],
     });
-    stage(&f, "pts", Data::Vector, &tf, &mut job).unwrap();
+    stage(&f, "pts", Data::Vector, crs, &tf, &mut job, &mut Default::default()).unwrap();
     let [note] = &job.notes[..] else { panic!("one notice: {:?}", job.notes) };
     assert_eq!(note.loss, Some(LossCode::DroppedGeometry));
     assert!(note.text.starts_with("pts: 1 features lie outside the working coordinate system"), "{note:?}");
@@ -1589,6 +1921,8 @@ fn polygons_job(file: &str) -> Job {
         args: Vec::new(),
         outputs: vec![(file.into(), "polys".into())],
         crs: Crs::LonLat,
+        own: None,
+        first: None,
         notes: Vec::new(),
         staging: None,
     }
@@ -1842,29 +2176,82 @@ fn assign_projection_vector_is_refused_for_define_projection() {
     assert_eq!((staged.crs, staged.transform), (f.dem.crs, f.dem.transform), "the DEM as it is, in its own system");
 }
 
-/// A run says which system the map's vector layers were staged in, and by how much a tool that measures
-/// on the plane measures too large where the data reach far from the zone's meridian (#4195).
+/// Assign Projection Vector given a raster layer refuses it as the wrong kind of input and names
+/// Assign Projection Raster (#4596). The map holds a raster layer with an empty feature dataset, so
+/// it was refused as a vector layer would be, with advice to use Define Projection, which refuses
+/// rasters. A raster whose pixels are still being read is refused the same way, and a vector layer
+/// still gets the Define Projection advice.
+#[test]
+fn assign_projection_vector_on_a_raster_names_assign_projection_raster() {
+    /// The fixture's layers as the map holds them: a raster layer has an empty feature dataset.
+    struct AsMapped {
+        f: Fixture,
+        empty: Dataset,
+    }
+    impl Inputs for AsMapped {
+        fn dataset(&self, layer: &str) -> Option<&Dataset> {
+            if matches!(layer, "dem" | "unread") { Some(&self.empty) } else { self.f.dataset(layer) }
+        }
+        fn selection(&self, _: &str) -> &[usize] {
+            &[]
+        }
+        fn raster(&self, layer: &str) -> Option<RasterInput<'_>> {
+            self.f.raster(layer)
+        }
+        fn is_raster(&self, layer: &str) -> bool {
+            matches!(layer, "dem" | "unread")
+        }
+    }
+    let inputs = AsMapped { f: Fixture::new(), empty: Dataset::new("dem", rustgis_data::GeometryType::None, vec![]) };
+    let manifest = json!({
+        "id": "assign_projection_vector", "display_name": "Assign Projection Vector", "category": "Projection", "summary": "",
+        "params": [
+            {"name": "input", "io_role": "input", "data_kind": "vector", "required": true, "schema": {"kind": "input"}},
+            {"name": "epsg", "data_kind": "number", "required": true, "schema": {"kind": "scalar"}},
+            {"name": "output", "io_role": "output", "data_kind": "vector", "required": true, "schema": {"kind": "output"}}
+        ]
+    });
+    let (spec, meta) = spec_of(&manifest).unwrap();
+    let refused = |input: &str| {
+        let params = rustgis_analysis::resolve_params(&spec, &json!({"input": input, "epsg": 32723})).unwrap();
+        prepare_with(&spec, &meta, &inputs, &params).unwrap_err()
+    };
+    for raster in ["dem", "unread"] {
+        assert_eq!(
+            refused(raster),
+            format!(
+                "Assign Projection Vector: '{raster}' is a raster layer, and this tool takes vector data; use Assign Projection Raster for a raster"
+            )
+        );
+    }
+    assert!(refused("pts").contains("use Define Projection (`layer.defineProjection`"), "{}", refused("pts"));
+}
+
+/// A run says which system the map's vector layers were staged in, and is refused where the data
+/// reach far enough from the zone's meridian that a tool that measures on the plane measures too
+/// large (#4195).
 #[test]
 fn a_run_says_the_system_its_vector_inputs_were_staged_in() {
     let e = |min_x, min_y, max_x, max_y| Extent { min_x, min_y, max_x, max_y };
     let staged_as = |x: Extent| {
-        let crs = working_crs(&[], &[x]);
-        staging_note(crs, &x, &crs.transformer().unwrap())
+        let crs = working_crs(&[], &[x], &[]);
+        staging_note(crs, &x, &crs.transformer().unwrap(), true, false)
     };
-    let note = |x: Extent| staged_as(x).map(|n| n.text);
-    // The loss code each says with, for `--strict`, Python and MCP.
-    let code = |x: Extent| staged_as(x).map(|n| n.loss);
+    let note = |x: Extent| staged_as(x).unwrap().map(|n| n.text);
+    let refused = |x: Extent| staged_as(x).unwrap_err();
+    // None says it with a loss code: they are plain notes, or a refusal.
+    let code = |x: Extent| staged_as(x).unwrap().map(|n| n.loss);
     let staged = "the map's vector layers are staged in WGS 84 / UTM zone";
+    let way_out = "more than the 0.5% in length allowed for a GeoLibre tool other than Reproject Vector (MappaGIS can't tell which tools measure). Make a layer of the part in one UTM zone (within about 6° of its central meridian) with Make Layer From Selected Features (`select.layerFromSelection`; a selection alone is staged in the zone of its whole layer) and run the tool on it, one zone at a time; or, on the desktop or command line, export the layers in one projected system that suits the whole area (an equal-area one for areas) with `share.exportLayer` and \"crs\", and run the tool on the exported files by their paths, which are passed in their own system";
     // The issue's zones and lakes, 69°E to 94°E at 22°N–23°N: zone 44N, 13° from its meridian.
     // Lengths there come out 2.22% too large and areas 4.49% (Snyder's series for the ellipsoid's
-    // transverse Mercator scale), said rounded up.
+    // transverse Mercator scale), said rounded up: refused.
     assert_eq!(
-        note(e(69.0, 22.0, 94.0, 23.0)).as_deref(),
-        Some(&*format!(
-            "{staged} 44N (EPSG:32644), the zone around their centre; the data reach 13.0° from its central meridian (81°E), where a tool that measures on the plane measures lengths up to 2.3% and areas up to 4.5% too large"
-        ))
+        refused(e(69.0, 22.0, 94.0, 23.0)),
+        format!(
+            "refused: {staged} 44N (EPSG:32644), the zone around their centre, but the data reach 13.0° from its central meridian (81°E), where a tool that measures on the plane measures lengths up to 2.3% and areas up to 4.5% too large, {way_out}"
+        )
     );
-    assert_eq!(code(e(69.0, 22.0, 94.0, 23.0)), Some(Some(LossCode::ApproximatedStagingScale)));
     // The west zone alone is in its own zone, near its meridian: only the zone is said, as no loss.
     assert_eq!(note(e(69.0, 22.0, 70.0, 23.0)).as_deref(), Some(&*format!("{staged} 42N (EPSG:32642), the zone around their centre")));
     assert_eq!(code(e(69.0, 22.0, 70.0, 23.0)), Some(None));
@@ -1872,32 +2259,17 @@ fn a_run_says_the_system_its_vector_inputs_were_staged_in() {
     // (0.51%, areas 1.03%).
     assert_eq!(note(e(-80.5, -1.0, -75.0, 1.0)).as_deref(), Some(&*format!("{staged} 18N (EPSG:32618), the zone around their centre")));
     assert_eq!(
-        note(e(-81.0, -1.0, -75.0, 1.0)).as_deref(),
-        Some(&*format!(
-            "{staged} 18N (EPSG:32618), the zone around their centre; the data reach 6.0° from its central meridian (75°W), where a tool that measures on the plane measures lengths up to 0.6% and areas up to 1.1% too large"
-        ))
+        refused(e(-81.0, -1.0, -75.0, 1.0)),
+        format!(
+            "refused: {staged} 18N (EPSG:32618), the zone around their centre, but the data reach 6.0° from its central meridian (75°W), where a tool that measures on the plane measures lengths up to 0.6% and areas up to 1.1% too large, {way_out}"
+        )
     );
     // Measured at the latitude nearest the equator: 10°, not 40° (2.52%, 5.11%).
-    assert_eq!(
-        note(e(68.0, 10.0, 94.0, 40.0)).as_deref(),
-        Some(&*format!(
-            "{staged} 44N (EPSG:32644), the zone around their centre; the data reach 13.0° from its central meridian (81°E), where a tool that measures on the plane measures lengths up to 2.6% and areas up to 5.2% too large"
-        ))
-    );
+    assert!(refused(e(68.0, 10.0, 94.0, 40.0)).contains("13.0° from its central meridian (81°E), where a tool that measures on the plane measures lengths up to 2.6% and areas up to 5.2% too large"));
     // South of the equator, likewise.
-    assert_eq!(
-        note(e(68.0, -30.0, 94.0, -22.0)).as_deref(),
-        Some(&*format!(
-            "{staged} 44S (EPSG:32744), the zone around their centre; the data reach 13.0° from its central meridian (81°E), where a tool that measures on the plane measures lengths up to 2.3% and areas up to 4.5% too large"
-        ))
-    );
+    assert!(refused(e(68.0, -30.0, 94.0, -22.0)).starts_with(&format!("refused: {staged} 44S (EPSG:32744)")));
     // Across the equator, measured on it (2.61%, 5.28%).
-    assert_eq!(
-        note(e(68.0, -30.0, 94.0, 22.0)).as_deref(),
-        Some(&*format!(
-            "{staged} 44S (EPSG:32744), the zone around their centre; the data reach 13.0° from its central meridian (81°E), where a tool that measures on the plane measures lengths up to 2.7% and areas up to 5.3% too large"
-        ))
-    );
+    assert!(refused(e(68.0, -30.0, 94.0, 22.0)).contains("lengths up to 2.7% and areas up to 5.3% too large"));
     // Wider than 40° of longitude, longitude/latitude; no data, nothing.
     assert_eq!(
         note(e(-100.0, 0.0, -50.0, 10.0)).as_deref(),
@@ -1997,17 +2369,6 @@ fn a_run_says_the_system_its_vector_inputs_were_staged_in() {
         finish(&job, &mut [], &[], None).messages,
         [format!("Join Points: {staged} 17N (EPSG:32617), the zone around their centre"), "Join Points finished without output".into()]
     );
-    // A second point 20° east of the first: zone 19N, 12° from its meridian at 42°N. The warning
-    // keeps its loss code under the tool's name, and isn't taken for output either.
-    let mut wide = Fixture::new();
-    let Some(Geometry::Point(first)) = wide.points.features.first().and_then(|f| f.geometry.clone()) else { panic!() };
-    let east = Coord::new(first.x + 20.0, first.y);
-    wide.points.features.push_row(Feature { id: 2, geometry: Some(Geometry::Point(east)), attrs: vec![rustgis_data::Value::Int(2)] });
-    let r = run(&wide, json!({"points": "pts"}), &[]);
-    let [loss] = r.losses.as_slice() else { panic!("{:?}", r.losses) };
-    assert!(loss.text.starts_with(&format!("Extract Values: {staged} 19N (EPSG:32619)")), "{}", loss.text);
-    assert_eq!(loss.code, LossCode::ApproximatedStagingScale);
-    assert_eq!(r.messages, [nothing]);
     // It comes before what staging found, which, as before, counts as something said.
     let job = Job {
         tool: "extract_values".into(),
@@ -2016,10 +2377,123 @@ fn a_run_says_the_system_its_vector_inputs_were_staged_in() {
         args: Vec::new(),
         outputs: Vec::new(),
         crs: Crs::LonLat,
+        own: None,
+        first: None,
         notes: vec![Note::plain("pts: 1 feature left out")],
         staging: Some(Note::plain("staged")),
     };
     assert_eq!(finish(&job, &mut [], &[], None).messages, ["staged", "pts: 1 feature left out"]);
+}
+
+/// The issue's runs (#4195): Summarize Within on zones and lakes 25° wide is refused before anything
+/// is staged, saying how far they reach and how to proceed; 1° wide, it runs as before; and the way
+/// out, the data in one projected system given by their files' paths, is passed as it is.
+#[test]
+fn a_run_too_wide_for_one_zone_is_refused_with_a_way_out() {
+    /// Layers, and the rows selected in them (by layer name).
+    struct Layers(Vec<Dataset>, Vec<(&'static str, Vec<usize>)>);
+    impl Inputs for Layers {
+        fn dataset(&self, layer: &str) -> Option<&Dataset> {
+            self.0.iter().find(|d| d.name == layer)
+        }
+        fn selection(&self, layer: &str) -> &[usize] {
+            self.1.iter().find(|(n, _)| *n == layer).map_or(&[], |(_, rows)| rows.as_slice())
+        }
+    }
+    // Squares at 22°N, each `size`° wide, their west edges at `wests`, in longitude/latitude as a
+    // run is given them.
+    let squares = |name: &str, wests: &[f64], size: f64| {
+        let mut ds = Dataset::new(name, rustgis_data::GeometryType::Polygon, vec![Field::new("id", FieldType::Integer)]);
+        for (i, &w) in wests.iter().enumerate() {
+            let ring = vec![
+                Coord::new(w, 22.0),
+                Coord::new(w + size, 22.0),
+                Coord::new(w + size, 22.0 + size),
+                Coord::new(w, 22.0 + size),
+                Coord::new(w, 22.0),
+            ];
+            ds.push(Some(Geometry::Polygon(vec![vec![ring]])), vec![rustgis_data::Value::Int(i as i64 + 1)]);
+        }
+        ds
+    };
+    let manifest = |id: &str, name: &str, inputs: &[&str]| {
+        let mut params: Vec<Value> = inputs
+            .iter()
+            .map(|p| json!({"name": p, "io_role": "input", "data_kind": "vector", "required": true, "schema": {"kind": "input"}}))
+            .collect();
+        params.push(json!({"name": "output", "io_role": "output", "data_kind": "vector", "required": true, "schema": {"kind": "output"}}));
+        json!({"id": id, "display_name": name, "category": "Vector", "summary": "", "params": params})
+    };
+    let (spec, meta) = spec_of(&manifest("summarize_within", "Summarize Within", &["polygons", "input"])).unwrap();
+    let params = rustgis_analysis::resolve_params(&spec, &json!({"polygons": "zones", "input": "lakes"})).unwrap();
+    let run = |layers: &Layers| prepare_with(&spec, &meta, layers, &params);
+    let wide = || Layers(vec![squares("zones", &[69.0, 81.0, 93.0], 1.0), squares("lakes", &[69.25, 81.25, 93.25], 0.5)], Vec::new());
+
+    // 25° wide, in longitude/latitude: refused, with nothing staged or run.
+    let error = run(&wide()).unwrap_err();
+    assert!(
+        error.starts_with(
+            "Summarize Within: refused: the map's vector layers are staged in WGS 84 / UTM zone 44N (EPSG:32644), the zone around their centre, but the data reach 13.0° from its central meridian (81°E), where a tool that measures on the plane measures lengths up to 2.3% and areas up to 4.5% too large, more than the 0.5% in length allowed for a GeoLibre tool other than Reproject Vector"
+        ),
+        "{error}"
+    );
+    assert!(error.contains("`select.layerFromSelection`") && error.contains("one projected system that suits the whole area"), "{error}");
+    // 1° wide: runs as before, staged in its zone, saying so.
+    let narrow = Layers(vec![squares("zones", &[69.0], 1.0), squares("lakes", &[69.25], 0.5)], Vec::new());
+    let job = run(&narrow).unwrap();
+    assert_eq!(job.crs, Crs::from_epsg(32642).unwrap());
+    assert_eq!(job.files.len(), 2);
+    let said = finish(&job, &mut [], &[], None).messages;
+    assert_eq!(
+        said.first().map(String::as_str),
+        Some("Summarize Within: the map's vector layers are staged in WGS 84 / UTM zone 42N (EPSG:32642), the zone around their centre")
+    );
+
+    // The way out: the same data exported in one projected system that suits the whole area, and
+    // given by their paths, are passed as they are, in that system, with no refusal.
+    let dir = std::env::temp_dir().join(format!("rustgis-4195-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = |name: &str| {
+        let path = dir.join(format!("{name}.geojson"));
+        std::fs::write(&path, br#"{"type":"FeatureCollection","features":[]}"#).unwrap();
+        path.display().to_string()
+    };
+    let (zones, lakes) = (file("zones"), file("lakes"));
+    let by_path = rustgis_analysis::resolve_params(&spec, &json!({"polygons": zones, "input": lakes})).unwrap();
+    let job = prepare_with(&spec, &meta, &wide(), &by_path);
+    let _ = std::fs::remove_dir_all(&dir);
+    let job = job.unwrap();
+    assert!(job.files.is_empty(), "nothing staged");
+    assert_eq!(job.args("/work").first(), Some(&("polygons".to_string(), json!(zones))));
+    assert_eq!(finish(&job, &mut [], &[], None).messages, ["Summarize Within finished without output"]);
+
+    // A selection of the wide layers near the zone's meridian (81°E) is staged in the zone of the
+    // whole layers, 44N, as before, and runs: how far the data reach is measured over what is
+    // staged, not over features the run leaves out.
+    let mut selected = wide();
+    selected.1 = vec![("zones", vec![1]), ("lakes", vec![1])];
+    let job = run(&selected).unwrap();
+    assert_eq!(job.crs, Crs::from_epsg(32644).unwrap());
+    let r = finish(&job, &mut [], &[], None);
+    assert!(r.losses.is_empty(), "{:?}", r.losses);
+    assert_eq!(
+        r.messages.first().map(String::as_str),
+        Some("Summarize Within: the map's vector layers are staged in WGS 84 / UTM zone 44N (EPSG:32644), the zone around their centre")
+    );
+    // A selection far from that meridian (69°E) is still refused, by its own reach (12°, not 13°).
+    selected.1 = vec![("zones", vec![0]), ("lakes", vec![0])];
+    let error = run(&selected).unwrap_err();
+    assert!(error.contains("the data reach 12.0° from its central meridian (81°E)"), "{error}");
+
+    // Reproject Vector converts rather than measures: never refused.
+    let (spec, meta) = spec_of(&manifest("reproject_vector", "Reproject Vector", &["input"])).unwrap();
+    let params = rustgis_analysis::resolve_params(&spec, &json!({"input": "lakes"})).unwrap();
+    let job = prepare_with(&spec, &meta, &wide(), &params).unwrap();
+    assert_eq!(job.crs, Crs::from_epsg(32644).unwrap());
+    assert_eq!(
+        finish(&job, &mut [], &[], None).messages.first().map(String::as_str),
+        Some("Reproject Vector: the map's vector layers are staged in WGS 84 / UTM zone 44N (EPSG:32644), the zone around their centre")
+    );
 }
 
 /// Mosaic's summary from runner 1.8.3 says it blends where its inputs overlap, but it keeps one
@@ -2045,3 +2519,1311 @@ fn mosaic_says_it_keeps_one_inputs_cells_where_they_overlap() {
     // A language pack's text for the runner's summary isn't given for MappaGIS's own.
     assert!(is_own_summary(own) && !is_own_summary(runner));
 }
+
+/// JSON arrays on `FieldNames` options (`*_fields`, `fields`) are joined with `,`; malformed
+/// arrays and arrays on non-`FieldNames` scalar options are refused naming the parameter, while
+/// multi-layer inputs keep joining with `;` (#4519).
+#[test]
+fn field_names_arrays_join_with_commas_and_other_option_arrays_are_refused() {
+    let f = Fixture::new();
+    let manifest = json!({
+        "id": "ols_regression", "display_name": "OLS Regression", "category": "Statistics", "summary": "",
+        "defaults": {"fields": "x1,id", "colour": [255, 255, 255, 255]},
+        "params": [
+            {"name": "input", "io_role": "input", "data_kind": "vector", "required": true, "schema": {"kind": "input"}},
+            {"name": "rasters", "io_role": "input", "data_kind": "raster", "required": false, "schema": {"kind": "input", "cardinality": "many"}},
+            {"name": "dependent_field", "data_kind": "string", "required": false, "schema": {"kind": "string"}},
+            {"name": "explanatory_fields", "data_kind": "string", "required": true, "schema": {"kind": "string"}},
+            {"name": "fields", "data_kind": "string", "required": false, "schema": {"kind": "string"}},
+            {"name": "distance", "data_kind": "number", "required": false, "schema": {"kind": "scalar"}},
+            {"name": "units", "data_kind": "string", "required": false,
+             "schema": {"kind": "enum", "options": [{"value": "meters"}, {"value": "km"}]}},
+            {"name": "standardize", "data_kind": "bool", "required": false, "schema": {"kind": "bool"}},
+            {"name": "colour", "data_kind": "string", "required": false, "schema": {"kind": "string"}},
+            {"name": "output", "io_role": "output", "data_kind": "vector", "required": false, "schema": {"kind": "output"}}
+        ]
+    });
+    let (spec, meta) = spec_of(&manifest).unwrap();
+    let prepare_job = |params: Value| {
+        let params = rustgis_analysis::resolve_params(&spec, &params)?;
+        prepare_with(&spec, &meta, &f, &params)
+    };
+
+    // FieldNames array joins with `,` and trims whitespace; single-string form stays unchanged.
+    for given in [json!(["x1", "id"]), json!([" x1 ", " id "]), json!("x1,id")] {
+        let j = prepare_job(json!({"input": "pts", "explanatory_fields": given})).unwrap();
+        assert_eq!(
+            j.argv("/work"),
+            ["--input=/work/in0-pts.geojson", "--explanatory_fields=x1,id", "--output=/work/output.parquet"],
+            "{given}"
+        );
+    }
+    // Single-element array produces the single name; an array matching a string default is omitted.
+    let j = prepare_job(json!({"input": "pts", "explanatory_fields": ["x1"], "fields": ["x1", "id"]})).unwrap();
+    assert_eq!(j.argv("/work"), ["--input=/work/in0-pts.geojson", "--explanatory_fields=x1", "--output=/work/output.parquet"]);
+
+    // Malformed arrays on a FieldNames param are refused with the parameter name and accepted form.
+    for bad in [json!(["x1", 3]), json!([{"a": 1}]), json!([["x1"]]), json!(["x1", "  "]), json!([""]), json!([])] {
+        let err = prepare_job(json!({"input": "pts", "explanatory_fields": bad})).unwrap_err();
+        assert!(err.contains("explanatory_fields") && err.contains("separated by commas"), "{bad}: {err}");
+    }
+    // A name holding the separator would run as two fields, so it is refused, naming the rule.
+    for bad in [json!(["a,b"]), json!(["x1", "a;b"])] {
+        let err = prepare_job(json!({"input": "pts", "explanatory_fields": bad})).unwrap_err();
+        assert!(err.contains("explanatory_fields") && err.contains("separator"), "{bad}: {err}");
+    }
+
+    // Arrays on non-FieldNames scalar options are refused with the parameter name.
+    // Call `prepare_with` directly, as a registered GeoLibre tool does: `resolve_params` treats an
+    // unregistered spec as built-in and checks Choice/Bool itself.
+    for (param, bad) in [
+        ("dependent_field", json!(["y1", "y2"])),
+        ("distance", json!([10, 20])),
+        ("units", json!(["meters"])),
+        ("standardize", json!([true])),
+    ] {
+        let err = prepare_with(&spec, &meta, &f, &json!({"input": "pts", "explanatory_fields": "x1", param: bad})).unwrap_err();
+        assert!(err.contains(param) && err.contains("not a list"), "{param}={bad}: {err}");
+    }
+    // An option whose manifest default is itself a list (a colour) still takes a list, as before.
+    let colour = prepare_with(&spec, &meta, &f, &json!({"input": "pts", "explanatory_fields": "x1", "colour": [0, 0, 0, 255]})).unwrap();
+    assert!(colour.argv("/work").iter().any(|a| a == "--colour=[0,0,0,255]"), "{:?}", colour.argv("/work"));
+
+    // Multi-input layers given as an array still stage and join with `;`, and scalar defaults work.
+    let multi = prepare_job(json!({
+        "input": "pts",
+        "rasters": ["dem", "embedded"],
+        "explanatory_fields": ["x1", "id"],
+        "distance": 10.5,
+        "standardize": true
+    }))
+    .unwrap();
+    assert_eq!(
+        multi.argv("/work"),
+        [
+            "--input=/work/in0-pts.geojson",
+            "--rasters=/work/in1-dem.tif;/work/in2-embedded.tif",
+            "--explanatory_fields=x1,id",
+            "--distance=10.5",
+            "--standardize=true",
+            "--output=/work/output.parquet",
+        ]
+    );
+}
+
+/// A text option can hold JSON that comma-separated text can't say, such as the matrix of
+/// `pairwise_comparison_weights`: a list of lists or of objects goes to the runner as JSON.
+#[test]
+fn option_arrays_of_lists_or_objects_go_through_as_json() {
+    let f = Fixture::new();
+    let manifest = json!({
+        "id": "pairwise_comparison_weights", "display_name": "Pairwise Comparison Weights", "category": "Statistics", "summary": "",
+        "defaults": {},
+        "params": [
+            {"name": "matrix", "data_kind": "string", "required": false, "schema": {"kind": "string"}},
+            {"name": "distance", "data_kind": "number", "required": false, "schema": {"kind": "scalar"}},
+            {"name": "standardize", "data_kind": "bool", "required": false, "schema": {"kind": "bool"}},
+            {"name": "method", "data_kind": "string", "required": false, "schema": {"kind": "enum", "options": [{"value": "eigen"}]}},
+            {"name": "class_field", "data_kind": "string", "required": false, "schema": {"kind": "string"}},
+            {"name": "output", "io_role": "output", "data_kind": "table", "required": false, "schema": {"kind": "output"}}
+        ]
+    });
+    let (spec, meta) = spec_of(&manifest).unwrap();
+    for (given, sent) in [
+        (json!([[1, 3], [0.333, 1]]), "--matrix=[[1,3],[0.333,1]]"),
+        (json!([{"prefix": "a"}]), r#"--matrix=[{"prefix":"a"}]"#),
+        (json!([1, [2]]), "--matrix=[1,[2]]"),
+        (json!("[[1,3],[0.333,1]]"), "--matrix=[[1,3],[0.333,1]]"),
+    ] {
+        let job = prepare_with(&spec, &meta, &f, &json!({"matrix": given})).unwrap();
+        assert!(job.argv("/work").iter().any(|a| a == sent), "{given}: {:?}", job.argv("/work"));
+    }
+    // A flat list has a text form, and a number, a yes/no, a choice or a field never takes a list.
+    for (param, bad) in [
+        ("matrix", json!([1, 3])),
+        ("distance", json!([[10]])),
+        ("standardize", json!([[true]])),
+        ("method", json!([["eigen"]])),
+        ("class_field", json!([["kind"]])),
+    ] {
+        let err = prepare_with(&spec, &meta, &f, &json!({param: bad})).unwrap_err();
+        assert!(err.contains(param) && err.contains("not a list"), "{param}={bad}: {err}");
+    }
+}
+
+/// Generalized Linear Regression's report holds a model block of 3 columns, then a term block of
+/// 6 (#4501). Read as one CSV, the terms lost their statistic, probability and VIF; each block is
+/// now its own table, under its own header, with every value, and nothing is said lost.
+#[test]
+fn a_report_of_tables_of_different_widths_keeps_every_column() {
+    let job = Job {
+        tool: "generalized_linear_regression".into(),
+        name: "Generalized Linear Regression".into(),
+        files: Vec::new(),
+        args: Vec::new(),
+        outputs: vec![("report.csv".into(), "glr report".into())],
+        crs: Crs::from_epsg(31983).unwrap(),
+        own: None,
+        first: None,
+        notes: Vec::new(),
+        staging: None,
+    };
+    // As the runner's `report_csv` writes it (1.8.3): fourteen model rows, then the terms, the
+    // Intercept's VIF written as NaN. The same with Windows line ends, an empty VIF and numbers
+    // written in full (`9.9e-31`).
+    let model = "section,name,value\nmodel,family,gaussian\nmodel,observations,50\nmodel,terms,3\nmodel,aic,150.204\n\
+model,aicc,151.093\nmodel,log_likelihood,-71.102\nmodel,deviance,44.5\nmodel,null_deviance,849.6\nmodel,r2,0.947594\n\
+model,adjusted_r2,0.945364\nmodel,residual_ss,44.5\nkoenker,statistic,1.204\nkoenker,df,2\nkoenker,probability,0.547\n";
+    let terms = "term,coefficient,std_error,statistic,probability,vif\n\
+Intercept,2.52181603,1.01745244,2.479000,0.016800,NaN\n\
+a,1.98638761,0.07181598,27.659000,9.9e-31,1.024146\n\
+b,-1.42175201,0.12489157,-11.384000,4.1e-15,1.024146\n";
+    for report in [format!("{model}{terms}"), format!("{model}{}", terms.replace("NaN", "")).replace('\n', "\r\n")] {
+        check_glr_report(&job, &report);
+    }
+}
+
+fn check_glr_report(job: &Job, report: &str) {
+    assert_eq!(csv_blocks(report.as_bytes()).unwrap().len(), 2, "the report is split in two");
+    let r = finish(job, &mut [("report.csv".into(), report.as_bytes().to_vec())], &[], None);
+    // The Intercept's VIF the runner writes as NaN is read as empty, which is said.
+    if report.contains("NaN") {
+        let [loss] = r.losses.as_slice() else { panic!("{:?}", r.losses) };
+        assert_eq!(loss.code, LossCode::DroppedValue);
+        assert_eq!(loss.text, "glr report: 1 value the tool wrote as NaN or infinite in a column of numbers, read as empty");
+    } else {
+        assert!(r.losses.is_empty(), "{:?}", r.losses);
+    }
+    assert_eq!(
+        r.messages,
+        ["glr report: the report holds 2 tables of different widths, 2 read under their own headers: 'glr report', 'glr report term'"]
+    );
+    let Output::Layers(layers) = r.output else { panic!("expected tables") };
+    let [OutputLayer::Table(model), OutputLayer::Table(terms)] = layers.as_slice() else { panic!("{layers:?}") };
+    assert_eq!(model.name, "glr report");
+    assert_eq!(model.fields.iter().map(|f| f.name.as_str()).collect::<Vec<_>>(), ["section", "name", "value"]);
+    assert_eq!(model.features.len(), 14);
+    assert_eq!(model.features.value(13, 1), &rustgis_data::Value::Text("probability".into()));
+    assert_eq!(terms.name, "glr report term");
+    assert_eq!(
+        terms.fields.iter().map(|f| f.name.as_str()).collect::<Vec<_>>(),
+        ["term", "coefficient", "std_error", "statistic", "probability", "vif"]
+    );
+    assert_eq!(terms.features.len(), 3);
+    let num = |row: usize, col: usize| terms.features.value(row, col).as_f64();
+    assert_eq!(terms.features.value(0, 0), &rustgis_data::Value::Text("Intercept".into()));
+    assert_eq!(num(0, 1), Some(2.52181603));
+    assert_eq!(num(0, 2), Some(1.01745244));
+    assert_eq!(num(0, 3), Some(2.479));
+    assert_eq!(num(0, 4), Some(0.0168));
+    assert!(terms.features.value(0, 5).is_null(), "{:?}", terms.features.value(0, 5));
+    assert_eq!(num(1, 3), Some(27.659));
+    assert_eq!(num(1, 4), Some(9.9e-31));
+    assert_eq!(num(1, 5), Some(1.024146));
+    assert_eq!(num(2, 1), Some(-1.42175201));
+    assert_eq!(num(2, 3), Some(-11.384));
+    assert_eq!(num(2, 4), Some(4.1e-15));
+    assert_eq!(num(2, 5), Some(1.024146));
+}
+
+/// A CSV of one width, with quoted commas and line breaks, and one with a ragged row (coming back
+/// to its width), are each one block, read as any CSV is: the split is only for distinct widths.
+#[test]
+fn csv_blocks_split_only_where_the_width_changes_for_good() {
+    assert_eq!(csv_blocks(b"a,b\n1,2\n3,4\n").unwrap(), vec![0..12]);
+    let quoted = b"a,b\n\"x,y\",2\n\"line\nbreak, too\",3\n";
+    assert_eq!(csv_blocks(quoted).unwrap(), vec![0..quoted.len()]);
+    let ragged = b"a,b,c\n1,2,3\n4,5\n6,7,8\n";
+    assert_eq!(csv_blocks(ragged).unwrap(), vec![0..ragged.len()]);
+    assert_eq!(csv_blocks(b"").unwrap(), vec![0..0]);
+    let two = b"a,b\n1,2\n\nc,d,e\n3,4,5";
+    assert_eq!(csv_blocks(two).unwrap(), [0..9, 9..two.len()]);
+    // Rows that change width for good partway are one table: the first of the new width is a
+    // row, not a header (a number in it, or nothing under it, or the first table has no row).
+    for permanent in [
+        &b"a,b,c\n1,2,3\n4,5,6,7\n8,9,10,11\n"[..],
+        b"a,b,c\n1,2,3\nx,y,z,w\n",
+        b"a,b,c\nx,y,z,w\n1,2,3,4\n",
+        b"a,b,c\n1,2,3\nx,,,\n4,5,6,7\n",
+    ] {
+        assert_eq!(csv_blocks(permanent).unwrap(), vec![0..permanent.len()], "{}", String::from_utf8_lossy(permanent));
+    }
+    // A header that says its names in quotes, as some writers do, is still one.
+    let quoted_header = b"a,b\n1,2\n\"t\",\"x\",\"y\"\nq,3,4\n";
+    assert_eq!(csv_blocks(quoted_header).unwrap(), [0..8, 8..quoted_header.len()]);
+    // A later block whose first cell is empty, or names a table already added, is numbered.
+    assert_eq!(block_name("r", b",x,y\n", &(0..5), &["r".into()]), "r 2");
+    assert_eq!(block_name("r", b"t,x\n", &(0..4), &["r".into(), "r t".into()]), "r 3");
+    // A file of one width (a table output) reads as before: one table, nothing said.
+    let job = Job {
+        tool: "t".into(),
+        name: "T".into(),
+        files: Vec::new(),
+        args: Vec::new(),
+        outputs: vec![("out.csv".into(), "Out".into())],
+        crs: Crs::LonLat,
+        own: None,
+        first: None,
+        notes: Vec::new(),
+        staging: None,
+    };
+    let r = finish(&job, &mut [("out.csv".into(), ragged.to_vec())], &[], None);
+    let Output::Layers(layers) = r.output else { panic!("expected a table") };
+    assert!(matches!(layers.as_slice(), [OutputLayer::Table(t)] if t.name == "Out" && t.features.len() == 3), "{layers:?}");
+    assert!(r.messages.iter().all(|m| !m.contains("tables of different widths")), "{:?}", r.messages);
+}
+
+/// Only a non-finite cell in a column of numbers is emptied, and the header and a text column
+/// that says `NaN` are left as written.
+#[test]
+fn non_finite_cells_are_emptied_only_in_columns_of_numbers() {
+    let mut text = b"a,b\n1,x\n2,NaN\n".to_vec();
+    assert_eq!(non_finite_cells_emptied(&mut text).unwrap(), 0);
+    assert_eq!(text, b"a,b\n1,x\n2,NaN\n");
+    let mut csv = b"nan,name,v\r\nNaN,NaN,1\r\n2,\"x,\ny\",-inf\r\n\"3\",y,inf".to_vec();
+    assert_eq!(non_finite_cells_emptied(&mut csv).unwrap(), 3);
+    assert_eq!(String::from_utf8(csv).unwrap(), "nan,name,v\r\n,NaN,1\r\n2,\"x,\ny\",\r\n\"3\",y,");
+    // A column with a cell that isn't UTF-8 (Latin-1 text) is text: its NaN stays, and the
+    // output says no loss.
+    let latin1 = b"v,name\n1,S\xe3o Paulo\n2,NaN\n".to_vec();
+    let mut text = latin1.clone();
+    assert_eq!(non_finite_cells_emptied(&mut text).unwrap(), 0);
+    assert_eq!(text, latin1);
+    let job = Job {
+        tool: "t".into(),
+        name: "T".into(),
+        files: Vec::new(),
+        args: Vec::new(),
+        outputs: vec![("out.csv".into(), "Out".into())],
+        crs: Crs::LonLat,
+        own: None,
+        first: None,
+        notes: Vec::new(),
+        staging: None,
+    };
+    let r = finish(&job, &mut [("out.csv".into(), latin1)], &[], None);
+    assert!(r.losses.iter().all(|l| !l.text.contains("NaN or infinite")), "{:?}", r.losses);
+    // The only cell of a line stays a row.
+    // Every spelling the runner may write, in any case, signed or not; nothing like them.
+    for word in ["nan", "NaN", "-nan", "+NAN", "inf", "-Inf", "+inf", "Infinity", "-infinity", "+INFINITY"] {
+        assert!(non_finite_cell(word), "{word}");
+    }
+    for word in ["", "n", "na", "infinit", "--inf", "+-nan", "nan1", "1", "-"] {
+        assert!(!non_finite_cell(word), "{word}");
+    }
+    let mut one = b"v\r\nNaN\r\n1\ninf".to_vec();
+    assert_eq!(non_finite_cells_emptied(&mut one).unwrap(), 2);
+    assert_eq!(one, b"v\r\n\"\"\r\n1\n\"\"");
+}
+
+/// The passes over a staged CSV stop for Cancel, looked at once a MiB, and the output is said to
+/// be cancelled rather than read; asked often enough, it is read.
+#[test]
+fn the_passes_over_a_staged_csv_stop_for_cancel() {
+    /// Cancelled once asked `.0` times.
+    struct CancelAfter(std::sync::atomic::AtomicUsize);
+    impl rustgis_data::progress::Probe for CancelAfter {
+        fn cancelled(&self) -> bool {
+            let left = self.0.load(std::sync::atomic::Ordering::SeqCst);
+            self.0.store(left.saturating_sub(1), std::sync::atomic::Ordering::SeqCst);
+            left == 0
+        }
+        fn begin(&self, _: u64) {}
+        fn advance(&self, _: u64) {}
+    }
+    // Two and a half MiB with a NaN to empty: three looks in each of its four passes.
+    let csv = format!("v\nNaN\n{}", "1\n".repeat(5 << 18));
+    let job = Job {
+        tool: "t".into(),
+        name: "T".into(),
+        files: Vec::new(),
+        args: Vec::new(),
+        outputs: vec![("out.csv".into(), "Out".into())],
+        crs: Crs::LonLat,
+        own: None,
+        first: None,
+        notes: Vec::new(),
+        staging: None,
+    };
+    let run = |asked: usize| {
+        let _probe = rustgis_data::progress::install(Some(std::sync::Arc::new(CancelAfter(asked.into()))));
+        finish(&job, &mut [("out.csv".into(), csv.clone().into_bytes())], &[], None)
+    };
+    for asked in [0, 2, 3, 5, 6, 8] {
+        let r = run(asked);
+        assert!(matches!(r.output, Output::Layers(ref l) if l.is_empty()), "{asked}: {:?}", r.output);
+        assert!(r.messages.iter().any(|m| m.starts_with("Out:") && m.contains("cancel")), "{asked}: {:?}", r.messages);
+    }
+    let r = run(usize::MAX);
+    let Output::Layers(layers) = r.output else { panic!("expected a table") };
+    let [OutputLayer::Table(t)] = layers.as_slice() else { panic!("expected one table") };
+    assert_eq!(t.features.len(), (5 << 18) + 1);
+    assert!(t.features.value(0, 0).is_null(), "{:?}", t.features.value(0, 0));
+    assert_eq!(t.features.value(1, 0), &rustgis_data::Value::Int(1));
+    assert_eq!(r.losses.len(), 1, "{:?}", r.losses);
+}
+
+/// A report whose tables each hold a non-finite number gives one notice for the output with the
+/// count of all of them; a table that can't be read is left out of the note and its emptied count,
+/// and says why.
+#[test]
+fn a_split_report_says_its_emptied_values_once_and_lists_only_tables_read() {
+    let job = Job {
+        tool: "t".into(),
+        name: "T".into(),
+        files: Vec::new(),
+        args: Vec::new(),
+        outputs: vec![("out.csv".into(), "Out".into())],
+        crs: Crs::LonLat,
+        own: None,
+        first: None,
+        notes: Vec::new(),
+        staging: None,
+    };
+    let report = "a,b\nx,NaN\ny,2\nterm,c,d\nz,inf,1\nw,NaN,2\n";
+    let r = finish(&job, &mut [("out.csv".into(), report.as_bytes().to_vec())], &[], None);
+    let [loss] = r.losses.as_slice() else { panic!("{:?}", r.losses) };
+    assert_eq!(loss.code, LossCode::DroppedValue);
+    assert_eq!(loss.text, "Out: 3 values the tool wrote as NaN or infinite in a column of numbers, read as empty");
+    assert_eq!(r.messages, ["Out: the report holds 2 tables of different widths, 2 read under their own headers: 'Out', 'Out term'"]);
+    // Cancelled while its second table is read, the first is kept and the note lists it alone;
+    // the DroppedValue notice counts only the first table's emptied value even when cancellation
+    // hits inside `load` after the second table's non-finite values were emptied.
+    struct CancelAfter(std::sync::atomic::AtomicUsize);
+    impl rustgis_data::progress::Probe for CancelAfter {
+        fn cancelled(&self) -> bool {
+            let left = self.0.load(std::sync::atomic::Ordering::SeqCst);
+            self.0.store(left.saturating_sub(1), std::sync::atomic::Ordering::SeqCst);
+            left == 0
+        }
+        fn begin(&self, _: u64) {}
+        fn advance(&self, _: u64) {}
+    }
+    let said: Vec<_> = (0..32)
+        .map(|asked| {
+            let _probe = rustgis_data::progress::install(Some(std::sync::Arc::new(CancelAfter(asked.into()))));
+            let r = finish(&job, &mut [("out.csv".into(), report.as_bytes().to_vec())], &[], None);
+            let Output::Layers(layers) = r.output else { panic!("expected tables") };
+            (layers.len(), r.messages, r.losses)
+        })
+        .collect();
+    let ones: Vec<_> = said.iter().filter(|(n, _, _)| *n == 1).collect();
+    // `non_finite_cells_emptied` checks Cancel twice (count pass, rewrite pass); more than two
+    // `n == 1` entries (with a full `n == 2` run after) means later entries cancelled inside `load`
+    // after the second table's emptying had already returned.
+    assert!(ones.len() > 2, "{said:?}");
+    assert!(said.iter().any(|(n, _, _)| *n == 2), "{said:?}");
+    for (n, _, losses) in &said {
+        if *n == 0 {
+            assert!(losses.is_empty(), "{losses:?}");
+        }
+    }
+    for (_, messages, losses) in ones {
+        assert!(messages.iter().any(|m| m.starts_with("Out term:") && m.contains("cancel")), "{messages:?}");
+        assert!(
+            messages.contains(&"Out: the report holds 2 tables of different widths, 1 read under its own header: 'Out'".to_string()),
+            "{messages:?}"
+        );
+        let [loss] = losses.as_slice() else { panic!("{losses:?}") };
+        assert_eq!(loss.code, LossCode::DroppedValue);
+        assert_eq!(loss.text, "Out: 1 value the tool wrote as NaN or infinite in a column of numbers, read as empty");
+    }
+}
+
+/// The systems #4504 is about (RD New, ED50, SAD69, Córrego Alegre), with the corner of a 1 km area.
+const SHIFTED: [(u32, f64, f64); 4] =
+    [(28992, 125_000.0, 480_000.0), (23031, 630_000.0, 5_797_000.0), (29193, 600_000.0, 7_800_000.0), (22523, 600_000.0, 7_800_000.0)];
+
+/// The 100 m square in the middle of the area at `x`, `y` in `epsg`.
+fn square(epsg: u32, x: f64, y: f64) -> Dataset {
+    let crs = Crs::from_epsg(epsg).unwrap();
+    let mut ds = Dataset::new("square", rustgis_data::GeometryType::Polygon, vec![Field::new("id", FieldType::Integer)]);
+    (ds.held_in, ds.crs) = (crs, Some(crs));
+    let at = |dx: f64, dy: f64| Coord::new(x + 450.0 + dx, y + 450.0 + dy);
+    let ring = vec![at(0.0, 0.0), at(100.0, 0.0), at(100.0, 100.0), at(0.0, 100.0), at(0.0, 0.0)];
+    ds.push(Some(Geometry::Polygon(vec![vec![ring]])), vec![rustgis_data::Value::Int(7)]);
+    ds
+}
+
+/// The same area as a raster of 10 m pixels: 2 in the square, 1 around it.
+fn square_raster(epsg: u32, x: f64, y: f64) -> Raster {
+    square_raster_in(Crs::from_epsg(epsg).unwrap(), x, y)
+}
+
+fn square_raster_in(crs: Crs, x: f64, y: f64) -> Raster {
+    let gt = GeoTransform { origin_x: x, origin_y: y + 1000.0, pixel_width: 10.0, pixel_height: -10.0 };
+    let inside = |i: usize| (45..55).contains(&(i % 100)) && (45..55).contains(&(i / 100));
+    let band = (0..10_000).map(|i| if inside(i) { 2.0 } else { 1.0 }).collect();
+    Raster::new("grid", 100, 100, vec![band], gt, crs, None, ColorHint::Gray, "Float32").unwrap()
+}
+
+/// How far, in metres, the corners of the smallest feature of `ds` are from the square's, in `epsg`.
+fn off_the_square(ds: &Dataset, epsg: u32, x: f64, y: f64) -> f64 {
+    let ds = ds.in_crs(Crs::from_epsg(epsg).unwrap()).unwrap();
+    let boxes = ds.features.rows().filter_map(|f| f.geometry().map(|g| g.extent()));
+    let e = boxes.min_by(|a, b| a.width().total_cmp(&b.width())).unwrap();
+    [e.min_x - x - 450.0, e.min_y - y - 450.0, e.max_x - x - 550.0, e.max_y - y - 550.0].into_iter().fold(0.0, |a, d| d.abs().max(a))
+}
+
+/// A map with one raster layer.
+struct OneRaster(Raster);
+
+impl Inputs for OneRaster {
+    fn dataset(&self, _: &str) -> Option<&Dataset> {
+        None
+    }
+    fn selection(&self, _: &str) -> &[usize] {
+        &[]
+    }
+    fn raster(&self, layer: &str) -> Option<RasterInput<'_>> {
+        (layer == "grid").then_some(RasterInput { raster: &self.0, path: None, embedded: None, header_only: false })
+    }
+}
+
+/// A folder of the test's own, removed at its end.
+struct Scratch(std::path::PathBuf);
+
+impl Scratch {
+    fn new(name: &str) -> Scratch {
+        let dir = std::env::temp_dir().join(format!("rustgis-4504-{name}-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        Scratch(dir)
+    }
+    fn file(&self, name: &str) -> String {
+        self.0.join(name).display().to_string()
+    }
+}
+
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+/// A tool of one input of kind `data` and one vector output.
+fn one_vector_output(id: &str, data: &str) -> (ToolSpec, Meta) {
+    spec_of(&json!({"id": id, "display_name": label_of(id), "category": "Vector", "params": [
+        {"name": "input", "io_role": "input", "data_kind": data, "required": true, "schema": {"kind": "input"}},
+        {"name": "output", "io_role": "output", "data_kind": "vector", "required": true, "schema": {"kind": "output"}}
+    ]}))
+    .unwrap()
+}
+
+/// The runner writes GeoJSON in longitude/latitude without the datum shift, so a vector output of
+/// data in another system than those MappaGIS stages in is written as GeoParquet (#4504): of a
+/// raster layer, of a layer staged in a WGS 84 UTM zone, whose GeoJSON comes back up to about 0.1 mm
+/// away (#4195), or of a file named by its path, also one whose system isn't known. What is staged
+/// in longitude/latitude, and Reproject Vector, keep GeoJSON.
+#[test]
+fn a_vector_output_is_geoparquet_where_the_runners_geojson_moves_it() {
+    let dir = Scratch::new("ext");
+    let ext = |id: &str, data: &str, inputs: &dyn Inputs, input: &str| {
+        let (spec, meta) = one_vector_output(id, data);
+        let job = prepare_with(&spec, &meta, inputs, &json!({"input": input})).unwrap();
+        (job.outputs[0].0.clone(), job.own)
+    };
+    let (parquet, geojson) = ("output.parquet".to_string(), "output.geojson".to_string());
+    let f = Fixture::new();
+    assert_eq!(ext("polygonize", "raster", &f, "dem"), (parquet.clone(), Some(f.dem.crs)), "a raster in UTM 17N");
+    assert_eq!(ext("buffer_vector", "vector", &f, "pts"), (parquet.clone(), Some(f.dem.crs)), "a layer, staged in UTM 17N");
+    for (epsg, x, y) in SHIFTED {
+        let crs = Crs::from_epsg(epsg);
+        assert_eq!(ext("polygonize", "raster", &OneRaster(square_raster(epsg, x, y)), "grid"), (parquet.clone(), crs), "{epsg}");
+        for kind in ["shp", "gpkg", "fgb", "parquet"] {
+            let path = dir.file(&format!("s{epsg}.{kind}"));
+            rustgis_data::io::write_path_in(&square(epsg, x, y), Path::new(&path), crs.unwrap()).unwrap();
+            let (file, own) = ext("buffer_vector", "vector", &f, &path);
+            assert_eq!(file, parquet, "{epsg} {kind}");
+            let there = |c: Crs| c.transformer().unwrap().to_lonlat(Coord::new(x, y)).unwrap();
+            assert!(wgs84_distance_m(there(own.unwrap()), there(crs.unwrap())) < 0.01, "{epsg} {kind}: {own:?}");
+            assert_eq!(ext("reproject_vector", "vector", &f, &path).0, geojson, "{epsg} {kind}");
+        }
+        let path = dir.file(&format!("s{epsg}.tif"));
+        std::fs::write(&path, rustgis_data::raster::geotiff::write(&square_raster(epsg, x, y), 0).unwrap()).unwrap();
+        assert_eq!(ext("polygonize", "raster", &f, &path), (parquet.clone(), crs), "{epsg}");
+    }
+    // A file in UTM 23S on WGS 84, and one that doesn't say its system where MappaGIS looks.
+    let path = dir.file("utm.gpkg");
+    rustgis_data::io::write_path_in(&square(32723, 600_000.0, 7_800_000.0), Path::new(&path), Crs::from_epsg(32723).unwrap()).unwrap();
+    assert_eq!(ext("buffer_vector", "vector", &f, &path), (parquet.clone(), Crs::from_epsg(32723)));
+    let path = dir.file("other.gml");
+    std::fs::write(&path, "<gml/>").unwrap();
+    assert_eq!(ext("buffer_vector", "vector", &f, &path), (parquet.clone(), None));
+    // A GeoJSON is in longitude/latitude, but for one with a `crs`, here after its features.
+    let path = dir.file("plain.geojson");
+    std::fs::write(&path, br#"{"type":"FeatureCollection","features":[]}"#).unwrap();
+    assert_eq!(ext("buffer_vector", "vector", &f, &path), (geojson, Some(Crs::LonLat)));
+    std::fs::write(&path, br#"{"type":"FeatureCollection","features":[],"crs":{}}"#).unwrap();
+    assert_eq!(ext("buffer_vector", "vector", &f, &path), (parquet, None));
+    // Also split between two of the blocks it is read in, and not in a longer name.
+    for at in (1 << 20) - 6..=(1 << 20) {
+        let text = |key: &str| format!("{{{}{key}:{{}}}}", " ".repeat(at));
+        std::fs::write(&path, text("\"crs\"")).unwrap();
+        assert_eq!(names_a_crs(Path::new(&path)), Some(true), "{at}");
+        std::fs::write(&path, text("\"crs2\"")).unwrap();
+        assert_eq!(names_a_crs(Path::new(&path)), Some(false), "{at}");
+    }
+    // Cancel stops it.
+    struct Cancelled;
+    impl rustgis_data::progress::Probe for Cancelled {
+        fn begin(&self, _: u64) {}
+        fn advance(&self, _: u64) {}
+        fn cancelled(&self) -> bool {
+            true
+        }
+    }
+    let _probe = rustgis_data::progress::install(Some(std::sync::Arc::new(Cancelled)));
+    assert_eq!(names_a_crs(Path::new(&path)), None);
+}
+
+/// The job of a run whose inputs are all in `own`, with a vector output in GeoParquet.
+fn parquet_job(own: Option<Crs>) -> Job {
+    Job {
+        tool: "t".into(),
+        name: "T".into(),
+        files: Vec::new(),
+        args: Vec::new(),
+        outputs: vec![("output.parquet".into(), "Out".into())],
+        crs: own.unwrap_or(Crs::LonLat),
+        own,
+        first: None,
+        notes: Vec::new(),
+        staging: None,
+    }
+}
+
+/// The only layer `job` reads back from `bytes`, and what was said.
+fn read_parquet(job: &Job, bytes: &[u8]) -> (Dataset, Vec<String>, Vec<LossMessage>) {
+    let r = finish(job, &mut [("output.parquet".into(), bytes.to_vec())], &[], None);
+    let Output::Layers(mut layers) = r.output else { panic!("{:?}", r.output) };
+    match (layers.pop(), layers.len()) {
+        (Some(OutputLayer::Vector(ds) | OutputLayer::Table(ds)), 0) => (ds, r.messages, r.losses),
+        other => panic!("{other:?} {:?} {:?}", r.messages, r.losses),
+    }
+}
+
+/// A GeoParquet output is held as the tool wrote it, in its own system (#4504): its numbers are
+/// untouched. Where the file names a system the reader can't use, or one of the same projection on
+/// another datum than the inputs' (the runner takes the `.prj` of ED50 / UTM zone 32N for
+/// EPSG:2077), it is the inputs'; one the tool was asked for, or converted to, is the file's.
+#[test]
+fn a_geoparquet_output_is_held_in_its_own_system() {
+    let crs = |code: u32| Crs::from_epsg(code).unwrap();
+    let written = |code: u32, x: f64, y: f64| rustgis_data::source::parquet::write_in(&square(code, x, y), crs(code)).unwrap();
+    for (epsg, x, y) in SHIFTED {
+        let (ds, messages, losses) = read_parquet(&parquet_job(Some(crs(epsg))), &written(epsg, x, y));
+        assert_eq!((ds.coord_crs(), ds.crs), (crs(epsg), Some(crs(epsg))));
+        assert_eq!(ds.features[0], square(epsg, x, y).features[0], "{epsg}: to the last bit");
+        assert!(messages.is_empty() && losses.is_empty(), "{messages:?} {losses:?}");
+    }
+    // One in a WGS 84 UTM zone is held in longitude/latitude, as its GeoJSON was (#4195), at the
+    // places the zone's numbers give, without a word.
+    let (ds, messages, losses) = read_parquet(&parquet_job(Some(crs(32617))), &written(32617, 500_000.0, 4_000_000.0));
+    assert_eq!((ds.coord_crs(), ds.crs), (Crs::LonLat, Some(Crs::LonLat)));
+    let mut at = square(32617, 500_000.0, 4_000_000.0);
+    at.hold_as(Crs::LonLat, Some(Crs::LonLat)).unwrap();
+    assert_eq!(ds.features[0], at.features[0], "converted as MappaGIS converts the zone's numbers");
+    assert!(messages.is_empty() && losses.is_empty(), "{messages:?} {losses:?}");
+    // A WGS 84 UTM zone the run explicitly asked for (Assign Projection, CSV Points To Vector)
+    // stays in that zone as written.
+    let assign_utm = Job {
+        tool: "assign_projection_vector".into(),
+        args: vec![("epsg".into(), Arg::Value(json!(32617)))],
+        ..parquet_job(Some(crs(32617)))
+    };
+    let (ds, messages, losses) = read_parquet(&assign_utm, &written(32617, 500_000.0, 4_000_000.0));
+    assert_eq!((ds.coord_crs(), ds.crs), (crs(32617), Some(crs(32617))));
+    assert_eq!(ds.features[0], square(32617, 500_000.0, 4_000_000.0).features[0]);
+    assert!(messages.is_empty() && losses.is_empty(), "{messages:?} {losses:?}");
+    // One in a WGS 84 UTM zone with an unplaceable feature stays untouched in the zone, with its
+    // loss, rather than converting earlier features partway.
+    let mut partial = square(32617, 500_000.0, 4_000_000.0);
+    partial.push(square(32617, 1e30, 1e30).features[0].geometry.clone(), vec![rustgis_data::Value::Int(2)]);
+    let partial_bytes = rustgis_data::source::parquet::write_in(&partial, crs(32617)).unwrap();
+    let (ds, _, losses) = read_parquet(&parquet_job(Some(crs(32617))), &partial_bytes);
+    assert_eq!((ds.coord_crs(), ds.crs), (crs(32617), Some(crs(32617))));
+    assert_eq!(ds.features[0], partial.features[0], "earlier feature left in the zone");
+    assert!(losses.iter().any(|l| l.code == LossCode::DroppedGeometry), "{losses:?}");
+    // Cancelling during the row-by-row UTM conversion discards the output rather than returning
+    // partially converted geometry.
+    let mut many = square(32617, 500_000.0, 4_000_000.0);
+    let geom = many.features[0].geometry.clone();
+    for i in 1..300 {
+        many.push(geom.clone(), vec![rustgis_data::Value::Int(i)]);
+    }
+    let many_bytes = rustgis_data::source::parquet::write_in(&many, crs(32617)).unwrap();
+    struct CountChecks(std::sync::atomic::AtomicUsize);
+    impl rustgis_data::progress::Probe for CountChecks {
+        fn cancelled(&self) -> bool {
+            self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            false
+        }
+        fn begin(&self, _: u64) {}
+        fn advance(&self, _: u64) {}
+    }
+    let counter = std::sync::Arc::new(CountChecks(0.into()));
+    {
+        let _probe = rustgis_data::progress::install(Some(counter.clone()));
+        let r = finish(&parquet_job(Some(crs(32617))), &mut [("output.parquet".into(), many_bytes.clone())], &[], None);
+        let Output::Layers(layers) = r.output else { panic!("layers") };
+        let [OutputLayer::Vector(ds)] = layers.as_slice() else { panic!("{layers:?}") };
+        assert_eq!((ds.coord_crs(), ds.features.len()), (Crs::LonLat, 300));
+    }
+    let total_checks = counter.0.load(std::sync::atomic::Ordering::SeqCst);
+    assert!(total_checks >= 3, "expected cancel checks in hold_in_lonlat_in_place: {total_checks}");
+    struct CancelAfter(std::sync::atomic::AtomicUsize);
+    impl rustgis_data::progress::Probe for CancelAfter {
+        fn cancelled(&self) -> bool {
+            let left = self.0.load(std::sync::atomic::Ordering::SeqCst);
+            self.0.store(left.saturating_sub(1), std::sync::atomic::Ordering::SeqCst);
+            left == 0
+        }
+        fn begin(&self, _: u64) {}
+        fn advance(&self, _: u64) {}
+    }
+    // Cancel on the final two checks (inside hold_in_lonlat_in_place): output is discarded.
+    for asked in [total_checks - 2, total_checks - 1] {
+        let _probe = rustgis_data::progress::install(Some(std::sync::Arc::new(CancelAfter(asked.into()))));
+        let r = finish(&parquet_job(Some(crs(32617))), &mut [("output.parquet".into(), many_bytes.clone())], &[], None);
+        let Output::Layers(layers) = r.output else { panic!("layers") };
+        assert!(layers.is_empty(), "cancelled at check {asked}/{total_checks}: {layers:?}");
+    }
+    let (x, y) = (600_000.0, 5_500_000.0);
+    // The inputs' system is ED50 / UTM zone 32N, and the file says ELD79's: a loss.
+    let wrong = written(2077, x, y);
+    let (ds, _, losses) = read_parquet(&parquet_job(Some(crs(23032))), &wrong);
+    assert_eq!(ds.coord_crs(), crs(23032));
+    assert!(matches!(losses.as_slice(), [l] if l.code == LossCode::AssumedCrs && l.text.contains("as EPSG:2077")), "{losses:?}");
+    assert!(off_the_square(&ds, 23032, x, y) < 1e-6);
+    // The run was given that code, or the inputs' system isn't known: the file's.
+    let asked = Job { args: vec![("epsg".into(), Arg::Value(json!(2077)))], ..parquet_job(Some(crs(23032))) };
+    assert_eq!(read_parquet(&asked, &wrong).0.coord_crs(), crs(2077));
+    let distance = Job { args: vec![("distance".into(), Arg::Value(json!(2077)))], ..parquet_job(Some(crs(23032))) };
+    assert_eq!(read_parquet(&distance, &wrong).0.coord_crs(), crs(23032));
+    assert_eq!(read_parquet(&parquet_job(None), &wrong).0.coord_crs(), crs(2077));
+    // Numbers the tool converted lie elsewhere in the inputs' system.
+    assert_eq!(read_parquet(&parquet_job(Some(crs(29193))), &wrong).0.coord_crs(), crs(2077));
+
+    // A code no catalog has (a GeoPackage's own srs_id): the inputs' system, as a loss; the reader's,
+    // that it was read as longitude/latitude, is said where they have none.
+    let mut unknown = written(29193, 600_000.0, 7_800_000.0);
+    let text = b"\"code\":29193";
+    let at: Vec<usize> = (0..unknown.len() - text.len()).filter(|&i| unknown[i..].starts_with(text)).collect();
+    assert!(!at.is_empty());
+    for i in at {
+        unknown[i..i + text.len()].copy_from_slice(b"\"code\":99999");
+    }
+    let (ds, _, losses) = read_parquet(&parquet_job(Some(crs(29193))), &unknown);
+    assert_eq!(ds.coord_crs(), crs(29193));
+    assert!(matches!(losses.as_slice(), [l] if l.code == LossCode::AssumedCrs && l.text.contains("in its input's")), "{losses:?}");
+    let (_, _, losses) = read_parquet(&parquet_job(None), &unknown);
+    assert!(losses.iter().any(|l| l.code == LossCode::AssumedCrs), "{losses:?}");
+}
+
+/// An output without features, one whose rows have no geometry, and GeoJSON text a tool writes
+/// whatever the name it is given (Delineate Depressions) read from `.parquet` as from `.geojson`.
+#[test]
+fn a_geoparquet_output_reads_as_a_geojson_one() {
+    let sad = Crs::from_epsg(29193).unwrap();
+    let job = parquet_job(Some(sad));
+    let mut ds = square(29193, 600_000.0, 7_800_000.0);
+    ds.features = Default::default();
+    let empty = rustgis_data::source::parquet::write_in(&ds, sad).unwrap();
+    let r = finish(&job, &mut [("output.parquet".into(), empty)], &[], None);
+    assert!(matches!(r.output, Output::Layers(ref l) if l.is_empty()), "{:?}", r.output);
+    assert_eq!((r.messages, r.losses.len()), (vec!["T: the output 'Out' has no features, so no layer is added".to_string()], 0));
+    ds.push(None, vec![rustgis_data::Value::Int(1)]);
+    let rows = rustgis_data::source::parquet::write_in(&ds, sad).unwrap();
+    let r = finish(&job, &mut [("output.parquet".into(), rows)], &[], None);
+    assert!(matches!(r.output, Output::Layers(ref l) if matches!(l.as_slice(), [OutputLayer::Table(_)])), "{:?}", r.output);
+
+    for member in ["", r#""crs":{"type":"name","properties":{"name":"EPSG:29193"}},"#] {
+        let text = format!(
+            r#"{{{member}"type":"FeatureCollection","features":[{{"type":"Feature","properties":{{"id":1}},"geometry":{{"type":"Point","coordinates":[600500,7800500]}}}}]}}"#
+        );
+        let (ds, messages, losses) = read_parquet(&job, text.as_bytes());
+        assert_eq!((ds.coord_crs(), &ds.features[0].geometry), (sad, &Some(Geometry::Point(Coord::new(600_500.0, 7_800_500.0)))));
+        assert!(messages.is_empty() && losses.is_empty(), "{messages:?} {losses:?}");
+    }
+}
+
+/// A GeoParquet output that gives no system (a tool that drops its input's, as Non-Maximum
+/// Suppression does) is taken to be in the inputs' own, as a loss; where the inputs' isn't known, the
+/// notice to give it one stays. One whose numbers can't be in the inputs' system is longitude/latitude.
+#[test]
+fn a_geoparquet_output_without_a_system_is_in_the_inputs() {
+    let unsaid = |epsg: u32, x: f64, y: f64| {
+        let ds = Dataset { held_in: Crs::LonLat, crs: None, ..square(epsg, x, y) };
+        rustgis_data::source::parquet::write_in(&ds, Crs::LonLat).unwrap()
+    };
+    let crs = |code: u32| Crs::from_epsg(code).unwrap();
+    let metres = unsaid(29193, 600_000.0, 7_800_000.0);
+    assert!(parquet_said_crs(&metres).is_none() && parquet_said_crs(b"PAR1").is_none());
+    assert!(parquet_said_crs(&rustgis_data::source::parquet::write_in(&square(29193, 6e5, 7.8e6), crs(29193)).unwrap()).is_some());
+    let (ds, messages, losses) = read_parquet(&parquet_job(Some(crs(29193))), &metres);
+    assert_eq!((ds.coord_crs(), ds.crs), (crs(29193), Some(crs(29193))));
+    assert!(off_the_square(&ds, 29193, 600_000.0, 7_800_000.0) < 1e-6);
+    assert!(matches!(losses.as_slice(), [l] if l.code == LossCode::AssumedCrs) && messages.is_empty(), "{messages:?} {losses:?}");
+    let (ds, messages, _) = read_parquet(&parquet_job(None), &metres);
+    assert_eq!(ds.coord_crs(), Crs::LonLat);
+    assert!(messages.iter().any(|m| m.contains("Define Projection")), "{messages:?}");
+    // Degrees: SAD69's when that is the inputs' system, not when it is in metres.
+    let mut point = Dataset::new("p", rustgis_data::GeometryType::Point, vec![]);
+    point.push(Some(Geometry::Point(Coord::new(-45.0, -20.0))), vec![]);
+    let degrees = rustgis_data::source::parquet::write_in(&point, Crs::LonLat).unwrap();
+    assert_eq!(read_parquet(&parquet_job(Some(crs(4618))), &degrees).0.coord_crs(), crs(4618));
+    assert_eq!(read_parquet(&parquet_job(Some(crs(29193))), &degrees).0.coord_crs(), Crs::LonLat);
+}
+
+/// A row whose geometry the GeoParquet reader refuses (a line of one vertex: a route to where it
+/// starts) is left out, which is a loss with the count, never silent.
+#[test]
+fn a_geoparquet_outputs_unreadable_rows_are_a_loss() {
+    let crs = Crs::from_epsg(29193).unwrap();
+    let mut ds = Dataset::new("routes", rustgis_data::GeometryType::Polyline, vec![]);
+    (ds.held_in, ds.crs) = (crs, Some(crs));
+    let at = Coord::new(600_000.0, 7_800_000.0);
+    ds.push(Some(Geometry::Line(vec![vec![at, Coord::new(600_100.0, 7_800_000.0)]])), vec![]);
+    ds.push(Some(Geometry::Line(vec![vec![at]])), vec![]);
+    let bytes = rustgis_data::source::parquet::write_in(&ds, crs).unwrap();
+    let (back, _, losses) = read_parquet(&parquet_job(Some(crs)), &bytes);
+    assert_eq!(back.features.len(), 1);
+    let [loss] = losses.as_slice() else { panic!("{losses:?}") };
+    assert_eq!(loss.code, LossCode::DroppedFeature);
+    assert!(loss.text.starts_with("Out: 1 feature had a geometry that can't be read"), "{}", loss.text);
+}
+
+/// Reproject Vector on a file in SAD69 named by its path: the runner leaves the datum shift out, so
+/// the layer is tens of metres off, and that is a loss with how far and the way out (#4504). Where the
+/// runner does shift (RD New since 1.10.1) the output is where the file is, and nothing is said.
+#[test]
+fn reproject_vector_on_a_file_of_another_datum_is_a_loss() {
+    let dir = Scratch::new("reproject");
+    let f = Fixture::new();
+    let (spec, meta) = one_vector_output("reproject_vector", "vector");
+    let job_of = |input: &str| prepare_with(&spec, &meta, &f, &json!({"input": input}));
+    for (epsg, x, y) in SHIFTED {
+        let path = dir.file(&format!("s{epsg}.gpkg"));
+        rustgis_data::io::write_path_in(&square(epsg, x, y), Path::new(&path), Crs::from_epsg(epsg).unwrap()).unwrap();
+        let first = job_of(&path).unwrap().first.unwrap();
+        let there = Crs::from_epsg(epsg).unwrap().transformer().unwrap().to_lonlat(Coord::new(x + 500.0, y + 500.0)).unwrap();
+        assert!(wgs84_distance_m(first.center(), there) < 1.0, "{epsg}: {first:?}");
+    }
+    // The first point of `REPROJECTED`, where it is, and 60 m south of where it should be.
+    let at = |y: f64| Job { first: Some(Extent::new(-0.3, y, -0.3, y)), ..reproject_job(json!(31983)) };
+    for nothing in [0.0, 1.4] {
+        assert!(reprojected(&at(53.7 + nothing / 111_320.0), REPROJECTED).2.is_empty(), "{nothing}");
+    }
+    // The same place on either side of 180 degrees.
+    let edge = Job { first: Some(Extent::new(-180.0, 53.7, -180.0, 53.7)), ..reproject_job(json!(4326)) };
+    let (ds, _, losses) = reprojected(&edge, &String::from_utf8_lossy(REPROJECTED).replace("-0.3", "180.0").into_bytes());
+    assert!((ds.extent().max_x - 180.0).abs() < 1e-9 && losses.is_empty(), "{:?} {losses:?}", ds.extent());
+    let (ds, _, losses) = reprojected(&at(53.7 + 60.0 / 111_320.0), REPROJECTED);
+    assert_eq!(ds.coord_crs(), Crs::from_epsg(31983).unwrap());
+    let [loss] = losses.as_slice() else { panic!("{losses:?}") };
+    assert_eq!(loss.code, LossCode::ApproximatedDatum);
+    assert!(loss.text.contains("without its datum shift, or only roughly, and places are about 60 m off: add the file"), "{}", loss.text);
+    // A file in a system the runner holds right isn't looked at; one MappaGIS can't open is a loss.
+    let path = dir.file("utm.gpkg");
+    rustgis_data::io::write_path_in(&square(32723, 6e5, 7.8e6), Path::new(&path), Crs::from_epsg(32723).unwrap()).unwrap();
+    let job = job_of(&path).unwrap();
+    assert!(job.first.is_none() && job.notes.is_empty(), "{:?}", job.notes);
+    let path = dir.file("track.gpx");
+    std::fs::write(&path, "<gpx/>").unwrap();
+    assert!(job_of(&path).unwrap().notes.is_empty());
+    // One without a feature has nothing to move.
+    let path = dir.file("empty.gpkg");
+    let mut empty = square(29193, 6e5, 7.8e6);
+    empty.features = Default::default();
+    rustgis_data::io::write_path_in(&empty, Path::new(&path), Crs::from_epsg(29193).unwrap()).unwrap();
+    let job = job_of(&path).unwrap();
+    assert!(job.first.is_none() && job.notes.is_empty(), "{:?}", job.notes);
+    // One whose first place has none in longitude/latitude can't be compared.
+    let path = dir.file("nowhere.gpkg");
+    rustgis_data::io::write_path_in(&square(29193, 1e30, 1e30), Path::new(&path), Crs::from_epsg(29193).unwrap()).unwrap();
+    let notes = job_of(&path).unwrap().notes;
+    assert!(matches!(notes.as_slice(), [n] if n.loss == Some(LossCode::ApproximatedDatum)), "{notes:?}");
+    // A pipe isn't waited for.
+    #[cfg(unix)]
+    {
+        let path = dir.file("pipe.gpkg");
+        assert!(std::process::Command::new("mkfifo").arg(&path).status().unwrap().success());
+        let notes = job_of(&path).unwrap().notes;
+        assert!(matches!(notes.as_slice(), [n] if n.loss == Some(LossCode::ApproximatedDatum)), "{notes:?}");
+    }
+    // One that doesn't say its system can't be compared.
+    let path = dir.file("unsaid.shp");
+    rustgis_data::io::write_path_in(&square(29193, 6e5, 7.8e6), Path::new(&path), Crs::from_epsg(29193).unwrap()).unwrap();
+    assert!(job_of(&path).unwrap().first.is_some());
+    std::fs::remove_file(dir.file("unsaid.prj")).unwrap();
+    let job = job_of(&path).unwrap();
+    assert!(job.first.is_none() && matches!(job.notes.as_slice(), [n] if n.loss == Some(LossCode::ApproximatedDatum)), "{:?}", job.notes);
+    let path = dir.file("other.gml");
+    std::fs::write(&path, "<gml/>").unwrap();
+    let notes = job_of(&path).unwrap().notes;
+    assert!(matches!(notes.as_slice(), [n] if n.loss == Some(LossCode::ApproximatedDatum)), "{notes:?}");
+}
+
+/// A system with no EPSG code is the output's too (#4504): as the file's own header gives it, also by
+/// GeoKeys with a TOWGS84, and where MappaGIS doesn't read the input's, by the WKT the runner writes,
+/// which may have lost its datum: a loss. One that can't be read either is said as another.
+#[test]
+fn a_system_without_a_code_is_kept() {
+    let dir = Scratch::new("wkt");
+    let wkt = r#"PROJCS["Own Albers",GEOGCS["SAD69 own",DATUM["SAD69_own",SPHEROID["GRS 1967 Modified",6378160,298.25],TOWGS84[-67.35,3.88,-38.22,0,0,0,0]],PRIMEM["Greenwich",0],UNIT["degree",0.0174532925199433]],PROJECTION["Albers_Conic_Equal_Area"],PARAMETER["latitude_of_center",-12],PARAMETER["longitude_of_center",-54],PARAMETER["standard_parallel_1",-2],PARAMETER["standard_parallel_2",-22],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["metre",1]]"#;
+    let own = rustgis_data::raster::wkt::crs_from_wkt(wkt).unwrap();
+    assert_eq!(own.epsg(), 0, "{own:?}");
+    let place = |c: Crs| c.transformer().unwrap().to_lonlat(Coord::new(9e5, -9e5)).unwrap();
+    let path = dir.file("own.tif");
+    let raster = square_raster_in(own, 9e5, -9e5);
+    std::fs::write(&path, rustgis_data::raster::geotiff::write(&raster, 0).unwrap()).unwrap();
+    assert!(wgs84_distance_m(place(path_crs(&path).unwrap()), place(own)) < 0.01);
+
+    // As the runner writes it: a GeoParquet with the WKT for its system.
+    let mut written = rustgis_data::source::parquet::write_in(&square(29193, 9e5, -9e5), Crs::from_epsg(29193).unwrap()).unwrap();
+    let with = |crs: Value| geoparquet_with_crs(&written, &crs);
+    let bare = wkt.replace(",TOWGS84[-67.35,3.88,-38.22,0,0,0,0]", "");
+    let (ds, messages, losses) = read_parquet(&parquet_job(None), &with(json!({"wkt": bare})));
+    let off = wgs84_distance_m(place(ds.coord_crs()), place(own));
+    assert!((10.0..100.0).contains(&off), "{off} {:?}", ds.coord_crs());
+    assert!(matches!(losses.as_slice(), [l] if l.code == LossCode::ApproximatedDatum) && messages.is_empty(), "{messages:?} {losses:?}");
+    let (ds, _, losses) = read_parquet(&parquet_job(Some(own)), &with(json!({"wkt": bare})));
+    assert_eq!((ds.coord_crs(), losses.len()), (own, 0));
+    let (_, _, losses) = read_parquet(&parquet_job(None), &with(json!({"wkt": "?"})));
+    assert!(losses.iter().any(|l| l.code == LossCode::AssumedCrs), "{losses:?}");
+    // The primary column's, however the metadata is spaced, not the first one written.
+    let geo = r#"{"columns": {"a": {"crs" : 1}, "g": {"crs" : 2}}, "primary_column": "g"}"#;
+    let footer = [b"\x18\x03geo\x18\x47", geo.as_bytes()].concat();
+    let file = [footer.as_slice(), &u32::try_from(footer.len()).unwrap().to_le_bytes(), b"PAR1"].concat();
+    assert_eq!(parquet_said_crs(&file), Some(json!(2)));
+    // Cut short, or not a GeoParquet, gives none and doesn't panic.
+    written.truncate(written.len() / 2);
+    assert!(parquet_said_crs(&written).is_none() && parquet_said_crs(b"PAR1").is_none());
+}
+
+/// A vector output of a raster comes back in its place (#4504) from a stand-in for the runner, which
+/// writes what the real one does: in a `.geojson` the numbers in degrees of the raster's own datum,
+/// as longitude/latitude, and in a `.parquet` the numbers as they are.
+#[test]
+fn a_vector_output_is_in_place_whatever_the_runner_shifts() {
+    let (spec, meta) = one_vector_output("raster_to_vector_polygons", "raster");
+    for ((epsg, x, y), degrees) in SHIFTED.into_iter().zip([4289, 4230, 4618, 4225]) {
+        let job = prepare_with(&spec, &meta, &OneRaster(square_raster(epsg, x, y)), &json!({"input": "grid"})).unwrap();
+        let name = job.outputs[0].0.clone();
+        let polygon = square(epsg, x, y);
+        let bytes = if name.ends_with(".geojson") {
+            let unshifted = polygon.in_crs(Crs::from_epsg(degrees).unwrap()).unwrap().into_owned();
+            let labelled = Dataset { held_in: Crs::LonLat, crs: None, ..unshifted };
+            rustgis_data::io::write_bytes(&labelled, "geojson").unwrap().0
+        } else {
+            rustgis_data::source::parquet::write_in(&polygon, Crs::from_epsg(epsg).unwrap()).unwrap()
+        };
+        let r = finish(&job, &mut [(name, bytes)], &[], None);
+        let Output::Layers(layers) = r.output else { panic!("{epsg}: {:?}", r.output) };
+        let [OutputLayer::Vector(ds)] = layers.as_slice() else { panic!("{epsg}: {layers:?}") };
+        let off = off_the_square(ds, epsg, x, y);
+        assert!(off < 0.01, "{epsg}: {off} m off");
+    }
+}
+
+/// The bytes of a GeoParquet MappaGIS wrote, with `crs` in place of its system, padded to the same
+/// length, which the file's metadata gives.
+fn geoparquet_with_crs(bytes: &[u8], crs: &Value) -> Vec<u8> {
+    let old = parquet_said_crs(bytes).unwrap();
+    let at = bytes.windows(6).rposition(|w| w == br#""crs":"#).unwrap() + 6;
+    let mut read = serde_json::Deserializer::from_slice(&bytes[at..]).into_iter::<Value>();
+    assert_eq!(read.next().unwrap().unwrap(), old);
+    let (length, new) = (read.byte_offset(), crs.to_string());
+    assert!(new.len() <= length, "{} > {length}", new.len());
+    let mut out = bytes.to_vec();
+    out[at..at + length].copy_from_slice(format!("{new:length$}").as_bytes());
+    out
+}
+
+/// The `epsg` a tool gives its output's coordinates counts as an input's system (#4504): a table's
+/// points in SAD69, and a file relabelled to it, whatever its own system.
+#[test]
+fn a_system_given_by_a_parameter_counts() {
+    let dir = Scratch::new("told");
+    let f = Fixture::new();
+    let sad = Crs::from_epsg(29193);
+    let path = dir.file("utm.gpkg");
+    rustgis_data::io::write_path_in(&square(32723, 6e5, 7.8e6), Path::new(&path), Crs::from_epsg(32723).unwrap()).unwrap();
+    let run = |id: &str, data: &str, params: Value| {
+        let (spec, meta) = spec_of(&json!({"id": id, "display_name": label_of(id), "category": "Vector", "params": [
+            {"name": "input", "io_role": "input", "data_kind": data, "schema": {"kind": "input"}},
+            {"name": "epsg", "io_role": "option", "data_kind": "scalar", "schema": {"kind": "scalar", "scalar": "int"}},
+            {"name": "output", "io_role": "output", "data_kind": "vector", "required": true, "schema": {"kind": "output"}}
+        ]}))
+        .unwrap();
+        let job = prepare_with(&spec, &meta, &f, &params).unwrap();
+        (job.outputs[0].0.clone(), job.own)
+    };
+    let (parquet, geojson) = ("output.parquet".to_string(), "output.geojson".to_string());
+    assert_eq!(run("csv_points_to_vector", "table", json!({"epsg": 29193})), (parquet.clone(), sad));
+    assert_eq!(run("csv_points_to_vector", "table", json!({"epsg": 4326})), (geojson.clone(), Some(Crs::LonLat)));
+    assert_eq!(run("csv_points_to_vector", "table", json!({})), (geojson.clone(), None));
+    assert_eq!(run("assign_projection_vector", "vector", json!({"input": path, "epsg": 29193})), (parquet.clone(), sad));
+    // Files listed in a parameter that isn't an input (Build Seamlines' rasters, Route Recalibrate's
+    // routes) count as inputs do, and text that isn't files doesn't.
+    let listed = |value: String| {
+        let (spec, meta) = spec_of(&json!({"id": "build_seamlines", "display_name": "Build Seamlines", "category": "Raster", "params": [
+            {"name": "inputs", "required": true, "schema": {"kind": "string"}},
+            {"name": "output", "io_role": "output", "data_kind": "vector", "required": true, "schema": {"kind": "output"}}
+        ]}))
+        .unwrap();
+        let job = prepare_with(&spec, &meta, &f, &json!({"inputs": value})).unwrap();
+        (job.outputs[0].0.clone(), job.own)
+    };
+    let tifs = ["a", "b"].map(|n| {
+        let path = dir.file(&format!("{n}.tif"));
+        std::fs::write(&path, rustgis_data::raster::geotiff::write(&square_raster(29193, 6e5, 7.8e6), 0).unwrap()).unwrap();
+        path
+    });
+    let unknown = dir.file("routes.geojson");
+    std::fs::write(&unknown, r#"{"crs":{}}"#).unwrap();
+    assert_eq!(listed(tifs.join(";")), (parquet.clone(), sad));
+    assert_eq!(listed(unknown), (parquet.clone(), None));
+    assert_eq!(listed(path.clone()), (parquet.clone(), Crs::from_epsg(32723)));
+    assert_eq!(listed("a, b".into()), (geojson.clone(), None));
+    // Another tool's `epsg` isn't its output's system.
+    assert_eq!(run("idw_3d", "vector", json!({"input": path, "epsg": 29193})), (parquet, Crs::from_epsg(32723)));
+}
+
+/// The issue's table (#4504), through the runner: the 100 m square polygonized from a raster layer,
+/// or passed through a tool as a file named by its path, comes back where it is, in the systems it
+/// was moved in (and Brazil Mercator, 605 m) and in those it wasn't.
+#[test]
+fn vector_outputs_come_back_in_place_in_systems_of_other_datums() {
+    let Some(f) = setup() else { return };
+    let dir = Scratch::new("run");
+    let right = [
+        (5641, 5_000_000.0, 9_000_000.0),
+        (32631, 630_000.0, 5_797_000.0),
+        (31983, 600_000.0, 7_800_000.0),
+        (2056, 2_600_000.0, 1_200_000.0),
+    ];
+    for (epsg, x, y) in SHIFTED.into_iter().chain(right) {
+        let check = |r: ToolResult, what: &str| {
+            let Output::Layers(layers) = r.output else { panic!("{:?}", r.output) };
+            let [OutputLayer::Vector(ds)] = layers.as_slice() else { panic!("{epsg} {what}: {layers:?} {:?}", r.messages) };
+            let off = off_the_square(ds, epsg, x, y);
+            assert!(off < 0.01, "{epsg} {what}: {off} m off");
+            assert!(r.losses.is_empty(), "{epsg} {what}: {:?}", r.losses);
+        };
+        let grid = OneRaster(square_raster(epsg, x, y));
+        check(rustgis_analysis::run("geolibre:raster_to_vector_polygons", &grid, &json!({"input": "grid"})).unwrap(), "raster");
+        for kind in ["shp", "gpkg"] {
+            let path = dir.file(&format!("s{epsg}.{kind}"));
+            rustgis_data::io::write_path_in(&square(epsg, x, y), Path::new(&path), Crs::from_epsg(epsg).unwrap()).unwrap();
+            check(rustgis_analysis::run("geolibre:add_geometry_attributes", &f, &json!({"input": path})).unwrap(), kind);
+        }
+    }
+}
+
+/// The tools that read longitude/latitude get a map layer in WGS 84, with no staging note, where
+/// another tool gets it in the UTM zone around it; with a projected raster input they are refused
+/// rather than given the layer in the raster's system (#4505).
+#[test]
+fn tools_that_read_lonlat_get_layers_in_lonlat() {
+    let f = Fixture::new();
+    let tool = |id: &str, extra: Value| {
+        let mut params = vec![
+            json!({"name": "input", "io_role": "input", "data_kind": "vector", "required": true, "schema": {"kind": "input"}}),
+            json!({"name": "output", "io_role": "output", "data_kind": "vector", "required": false, "schema": {"kind": "output"}}),
+        ];
+        params.extend(extra.as_array().cloned().unwrap_or_default());
+        spec_of(&json!({"id": id, "display_name": id, "category": "Vector", "summary": "", "params": params})).unwrap()
+    };
+    let run = |id: &str, extra: Value, given: Value| {
+        let (spec, meta) = tool(id, extra);
+        let params = rustgis_analysis::resolve_params(&spec, &given)?;
+        prepare_with(&spec, &meta, &f, &params)
+    };
+    for id in LONLAT_TOOLS {
+        let job = run(id, json!([]), json!({"input": "pts"})).unwrap();
+        assert_eq!(job.crs, Crs::LonLat, "{id}");
+        assert!(job.staging.is_none(), "{id}: {:?}", job.staging);
+    }
+    // Another tool, as before: the UTM zone around the point, said.
+    let other = run("polygon_area", json!([]), json!({"input": "pts"})).unwrap();
+    assert_eq!(other.crs, Crs::from_epsg(32617).unwrap());
+    assert!(other.staging.is_some());
+    // Add Geometry Attributes only when it measures geodesically.
+    let mode = json!([{"name": "measurement_mode", "data_kind": "string", "required": false, "schema": {"kind": "string"}}]);
+    for (given, lonlat) in [("geodesic", true), (" Geodesic ", true), ("planar", false)] {
+        let job = run("add_geometry_attributes", mode.clone(), json!({"input": "pts", "measurement_mode": given})).unwrap();
+        assert_eq!(job.crs == Crs::LonLat, lonlat, "{given}");
+    }
+    // Left out or null: the runner's `auto`, which measures on the plane, so UTM as before.
+    for given in [json!({"input": "pts"}), json!({"input": "pts", "measurement_mode": null})] {
+        assert_eq!(run("add_geometry_attributes", mode.clone(), given.clone()).unwrap().crs, Crs::from_epsg(32617).unwrap(), "{given}");
+    }
+    // With the DEM (UTM 17N) as a second input: refused, naming its system.
+    let raster = json!([{"name": "raster", "io_role": "input", "data_kind": "raster", "required": false, "schema": {"kind": "input"}}]);
+    let refused = run("geodetic_densify", raster.clone(), json!({"input": "pts", "raster": "dem"})).unwrap_err();
+    assert_eq!(
+        refused,
+        format!(
+            "geodetic_densify: this tool reads its vector input as longitude/latitude, so its layers are staged in WGS 84, and another input is in {}; run it without that input, or with it in WGS 84 longitude/latitude",
+            Crs::from_epsg(32617).unwrap().label()
+        )
+    );
+    // The same raster as a file named by its path, which is passed as it is: refused too.
+    let file = std::env::temp_dir().join(format!("rustgis-4505-{}.tif", std::process::id()));
+    std::fs::write(&file, &f.tiff).unwrap();
+    let path = file.to_string_lossy().into_owned();
+    let by_path = run("geodetic_densify", raster.clone(), json!({"input": "pts", "raster": path}));
+    std::fs::remove_file(&file).unwrap();
+    assert!(by_path.unwrap_err().contains(&format!("and another input is in {}", Crs::from_epsg(32617).unwrap().label())));
+    // Another tool with the same inputs is staged in the raster's system, as before.
+    assert_eq!(run("polygon_area", raster, json!({"input": "pts", "raster": "dem"})).unwrap().crs, Crs::from_epsg(32617).unwrap());
+}
+
+/// A layer held in a projected system (a reader's declared one, a Reproject Vector output) is
+/// staged from where it is held, not taken for longitude/latitude: in a UTM zone, where the same
+/// layer held in longitude/latitude is; in its own system, as it is (#4645).
+#[test]
+fn a_layer_held_in_a_projected_system_is_staged_from_where_it_is_held() {
+    let albers = Crs::from_epsg(5070).unwrap();
+    let mut lonlat = Dataset::new("conus", rustgis_data::GeometryType::Point, vec![]);
+    for (x, y) in [(-96.0, 40.0), (-95.5, 40.5)] {
+        lonlat.push(Some(Geometry::Point(Coord::new(x, y))), vec![]);
+    }
+    let mut held = lonlat.clone();
+    held.hold_in(albers).unwrap();
+    let points = |bytes: Vec<u8>| -> Vec<Coord> {
+        let text = String::from_utf8(bytes).unwrap();
+        let (back, _) = rustgis_data::io::read_geojson(&text, "back").unwrap();
+        (0..back.features.len())
+            .filter_map(|i| match back.features.geometry(i) {
+                Some(Geometry::Point(c)) => Some(*c),
+                _ => None,
+            })
+            .collect()
+    };
+    let utm = Crs::from_epsg(32614).unwrap();
+    let (from_lonlat, lost) = vector_bytes(&lonlat, &[], utm, &utm.transformer().unwrap(), &mut Default::default()).unwrap();
+    assert_eq!(lost, 0);
+    let (from_held, lost) = vector_bytes(&held, &[], utm, &utm.transformer().unwrap(), &mut Default::default()).unwrap();
+    assert_eq!(lost, 0);
+    let (a, b) = (points(from_lonlat), points(from_held));
+    assert_eq!(a.len(), 2);
+    assert!(a.iter().zip(&b).all(|(p, q)| (p.x - q.x).abs() < 1e-3 && (p.y - q.y).abs() < 1e-3), "{a:?} {b:?}");
+    // In its own system: its coordinates as held, to the bit, under its `crs` member.
+    let (own, lost) = vector_bytes(&held, &[], albers, &albers.transformer().unwrap(), &mut Default::default()).unwrap();
+    assert_eq!(lost, 0);
+    assert!(own.starts_with(br#"{"crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:EPSG::5070"}}"#));
+    let kept: Vec<Coord> = (0..held.features.len())
+        .filter_map(|i| match held.features.geometry(i) {
+            Some(Geometry::Point(c)) => Some(*c),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(points(own), kept);
+    // In longitude/latitude, where it is.
+    let (degrees, lost) = vector_bytes(&held, &[], Crs::LonLat, &Crs::LonLat.transformer().unwrap(), &mut Default::default()).unwrap();
+    assert_eq!(lost, 0);
+    assert!(points(degrees).iter().zip([(-96.0, 40.0), (-95.5, 40.5)]).all(|(p, (x, y))| (p.x - x).abs() < 1e-9 && (p.y - y).abs() < 1e-9));
+}
+
+/// Layers all held in one projected system with an EPSG code and no datum shift from WGS 84 are
+/// staged in it, and the run says so, with the unit when it isn't the metre and the scale where it
+/// strays over the data, but doesn't refuse it (#4645). Others are staged as before.
+#[test]
+fn layers_held_in_one_projected_system_are_staged_in_it() {
+    let e = |min_x, min_y, max_x, max_y| Extent { min_x, min_y, max_x, max_y };
+    let albers = Crs::from_epsg(5070).unwrap();
+    let dakota = e(-99.0, 45.0, -98.0, 46.0);
+    assert_eq!(working_crs(&[], &[dakota], &[albers, albers]), albers);
+    let ease = Crs::from_epsg(6933).unwrap();
+    assert_eq!(working_crs(&[], &[dakota], &[ease]), ease);
+    // Not all in it, in degrees, in Web Mercator, with a raster, with no data, or on a datum with a
+    // shift from WGS 84 (ED50 / UTM zone 30N, whose GeoJSON outputs would lose it): as before.
+    let zone = working_crs(&[], &[dakota], &[]);
+    assert_eq!(zone.epsg(), 32614);
+    assert_eq!(working_crs(&[], &[dakota], &[albers, ease]), zone);
+    assert_eq!(working_crs(&[], &[dakota], &[albers, Crs::LonLat]), zone);
+    assert_eq!(working_crs(&[], &[dakota], &[Crs::WebMercator]), zone);
+    let raster = Crs::from_epsg(32615).unwrap();
+    assert_eq!(working_crs(&[raster], &[dakota], &[albers]), raster);
+    assert_eq!(own_system(&[albers], &[Extent::EMPTY]), None);
+    let madrid = e(-4.0, 40.0, -3.5, 40.5);
+    let ed50 = Crs::from_epsg(23030).unwrap();
+    assert_eq!(own_system(&[ed50], &[madrid]), None);
+    // WGS 84 geocentric, which holds no map coordinates: as before (review on #4995).
+    assert_eq!(own_system(&[Crs::from_epsg(4978).unwrap()], &[dakota]), None);
+    // NAD27 / UTM zone 14N, a datum shifted by a grid: as before too.
+    assert_eq!(own_system(&[Crs::from_epsg(26714).unwrap()], &[dakota]), None);
+    assert_eq!(working_crs(&[], &[madrid], &[ed50]).epsg(), 32630);
+    let note = |crs: Crs, x: Extent| staging_note(crs, &x, &crs.transformer().unwrap(), true, true).unwrap();
+    // Near the system's standard parallel (45.5°N), its scale is within half a percent: the system
+    // alone, as no loss.
+    let said = note(albers, dakota).unwrap();
+    assert_eq!(said.text, "the map's vector layers are staged in EPSG:5070, the system they are held in");
+    assert_eq!(said.loss, None);
+    assert_eq!(note(albers, Extent::EMPTY), None);
+    // A continent-wide layer: the scale strays past half a percent, said, not refused.
+    assert_eq!(
+        note(albers, e(-125.0, 24.0, -66.0, 50.0)).unwrap().text,
+        "the map's vector layers are staged in EPSG:5070, the system they are held in; over the data a tool that measures on the plane measures lengths from 1.7% too small to 1.8% too large, by the system's own scale"
+    );
+    // A system in US survey feet says its unit, and, near its origin, nothing of its scale.
+    assert_eq!(
+        note(Crs::from_epsg(2263).unwrap(), e(-74.0, 40.6, -73.8, 40.8)).unwrap().text,
+        "the map's vector layers are staged in EPSG:2263, the system they are held in; its unit is 0.3048006096 m, so a distance a tool is given is read in that unit"
+    );
+}
+
+/// A point layer given as a table, held in a projected system (as the engine gives it in a run
+/// working in the layers' own system), is written as CSV in longitude/latitude, as its columns say,
+/// not with its metres under them (review on #4995).
+#[test]
+fn a_table_held_in_a_projected_system_is_written_in_longitude_latitude() {
+    struct One(Dataset);
+    impl Inputs for One {
+        fn dataset(&self, layer: &str) -> Option<&Dataset> {
+            (layer == "rows").then_some(&self.0)
+        }
+        fn selection(&self, _: &str) -> &[usize] {
+            &[]
+        }
+        fn raster(&self, _: &str) -> Option<RasterInput<'_>> {
+            None
+        }
+    }
+    let mut rows = Dataset::new("rows", rustgis_data::GeometryType::Point, vec![Field::new("id", FieldType::Integer)]);
+    rows.push(Some(Geometry::Point(Coord::new(-96.0, 40.0))), vec![rustgis_data::Value::Int(1)]);
+    rows.hold_in(Crs::from_epsg(5070).unwrap()).unwrap();
+    let table = json!({
+        "id": "join_table", "display_name": "Join Table", "category": "Data", "summary": "",
+        "params": [
+            {"name": "rows", "io_role": "input", "data_kind": "table", "required": true, "schema": {"kind": "input"}},
+            {"name": "output", "io_role": "output", "data_kind": "table", "required": true, "schema": {"kind": "output"}}
+        ]
+    });
+    let (spec, meta) = spec_of(&table).unwrap();
+    let params = rustgis_analysis::resolve_params(&spec, &json!({"rows": "rows"})).unwrap();
+    let job = prepare_with(&spec, &meta, &One(rows), &params).unwrap();
+    let (_, csv) = job.files.iter().find(|(n, _)| n.ends_with(".csv")).expect("staged as CSV");
+    let text = String::from_utf8(csv.clone()).unwrap();
+    let mut lines = text.lines();
+    let header = lines.next().unwrap();
+    let row: Vec<&str> = lines.next().unwrap().split(',').collect();
+    let column = |name: &str| header.split(',').position(|h| h == name).unwrap_or_else(|| panic!("{header}"));
+    let (lon, lat): (f64, f64) = (row[column("longitude")].parse().unwrap(), row[column("latitude")].parse().unwrap());
+    assert!((lon + 96.0).abs() < 1e-9 && (lat - 40.0).abs() < 1e-9, "{text}");
+    // A local engineering drawing's table is written as it is, as before, not refused (review on
+    // #4995).
+    let mut drawing = Dataset::new("rows", rustgis_data::GeometryType::Point, vec![Field::new("id", FieldType::Integer)]);
+    drawing.push(Some(Geometry::Point(Coord::new(12.0, 34.0))), vec![rustgis_data::Value::Int(1)]);
+    drawing.held_in = Crs::Engineering;
+    drawing.crs = Some(Crs::Engineering);
+    let job = prepare_with(&spec, &meta, &One(drawing), &params).unwrap();
+    let (_, csv) = job.files.iter().find(|(n, _)| n.ends_with(".csv")).expect("staged as CSV");
+    assert!(String::from_utf8_lossy(csv).contains("12,34,1"), "{}", String::from_utf8_lossy(csv));
+}
+
+/// A raster whose system has no EPSG code (a custom Albers, read from its WKT) can't be declared in
+/// the GeoJSON, which said EPSG:0, a system the runner refuses (#5030): the vector layers go in
+/// longitude/latitude, which the runner reprojects to the raster's system, where its datum is
+/// WGS 84's; on another datum or an unshifted non-WGS 84 ellipsoid the run is refused.
+#[test]
+fn layers_with_a_raster_in_a_system_without_a_code_go_in_longitude_latitude() {
+    let spec_json = json!({
+        "id": "clip_raster_to_polygon", "display_name": "Clip Raster To Polygon", "category": "Raster", "summary": "",
+        "params": [
+            {"name": "input", "io_role": "input", "data_kind": "raster", "required": true, "schema": {"kind": "input"}},
+            {"name": "polygons", "io_role": "input", "data_kind": "vector", "required": true, "schema": {"kind": "input"}},
+            {"name": "output", "io_role": "output", "data_kind": "raster", "required": true, "schema": {"kind": "output"}}
+        ]
+    });
+    let (spec, meta) = spec_of(&spec_json).unwrap();
+    let mut f = Fixture::new();
+    let Some(Geometry::Point(near)) = f.points.features.first().and_then(|f| f.geometry.clone()) else { panic!() };
+    let assert_staged_lonlat = |job: &Job, expected_crs: Crs| {
+        let (_, staged) = job.files.iter().find(|(n, _)| n.ends_with(".geojson")).expect("the layer is staged");
+        let text = String::from_utf8_lossy(staged);
+        assert!(!text.contains("EPSG::0") && !text.contains("\"crs\""), "{text}");
+        let v: Value = serde_json::from_slice(staged).unwrap();
+        assert_eq!(v["features"][0]["geometry"]["coordinates"], json!([near.x, near.y]), "as held, in longitude/latitude");
+        assert_eq!((job.crs, job.own), (expected_crs, Some(expected_crs)), "outputs keep the raster's system");
+    };
+    f.dem.crs = Crs::parse("+proj=aea +lat_1=-2 +lat_2=-22 +lat_0=-12 +lon_0=-54 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs").unwrap();
+    assert!(matches!(f.dem.crs, Crs::Custom(_)), "{:?}", f.dem.crs);
+    let job = prepare_with(&spec, &meta, &f, &json!({"input": "dem", "polygons": "pts"})).unwrap();
+    assert_staged_lonlat(&job, f.dem.crs);
+    // The same read from the raster's `.prj`, as in the issue: a WKT on WGS 84.
+    f.dem.crs = rustgis_data::raster::wkt::crs_from_wkt(WKT_ALBERS).unwrap();
+    assert!(f.dem.crs.custom_def().is_some_and(|d| d.wkt.is_some()), "{:?}", f.dem.crs);
+    let job = prepare_with(&spec, &meta, &f, &json!({"input": "dem", "polygons": "pts"})).unwrap();
+    assert_staged_lonlat(&job, f.dem.crs);
+    // A vector layer with no geometry has an empty extent: nothing is placed, so it stages in
+    // longitude/latitude rather than failing on a NaN extent centre.
+    let mut empty = Fixture::new();
+    empty.dem.crs = f.dem.crs;
+    empty.points = Dataset::new("pts", rustgis_data::GeometryType::Point, vec![Field::new("id", FieldType::Integer)]);
+    empty.points.push(None, vec![rustgis_data::Value::Int(1)]);
+    let job = prepare_with(&spec, &meta, &empty, &json!({"input": "dem", "polygons": "pts"})).unwrap();
+    let (_, staged) = job.files.iter().find(|(n, _)| n.ends_with(".geojson")).expect("empty layer is staged");
+    let text = String::from_utf8_lossy(staged);
+    assert!(!text.contains("EPSG::0") && !text.contains("\"crs\""), "{text}");
+    assert_eq!((job.crs, job.own), (empty.dem.crs, Some(empty.dem.crs)));
+    // On another datum (explicit shift, unshifted non-WGS 84 ellipsoid / ballpark identity, WKT
+    // with no datum shift, or another body), refused, naming it.
+    let refused_systems = [
+        Crs::parse(
+            "+proj=aea +lat_1=-2 +lat_2=-22 +lat_0=-12 +lon_0=-54 +x_0=0 +y_0=0 +ellps=intl +towgs84=-206,172,-6,0,0,0,0 +units=m +no_defs",
+        )
+        .unwrap(),
+        Crs::parse("+proj=aea +lat_1=-2 +lat_2=-22 +lat_0=-12 +lon_0=-54 +x_0=0 +y_0=0 +ellps=intl +units=m +no_defs").unwrap(),
+        rustgis_data::raster::wkt::crs_from_wkt(WKT_ALBERS_INTL_NO_SHIFT).unwrap(),
+        Crs::parse("+proj=eqc +R=3396190 +units=m +no_defs").unwrap(),
+    ];
+    for crs in refused_systems {
+        f.dem.crs = crs;
+        let e = prepare_with(&spec, &meta, &f, &json!({"input": "dem", "polygons": "pts"})).unwrap_err();
+        assert!(
+            e.starts_with("Clip Raster To Polygon: the raster's coordinate system (")
+                && e.contains("has no EPSG code, and MappaGIS can't confirm its datum is WGS 84's"),
+            "{crs:?}: {e}"
+        );
+    }
+    // When another input (a path-given file in EPSG:4326) makes `job.own` None, `job.crs` still
+    // holds the raster's custom system so an unsaid projected vector output reads back in it.
+    let multi_spec_json = json!({
+        "id": "custom_raster_vector_out", "display_name": "Custom Raster Vector Out", "category": "Raster", "summary": "",
+        "params": [
+            {"name": "input", "io_role": "input", "data_kind": "raster", "required": true, "schema": {"kind": "input"}},
+            {"name": "polygons", "io_role": "input", "data_kind": "vector", "required": true, "schema": {"kind": "input"}},
+            {"name": "mask", "io_role": "input", "data_kind": "vector", "required": false, "schema": {"kind": "input"}},
+            {"name": "output", "io_role": "output", "data_kind": "vector", "required": true, "schema": {"kind": "output"}}
+        ]
+    });
+    let (multi_spec, multi_meta) = spec_of(&multi_spec_json).unwrap();
+    let dir = Scratch::new("5030");
+    let mask_path = dir.0.join("mask.geojson");
+    std::fs::write(&mask_path, r#"{"type":"FeatureCollection","features":[]}"#).unwrap();
+    f.dem.crs = rustgis_data::raster::wkt::crs_from_wkt(WKT_ALBERS).unwrap();
+    let job = prepare_with(&multi_spec, &multi_meta, &f, &json!({"input": "dem", "polygons": "pts", "mask": mask_path.to_str().unwrap()}))
+        .unwrap();
+    assert_eq!((job.crs, job.own), (f.dem.crs, None));
+    let (_, staged) = job.files.iter().find(|(n, _)| n.ends_with(".geojson")).expect("the layer is staged");
+    assert!(!String::from_utf8_lossy(staged).contains("EPSG::0"));
+    let projected = f.dem.crs.transformer().unwrap().from_lonlat(Coord::new(-54.0, -12.0)).unwrap();
+    let out_geojson = json!({
+        "type": "FeatureCollection",
+        "features": [{"type": "Feature", "properties": {"id": 1}, "geometry": {"type": "Point", "coordinates": [projected.x + 1000.0, projected.y + 1000.0]}}]
+    });
+    let out_name = job.outputs[0].0.clone();
+    let r = finish(&job, &mut [(out_name, out_geojson.to_string().into_bytes())], &[], None);
+    let Output::Layers(layers) = r.output else { panic!("expected layers") };
+    let [OutputLayer::Vector(ds)] = layers.as_slice() else { panic!("{layers:?}") };
+    assert_eq!(ds.coord_crs(), f.dem.crs, "projected output without a CRS is relabelled to the raster's custom CRS");
+}
+
+/// The custom Albers of #4506 and #5030, as its `.prj` holds it: no EPSG code, on WGS 84.
+const WKT_ALBERS: &str = r#"PROJCS["Albers_custom",GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Albers"],PARAMETER["False_Easting",0.0],PARAMETER["False_Northing",0.0],PARAMETER["Central_Meridian",-54.0],PARAMETER["Standard_Parallel_1",-2.0],PARAMETER["Standard_Parallel_2",-22.0],PARAMETER["Latitude_Of_Origin",-12.0],UNIT["Meter",1.0]]"#;
+
+/// A custom Albers on the International 1924 ellipsoid with no TOWGS84 shift (ballpark identity).
+const WKT_ALBERS_INTL_NO_SHIFT: &str = r#"PROJCS["Albers_intl",GEOGCS["GCS_Unknown",DATUM["D_Unknown",SPHEROID["International_1924",6378388.0,297.0]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Albers"],PARAMETER["False_Easting",0.0],PARAMETER["False_Northing",0.0],PARAMETER["Central_Meridian",-54.0],PARAMETER["Standard_Parallel_1",-2.0],PARAMETER["Standard_Parallel_2",-22.0],PARAMETER["Latitude_Of_Origin",-12.0],UNIT["Meter",1.0]]"#;

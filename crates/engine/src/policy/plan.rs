@@ -251,8 +251,13 @@ impl ToolPin {
     }
     /// Resolves once, pairing plugin schema with its exact manifest owner before inputs are read.
     pub(super) fn resolve(name: &str) -> Result<Self, String> {
-        let resolved = rustgis_analysis::resolve_published(name)
-            .ok_or_else(|| format!("no tool '{name}' is published; locate or reload external tools from the native app first"))?;
+        let resolved = rustgis_analysis::resolve_published(name).ok_or_else(|| {
+            rustgis_data::error::ErrorCode::UnknownTool.message(format!(
+                "no tool '{}' is published{}; locate or reload external tools from the native app first",
+                crate::project_log::log_identifier(name),
+                rustgis_analysis::tool_suggestions(name)
+            ))
+        })?;
         let plugin = if resolved.source() == Some(rustgis_plugins::tools::SOURCE) {
             let (id, _) = rustgis_plugins::split_id(resolved.spec().id).ok_or("invalid plugin tool id")?;
             Some(PluginPin(rustgis_plugins::get(id).filter(|p| p.enabled).ok_or("the plugin is disabled or no longer loaded")?))
@@ -342,6 +347,9 @@ pub(crate) struct Node {
     pub(super) file_places: Option<Vec<std::path::PathBuf>>,
     /// The file the call names ([`crate::cmd::Inputs::file_given`]).
     pub(super) file_given: Option<std::path::PathBuf>,
+    /// A file the call reads whole ([`crate::cmd::Inputs::file_read`]); its open guard binds it,
+    /// but it does not affect the decision or its message.
+    pub(super) file_read: Option<std::path::PathBuf>,
     /// Why `file_places` is `None` ([`crate::cmd::Inputs::unlisted`]).
     pub(super) unlisted: crate::cmd::Unlisted,
     pub(super) display: ReviewDetail,
@@ -369,7 +377,7 @@ impl PartialEq for OpenGuard {
 }
 /// An in-memory layer incarnation qualified by its owning map; numeric ids repeat across maps.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub(super) struct LayerKey {
+pub(crate) struct LayerKey {
     pub map: u64,
     pub id: u32,
     pub instance: u64,
@@ -411,6 +419,18 @@ impl Node {
             Op::Adapter(what) => what,
         }
     }
+    /// The one layer it is run on, when it names one and nothing else.
+    pub(super) fn only_layer(&self) -> Option<LayerKey> {
+        // Bound from a `layer` the command ignores.
+        if matches!(&self.op, Op::Command(spec) if spec.inputs.is_none() && !crate::failure::reads_layer(spec)) {
+            return None;
+        }
+        match self.targets.as_slice() {
+            [Target::Layer { key, .. }] => Some(*key),
+            [Target::LayerInMap { map, id, instance, .. }] => Some(LayerKey { map: *map, id: *id, instance: *instance }),
+            _ => None,
+        }
+    }
     /// Rejects a withdrawn load or reloaded schema before a new stage begins.
     pub(crate) fn current(&self) -> Result<(), String> {
         if self.auth.as_ref().is_some_and(|a| a.restored_since()) {
@@ -446,6 +466,9 @@ struct Builder<'a> {
     dataset_outputs: std::collections::BTreeMap<String, (u16, u64)>,
     /// Whether the caller is an agent, for its relative paths ([`Session::given_paths`]).
     agent: bool,
+    /// PostGIS connection in effect for subsequent planned steps, updated by `pg.connect` and
+    /// `pg.disconnect` in strict multi-step scripts so `pg.connect` -> `pg.exportLayer` verifies.
+    planned_postgis: Option<String>,
 }
 impl Session {
     /// Expands a bounded ordered plan and binds project/defaults, namespaces and private identities.
@@ -466,6 +489,7 @@ impl Session {
             table_outputs: Default::default(),
             dataset_outputs: Default::default(),
             agent: scope.kind.is_agent(),
+            planned_postgis: self.postgis.clone(),
         };
         b.charge(&self.connections)?;
         let accounts = self.policy_accounts();
@@ -523,6 +547,7 @@ impl Session {
             table_outputs: Default::default(),
             dataset_outputs: Default::default(),
             agent: self.policy_agent(),
+            planned_postgis: self.postgis.clone(),
         }
         .call(scope, call)
         .map_err(String::from)
@@ -545,9 +570,21 @@ impl Session {
             table_outputs: Default::default(),
             dataset_outputs: Default::default(),
             agent: self.policy_agent(),
+            planned_postgis: self.postgis.clone(),
         }
         .command(id, params, 0)
         .map_err(String::from)
+    }
+
+    #[cfg(test)]
+    pub(crate) fn planned_child_places(&self, scope: &Scope, call: &Call, child: usize) -> Result<Vec<Value>, String> {
+        let plan = self.plan(scope, call).map_err(String::from)?;
+        Ok(plan.root.children.get(child).map(|n| n.places.clone()).unwrap_or_default())
+    }
+
+    #[cfg(test)]
+    pub(crate) fn command_places(&self, id: &str, params: &Value) -> Result<Vec<Value>, String> {
+        self.command_node(id, params).map(|n| n.places)
     }
     /// Resolves a single checked tool stage from its immutable runtime schema.
     pub(super) fn tool_node(&self, name: &str, params: &Value) -> Result<Node, String> {
@@ -567,6 +604,7 @@ impl Session {
             table_outputs: Default::default(),
             dataset_outputs: Default::default(),
             agent: self.policy_agent(),
+            planned_postgis: self.postgis.clone(),
         }
         .tool(name, params)
         .map_err(String::from)
@@ -657,6 +695,7 @@ impl<'a> Builder<'a> {
             places: Vec::new(),
             file_places: None,
             file_given: None,
+            file_read: None,
             unlisted: crate::cmd::Unlisted::Unknown,
             display: ReviewDetail { operation: String::new(), targets: Vec::new(), places: Vec::new() },
             children: Vec::new(),
@@ -676,7 +715,9 @@ impl<'a> Builder<'a> {
             .into_iter()
             .map(|(line, id, p)| {
                 let mut node = self.command(&id, &p, depth + 1).map_err(|error| match error {
-                    PlanError::Refused(why) => PlanError::Refused(format!("line {line} ({id}): {why}")),
+                    PlanError::Refused(why) => {
+                        PlanError::Refused(rustgis_data::error::ErrorCode::with_context(&why, format!("line {line} ({id})")))
+                    }
                     PlanError::TooLarge => error,
                 })?;
                 node.line = Some(line);
@@ -698,12 +739,15 @@ impl<'a> Builder<'a> {
             self.bind(&mut n, params, None)?;
             return Ok(n);
         }
-        let spec = *self.s.registry.get(id).ok_or_else(|| format!("unknown command '{id}'"))?;
+        let spec = *self.s.registry.get(id).ok_or_else(|| self.s.unknown_command(id))?;
         // `~` and a relative path are resolved first, so the node's effects, its bound files and
         // the access check all see the file the command will use (#3390).
         let resolved = self.s.given_paths(self.agent, id, params)?;
         let params = &*resolved;
-        if self.strict && self.selection.names_changed && (spec.inputs.is_some() || params.get("map").is_some()) {
+        // Add Tile Layer, Add Service Layer and Identify WMS Layer bind a layer by name only
+        // through a mask (#2530).
+        let names_layers = spec.inputs.is_some() && !crate::cmd::tiles::binds_no_name(self.context().map(), spec.id, params);
+        if self.strict && self.selection.names_changed && (names_layers || params.get("map").is_some()) {
             return Err(
                 "a later map selector follows a rename whose namespace cannot be frozen; split the request or run it yourself".into()
             );
@@ -715,16 +759,23 @@ impl<'a> Builder<'a> {
         match id {
             "gp.bufferPoint" => n.fixed_tool = Some(ToolPin::resolve("buffer")?),
             "gp.run" => {
-                let tool = params.get("tool").and_then(Value::as_str).ok_or("tool is required")?;
+                let tool = params
+                    .get("tool")
+                    .and_then(Value::as_str)
+                    .ok_or_else(|| rustgis_data::error::ErrorCode::MissingParameter.message("tool is required"))?;
                 n.children.push(self.tool(tool, params.get("params").unwrap_or(&Value::Null))?);
             }
             // The batch's items aren't expanded here: it declares Files and Automation, and adds
             // what its tool reaches beyond a built-in's (a plugin's code, an unreviewed runner).
             "gp.batch" => {
-                let tool = params.get("tool").and_then(Value::as_str).ok_or("tool is required")?;
+                let tool = params
+                    .get("tool")
+                    .and_then(Value::as_str)
+                    .ok_or_else(|| rustgis_data::error::ErrorCode::MissingParameter.message("tool is required"))?;
                 n.effects = n.effects.union(batch_tool_effects(tool)?);
             }
             "gp.spatialJoin" => n.children.push(self.tool("spatialJoin", params)?),
+            "lidar.grid" => n.children.push(self.tool("lidarGrid", params)?),
             "gp.zonalStats" => n.children.push(self.tool("zonalStats", params)?),
             "script.run" if self.strict => {
                 n.children = self.script(params.get("script").and_then(Value::as_str).ok_or("script is required")?, depth)?
@@ -773,6 +824,15 @@ impl<'a> Builder<'a> {
         {
             self.outputs.insert((self.context().map().instance_id(), name.trim().to_ascii_lowercase()));
             self.table_outputs.insert(name.trim().to_ascii_lowercase());
+        }
+        if self.strict {
+            if id == "pg.connect"
+                && let Ok(dsn) = crate::cmd::pg::planned_connection(params)
+            {
+                self.planned_postgis = Some(dsn);
+            } else if id == "pg.disconnect" {
+                self.planned_postgis = None;
+            }
         }
         if self.strict
             && let Some(transition) = spec.transition
@@ -889,7 +949,8 @@ impl<'a> Builder<'a> {
                     continue;
                 }
                 use rustgis_analysis::ParamKind::*;
-                if matches!(p.kind, Layer | PolygonLayer | PointLayer | VectorLayer | RasterLayer | VectorLayers | RasterLayers) {
+                if matches!(p.kind, Layer | PolygonLayer | PointLayer | LineLayer | VectorLayer | RasterLayer | VectorLayers | RasterLayers)
+                {
                     let names: Vec<&str> = match params.get(p.name) {
                         Some(Value::String(v)) => v.split(';').map(str::trim).filter(|s| !s.is_empty()).collect(),
                         Some(Value::Array(v)) => {
@@ -967,16 +1028,15 @@ impl<'a> Builder<'a> {
                         self.charge(&path.to_string_lossy())?;
                     }
                     n.file_places = inputs.file_places;
-                    if let crate::cmd::Unlisted::Style { files: Some(files), .. } = &inputs.unlisted {
-                        for path in files {
-                            self.charge(&path.to_string_lossy())?;
-                        }
-                    }
                 }
                 // Why the files aren't listed holds for an unresolved call too (its resolver's
                 // refusal); a wired call's paths are known only when it runs.
                 if n.wires.is_empty() {
                     n.file_given = inputs.file_given;
+                    if let Some(path) = &inputs.file_read {
+                        self.charge(&path.to_string_lossy())?;
+                    }
+                    n.file_read = inputs.file_read;
                     n.unlisted = inputs.unlisted;
                 }
                 let uses_default = inputs.uses_default;
@@ -1127,6 +1187,24 @@ impl<'a> Builder<'a> {
             let path = crate::cmd::sharing::locator_path(self.s, params)?;
             n.display.places.push(path.clone());
             n.places.push(json!({"locator":path}));
+        }
+        if n.id() == "pg.exportLayer" {
+            if let Some(dsn) = &self.planned_postgis {
+                let lower = dsn.trim().to_ascii_lowercase();
+                let shown = if lower.starts_with("postgresql://") || lower.starts_with("postgres://") {
+                    rustgis_data::source::pgconn::public_label(dsn)
+                } else {
+                    rustgis_data::source::pgconn::public_label(&format!("postgres:{dsn}"))
+                }
+                .ok_or_else(|| {
+                    "the active PostGIS connection could not be identified for approval; connect again with pg.connect".to_string()
+                })?;
+                self.charge(&shown)?;
+                n.display.places.push(shown.clone());
+                n.places.push(json!({"postgis": shown}));
+            } else {
+                n.places.push(json!({"postgis": Value::Null}));
+            }
         }
         if crate::cmd::time::follows_sources(n.id()) {
             n.targets.push(Target::TimeSources(
@@ -1445,8 +1523,12 @@ impl Node {
             // Report the actual pinned child operation before its vehicle's broad effects.
             // Both decisions still finish before the vehicle's first effect.
             for c in &n.children {
-                let child = visit(s, &scope, c, context)
-                    .map_err(|e| c.line.map_or_else(|| e.clone(), |line| format!("line {line} ({}): {e}", c.id())))?;
+                let child = visit(s, &scope, c, context).map_err(|e| {
+                    c.line.map_or_else(
+                        || e.clone(),
+                        |line| rustgis_data::error::ErrorCode::with_context(&e, format!("line {line} ({})", c.id())),
+                    )
+                })?;
                 d = d.max(child);
             }
             Ok(d.max(own?))
@@ -1589,7 +1671,7 @@ impl Plan {
 /// Identifies schema roles that can carry model output wires.
 fn layer_kind(kind: rustgis_analysis::ParamKind) -> bool {
     use rustgis_analysis::ParamKind::*;
-    matches!(kind, Layer | PolygonLayer | PointLayer | VectorLayer | RasterLayer | VectorLayers | RasterLayers)
+    matches!(kind, Layer | PolygonLayer | PointLayer | LineLayer | VectorLayer | RasterLayer | VectorLayers | RasterLayers)
 }
 /// Rejects nested/external interpolation that cannot be resolved to a dataset wire.
 fn dynamic(v: &Value, depth: usize) -> bool {

@@ -5,6 +5,7 @@
 //! down its box, its line spacing and its case. It edits the values it is lent and says what was
 //! settled; each caller runs its own command.
 
+use crate::points::Unit;
 use egui::{Color32, Ui, vec2};
 use rustgis_engine::map::layout::{
     FontFamily, MAX_LETTER_SPACING, MAX_LINE_SPACING, MIN_LETTER_SPACING, MIN_LINE_SPACING, TextAlign, TextCase, TextHalo, TextVAlign,
@@ -90,17 +91,19 @@ pub fn stat_menu(ui: &mut Ui, layers: &[StatLayer], mut pick: impl FnMut(String)
 /// A submenu per layer: a count and, for each numeric field, its sum, mean, least and greatest.
 pub fn stat_layers(ui: &mut Ui, layers: &[StatLayer], pick: &mut impl FnMut(String)) {
     for layer in layers {
-        crate::widgets::submenu(ui, &layer.name, |ui| {
+        crate::widgets::submenu(ui, &crate::i18n::shaped(&layer.name), |ui| {
             let mut add = |ui: &mut Ui, what: &str, token: String| {
-                if ui.button(format!("{what}  {token}")).clicked() {
+                if ui.button(crate::i18n::shaped(&format!("{what}  {token}"))).clicked() {
                     pick(token);
                     ui.close();
                 }
             };
-            add(ui, tl!("Count"), format!("{{count:{}}}", layer.name));
+            add(ui, tl_raw!("Count"), format!("{{count:{}}}", layer.name));
             for field in &layer.fields {
-                crate::widgets::submenu(ui, field, |ui| {
-                    for (code, what) in [("sum", tl!("Sum")), ("mean", tl!("Mean")), ("min", tl!("Least")), ("max", tl!("Greatest"))] {
+                crate::widgets::submenu(ui, &crate::i18n::shaped(field), |ui| {
+                    for (code, what) in
+                        [("sum", tl_raw!("Sum")), ("mean", tl_raw!("Mean")), ("min", tl_raw!("Least")), ("max", tl_raw!("Greatest"))]
+                    {
                         add(ui, what, format!("{{{code}:{}:{field}}}", layer.name));
                     }
                 });
@@ -118,6 +121,9 @@ pub struct Fields<'a> {
     pub italic: Option<&'a mut bool>,
     /// How the lines line up: within a layout text's box, or in a text graphic's block.
     pub align: Option<&'a mut TextAlign>,
+    /// Justified (#5198), a layout text's: offered as a fourth alignment, picked it sets this and
+    /// the alignment to left, and another alignment clears it.
+    pub justify: Option<&'a mut bool>,
     /// Broken into lines to fit its box's width (#2346): a layout text's.
     pub wrap: Option<&'a mut bool>,
     /// What is lost of a layout text, said under its wrap row in the warning colour: its lines
@@ -241,7 +247,7 @@ pub fn show(
                     .update_while_editing(false)
                     .range(rustgis_engine::map::graphics::FONT_SIZE)
                     .speed(0.2)
-                    .suffix(" pt"),
+                    .suffix(Unit::TextPt.suffix()),
             )
             .labelled_by(input_label.id);
         // Named for assistive technology, as its label sits in the other column.
@@ -273,15 +279,28 @@ pub fn show(
         }
         if let Some(a) = f.align {
             let input_label = ui.label(tl!("Alignment"));
-            let shown = tl!(a.label());
+            let mut justify = f.justify;
+            let justified = justify.as_deref().is_some_and(|j| *j);
+            let shown = if justified { tl!("Justify") } else { tl!(a.label()) };
             egui::ComboBox::from_id_salt(id.with("align"))
                 .selected_text(shown)
                 .show_ui(ui, |ui| {
                     for v in TextAlign::ALL {
-                        if ui.selectable_label(*a == v, tl!(v.label())).clicked() && *a != v {
+                        let on = *a == v && !justified;
+                        if ui.selectable_label(on, tl!(v.label())).clicked() && !on {
                             *a = v;
+                            if let Some(j) = justify.as_deref_mut() {
+                                *j = false;
+                            }
                             out.align = true;
                         }
+                    }
+                    if let Some(j) = justify
+                        && ui.selectable_label(justified, tl!("Justify")).clicked()
+                        && !justified
+                    {
+                        (*a, *j) = (TextAlign::Left, true);
+                        out.align = true;
                     }
                 })
                 .response
@@ -370,7 +389,7 @@ pub fn show(
                         .range(MIN_LETTER_SPACING..=MAX_LETTER_SPACING)
                         .speed(0.1)
                         .max_decimals(1)
-                        .suffix(" pt"),
+                        .suffix(Unit::TextPt.suffix()),
                 )
                 .labelled_by(input_label.id);
             let now = *ls;
@@ -430,7 +449,7 @@ pub(crate) fn halo_rows(
     let mut width = halo.width;
     let drag = crate::widgets::Dragged::lend(ui, id.with("halo_width"), &mut width);
     let r = ui
-        .add(egui::DragValue::new(&mut width).update_while_editing(false).range(HALO_WIDTH).speed(0.05).suffix(" pt"))
+        .add(egui::DragValue::new(&mut width).update_while_editing(false).range(HALO_WIDTH).speed(0.05).suffix(Unit::TextPt.suffix()))
         .labelled_by(input_label.id);
     if drag.settled(ui, &r, &mut width) && (width - halo.width).abs() > 1e-6 {
         update(app, json!({"haloWidth": width}));
@@ -559,6 +578,7 @@ mod tests {
         bold: bool,
         italic: bool,
         align: TextAlign,
+        justify: bool,
         letter_spacing: f64,
         /// Whether the style (colour, boldness, italic, alignment, letter spacing) is offered.
         styled: bool,
@@ -593,6 +613,7 @@ mod tests {
                         bold: f.styled.then_some(&mut f.bold),
                         italic: f.styled.then_some(&mut f.italic),
                         align: f.styled.then_some(&mut f.align),
+                        justify: f.wraps.then_some(&mut f.justify),
                         wrap: f.wraps.then_some(&mut f.wrap),
                         warning: None,
                         valign: f.blocks.then_some(&mut f.valign),
@@ -812,6 +833,40 @@ mod tests {
         assert_eq!((h.state().valign, h.state().case), (TextVAlign::Bottom, TextCase::Upper));
         assert_eq!(h.state().settled, ["valign", "case"]);
         assert!(h.query_by_role_and_label(Role::SpinButton, "Line spacing").is_some());
+    }
+
+    /// A layout text's Alignment offers Justify (#5198), which a text graphic's doesn't: picked, it
+    /// sets the text justified and aligned left and settles the alignment; another alignment
+    /// picked then clears it.
+    #[test]
+    fn justify_is_offered_where_lent_and_cleared_by_another_alignment() {
+        let mut h = harness(Form { text: "T".into(), size: 12.0, styled: true, line_spacing: 1.0, ..Form::default() });
+        h.run();
+        h.get_by_role_and_label(Role::ComboBox, "Alignment").click();
+        h.run();
+        assert!(h.query_by_label("Justify").is_none(), "a text graphic isn't justified");
+        let mut h = harness(Form {
+            text: "T".into(),
+            size: 12.0,
+            styled: true,
+            wraps: true,
+            align: TextAlign::Center,
+            line_spacing: 1.0,
+            ..Form::default()
+        });
+        h.run();
+        h.get_by_role_and_label(Role::ComboBox, "Alignment").click();
+        h.run();
+        h.get_by_label("Justify").click();
+        h.run();
+        assert_eq!((h.state().align, h.state().justify), (TextAlign::Left, true));
+        assert_eq!(h.state().settled, ["align"]);
+        h.get_by_role_and_label(Role::ComboBox, "Alignment").click();
+        h.run();
+        h.get_by_label("Left").click();
+        h.run();
+        assert_eq!((h.state().align, h.state().justify), (TextAlign::Left, false));
+        assert_eq!(h.state().settled, ["align", "align"]);
     }
 
     /// A number dragged and let go keeps the dragged value, though the caller lends the saved one

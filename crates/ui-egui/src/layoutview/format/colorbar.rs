@@ -4,7 +4,9 @@ use super::*;
 use crate::RustGisApp;
 use crate::widgets::Dragged;
 use egui::Ui;
-use rustgis_engine::map::layout::{Element, ElementKind, Layout, MAX_COLORBAR_DECIMALS, MAX_COLORBAR_TICKS, Orientation, TickSide};
+use rustgis_engine::map::layout::{
+    Element, ElementKind, Layout, MAX_COLORBAR_DECIMALS, MAX_COLORBAR_TICKS, Orientation, TickSide, colorbar_shows,
+};
 use serde_json::{Value, json};
 
 /// A colorbar's rows in the grid.
@@ -26,28 +28,29 @@ pub(super) fn colorbar_rows(
         update(app, json!({"title": tt}));
     }
     ui.end_row();
-    // The rasters of the frame's map; none picked follows the top visible one.
+    // The rasters of the frame's map, and its vector layers drawn by Graduated Colors (#5197);
+    // none picked follows the top visible raster.
     let input_label = ui.label(tl!("Layer"));
-    let rasters: Vec<String> = match layout.element(*frame).map(|f| &f.kind) {
+    let layers: Vec<String> = match layout.element(*frame).map(|f| &f.kind) {
         Some(ElementKind::MapFrame { map, .. }) => app
             .session
             .project
             .maps
             .iter()
             .find(|m| m.name.eq_ignore_ascii_case(map))
-            .map(|m| m.layers.iter().filter(|l| l.is_raster()).map(|l| l.name.clone()).collect())
+            .map(|m| m.layers.iter().filter(|l| colorbar_shows(l)).map(|l| l.name.clone()).collect())
             .unwrap_or_default(),
         _ => Vec::new(),
     };
     let top = tl!("Top raster with a colour scale, not drawn by classes");
     egui::ComboBox::from_id_salt(("colorbar_layer", id))
-        .selected_text(layer.as_deref().unwrap_or(top))
+        .selected_text(layer.as_deref().map_or_else(|| top.to_owned(), crate::i18n::shaped))
         .show_ui(ui, |ui| {
             if ui.selectable_label(layer.is_none(), top).clicked() {
                 update(app, json!({"layer": ""}));
             }
-            for n in rasters {
-                if ui.selectable_label(layer.as_deref() == Some(n.as_str()), n.as_str()).clicked() {
+            for n in layers {
+                if ui.selectable_label(layer.as_deref() == Some(n.as_str()), crate::i18n::shaped(&n)).clicked() {
                     update(app, json!({"layer": n}));
                 }
             }

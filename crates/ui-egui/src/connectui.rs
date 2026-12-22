@@ -499,8 +499,12 @@ fn status(app: &mut RustGisApp, ui: &mut egui::Ui, t: &Tokens) {
             ui.label(RichText::new(tl!("Test passed: rustgis-cli reached this app.")).small().color(t.green));
         }
         Some(Err(e)) => {
-            let text = crate::i18n::fmt("Test failed: {error}", &[("error", &e)]);
-            ui.label(RichText::new(text).small().color(t.red));
+            crate::diagnosticlog::error_sentence(
+                ui,
+                &e,
+                |error| crate::i18n::fmt("Test failed: {error}", &[("error", error)]),
+                |text| text.small().color(t.red),
+            );
         }
         None => {}
     }
@@ -991,11 +995,15 @@ mod tests {
                 write.lock().unwrap().insert(k.into(), v.into());
             }));
             app.connect.detected = Some(found);
+            // A chat agent on the host would suppress the offer in favor of the Assistant menu.
+            app.assistant.agents_found = Some(Default::default());
             app.run("ui.pane.assistant", serde_json::Value::Null).unwrap();
             window(app)
         };
         const OFFER: &str = "Found on this computer: Claude Code, Codex.";
-        assert!(app_with(Vec::new()).query_by_label("Not now").is_none(), "no agent, no offer");
+        let empty = app_with(Vec::new());
+        assert!(empty.query_by_label("Not now").is_none(), "no agent, no offer");
+        assert!(empty.query_by_label_contains("Found on this computer:").is_none());
         let before = reads.load(std::sync::atomic::Ordering::Relaxed);
         let mut h = app_with(vec!["Claude Code", "Codex"]);
         h.run_steps(3);

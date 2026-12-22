@@ -295,7 +295,9 @@ class Layer:
             type: ``"single"`` (one symbol), ``"unique"`` (a colour per value), ``"graduated"``
                 (colours by class) or ``"proportional"`` (symbol sizes by value).
             field: The field the colours or sizes come from (not for ``"single"``).
-            **params: More ``layer.symbology`` parameters: ``classes`` (1 to 12), ``method``
+            **params: More ``layer.symbology`` parameters: ``classes`` (a whole number from 1 to
+                12 for automatic graduated methods, or manual with no bounds to keep; values
+                outside that range are refused), ``method``
                 (``"naturalBreaks"``, ``"equalInterval"``, ``"quantile"``,
                 ``"geometricInterval"``, ``"standardDeviation"``, ``"arithmeticProgression"``,
                 ``"headTailBreaks"``, ``"manual"``),
@@ -683,7 +685,9 @@ class _Api:
             found = found or [entry for entry in layers if str(entry.get("id")) == layer.strip()]
         if not found:
             what = f"with id {layer}" if isinstance(layer, int) else f"named '{layer}'"
-            raise RustGISError(f"no layer {what}")
+            error = RustGISError(f"[error.layer-not-found] no layer {what}")
+            error.code = "error.layer-not-found"
+            raise error
         return found[0]
 
     def __getitem__(self, name: Union[str, int]) -> Layer:
@@ -724,7 +728,11 @@ class _Api:
         Args:
             path: The file: GeoJSON, CSV, Shapefile (or a zip of them), GeoPackage, GeoParquet,
                 FlatGeobuf, KML/KMZ, GPX, GeoTIFF, ASCII grid, and the formats GDAL or DuckDB
-                read when they are installed.
+                read when they are installed. An ArcGIS package (``.ppkx``, ``.mpkx``,
+                ``.lpkx``, ``.mpk``, ``.lpk``) is unpacked to the packages folder
+                (``RUSTGIS_PACKAGES_DIR``, else ``RustGIS/Packages`` among the documents) and
+                the data in it added; ``layer=`` picks one dataset by its path inside it
+                (``"p30/chile.gdb/roads"``), as ``info.fileLayers`` lists them.
             name: The layer's name (the file's name when left out). Native multi-layer imports
                 apply it only to the first layer. GDAL or DuckDB files split into several layers keep
                 their generated names and report the ignored name in a notice.

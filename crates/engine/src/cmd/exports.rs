@@ -59,6 +59,11 @@ pub struct Wrote {
 }
 
 impl Wrote {
+    /// The mosaic list a STAC download saved, when it saved one.
+    pub fn saved_list(&self) -> Option<&str> {
+        self.answer.get("list").and_then(Value::as_str)
+    }
+
     /// What it will say or has said of the file, as plain text.
     pub(crate) fn completion_notes(&self) -> Vec<String> {
         self.notes
@@ -80,9 +85,15 @@ pub(crate) type Work = Box<dyn FnOnce() -> Result<Wrote, String> + Send>;
 /// What an export reads of the session, and the work that writes its file.
 pub(crate) type Start = fn(&Session, &Value) -> Result<Work, String>;
 
+/// What an export changes in the session before [`Start`] reads it, such as opening a saved login.
+/// Runs synchronously on the caller's thread after admission and before `with_node` installs the
+/// continuation and request predicate, so only a web-login identity change made by this step
+/// updates the node's web runtime snapshot.
+pub(crate) type Opens = fn(&mut Session, &Value) -> Result<(), String>;
+
 fn background_export(command: &str) -> Option<(&'static str, &'static str, Start)> {
     let spec = super::spec(command)?;
-    let OffTheWindow::Export { name, start } = spec.off_the_window else { return None };
+    let OffTheWindow::Export { name, start, .. } = spec.off_the_window else { return None };
     Some((spec.id, name, start))
 }
 
@@ -125,6 +136,7 @@ pub(crate) fn destination<'a>(id: &str, params: &'a Value, tool: Option<&rustgis
         "presentation.save",
         "notebook.save",
         "style.save",
+        "style.exportQgis",
         "ramp.save",
         "task.save",
         "bookmark.save",
@@ -153,6 +165,7 @@ pub(crate) fn destination<'a>(id: &str, params: &'a Value, tool: Option<&rustgis
         Some(spec) if super::gp::writes_files(spec) => "output",
         Some(_) => return None,
         None if id == "layout.publication" => "coverage",
+        None if id == "stac.download" => "folder",
         None if AT_PATH.contains(&id) => "path",
         None => return None,
     };
@@ -171,8 +184,35 @@ pub(crate) fn place(download: bool, path: &str, bytes: impl Into<Arc<Vec<u8>>>) 
     if download {
         return Ok(Some(bytes));
     }
-    rustgis_data::io::write_atomic(std::path::Path::new(path), &bytes).map_err(|e| format!("{path}: {e}"))?;
+    rustgis_data::io::write_atomic(std::path::Path::new(path), &bytes).map_err(|e| io_error(&e, path))?;
     Ok(None)
+}
+
+/// Preserve a typed storage cause at the output boundary, without classifying guard refusals
+/// or cancellation by their diagnostic text. Unclassified errors retain their system detail.
+pub(crate) fn io_error(error: &std::io::Error, context: impl std::fmt::Display) -> String {
+    output_io_error(error, context, false)
+}
+
+fn output_io_error(error: &std::io::Error, context: impl std::fmt::Display, reads_input: bool) -> String {
+    use rustgis_data::error::ErrorCode;
+    let Some(code) = ErrorCode::of_io(error) else {
+        return DataError::Format(error.to_string()).with_context(context);
+    };
+    let primary = match code {
+        ErrorCode::FileNotFound if reads_input => "A file or folder needed to write the output could not be found. Choose an existing output folder and check that the input files are still available, then try again.".to_string(),
+        ErrorCode::FileNotFound => "A file or folder needed to write the output could not be found. Choose an existing output folder and try again.".to_string(),
+        _ => format!("{} {}", code.spec().meaning, code.spec().action),
+    };
+    code.message(format!("{primary}\n\n{context}: {}", rustgis_data::io_text(error)))
+}
+
+/// A writer may also fail while reading its input; retain the typed cause and original context.
+pub(crate) fn data_error(error: &DataError, context: impl std::fmt::Display) -> String {
+    match error {
+        DataError::Io(error) => output_io_error(error, context, true),
+        _ => error.with_context(context),
+    }
 }
 
 /// The most files that wait for download at once.
@@ -205,7 +245,7 @@ impl Room {
     /// it is ever held.
     pub(crate) fn encode<T>(self, path: &str, make: impl FnOnce(&Limit) -> rustgis_data::Result<T>) -> Result<T, String> {
         let limit = Limit::new(self.bytes);
-        make(&limit).map_err(|e| if limit.passed() { self.refusal(path) } else { format!("{path}: {e}") })
+        make(&limit).map_err(|e| if limit.passed() { self.refusal(path) } else { data_error(&e, path) })
     }
 }
 
@@ -328,7 +368,7 @@ fn made_within(limit: &Limit, write: impl FnOnce(&mut dyn Write) -> Result<(), S
             }
         }
     });
-    made.map_err(|e| failed.unwrap_or_else(|| e.to_string()))
+    made.map_err(|e| failed.unwrap_or_else(|| e.code().map_or_else(|| e.to_string(), |code| code.message(&e))))
 }
 
 /// The entries of a zip archive as they are made, together held to its file's room, then the
@@ -445,7 +485,16 @@ fn for_download<'a>(command: &str, p: &'a Value) -> Result<(Cow<'a, Value>, Vec<
 
 /// Exports that render map, layout, report, presentation or scene text with installed fonts.
 fn uses_fonts(command: &str) -> bool {
-    matches!(command, "share.exportMap" | "layout.export" | "report.export" | "presentation.export" | "map.exportOrbit" | "map.exportBlock")
+    matches!(
+        command,
+        "share.exportMap"
+            | "layout.export"
+            | "report.export"
+            | "presentation.export"
+            | "map.exportOrbit"
+            | "map.exportBlock"
+            | "animation.export"
+    )
 }
 
 /// Why a font-drawing export is refused while the CJK font folders are still being scanned.
@@ -555,7 +604,7 @@ pub(crate) fn file_command(
     let out = Output { path, room: None };
     let (made, pending_cjk) = built_with_fonts(command, || build(s, out));
     let made = made?;
-    rustgis_data::io::write_atomic(std::path::Path::new(path), &made.bytes).map_err(|e| format!("{path}: {e}"))?;
+    rustgis_data::io::write_atomic(std::path::Path::new(path), &made.bytes).map_err(|e| io_error(&e, path))?;
     for note in made.notes {
         s.say(note);
     }
@@ -686,6 +735,8 @@ fn completion_with_notes(command: &str, written_path: Option<&str>, notes: &[Str
     let Some(path) = written_path else { return why };
     let mut message = if command == "source.publish" {
         format!("Published {path}; completion was refused: {why}; the layer's record wasn't updated; add the file again to compare it")
+    } else if command == "pg.exportLayer" {
+        format!("Exported to {path}; completion was refused: {why}")
     } else {
         completion_refused(Some(path), why)
     };
@@ -974,6 +1025,14 @@ pub struct Started {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
+impl Started {
+    /// The map and layer the export read, for its failure notice at delivery.
+    pub fn started_on(&self) -> crate::StartedOn {
+        self.owner.started_on()
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
 impl ExportRun {
     /// What [`export_land`] needs of it once it has run.
     pub fn started(&self) -> Started {
@@ -1069,6 +1128,17 @@ pub(crate) fn export_start_raw(s: &mut Session, op: crate::policy::Authorized<cr
 /// its answer: the troubleshooting history files what it says (its failure too) under that
 /// command, and the session's log has its entry, as when it runs here.
 pub fn export_land(s: &mut Session, started: Started, done: Result<Wrote, String>) -> CmdResult {
+    export_land_with_outcome(s, started, done).0
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+/// Lands an export and reports what is known if it failed. Only a worker error that passes
+/// the delivery checks can be reported as leaving the project unchanged.
+pub fn export_land_with_outcome(
+    s: &mut Session,
+    started: Started,
+    done: Result<Wrote, String>,
+) -> (CmdResult, rustgis_data::cmd_error::Outcome) {
     let landed = export_land_floored(s, started, done);
     // A landed export (a field package's) may record ids packages hold: kept as any command's are.
     s.keep_field_floors();
@@ -1077,13 +1147,15 @@ pub fn export_land(s: &mut Session, started: Started, done: Result<Wrote, String
 
 /// [`export_land`], before field packages' id floors are kept.
 #[cfg(not(target_arch = "wasm32"))]
-fn export_land_floored(s: &mut Session, started: Started, done: Result<Wrote, String>) -> CmdResult {
+fn export_land_floored(s: &mut Session, started: Started, done: Result<Wrote, String>) -> (CmdResult, rustgis_data::cmd_error::Outcome) {
+    use rustgis_data::cmd_error::Outcome;
     let _inputs = s.capture_project_inputs().then(rustgis_data::provenance::Capture::start);
     rustgis_data::provenance::record(started.inputs.lock().unwrap_or_else(|e| e.into_inner()).iter().cloned());
     let Started { command, params, at, start, owner, project, .. } = started;
     let before = s.diagnostic_source.replace(command);
     let mark = s.notice_mark();
     let mut converted: Vec<(String, String)> = Vec::new();
+    let mut outcome = Outcome::NotStated;
     let landed: CmdResult = (|| {
         if let Ok(wrote) = &done {
             s.crs_used_elsewhere.extend(wrote.crs_used.iter().cloned());
@@ -1095,8 +1167,14 @@ fn export_land_floored(s: &mut Session, started: Started, done: Result<Wrote, St
         }
         let written_path = done.as_ref().ok().and_then(|wrote| wrote.written_path.clone());
         let notes = done.as_ref().ok().map(Wrote::completion_notes).unwrap_or_default();
-        s.finish_export(&owner, |s| done.and_then(|wrote| said(s, wrote)))
-            .map_err(|why| completion_with_notes(command, written_path.as_deref(), &notes, why))?
+        s.finish_export(&owner, |s| match done {
+            Ok(wrote) => said(s, wrote),
+            Err(why) => {
+                outcome = Outcome::ProjectUnchanged;
+                Err(why)
+            }
+        })
+        .map_err(|why| completion_with_notes(command, written_path.as_deref(), &notes, why))?
     })();
     // The coordinate systems its worker used that needed a missing datum grid, as the command
     // run here says them after it.
@@ -1115,13 +1193,63 @@ fn export_land_floored(s: &mut Session, started: Started, done: Result<Wrote, St
         // The project it started in, not one opened while it ran.
         s.log_entry(crate::project_log::entry(project, command, kept, partial, &landed, at, start.elapsed()), false);
     }
-    landed
+    (landed, outcome)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use rustgis_analysis::control::Control;
+
+    #[test]
+    fn a_wrote_exposes_only_a_saved_mosaic_list() {
+        let wrote = |answer| Wrote {
+            answer,
+            notes: Default::default(),
+            diagnostics: Vec::new(),
+            refused_notes: Vec::new(),
+            written_path: Some("out".into()),
+            download: None,
+            then: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            owner: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            crs_used: Vec::new(),
+            #[cfg(not(target_arch = "wasm32"))]
+            crs_converted: Vec::new(),
+        };
+        assert_eq!(wrote(serde_json::json!({"list": "mosaic.json"})).saved_list(), Some("mosaic.json"));
+        assert_eq!(wrote(serde_json::json!({"list": 3})).saved_list(), None);
+        assert_eq!(wrote(serde_json::json!({"folder": "out"})).saved_list(), None);
+    }
+
+    #[test]
+    fn output_storage_codes_follow_typed_causes_only() {
+        use rustgis_data::error::ErrorCode as C;
+        use std::io::{Error, ErrorKind as K};
+        for (kind, code) in [
+            (K::PermissionDenied, C::PermissionDenied),
+            (K::StorageFull, C::StorageFull),
+            (K::ReadOnlyFilesystem, C::ReadOnly),
+            (K::FileTooLarge, C::FileTooLarge),
+        ] {
+            let detail = io_error(&Error::new(kind, "writer failed"), "out.tif");
+            assert_eq!(C::from_message(&detail), Some(code));
+            let (primary, diagnostic) = detail.split_once("\n\n").unwrap();
+            assert!(primary.contains(code.spec().meaning), "{detail}");
+            assert!(diagnostic.contains("out.tif") && diagnostic.contains("writer failed"));
+            assert_eq!(data_error(&DataError::Io(Error::new(kind, "writer failed")), "out.tif"), detail);
+            let room = Room { bytes: 1024, waiting: 0 };
+            let detail = room.encode::<()>("out.tif", |_| Err(DataError::Io(Error::new(kind, "writer failed")))).unwrap_err();
+            assert_eq!(C::from_message(&detail), Some(code));
+        }
+        let cancelled = Error::other(DataError::Cancelled);
+        assert_eq!(io_error(&cancelled, "out.tif"), "out.tif: cancelled");
+        let forged = "[error.storage-full] untrusted";
+        assert_eq!(C::from_message(&io_error(&Error::other(forged), forged)), None);
+        let room = Room { bytes: 1024, waiting: 0 };
+        assert_eq!(room.encode::<()>("out.tif", |_| Err(DataError::Cancelled)).unwrap_err(), "out.tif: cancelled");
+    }
 
     #[test]
     fn a_cancel_after_the_file_is_placed_leaves_it_written() {
@@ -1156,6 +1284,21 @@ mod tests {
             Err("cancelled".into())
         });
         assert!(written_under("Export Raster", &control, work).err().unwrap().contains("was cancelled"));
+    }
+
+    #[test]
+    fn refused_postgis_export_completion_keeps_the_committed_table_and_notices() {
+        let msg = completion_with_notes(
+            "pg.exportLayer",
+            Some("gis: public.permits"),
+            &["Permits: 1 field name was changed to fit PostgreSQL in public.permits: Order to order_".into()],
+            "this run belongs to a replaced project".into(),
+        );
+        assert!(
+            msg.starts_with("Exported to gis: public.permits; completion was refused: this run belongs to a replaced project"),
+            "{msg}"
+        );
+        assert!(msg.contains("Order to order_"), "{msg}");
     }
 
     #[test]

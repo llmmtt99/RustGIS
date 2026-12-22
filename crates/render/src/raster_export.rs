@@ -55,7 +55,14 @@ pub fn export_within(
         layer
     };
     let r = layer.data.as_deref().ok_or("the raster's pixels are not loaded")?;
-    r.require_coordinates()?;
+    r.require_coordinates_coded()?;
+    // Web map tiles are places on the globe, where a local engineering drawing has none (#1971).
+    if r.crs == rustgis_data::raster::Crs::Engineering {
+        return Err(
+            "the raster is a local engineering drawing, with no place on the globe for web map tiles; Export Map (share.exportMap) writes what the map shows of it as an image"
+                .into(),
+        );
+    }
     if layer.style.dra || layer.style.rotation.rem_euclid(360.0) != 0.0 {
         return Err("turn off dynamic range adjustment and raster rotation before exporting tiles".into());
     }
@@ -106,6 +113,7 @@ pub fn export_within(
         texture: texture.as_deref().map(Vec::as_slice),
         water: None,
         turns: turns.as_deref().map(Vec::as_slice),
+        z_pixel_m: None,
     };
     // A raster read in place waits for its tiles natively, two minutes at most in all.
     let deadline = web_time::Instant::now() + rustgis_data::raster::IN_PLACE_WAIT;
@@ -311,6 +319,8 @@ mod tests {
             sun_color: None,
             shadow_color: None,
             adapt: 0.0,
+            z_adjust: None,
+            tones: None,
         };
         let e = export(&layer, 2, 2, 1.0).err().unwrap_or_else(|| panic!("an archive without its shadows"));
         assert!(e.contains("cast shadows") && e.contains("read in place"), "{e}");
@@ -354,6 +364,8 @@ mod tests {
             sun_color: None,
             shadow_color: None,
             adapt: 0.0,
+            z_adjust: None,
+            tones: None,
         };
         let _cancelled = rustgis_data::progress::install(Some(std::sync::Arc::new(Cancelled)));
         let e = export(&layer, 0, 0, 1.0).err().unwrap_or_else(|| panic!("an archive without its shadows"));

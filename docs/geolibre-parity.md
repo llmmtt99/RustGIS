@@ -122,7 +122,7 @@ _GeoLibre: docs/features.md › Layers, styling, and labels; docs/user-guide/sty
   every view); kernel density is also an analysis tool (_Roadmap: style and map_).
 - [x] **More classification methods**: standard deviation, geometric interval, manual breaks.
 - [ ] **Symbol library**: a marker library, custom SVG/PNG markers, fill patterns, pie/donut/bar
-  diagrams, arrow lines, inverted-polygon masks, geometry generators. Partial: 5 marker shapes,
+  diagrams, inverted-polygon masks, geometry generators. Partial: 5 marker shapes, arrow lines,
   pie/bar diagrams on features from several fields (`layer.diagram`), each slice or bar labelled
   with its value, percent or both, and the categories listed in layout legends (_Roadmap:
   style and map_ for markers, patterns and a library).
@@ -181,7 +181,7 @@ model-builder.md, segmentation.md, obia.md_
   and near are built in.
 - [ ] **More built-in vector tools**: attribute join, extract vertices, points along lines,
   fix/check geometry, random extract, buffer options. Partial: Join Field, Merge, Feature
-  Vertices To Points, Points Along Lines, and Check and Repair Geometry are built in.
+  Vertices To Points, Points Along Lines, and Check and Repair Geometry (with Compare Repairs) are built in.
 - [ ] **Routing services**: isochrones, service areas, OD matrix, multi-stop routing,
   turn-by-turn (Valhalla/OSRM). Partial: shortest path over a line layer, and online Directions
   (_Roadmap: analyse_).
@@ -300,7 +300,8 @@ _GeoLibre: docs/user-guide/ai-assistant.md, docs/features.md › AI, Python, and
 
 - [ ] **Voice commands and spoken answers**. Missing.
 - [ ] **Provider profiles and per-feature providers; AWS Bedrock, Vercel AI Gateway**. Partial:
-  one provider and model at a time.
+  [Amazon Bedrock Runtime and Mantle](user-guide/assistant.md#amazon-bedrock) are available
+  on native clients. One provider and model at a time. Vercel AI Gateway has no preset.
 - [ ] **AI-authored processing models**. Missing.
 
 ## Other

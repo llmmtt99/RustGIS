@@ -43,7 +43,7 @@ struct FeatureLook {
     geometry: GeometryType,
     /// Every field it names that the layer copied from has, with its type there: the renderer's,
     /// the size's, the chart's, the marker angle's, and with labels on each label class's text and
-    /// guide field, hidden classes too. A layer it is pasted on has each, of the same kind.
+    /// guide field and callout line fields, hidden classes too. A layer it is pasted on has each, of the same kind.
     fields: Vec<(String, FieldType)>,
     /// The where clauses and expressions of the label classes that read on the layer copied from.
     label_expressions: Vec<String>,
@@ -59,6 +59,10 @@ struct FeatureLook {
     hidden_fills: Option<HiddenFills>,
     stroke_levels: bool,
     fill_outline_level: Option<u8>,
+    /// Its features of one class merged before they're drawn ([`Layer::merged`]).
+    merged: bool,
+    /// Filled outside its polygons ([`Layer::inverted`]).
+    inverted: bool,
     marker_rotation: Option<MarkerRotation>,
     diagram: Option<DiagramSettings>,
     symbol_by: SymbolBy,
@@ -96,6 +100,8 @@ impl Look {
                 hidden_fills: l.hidden_fills.clone(),
                 stroke_levels: l.stroke_levels,
                 fill_outline_level: l.fill_outline_level,
+                merged: l.merged,
+                inverted: l.inverted,
                 marker_rotation: l.marker_rotation.clone(),
                 diagram: l.diagram.clone(),
                 symbol_by: l.symbol_by.clone(),
@@ -127,6 +133,10 @@ fn named_fields(l: &Layer, label_expressions: &[String]) -> Vec<(String, FieldTy
                 names.push(&c.field);
             }
             names.extend(c.guide.iter().filter_map(|g| g.field.as_deref()));
+            // (With callouts off a class draws no line, so it needs no line fields.)
+            if c.callout.is_some() {
+                names.extend(c.callout_from.iter().flatten().map(String::as_str));
+            }
         }
     }
     let mut fields: Vec<(String, FieldType)> = Vec::new();
@@ -154,7 +164,7 @@ fn label_reads(l: &Layer) -> Vec<String> {
     let mut expressions = Vec::new();
     for c in std::iter::once(&l.labels.default).chain(&l.labels.classes) {
         let by = &c.by;
-        let texts = c.where_.iter().chain([&by.text, &by.size, &by.color, &by.angle].into_iter().flatten());
+        let texts = c.where_.iter().chain([&by.text, &by.size, &by.color, &by.angle, &c.priority].into_iter().flatten());
         expressions.extend(texts.filter(|t| !t.trim().is_empty() && reads(t)).cloned());
     }
     expressions
@@ -165,7 +175,12 @@ pub fn commands() -> Vec<C> {
         C::new("layer.copySymbology", "Copy Symbology", "Layers", copy).roles(&[]).effects(crate::policy::Effects::NONE).view().when(need_layer).params(
             r#"{"layer"?: name|id (default: the active layer; one layer, a feature layer or a raster)}"#,
         ),
-        C::new("layer.pasteSymbology", "Paste Symbology", "Layers", paste).roles(&[]).effects(crate::policy::Effects::NONE).when(need_copied).params(
+        C::new("layer.pasteSymbology", "Paste Symbology", "Layers", paste)
+            .roles(&[])
+            .effects(crate::policy::Effects::NONE)
+            .when(need_copied)
+            .read_ahead("Paste Symbology", true, |s, p, _| Ok(super::design::areas_ahead(s, "layer.pasteSymbology", p).into()))
+            .params(
             r#"{"layer"?: name|id | [name|id, …] (default: the layer selection; feature layers of the copied layer's geometry, or rasters if a raster was copied: a layer that can't draw it, as one without a field it classes by or with too few bands, is left as it is and named)}"#,
         ),
     ]
@@ -269,8 +284,23 @@ fn refusal(l: &Layer, clip: &SymbologyClip) -> Option<String> {
     }
 }
 
+/// Target layers for `layer.pasteSymbology` that would read `$area` after pasting (#4381).
+pub(crate) fn area_candidates<'a>(s: &'a Session, p: &Value) -> Vec<&'a Layer> {
+    let Some(clip) = s.symbology_clipboard.as_ref() else { return Vec::new() };
+    let Look::Features(look) = &clip.look else { return Vec::new() };
+    let Ok(ids) = super::layer::layer_ids(s, p) else { return Vec::new() };
+    ids.into_iter()
+        .filter_map(|id| s.map().layer(id))
+        .filter(|l| refusal(l, clip).is_none() && super::design::has_area_display_with(l, &look.renderer, &look.labels, &look.symbol_by))
+        .collect()
+}
+
 fn paste(s: &mut Session, p: &Value) -> CmdResult {
-    let clip = s.symbology_clipboard.clone().ok_or("no symbology has been copied")?;
+    let measured = super::design::install_measured_areas(s)?;
+    let clip = match measured.as_ref().and_then(|m| m.clipboard.clone()) {
+        Some(clip) => clip,
+        None => s.symbology_clipboard.clone().ok_or("no symbology has been copied")?,
+    };
     let ids = super::layer::layer_ids(s, p)?;
     // Every layer is checked before one is changed: a paste that is refused changes nothing.
     let (mut pasting, mut refused) = (Vec::new(), Vec::new());
@@ -283,6 +313,14 @@ fn paste(s: &mut Session, p: &Value) -> CmdResult {
     }
     if pasting.is_empty() {
         return Err(if refused.is_empty() { "no layer to paste the symbology on".into() } else { crate::listed(&refused) });
+    }
+    if measured.is_some()
+        && let Look::Features(look) = &clip.look
+        && let Some(l) = pasting.iter().filter_map(|id| s.map().layer(*id)).find(|l| {
+            super::design::has_area_display_with(l, &look.renderer, &look.labels, &look.symbol_by) && l.ambiguous_areas_measure().is_some()
+        })
+    {
+        return Err(format!("{} changed while checking polygon areas; retry", l.name));
     }
     let what = format!("the symbology copied from {}", clip.source);
     let (mut names, mut in_units, mut labels) = (Vec::new(), Vec::new(), super::items::LabelsPut::default());
@@ -394,6 +432,12 @@ fn put_features(l: &mut Layer, look: &FeatureLook) -> super::items::LabelsPut {
     l.hidden_fills.clone_from(&look.hidden_fills);
     l.stroke_levels = look.stroke_levels;
     l.fill_outline_level = look.fill_outline_level;
+    l.merged = look.merged;
+    l.inverted = look.inverted;
+    if !l.merged {
+        // Its kept merge goes now, as when the setting is turned off.
+        l.release_merged();
+    }
     l.marker_rotation.clone_from(&look.marker_rotation);
     l.diagram.clone_from(&look.diagram);
     l.symbol_by.clone_from(&look.symbol_by);

@@ -96,7 +96,7 @@ fn header(ui: &mut Ui, l: &Layer, lit: f32, t: &Tokens) {
         ui.horizontal(|ui| {
             let (r, _) = ui.allocate_exact_size(vec2(18.0, 18.0), egui::Sense::hover());
             crate::icons::paint(ui.painter(), r, icon, t.icon, t.accent);
-            ui.add(egui::Label::new(RichText::new(&l.name).font(semibold(14.0))).truncate());
+            ui.add(egui::Label::new(RichText::new(crate::i18n::shaped(&l.name)).font(semibold(14.0))).truncate());
         });
     });
 }
@@ -504,7 +504,7 @@ fn mask_row(app: &mut RustGisApp, ui: &mut Ui, l: &Layer) {
             (None, None) => none.clone(),
         };
         egui::ComboBox::from_id_salt("layer_properties_mask")
-            .selected_text(shown)
+            .selected_text(crate::i18n::shaped(&shown))
             .width(130.0)
             .show_ui(ui, |ui| {
                 if ui.selectable_label(unmasked, none).clicked() && !unmasked {
@@ -512,7 +512,7 @@ fn mask_row(app: &mut RustGisApp, ui: &mut Ui, l: &Layer) {
                 }
                 for n in &choices {
                     let on = l.mask.as_deref() == Some(n.as_str());
-                    if ui.selectable_label(on, n.as_str()).clicked() && !on {
+                    if ui.selectable_label(on, crate::i18n::shaped(n)).clicked() && !on {
                         run(app, "layer.mask", json!({"layer": l.id, "mask": n}));
                     }
                 }
@@ -647,7 +647,7 @@ fn query(app: &mut RustGisApp, ui: &mut Ui, l: &Layer, t: &Tokens) {
                 );
             }
             Some(Shown::Invalid(e)) => {
-                ui.label(RichText::new(crate::i18n::fmt("Invalid: {error}", &[("error", e)])).small().color(t.red));
+                crate::diagnosticlog::invalid_expression(ui, e, t);
             }
             Some(Shown::Failed(e)) => {
                 ui.label(RichText::new(e).small().color(t.red));
@@ -973,6 +973,27 @@ mod tests {
         assert!(h.query_by_label("octets 88 to 4971").is_some(), "the source is hidden when the cells can't be read");
     }
 
+    /// A raster whose file couldn't be read with a coded error says the cause on the Source tab,
+    /// without the code, and keeps the whole message under Technical details.
+    #[test]
+    fn the_source_tab_says_a_coded_raster_read_error_without_the_code() {
+        let mut app = with_cities();
+        let raster = add_raster(&mut app);
+        let coded = "[error.file-not-found] /data/dem.tif: i/o: No such file or directory (os error 2)";
+        let r = app.session.map_mut().layer_mut(raster).and_then(|l| l.raster.as_mut()).unwrap();
+        (r.data, r.error) = (None, Some(coded.into()));
+        app.run("ui.pane.layerProperties", json!({"layer": raster, "tab": "source"})).unwrap();
+        let mut h = harness(app);
+        h.run();
+        assert!(h.query_by_label("The raster's data couldn't be read.").is_some());
+        let cause = crate::diagnosticlog::plain_cause(coded).unwrap();
+        assert!(h.query_by_label(&cause).is_some(), "{cause} isn't shown");
+        assert!(h.query_by_label_contains("[error.").is_none(), "the code is shown");
+        h.get_by_label("Technical details").click();
+        h.run();
+        assert!(h.query_by_label(coded).is_some(), "the whole message isn't under Technical details");
+    }
+
     fn query_box(h: &egui_kittest::Harness<'static, RustGisApp>) -> String {
         h.get_by_role_and_label(Role::MultilineTextInput, "Where").value().unwrap_or_default()
     }
@@ -1185,6 +1206,12 @@ mod tests {
         let mut h = harness(app);
         finish_query_count(&mut h);
         open_tab(&mut h, "Query");
+        type_query(&mut h, "(1");
+        h.get_by_label("Invalid: The expression is missing a closing parenthesis.");
+        assert!(h.get_by_role_and_label(Role::Button, "Apply").accesskit_node().is_disabled());
+        h.get_by_role_and_label(Role::MultilineTextInput, "Where").click();
+        h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+        h.key_press(egui::Key::Backspace);
         type_query(&mut h, "no_such_field > 1");
         assert!(h.query_by_label_contains("Invalid:").is_some(), "the error is shown");
         h.get_by_role_and_label(Role::Button, "Apply").click();

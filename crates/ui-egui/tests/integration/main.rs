@@ -3,6 +3,7 @@
 mod autosave;
 mod capture_layout;
 mod coordinate_readout;
+mod default_raster_style;
 mod define_projection;
 mod diagnostics;
 mod geolibre_projects;
@@ -20,6 +21,7 @@ mod recent_projects;
 mod reload_data;
 mod repair_source;
 mod shortcut_customization;
+mod snapping_modes_pane;
 mod snapping_point_types;
 mod tool_field_lists;
 mod vertex_drag_ownership;

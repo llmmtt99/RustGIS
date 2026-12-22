@@ -20,7 +20,7 @@ pub use table::{OVER_BUDGET, ParquetTable, TABLE_FORMAT};
 use super::remote::{self, Remote};
 use super::{Batch, FeatureSource, Reproject, Request, Sampler, SourceInfo, clamp_limit};
 use crate::raster::Crs;
-use crate::{DataError, Feature, Field, FieldType, GeometryType, Result, Value, wkb};
+use crate::{DataError, Feature, Field, FieldType, GeometryType, Result, Value, ValueRef, wkb};
 use bytes::Bytes;
 use parquet::basic::{ConvertedType, Encoding, LogicalType, Type as Physical};
 use parquet::column::reader::{ColumnReader, ColumnReaderImpl};
@@ -48,7 +48,7 @@ const MAX_SCAN_BYTES: u64 = if cfg!(target_arch = "wasm32") { 64 << 20 } else { 
 const PEEK_BYTES: usize = 1 << 20;
 
 /// The most paths [`ParquetSource::with_columns`] takes; it says the ones past them left out.
-const MAX_COLUMNS: usize = 64;
+pub const MAX_COLUMNS: usize = 64;
 
 /// What the notice of top-level columns not read as fields says of one, then of several.
 const LEFT_OUT: [&str; 2] = ["of a type MappaGIS has no field for was left out", "of types MappaGIS has no field for were left out"];
@@ -76,11 +76,14 @@ struct Budget<'a> {
     limit: u64,
     group: usize,
     check: Option<&'a dyn Fn(usize) -> Result<()>>,
+    /// The refusal when the read budget, not the decoder's own, set `limit`: a larger budget lets
+    /// the read through, so it says so rather than to rewrite the file.
+    over_read_budget: Option<&'a dyn Fn() -> DataError>,
 }
 
 impl Budget<'_> {
     fn new(limit: u64, group: usize) -> Self {
-        Budget { left: std::cell::Cell::new(limit), limit, group, check: None }
+        Budget { left: std::cell::Cell::new(limit), limit, group, check: None, over_read_budget: None }
     }
 
     /// Takes `bytes` of the budget for a value of `column`, or refuses the group.
@@ -94,9 +97,21 @@ impl Budget<'_> {
         Ok(())
     }
 
+    /// `e`, or the read budget's refusal when the read budget set `limit` and `e` is a refusal by
+    /// it from the column's reader ([`CheckedPages`], [`Pace`]), which has its own message.
+    fn page_refusal(&self, e: DataError) -> DataError {
+        match (self.over_read_budget, &e) {
+            (Some(refusal), DataError::Format(text)) if text.contains("decoded-column budget") => refusal(),
+            _ => e,
+        }
+    }
+
     /// The refusal of a charge of `bytes`. One over the whole limit is not met by smaller row groups
     /// (it is one value), so it says to simplify or split the value instead.
     fn refusal(&self, column: &str, bytes: u64) -> DataError {
+        if let Some(refusal) = self.over_read_budget {
+            return refusal();
+        }
         if bytes > self.limit {
             return DataError::Format(format!(
                 "Parquet: decoding one value in column '{column}' of row group {} needs {bytes} bytes, exceeding the {} byte decoded-column budget; simplify or split the value before writing the file",
@@ -146,11 +161,16 @@ pub struct ParquetSource {
     reproject: Reproject,
     /// The file, when it is read by its web address.
     remote: Option<Arc<Remote>>,
+    /// A conversion's output, whose geometry types its converter already separated.
+    converted: bool,
     /// What opening it said of its geometry column: the first of `info.notes`, of which there are
     /// this many.
     declared_notes: usize,
     /// Every row group meeting a read's extent is read (a catalog's index), never a sample of them.
     exact: bool,
+    /// The `geo` metadata says the rings wind counterclockwise (`orientation`), each polygon on
+    /// their left ([`FeatureSource::polygon_on_left`]).
+    polygon_on_left: bool,
     /// The most rows read from one row group: `MAX_GROUP_ROWS`, lowered by tests.
     group_rows: usize,
     /// Decoded-column budget for an unbounded spatial scan; lowered by tests.
@@ -192,6 +212,7 @@ impl ParquetSource {
         let mut source = crate::provenance::without(|| Self::open_path(path, name))?;
         source.path =
             original.map(|original| Attributed::Original(Arc::new(crate::provenance::snapshot(|| crate::provenance::duckdb(original)).1)));
+        source.converted = true;
         source.attribute();
         source._workspace = workspace;
         Ok(source)
@@ -317,10 +338,62 @@ impl ParquetSource {
         }
     }
 
+    /// The nested columns not read that [`ParquetSource::add_columns`] reads as fields: each list,
+    /// map and struct left out, by its path with its kind (`list`, `map`, `struct`), each followed
+    /// by its own columns when a struct (`names.primary`; a plain one's kind is `value`). One it
+    /// would refuse (holding binary values, the geometry or its bounding box) isn't offered.
+    pub fn nested_columns(&self) -> Vec<(String, String)> {
+        let md = self.reader.metadata();
+        let schema = md.file_metadata().schema_descr();
+        let roots = schema.root_schema().get_fields();
+        // Each leaf column by its path, looked up once for every struct's column.
+        let leaves: std::collections::HashMap<String, usize> =
+            (0..schema.num_columns()).map(|i| (schema.column(i).path().string(), i)).collect();
+        let readable = |path: &str| match nested::Nested::plan(md, path) {
+            Some(Ok(n)) => !n.leaves.contains(&self.geom_col),
+            _ => false,
+        };
+        let mut out = Vec::new();
+        for (name, kind) in self.left_out.iter().filter(|(_, k)| matches!(k.as_str(), "list" | "map" | "struct")) {
+            if readable(name) {
+                out.push((name.clone(), kind.clone()));
+            }
+            let Some(root) = roots.iter().find(|t| t.name() == name).filter(|_| kind == "struct") else { continue };
+            for child in root.get_fields() {
+                let path = format!("{name}.{}", child.name());
+                let leaf = leaves.get(&path).copied();
+                if self.info.fields.iter().any(|f| f.name == path) || leaf.is_some_and(|i| self.covering.is_some_and(|c| c.contains(&i))) {
+                    continue;
+                }
+                let plain = leaf.is_some_and(|i| {
+                    let c = schema.column(i);
+                    c.max_rep_level() == 0 && field_type(&c).is_some()
+                });
+                if plain {
+                    out.push((path, "value".to_string()));
+                } else if readable(&path) {
+                    out.push((path, column_kind(child).to_string()));
+                }
+            }
+        }
+        out
+    }
+
     /// The leaf columns the fields are read from: each field's, and the other leaves of those read
     /// as JSON text.
     fn field_leaves(&self) -> impl Iterator<Item = usize> + '_ {
         self.field_cols.iter().copied().chain(self.nested.iter().flat_map(|(_, n)| n.leaves.clone().skip(1)))
+    }
+
+    /// [`ParquetSource::field_leaves`] of the fields at `fields` alone.
+    fn field_leaves_of<'a>(&'a self, fields: &'a [usize]) -> impl Iterator<Item = usize> + 'a {
+        fields.iter().flat_map(move |&k| match self.nested.iter().find(|(i, _)| *i == k) {
+            Some((_, n)) => n.leaves.clone(),
+            None => {
+                let col = self.field_cols.get(k).copied();
+                col.map_or(0..0, |c| c..c + 1)
+            }
+        })
     }
 
     /// The values of field `k` in the rows `take` marks.
@@ -535,7 +608,9 @@ impl ParquetSource {
         if zm && count != Some(0) {
             info.drop_zm(if all_zm { count } else { None });
         }
-        let untyped = types.is_empty() && !zm;
+        // Types without Z are looked at too, as some writers give them for rows that have it: but not
+        // of a file read by its address, of which nothing is fetched for it.
+        let (untyped, look) = (types.is_empty(), !zm && (types.is_empty() || remote.is_none()));
         let mut src = ParquetSource {
             path: None,
             info,
@@ -549,18 +624,23 @@ impl ParquetSource {
             reproject,
             remote,
             declared_notes: column.notes.iter().count(),
+            polygon_on_left: col_meta
+                .and_then(|c| c.get("orientation"))
+                .and_then(serde_json::Value::as_str)
+                .is_some_and(|o| o.eq_ignore_ascii_case("counterclockwise")),
             exact: false,
             group_rows: MAX_GROUP_ROWS,
             scan_bytes: MAX_SCAN_BYTES,
             decoded_bytes: None,
+            converted: false,
             #[cfg(not(target_arch = "wasm32"))]
             _workspace: None,
         };
-        if untyped {
+        if look {
             match src.peek_zm() {
                 Some(true) => src.info.drop_zm(None),
-                Some(false) => {}
-                None => src.info.notes.push(UNTOLD_ZM),
+                None if untyped => src.info.notes.push(UNTOLD_ZM),
+                Some(false) | None => {}
             }
         }
         if src.info.geometry_type == GeometryType::None {
@@ -762,9 +842,17 @@ impl FeatureSource for ParquetSource {
         &self.info
     }
 
+    fn polygon_on_left(&self) -> bool {
+        self.polygon_on_left
+    }
+
     fn read_columns(&mut self, paths: &[String]) -> bool {
         self.add_columns(&paths.iter().map(String::as_str).collect::<Vec<_>>());
         true
+    }
+
+    fn nested_columns(&self) -> Vec<(String, String)> {
+        ParquetSource::nested_columns(self)
     }
 
     /// From every row group's statistics of the field's column, which the footer holds: no byte of
@@ -836,15 +924,25 @@ impl FeatureSource for ParquetSource {
     }
 
     fn read_complete_extent(&self, req: &Request) -> Result<Batch> {
-        self.read_batch(req, true, true, None)
+        self.read_batch(req, true, true, None, None)
+    }
+
+    /// Hands over the features kept, a row group at a time, once they hold `bytes`.
+    fn visit_complete_extent(
+        &self,
+        req: &Request,
+        bytes: usize,
+        visit: &mut dyn FnMut(Vec<Feature>) -> Result<()>,
+    ) -> Option<Result<Batch>> {
+        Some(self.read_batch(req, true, true, None, Some((bytes, visit))))
     }
 
     fn read_url_area(&self, req: &Request, filter: Option<&super::AreaQuery>) -> Result<Batch> {
-        self.read_batch(req, true, false, filter)
+        self.read_batch(req, true, false, filter, None)
     }
 
     fn read(&self, req: &Request) -> Result<Batch> {
-        self.read_batch(req, false, false, None)
+        self.read_batch(req, false, false, None, None)
     }
 
     fn remote(&self) -> Option<Arc<Remote>> {
@@ -860,6 +958,22 @@ impl FeatureSource for ParquetSource {
         self.visit_file_chunks(extent, bytes, visit)
     }
 
+    fn splits_kinds(&self) -> bool {
+        self.remote.is_none() && !self.converted
+    }
+
+    fn visit_every_kind(
+        &self,
+        check_workspace: &dyn Fn(usize) -> Result<()>,
+        _workspace_left: &dyn Fn() -> usize,
+        split: &super::split::SplitProgress,
+        visit: &mut dyn FnMut(Feature, usize) -> Result<()>,
+    ) -> Option<Result<Batch>> {
+        self.attribute();
+        let rows = super::chunk_memory::ReadRows::Whole { check_workspace, workspace_left: None, visit, split: Some(split) };
+        Some(self.visit_rows(None, rows, None))
+    }
+
     fn visit_whole_rows(
         &self,
         check_workspace: &dyn Fn(usize) -> Result<()>,
@@ -869,7 +983,37 @@ impl FeatureSource for ParquetSource {
             return None;
         }
         self.attribute();
-        Some(self.visit_rows(None, super::chunk_memory::ReadRows::Whole { check_workspace, visit }))
+        Some(self.visit_rows(
+            None,
+            super::chunk_memory::ReadRows::Whole { check_workspace, workspace_left: None, visit, split: None },
+            None,
+        ))
+    }
+
+    /// A file or an upload, as [`FeatureSource::visit_whole_rows`] reads it: a column chunk is
+    /// read by itself, so the fields left out are never read or decoded.
+    fn reads_fields_alone(&self) -> bool {
+        self.remote.is_none()
+    }
+
+    /// Reads only the geometry column and the columns of the fields at `keep`. The geometry is
+    /// decoded only to leave out the rows a whole read can't read, as it does, and isn't kept.
+    fn visit_whole_fields_with_workspace(
+        &self,
+        keep: &[usize],
+        check_workspace: &dyn Fn(usize) -> Result<()>,
+        _workspace_left: &dyn Fn() -> usize,
+        visit: &mut dyn FnMut(Feature, usize) -> Result<()>,
+    ) -> Option<Result<Batch>> {
+        if !self.reads_fields_alone() || keep.iter().any(|&k| k >= self.field_cols.len()) {
+            return None;
+        }
+        self.attribute();
+        Some(self.visit_rows(
+            None,
+            super::chunk_memory::ReadRows::Whole { check_workspace, workspace_left: None, visit, split: None },
+            Some(keep),
+        ))
     }
 }
 
@@ -879,8 +1023,18 @@ impl ParquetSource {
     /// budget before decoding, count rows and check Cancel between them. They decode every selected group's geometry
     /// and fields before sampling matches; a refused view therefore scans the selected file.
     /// Complete extent reads never thin groups or rows. They use the whole-read budget for
-    /// feature storage and check Cancel between groups and rows as in an unbounded scan.
-    fn read_batch(&self, req: &Request, complete_extent: bool, keep_unlocated: bool, filter: Option<&super::AreaQuery>) -> Result<Batch> {
+    /// feature storage and check Cancel between groups and rows as in an unbounded scan. With
+    /// `pieces`, a complete extent read hands the features it keeps to its visitor before the
+    /// next row group once they hold its bytes, and at the end, and returns none: the budget then
+    /// bounds what one piece holds ([`FeatureSource::visit_complete_extent`]).
+    fn read_batch(
+        &self,
+        req: &Request,
+        complete_extent: bool,
+        keep_unlocated: bool,
+        filter: Option<&super::AreaQuery>,
+        mut pieces: Option<(usize, &mut dyn FnMut(Vec<Feature>) -> Result<()>)>,
+    ) -> Result<Batch> {
         self.attribute();
         let decoded = std::cell::LazyCell::new(|| self.decoded_limit());
         let limit = clamp_limit(req.limit);
@@ -891,9 +1045,8 @@ impl ParquetSource {
         }
         let checked = complete_extent || (req.extent.is_some() && native.is_none());
         // What to make smaller: Clip's area (which keeps rows without a location), or the box drawn.
-        let smaller = if keep_unlocated { "clip area" } else { "box" };
-        let area_too_large =
-            || DataError::Format(format!("GeoParquet: the requested area exceeds the read budget; use a smaller {smaller}"));
+        let smaller = if keep_unlocated { super::CLIP_AREA } else { "box" };
+        let area_too_large = || DataError::Format(format!("GeoParquet: {}; use a smaller {smaller}", super::AREA_OVER_BUDGET));
         let feature_budget = std::cell::LazyCell::new(super::read_budget::bytes);
         // Preserve ordinary candidate counts; a refused view needs a geometry scan to count.
         if limit == 0 && req.extent.is_some() && native.is_none() {
@@ -1070,6 +1223,10 @@ impl ParquetSource {
         let (mut unread_dates, mut rounded_dates) = (Vec::new(), Vec::new());
         let mut skipped = 0;
         let mut unlocated = 0usize;
+        // Features that kept only some of their parts: counted in a complete read, which keeps every
+        // one, and by id for a sample, which may leave some out again.
+        let mut part_kept = 0usize;
+        let mut in_part = std::collections::HashSet::new();
         let mut starts = Vec::with_capacity(md.num_row_groups());
         let mut first_row = 0u64;
         // From the declared row counts, not the capped ones, so ids stay put whatever is read.
@@ -1077,9 +1234,12 @@ impl ParquetSource {
             starts.push(first_row);
             first_row = first_row.saturating_add(u64::try_from(md.row_group(g).num_rows()).unwrap_or(0));
         }
+        let piecewise = pieces.is_some() && complete_extent;
         if checked {
-            crate::progress::begin(usize::try_from(matched).unwrap_or(0));
+            let total = usize::try_from(matched).unwrap_or(0);
+            crate::progress::begin(if piecewise { total.saturating_mul(2) } else { total });
         }
+        let mut pending_progress = 0usize;
         // What the features kept hold, across every group: the per-group budget bounds one
         // group's decode, this the rows the sample keeps until the read returns. Charged as rows
         // are kept, and counted again over what the sample still holds when it has thinned (a
@@ -1110,6 +1270,21 @@ impl ParquetSource {
             if checked {
                 crate::progress::check()?;
             }
+            // A piece ends between row groups, its features in the order they were read, at its
+            // bytes or half what the features read may hold (`held_limit`), whichever is less. Row
+            // slots count too, so a Point layer with no attributes still emits pieces.
+            let held_bytes = held.get().saturating_add(sample.items.capacity().saturating_mul(std::mem::size_of::<Feature>()) as u64);
+            if let Some((bytes, visit)) = pieces.as_mut()
+                && complete_extent
+                && !sample.items.is_empty()
+                && held_bytes >= (*bytes as u64).min(held_limit / 2)
+            {
+                visit(std::mem::take(&mut sample.items))?;
+                held.set(0);
+                if checked && pending_progress > 0 {
+                    crate::progress::step(std::mem::take(&mut pending_progress))?;
+                }
+            }
             if !take.iter().any(|&t| t) {
                 continue;
             }
@@ -1117,8 +1292,12 @@ impl ParquetSource {
                 self.check_scan_bytes(md, g, true)?;
             }
             let rg = self.reader.get_row_group(g).map_err(err)?;
-            let budget = Budget::new(if complete_extent { (*decoded).min(*feature_budget / 2) } else { *decoded }, g);
-            let geoms = read_bytes(rg.as_ref(), self.geom_col, take, &budget)?;
+            let by_read_budget = complete_extent && *feature_budget / 2 < *decoded;
+            let mut budget = Budget::new(if by_read_budget { *feature_budget / 2 } else { *decoded }, g);
+            if by_read_budget {
+                budget.over_read_budget = Some(&area_too_large);
+            }
+            let geoms = read_bytes(rg.as_ref(), self.geom_col, take, &budget).map_err(|e| budget.page_refusal(e))?;
             // A catalog's reader gives no notices, so a value dropped from a row is refused.
             if self.exact && geoms.iter().flatten().any(|b| wkb::has_zm(b)) {
                 return Err(DataError::Format(format!("GeoParquet: row group {g} has Z or M values, which MappaGIS doesn't keep")));
@@ -1141,6 +1320,9 @@ impl ParquetSource {
             }
             let base = starts.get(g).copied().unwrap_or(0);
             let wanted = take.iter().filter(|&&t| t).count();
+            let drops = |k: usize, f: &Feature| {
+                f.geometry.as_ref().zip(geoms.get(k).and_then(|b| b.as_deref())).is_some_and(|(g, b)| wkb::drops_members(b, g))
+            };
             if late {
                 // The geometry test and the sampler choose the rows first; only their attributes
                 // are decoded, and so charged.
@@ -1155,7 +1337,8 @@ impl ParquetSource {
                         .saturating_mul(std::mem::size_of::<Value>() + 1)
                         .saturating_add(self.field_cols.len().saturating_mul(std::mem::size_of::<ColumnValues>()));
                     budget.charge(slots, "query attribute storage")?;
-                    let cols = self.field_cols.iter().map(|&c| read_values(rg.as_ref(), c, take, &budget)).collect::<Result<Vec<_>>>()?;
+                    // Each field as a read without a query decodes it: a nested column whole, as JSON text.
+                    let cols = self.fields_values(rg.as_ref(), take, &budget).map_err(|e| budget.page_refusal(e))?;
                     if cols.iter().any(|c| c.values.len() != wanted) {
                         return Err(DataError::Format(format!("GeoParquet: row group {g} has columns shorter than its rows")));
                     }
@@ -1168,6 +1351,9 @@ impl ParquetSource {
                 for (k, (r, _)) in take.iter().enumerate().filter(|(_, t)| **t).enumerate() {
                     if checked {
                         crate::progress::step(1)?;
+                        if piecewise {
+                            pending_progress = pending_progress.saturating_add(1);
+                        }
                     }
                     let area = complete_extent && !keep_unlocated;
                     let geometry = match geoms.get(k).and_then(|b| b.as_deref()) {
@@ -1224,6 +1410,13 @@ impl ParquetSource {
                         }
                     }
                     let before = sample.items.len();
+                    if drops(k, &feature) {
+                        if complete_extent {
+                            part_kept += 1;
+                        } else {
+                            in_part.insert(feature.id);
+                        }
+                    }
                     sample.keep(feature);
                     thinned |= sample.items.len() <= before;
                 }
@@ -1254,7 +1447,10 @@ impl ParquetSource {
                     let held_rows = sample.items.capacity().saturating_mul(std::mem::size_of::<Feature>()) as u64;
                     let reserved = held.get().saturating_add(geometry_bytes).saturating_add(held_rows).saturating_add(slots as u64);
                     let remaining = held_limit.checked_sub(reserved).ok_or_else(area_too_large)?;
-                    budget.charge(slots, "attribute storage").map_err(|_| {
+                    budget.charge(slots, "attribute storage").map_err(|e| {
+                        if by_read_budget {
+                            return e;
+                        }
                         DataError::Format(format!(
                             "GeoParquet: attribute storage exceeds the decoded-column budget in row group {g}; use a smaller {smaller}"
                         ))
@@ -1263,7 +1459,7 @@ impl ParquetSource {
                     // decoded using what earlier groups and fixed storage have left of the cap.
                     budget.left.set(budget.left.get().min(remaining / 2));
                 }
-                let attrs: Vec<ColumnValues> = self.fields_values(rg.as_ref(), &chosen, &budget)?;
+                let attrs: Vec<ColumnValues> = self.fields_values(rg.as_ref(), &chosen, &budget).map_err(|e| budget.page_refusal(e))?;
                 if attrs.iter().any(|a| a.values.len() != mine.len()) {
                     return Err(DataError::Format(format!("GeoParquet: row group {g} has columns shorter than its rows")));
                 }
@@ -1281,7 +1477,7 @@ impl ParquetSource {
                 charge(&sample.items, added, thinned, g)?;
                 continue;
             }
-            let attrs: Vec<ColumnValues> = self.fields_values(rg.as_ref(), take, &budget)?;
+            let attrs: Vec<ColumnValues> = self.fields_values(rg.as_ref(), take, &budget).map_err(|e| budget.page_refusal(e))?;
             // A column shorter than its row group (a truncated or corrupt file) would pair values
             // with the wrong rows: refuse it.
             if geoms.len() != wanted || attrs.iter().any(|a| a.values.len() != wanted) {
@@ -1312,6 +1508,9 @@ impl ParquetSource {
                     attrs.iter().enumerate().map(|(field, col)| col.value(k, field, &mut unread_dates, &mut rounded_dates)).collect();
                 let feature = Feature { id: base.saturating_add(r as u64 + 1), geometry, attrs: values };
                 let (added, before) = (super::memory::feature_bytes(&feature) as u64, sample.items.len());
+                if drops(k, &feature) {
+                    in_part.insert(feature.id);
+                }
                 sample.keep(feature);
                 charge(&sample.items, added, sample.items.len() <= before, g)?;
             }
@@ -1319,17 +1518,22 @@ impl ParquetSource {
         let matched = (if late { sample.seen() } else { matched }).saturating_mul(thinned as u64);
         let mut notes = crate::loss::Notes::default();
         notes.extend(super::unlocated_area_note(unlocated));
-        Ok(Batch {
-            matched,
-            complete: sample.complete() && thinned == 1,
-            skipped,
-            features: sample.items,
-            unread_dates,
-            rounded_dates,
-            null_text: Vec::new(),
-            notes,
-            not_utf8: Vec::new(),
-        })
+        part_kept += sample.items.iter().filter(|f| in_part.contains(&f.id)).count();
+        notes.extend(super::part_kept_note(part_kept));
+        let complete = sample.complete() && thinned == 1;
+        let features = match pieces {
+            Some((_, visit)) if complete_extent => {
+                if !sample.items.is_empty() {
+                    visit(sample.items)?;
+                }
+                if checked && pending_progress > 0 {
+                    crate::progress::step(std::mem::take(&mut pending_progress))?;
+                }
+                Vec::new()
+            }
+            _ => sample.items,
+        };
+        Ok(Batch { matched, complete, skipped, features, unread_dates, rounded_dates, null_text: Vec::new(), notes, not_utf8: Vec::new() })
     }
 
     /// A row group at a time, in file order: the features, ids and skipped rows of a complete
@@ -1341,12 +1545,15 @@ impl ParquetSource {
     fn visit_file_chunks(&self, extent: Option<Extent>, bytes: usize, visit: &mut dyn FnMut(Vec<Feature>) -> Result<()>) -> Result<Batch> {
         self.attribute();
         let chunks = super::chunk_memory::Chunker::new(bytes, visit)?;
-        self.visit_rows(extent, super::chunk_memory::ReadRows::Chunks(chunks))
+        self.visit_rows(extent, super::chunk_memory::ReadRows::Chunks(chunks), None)
     }
 }
 
 impl ParquetSource {
-    fn visit_rows(&self, extent: Option<Extent>, mut sink: super::chunk_memory::ReadRows<'_>) -> Result<Batch> {
+    /// With `only`, the rows hold just the fields at those places (in [`SourceInfo::fields`]) and
+    /// no geometry, and only their columns and the geometry's are read; the same rows are read and
+    /// left out.
+    fn visit_rows(&self, extent: Option<Extent>, mut sink: super::chunk_memory::ReadRows<'_>, only: Option<&[usize]>) -> Result<Batch> {
         let decoded = std::cell::LazyCell::new(|| self.decoded_limit());
         if self.remote.is_some() {
             return Err(DataError::Unsupported("a whole GeoParquet by its web address read a chunk at a time".into()));
@@ -1355,10 +1562,20 @@ impl ParquetSource {
         let md = self.reader.metadata();
         let native = extent.and_then(|e| self.reproject.extent_from_lonlat(&e));
         let mut out = Batch { complete: true, ..Batch::default() };
+        // Features that kept only some of their parts.
+        let mut part_kept = 0usize;
         use crate::columns::CellBytes;
         use crate::memory::allocation_block as block;
 
-        let width = self.field_cols.len();
+        let all: Vec<usize>;
+        let fields = match only {
+            Some(keep) => keep,
+            None => {
+                all = (0..self.field_cols.len()).collect();
+                &all
+            }
+        };
+        let width = fields.len();
         let counts = sink.reserve_counts(width, [&mut out.unread_dates, &mut out.rounded_dates], 0)?;
         let workspace = sink.workspace_check();
 
@@ -1405,7 +1622,7 @@ impl ParquetSource {
                 // buffers, one temporary value array, and the read batch's levels and values.
                 let pages = [self.geom_col]
                     .into_iter()
-                    .chain(self.field_leaves())
+                    .chain(self.field_leaves_of(fields))
                     .filter_map(|i| md.row_group(g).columns().get(i))
                     .map(|col| {
                         let size = |bytes| usize::try_from(bytes).unwrap_or(usize::MAX);
@@ -1456,6 +1673,7 @@ impl ParquetSource {
                                 out.skipped += 1;
                                 continue;
                             };
+                            part_kept += usize::from(geometry.inside && wkb::drops_members(bytes, &geometry.geometry));
                             Some(geometry)
                         }
                         None => None,
@@ -1474,7 +1692,8 @@ impl ParquetSource {
                 // The last row's step passed before it was counted as cancelled; Cancel comes before
                 // attributes whose decoding might be refused.
                 crate::progress::check()?;
-                let attrs: Vec<ColumnValues> = self.fields_values(rg.as_ref(), &chosen, &budget)?;
+                let attrs: Vec<ColumnValues> =
+                    fields.iter().map(|&k| self.field_values(rg.as_ref(), k, &chosen, &budget)).collect::<Result<_>>()?;
                 if attrs.iter().any(|a| a.values.len() != found.len()) {
                     return Err(DataError::Format(format!("GeoParquet: row group {g} has columns shorter than its rows")));
                 }
@@ -1493,7 +1712,7 @@ impl ParquetSource {
             }
             let mut attrs = Vec::new();
             attrs.try_reserve_exact(width).map_err(|_| DataError::Format("not enough memory for the Parquet columns".into()))?;
-            for k in 0..width {
+            for &k in fields {
                 attrs.push(self.field_values(rg.as_ref(), k, &take, &budget)?);
             }
             if geoms.len() != wanted || attrs.iter().any(|a| a.values.len() != wanted) {
@@ -1503,13 +1722,17 @@ impl ParquetSource {
             let slots = block(width.saturating_mul(size_of::<Value>()));
             for (k, (r, _)) in take.iter().enumerate().filter(|(_, t)| **t).enumerate() {
                 crate::progress::step(1)?;
+                // The stored geometry of a feature that kept only some of its parts.
+                let (mut part, mut lossy) = (false, None);
                 let geometry = if let Some(encoded) = geoms.get_mut(k).and_then(Option::take) {
                     if let Some(check) = workspace {
                         check(decoder.saturating_add(wkb::decode_workspace(&encoded)))?;
                         decoder = decoder.saturating_sub(block(encoded.capacity()));
                     }
                     let decoded = wkb::decode(&encoded).and_then(|geom| self.reproject.place(geom, &req));
-                    drop(encoded);
+                    part = decoded.as_ref().is_some_and(|g| wkb::drops_members(&encoded, &g.geometry));
+                    // Kept only for a read that takes the other types too.
+                    lossy = (part && sink.split().is_some()).then_some(encoded);
                     let Some(placed) = decoded else {
                         out.skipped += 1;
                         continue;
@@ -1517,12 +1740,14 @@ impl ParquetSource {
                     if !placed.inside {
                         continue;
                     }
-                    Some(placed.geometry)
+                    // A read of some fields keeps none.
+                    only.is_none().then_some(placed.geometry)
                 } else {
                     None
                 };
                 if let Some(check) = workspace {
-                    check(decoder.saturating_add(slots).saturating_add(geometry.heap_bytes(&block)))?;
+                    let encoded = lossy.as_ref().map_or(0, |b| block(b.capacity()));
+                    check(decoder.saturating_add(encoded).saturating_add(slots).saturating_add(geometry.heap_bytes(&block)))?;
                 }
                 let mut values = Vec::new();
                 values.try_reserve_exact(width).map_err(|_| DataError::Format("not enough memory for a Parquet row".into()))?;
@@ -1534,11 +1759,14 @@ impl ParquetSource {
                     }
                     values.push(cell);
                 }
+                let feature = Feature { id: start.saturating_add(r as u64 + 1), geometry, attrs: values };
                 out.matched += 1;
-                sink.push(Feature { id: start.saturating_add(r as u64 + 1), geometry, attrs: values }, || decoder)?;
+                let decoder = decoder.saturating_add(lossy.as_ref().map_or(0, |b| block(b.capacity())));
+                part_kept += usize::from(super::split::push(&mut sink, feature, part, lossy.as_deref(), decoder)?);
             }
         }
         sink.finish()?;
+        out.notes.extend(super::split::lost_note(&sink, part_kept));
         Ok(out)
     }
 }
@@ -3341,21 +3569,21 @@ pub(crate) fn projjson_refusal(crs: Crs) -> String {
 
 /// An Integer column's value, `None` for one it can't hold: a whole float fits; a fraction, a
 /// float out of range or text that isn't a whole number would lose its value.
-fn int_cell(value: &Value) -> Option<i64> {
+fn int_cell(value: ValueRef<'_>) -> Option<i64> {
     match value {
-        Value::Int(x) => Some(*x),
-        Value::Bool(b) => Some(i64::from(*b)),
-        Value::Float(x) if x.fract() == 0.0 && x.abs() < 9.0e18 => Some(*x as i64),
-        Value::Text(s) => s.trim().parse().ok(),
+        ValueRef::Int(x) => Some(x),
+        ValueRef::Bool(b) => Some(i64::from(b)),
+        ValueRef::Float(x) if x.fract() == 0.0 && x.abs() < 9.0e18 => Some(x as i64),
+        ValueRef::Text(s) => s.trim().parse().ok(),
         _ => None,
     }
 }
 
 /// A Boolean column's value, `None` for one it can't hold (text, a float).
-fn bool_cell(value: &Value) -> Option<bool> {
+fn bool_cell(value: ValueRef<'_>) -> Option<bool> {
     match value {
-        Value::Bool(b) => Some(*b),
-        Value::Int(x) => Some(*x != 0),
+        ValueRef::Bool(b) => Some(b),
+        ValueRef::Int(x) => Some(x != 0),
         _ => None,
     }
 }
@@ -3416,28 +3644,28 @@ impl DateLayout {
 }
 
 /// Values accepted by a native timestamp column; a Date is its unzoned midnight.
-fn datetime_cell(v: &Value) -> Option<crate::DateTime> {
+fn datetime_cell(v: ValueRef<'_>) -> Option<crate::DateTime> {
     match v {
-        Value::DateTime(t) => Some(*t),
-        Value::Date(d) => Some(crate::DateTime::from_date(*d)),
-        Value::Text(s) => crate::DateTime::parse(s),
+        ValueRef::DateTime(t) => Some(t),
+        ValueRef::Date(d) => Some(crate::DateTime::from_date(d)),
+        ValueRef::Text(s) => crate::DateTime::parse(s),
         _ => None,
     }
 }
 
 /// Values accepted by a native date column, without dropping a time or a zone.
-fn date_cell(v: &Value) -> Option<crate::Date> {
+fn date_cell(v: ValueRef<'_>) -> Option<crate::Date> {
     match v {
-        Value::Date(d) => Some(*d),
-        Value::DateTime(t) if t.is_date() => Some(t.date()),
-        Value::Text(s) => crate::DateTime::parse(s).filter(|t| t.is_date()).map(|t| t.date()),
+        ValueRef::Date(d) => Some(d),
+        ValueRef::DateTime(t) if t.is_date() => Some(t.date()),
+        ValueRef::Text(s) => crate::DateTime::parse(s).filter(|t| t.is_date()).map(|t| t.date()),
         _ => None,
     }
 }
 
 /// Whether the GeoParquet writer writes `value` as null in a column of type `ty` although it
 /// isn't null (in a Double column: text that isn't a number, NaN or an infinity).
-fn unfit(ty: FieldType, value: &Value) -> bool {
+fn unfit(ty: FieldType, value: ValueRef<'_>) -> bool {
     !value.is_null()
         && match ty {
             FieldType::Integer => int_cell(value).is_none(),
@@ -3512,6 +3740,10 @@ pub fn values_note(ds: &crate::Dataset, target: &str) -> Option<crate::loss::Not
 /// flag per column without buffering the source. That pass checks Cancel but counts no writes.
 /// Returns the writer, the values each field couldn't hold, and the notes on date-times, which
 /// name no file: the caller says the path.
+///
+/// A large row group's columns are encoded on up to [`crate::threads::max`] threads, and the
+/// group's encoded columns are then held until it is written; on one thread, one at a time.
+/// Cancel is looked at between columns: one column's encoding is a step without a check.
 pub(crate) fn write_features<W: std::io::Write + Send>(
     geometry_type: GeometryType,
     fields: &[Field],
@@ -3519,8 +3751,72 @@ pub(crate) fn write_features<W: std::io::Write + Send>(
     out: W,
     feed: &mut dyn FnMut(&mut dyn FnMut(&[Feature]) -> Result<()>) -> Result<()>,
 ) -> Result<(W, Vec<usize>, Vec<crate::loss::Note>)> {
+    write_features_on(crate::threads::max(), geometry_type, fields, crs, out, feed)
+}
+
+/// [`write_features`] with a large row group's columns encoded on at most `threads` threads.
+fn write_features_on<W: std::io::Write + Send>(
+    threads: usize,
+    geometry_type: GeometryType,
+    fields: &[Field],
+    crs: Crs,
+    out: W,
+    feed: &mut dyn FnMut(&mut dyn FnMut(&[Feature]) -> Result<()>) -> Result<()>,
+) -> Result<(W, Vec<usize>, Vec<crate::loss::Note>)> {
+    write_groups_on(threads, geometry_type, fields, crs, out, &mut |_, add| {
+        feed(&mut |features| features.chunks(WRITE_GROUP_ROWS).try_for_each(|rows| add(&rows)))
+    })
+}
+
+/// [`write_features`] of a layer in memory: each row group's rows are read where the layer keeps
+/// them, and only their geometry is converted ([`crate::io::Placing`]) when the file is in another
+/// system, so neither a group's rows as features nor a converted copy of the layer is made.
+pub(crate) fn write_layer<W: std::io::Write + Send>(
+    ds: &crate::Dataset,
+    crs: Crs,
+    placing: &mut crate::io::Placing<'_>,
+    out: W,
+) -> Result<(W, Vec<usize>, Vec<crate::loss::Note>)> {
+    write_groups_on(crate::threads::max(), ds.geometry_type, &ds.fields, crs, out, &mut |geometry, add| {
+        placing.visit_groups(ds, WRITE_GROUP_ROWS, geometry, add)
+    })
+}
+
+/// The rows of a row group as its columns are encoded from them: features, or a layer's rows
+/// read where it keeps them ([`crate::io::LayerRows`]).
+pub(crate) trait GroupRows: Sync {
+    /// How many rows the group has.
+    fn len(&self) -> usize;
+    /// Row `i`, its values as the file takes them.
+    fn row(&self, i: usize) -> Option<crate::RowRef<'_>>;
+    /// Row `i`'s geometry as the file takes it.
+    fn geometry(&self, i: usize) -> Option<&crate::Geometry> {
+        self.row(i).and_then(crate::RowRef::geometry)
+    }
+}
+
+impl GroupRows for &[Feature] {
+    fn len(&self) -> usize {
+        <[Feature]>::len(self)
+    }
+
+    fn row(&self, i: usize) -> Option<crate::RowRef<'_>> {
+        self.get(i).map(Feature::as_row)
+    }
+}
+
+/// [`write_features_on`], the rows given a row group at a time, each of at most
+/// [`WRITE_GROUP_ROWS`] rows. `feed` is told whether the pass reads the rows' geometry: the pass
+/// that only lays out the date-time columns doesn't, so a feed that converts it needn't.
+fn write_groups_on<W: std::io::Write + Send>(
+    threads: usize,
+    geometry_type: GeometryType,
+    fields: &[Field],
+    crs: Crs,
+    out: W,
+    feed: &mut dyn FnMut(bool, &mut dyn FnMut(&dyn GroupRows) -> Result<()>) -> Result<()>,
+) -> Result<(W, Vec<usize>, Vec<crate::loss::Note>)> {
     use parquet::basic::{Compression, Encoding, Repetition, ZstdLevel};
-    use parquet::data_type::{BoolType, ByteArrayType, DoubleType, Int32Type, Int64Type};
     use parquet::file::metadata::KeyValue;
     use parquet::file::properties::WriterProperties;
     use parquet::file::writer::SerializedFileWriter;
@@ -3528,9 +3824,9 @@ pub(crate) fn write_features<W: std::io::Write + Send>(
 
     let mut layout = DateLayout::default();
     if fields.iter().any(|f| f.ty == FieldType::DateTime) {
-        feed(&mut |rows| {
-            for chunk in rows.chunks(BATCH) {
-                layout.add(fields, chunk.iter().map(crate::Feature::as_row))?;
+        feed(false, &mut |rows| {
+            for start in (0..rows.len()).step_by(BATCH) {
+                layout.add(fields, (start..rows.len().min(start.saturating_add(BATCH))).filter_map(|i| rows.row(i)))?;
             }
             Ok(())
         })?;
@@ -3588,101 +3884,58 @@ pub(crate) fn write_features<W: std::io::Write + Send>(
             props = props.set_column_dictionary_enabled(path.clone(), false).set_column_encoding(path, Encoding::BYTE_STREAM_SPLIT);
         }
     }
-    let mut w = SerializedFileWriter::new(out, schema, Arc::new(props.build())).map_err(err)?;
+    let props = Arc::new(props.build());
+    let leaves = parquet::schema::types::SchemaDescriptor::new(schema.clone());
+    let mut w = SerializedFileWriter::new(out, schema, props.clone()).map_err(err)?;
+    let group = GroupWriter { fields, layout: &layout, has_geom, leaves: &leaves, props: &props };
 
-    /// The row group's next column writer; an error should the schema end first.
-    fn next_column<'a, W: std::io::Write + Send>(
-        rg: &'a mut parquet::file::writer::SerializedRowGroupWriter<'_, W>,
-    ) -> Result<parquet::file::writer::SerializedColumnWriter<'a>> {
-        rg.next_column().map_err(err)?.ok_or_else(|| DataError::Format("GeoParquet: the schema ended early".into()))
-    }
-    /// The present values of an optional column and its definition levels.
-    fn levels<T>(values: impl Iterator<Item = Option<T>>) -> (Vec<T>, Vec<i16>) {
-        let (mut vals, mut defs) = (Vec::new(), Vec::new());
-        for v in values {
-            defs.push(i16::from(v.is_some()));
-            vals.extend(v);
-        }
-        (vals, defs)
-    }
     let mut types: Vec<&'static str> = Vec::new();
     let mut extent = Extent::EMPTY;
     // Per field, the values written as null because its type couldn't hold them.
     let mut unfit_counts = vec![0usize; fields.len()];
-    feed(&mut |features| {
-        for rows in features.chunks(WRITE_GROUP_ROWS) {
-            crate::progress::step(rows.len())?;
-            for g in rows.iter().filter_map(|f| f.geometry.as_ref()) {
-                let t = wkb_type_name(g);
-                if !types.contains(&t) {
-                    types.push(t);
-                }
-                extent = extent.union(&g.extent());
+    feed(true, &mut |rows| {
+        crate::progress::step(rows.len())?;
+        for g in (0..rows.len()).filter_map(|i| rows.geometry(i)) {
+            let t = wkb_type_name(g);
+            if !types.contains(&t) {
+                types.push(t);
             }
-            let mut rg = w.next_row_group().map_err(err)?;
-            if has_geom {
-                let (vals, defs) = levels(rows.iter().map(|f| f.geometry.as_ref().map(|g| ByteArray::from(wkb::encode(g)))));
-                let mut c = next_column(&mut rg)?;
-                c.typed::<ByteArrayType>().write_batch(&vals, Some(&defs), None).map_err(err)?;
-                c.close().map_err(err)?;
-                // A feature's bounding box, `None` without geometry (or with an empty one).
-                let boxes: Vec<Option<Extent>> =
-                    rows.iter().map(|f| f.geometry.as_ref().map(|g| g.extent()).filter(|e| !e.is_empty())).collect();
-                for corner in 0..4 {
-                    let (vals, defs) = levels(boxes.iter().map(|b| {
-                        b.map(|e| match corner {
-                            0 => e.min_x,
-                            1 => e.min_y,
-                            2 => e.max_x,
-                            _ => e.max_y,
-                        })
-                    }));
-                    let mut c = next_column(&mut rg)?;
-                    c.typed::<DoubleType>().write_batch(&vals, Some(&defs), None).map_err(err)?;
-                    c.close().map_err(err)?;
-                }
-            }
-            for (i, f) in fields.iter().enumerate() {
-                let attr = |r: &Feature| r.attrs.get(i).cloned().unwrap_or(Value::Null);
-                // A value the column's type can't hold is written as null, and counted.
-                if let Some(n) = unfit_counts.get_mut(i) {
-                    *n = n.saturating_add(rows.iter().filter(|r| r.attrs.get(i).is_some_and(|v| unfit(f.ty, v))).count());
-                }
-                let mut c = next_column(&mut rg)?;
-                match f.ty {
-                    FieldType::Integer => {
-                        let (v, d) = levels(rows.iter().map(|r| int_cell(&attr(r))));
-                        c.typed::<Int64Type>().write_batch(&v, Some(&d), None).map_err(err)?;
-                    }
-                    FieldType::Double => {
-                        let (v, d) = levels(rows.iter().map(|r| attr(r).as_f64()));
-                        c.typed::<DoubleType>().write_batch(&v, Some(&d), None).map_err(err)?;
-                    }
-                    FieldType::Boolean => {
-                        let (v, d) = levels(rows.iter().map(|r| bool_cell(&attr(r))));
-                        c.typed::<BoolType>().write_batch(&v, Some(&d), None).map_err(err)?;
-                    }
-                    FieldType::Date => {
-                        let (v, d) = levels(rows.iter().map(|r| date_cell(&attr(r)).map(crate::Date::days)));
-                        c.typed::<Int32Type>().write_batch(&v, Some(&d), None).map_err(err)?;
-                    }
-                    FieldType::DateTime if layout.modes.get(i) != Some(&3) => {
-                        let (v, d) = levels(rows.iter().map(|r| datetime_cell(&attr(r)).map(crate::DateTime::micros)));
-                        c.typed::<Int64Type>().write_batch(&v, Some(&d), None).map_err(err)?;
-                    }
-                    FieldType::Text | FieldType::DateTime => {
-                        let (v, d) = levels(rows.iter().map(|r| match attr(r) {
-                            Value::Null => None,
-                            v if unfit(f.ty, &v) => None,
-                            v => Some(ByteArray::from(v.to_string().into_bytes())),
-                        }));
-                        c.typed::<ByteArrayType>().write_batch(&v, Some(&d), None).map_err(err)?;
-                    }
-                }
-                c.close().map_err(err)?;
-            }
-            rg.close().map_err(err)?;
+            extent = extent.union(&g.extent());
         }
+        // A large group's columns are encoded apart on several threads and spliced into the file
+        // in schema order: the same bytes whichever thread encoded them. On one thread each is
+        // written before the next is encoded, so only one is held, and an output with a limit
+        // (a browser download) stops at the column that passes it.
+        let parts = group.parts();
+        let at_once = encode_threads(rows, parts.len(), threads);
+        let mut rg = w.next_row_group().map_err(err)?;
+        let mut append = |part: &Part, done: Encoded| -> Result<()> {
+            if let Part::Field(i) = part
+                && let Some(c) = unfit_counts.get_mut(*i)
+            {
+                *c = c.saturating_add(done.unfit);
+            }
+            for (bytes, close) in done.columns {
+                crate::progress::check()?;
+                rg.append_column(&bytes, close).map_err(err)?;
+            }
+            Ok(())
+        };
+        if at_once <= 1 {
+            for part in &parts {
+                crate::progress::check()?;
+                append(part, group.encode(*part, rows)?)?;
+            }
+        } else {
+            let encoded = on_threads(parts.len(), at_once, &|k| match parts.get(k) {
+                Some(part) => group.encode(*part, rows),
+                None => Err(DataError::Format("GeoParquet: a column part out of range".into())),
+            })?;
+            for (part, done) in parts.iter().zip(encoded) {
+                append(part, done)?;
+            }
+        }
+        rg.close().map_err(err)?;
         Ok(())
     })?;
     // A run cancelled during the last row group gets no footer either.
@@ -3711,6 +3964,247 @@ pub(crate) fn write_features<W: std::io::Write + Send>(
     Ok((w.into_inner().map_err(err)?, unfit_counts, layout.notes(fields, "")))
 }
 
+/// One part of a row group's columns, encoded on its own: the geometry, its four box corners, or
+/// a field.
+#[derive(Clone, Copy)]
+enum Part {
+    Geometry,
+    Corners,
+    Field(usize),
+}
+
+/// A part encoded: its column chunks in schema order, as Parquet bytes with what closing each
+/// column gave, and the values written as null because a field's type couldn't hold them.
+struct Encoded {
+    columns: Vec<(Bytes, parquet::column::writer::ColumnCloseResult)>,
+    unfit: usize,
+}
+
+/// What encoding a row group's columns needs: the schema's leaves and the writer's settings.
+struct GroupWriter<'a> {
+    fields: &'a [Field],
+    layout: &'a DateLayout,
+    has_geom: bool,
+    leaves: &'a parquet::schema::types::SchemaDescriptor,
+    props: &'a parquet::file::properties::WriterPropertiesPtr,
+}
+
+/// Cells (rows × columns) in a row group below which its columns are encoded on one thread.
+const PARALLEL_CELLS: usize = 1 << 18;
+/// Bytes a row takes in a thread's buffers for a column, beside its text: the value, its
+/// definition level and the encoder's share.
+const COLUMN_ROW_BYTES: usize = 128;
+
+impl GroupWriter<'_> {
+    /// The group's parts, in schema order.
+    fn parts(&self) -> Vec<Part> {
+        let geometry = if self.has_geom { vec![Part::Geometry, Part::Corners] } else { Vec::new() };
+        geometry.into_iter().chain((0..self.fields.len()).map(Part::Field)).collect()
+    }
+
+    /// The leaf column at `k` in the schema.
+    fn leaf(&self, k: usize) -> Result<ColumnDescPtr> {
+        (k < self.leaves.num_columns())
+            .then(|| self.leaves.column(k))
+            .ok_or_else(|| DataError::Format("GeoParquet: the schema ended early".into()))
+    }
+
+    /// Encodes `part` of the group `rows`.
+    fn encode(&self, part: Part, rows: &dyn GroupRows) -> Result<Encoded> {
+        use parquet::data_type::{BoolType, ByteArrayType, DoubleType, Int32Type, Int64Type};
+        /// The present values of an optional column and its definition levels.
+        fn levels<T>(values: impl Iterator<Item = Option<T>>) -> (Vec<T>, Vec<i16>) {
+            let (mut vals, mut defs) = (Vec::new(), Vec::new());
+            for v in values {
+                defs.push(i16::from(v.is_some()));
+                vals.extend(v);
+            }
+            (vals, defs)
+        }
+        let first_field = if self.has_geom { 5 } else { 0 };
+        match part {
+            Part::Geometry => {
+                let (vals, defs) = levels((0..rows.len()).map(|i| rows.geometry(i).map(|g| ByteArray::from(wkb::encode(g)))));
+                let column = self.column(0, &mut |c| c.typed::<ByteArrayType>().write_batch(&vals, Some(&defs), None).map(drop))?;
+                Ok(Encoded { columns: vec![column], unfit: 0 })
+            }
+            Part::Corners => {
+                // A feature's bounding box, `None` without geometry (or with an empty one).
+                let boxes: Vec<Option<Extent>> =
+                    (0..rows.len()).map(|i| rows.geometry(i).map(|g| g.extent()).filter(|e| !e.is_empty())).collect();
+                let columns = (0..4)
+                    .map(|corner| {
+                        crate::progress::check()?;
+                        let (vals, defs) = levels(boxes.iter().map(|b| {
+                            b.map(|e| match corner {
+                                0 => e.min_x,
+                                1 => e.min_y,
+                                2 => e.max_x,
+                                _ => e.max_y,
+                            })
+                        }));
+                        self.column(1 + corner, &mut |c| c.typed::<DoubleType>().write_batch(&vals, Some(&defs), None).map(drop))
+                    })
+                    .collect::<Result<Vec<_>>>()?;
+                Ok(Encoded { columns, unfit: 0 })
+            }
+            Part::Field(i) => {
+                let f = self.fields.get(i).ok_or_else(|| DataError::Format("GeoParquet: a field out of range".into()))?;
+                // A value the column's type can't hold is written as null, and counted: the values
+                // that aren't null less those written.
+                let (mut values, mut written) = (0usize, 0usize);
+                let column = self.column(first_field + i, &mut |c| {
+                    written = match f.ty {
+                        FieldType::Integer => {
+                            let (v, d) = levels(cells(rows, i, &mut values).map(int_cell));
+                            c.typed::<Int64Type>().write_batch(&v, Some(&d), None)?;
+                            v.len()
+                        }
+                        FieldType::Double => {
+                            let (v, d) = levels(cells(rows, i, &mut values).map(ValueRef::as_f64));
+                            c.typed::<DoubleType>().write_batch(&v, Some(&d), None)?;
+                            v.len()
+                        }
+                        FieldType::Boolean => {
+                            let (v, d) = levels(cells(rows, i, &mut values).map(bool_cell));
+                            c.typed::<BoolType>().write_batch(&v, Some(&d), None)?;
+                            v.len()
+                        }
+                        FieldType::Date => {
+                            let (v, d) = levels(cells(rows, i, &mut values).map(|v| date_cell(v).map(crate::Date::days)));
+                            c.typed::<Int32Type>().write_batch(&v, Some(&d), None)?;
+                            v.len()
+                        }
+                        FieldType::DateTime if self.layout.modes.get(i) != Some(&3) => {
+                            let (v, d) = levels(cells(rows, i, &mut values).map(|v| datetime_cell(v).map(crate::DateTime::micros)));
+                            c.typed::<Int64Type>().write_batch(&v, Some(&d), None)?;
+                            v.len()
+                        }
+                        FieldType::Text | FieldType::DateTime => {
+                            let (v, d) = levels(cells(rows, i, &mut values).map(|v| match v {
+                                ValueRef::Null => None,
+                                v if unfit(f.ty, v) => None,
+                                ValueRef::Text(s) => Some(ByteArray::from(s.as_bytes().to_vec())),
+                                v => Some(ByteArray::from(v.to_string().into_bytes())),
+                            }));
+                            c.typed::<ByteArrayType>().write_batch(&v, Some(&d), None)?;
+                            v.len()
+                        }
+                    };
+                    Ok(())
+                })?;
+                Ok(Encoded { columns: vec![column], unfit: values.saturating_sub(written) })
+            }
+        }
+    }
+
+    /// The leaf column at `k` encoded by `write` into a buffer of its own, which the file
+    /// writer splices in as it is.
+    fn column(
+        &self,
+        k: usize,
+        write: &mut dyn FnMut(&mut parquet::file::writer::SerializedColumnWriter<'_>) -> parquet::errors::Result<()>,
+    ) -> Result<(Bytes, parquet::column::writer::ColumnCloseResult)> {
+        use parquet::file::writer::{SerializedColumnWriter, SerializedPageWriter, TrackedWrite};
+        let descr = self.leaf(k)?;
+        let mut sink = TrackedWrite::new(Vec::new());
+        let mut closed = None;
+        {
+            let pages = Box::new(SerializedPageWriter::new(&mut sink));
+            let inner = parquet::column::writer::get_column_writer(descr, self.props.clone(), pages);
+            let mut c = SerializedColumnWriter::new(
+                inner,
+                Some(Box::new(|r| {
+                    closed = Some(r);
+                    Ok(())
+                })),
+            );
+            write(&mut c).map_err(err)?;
+            c.close().map_err(err)?;
+        }
+        let closed = closed.ok_or_else(|| DataError::Format("GeoParquet: a column closed without its metadata".into()))?;
+        Ok((Bytes::from(sink.into_inner().map_err(err)?), closed))
+    }
+}
+
+/// The value of the field at `i` of each of `rows` (null for a row without one), counting in
+/// `values` those that aren't null.
+fn cells<'r>(rows: &'r dyn GroupRows, i: usize, values: &'r mut usize) -> impl Iterator<Item = ValueRef<'r>> + 'r {
+    (0..rows.len()).map(move |r| {
+        let v = rows.row(r).map_or(ValueRef::Null, |row| row.value(i));
+        *values += usize::from(!v.is_null());
+        v
+    })
+}
+
+/// The threads to encode the group `rows` in `parts` parts on: one for a small group and in the
+/// browser, otherwise at most `threads`, one per part, and as many as
+/// [`crate::memory::thread_scratch`] holds a copy of the group's widest text column for.
+fn encode_threads(rows: &dyn GroupRows, parts: usize, threads: usize) -> usize {
+    if cfg!(target_arch = "wasm32") || threads <= 1 || rows.len().saturating_mul(parts) < PARALLEL_CELLS {
+        return 1;
+    }
+    // Each field's text in the group.
+    let mut text = Vec::new();
+    for row in (0..rows.len()).filter_map(|i| rows.row(i)) {
+        for (k, value) in row.values().enumerate() {
+            if k >= text.len() {
+                text.resize(k + 1, 0usize);
+            }
+            if let (ValueRef::Text(s), Some(bytes)) = (value, text.get_mut(k)) {
+                *bytes = bytes.saturating_add(s.len());
+            }
+        }
+    }
+    let widest = text.into_iter().max().unwrap_or(0);
+    let each = rows.len().saturating_mul(COLUMN_ROW_BYTES).saturating_add(widest).max(1);
+    threads.min(parts).min(1 + crate::memory::thread_scratch() / each)
+}
+
+/// `work` on each of `0..n`, on `threads` threads, this one among them, the results in their
+/// order: each takes the next item until none are left, one has failed or the run is cancelled
+/// (the run's probe installed on each), looking at Cancel before each, and once more after they
+/// all finish. A thread the OS refuses leaves its share to the others; one that panics passes its
+/// panic on. The first failure in item order is returned.
+pub(crate) fn on_threads<T: Send>(n: usize, threads: usize, work: &(dyn Fn(usize) -> Result<T> + Sync)) -> Result<Vec<T>> {
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed};
+    let next = AtomicUsize::new(0);
+    let stopped = AtomicBool::new(false);
+    let probe = crate::progress::current();
+    let run = || -> Vec<(usize, Result<T>)> {
+        let _probe = crate::progress::install(probe.clone());
+        let mut done = Vec::new();
+        while !stopped.load(Relaxed) {
+            let k = next.fetch_add(1, Relaxed);
+            if k >= n {
+                break;
+            }
+            let r = crate::progress::check().and_then(|()| work(k));
+            if r.is_err() {
+                stopped.store(true, Relaxed);
+            }
+            done.push((k, r));
+        }
+        done
+    };
+    let mut done = std::thread::scope(|scope| {
+        let others: Vec<_> = (1..threads).filter_map(|_| std::thread::Builder::new().spawn_scoped(scope, run).ok()).collect();
+        let mut done = run();
+        for h in others {
+            match h.join() {
+                Ok(d) => done.extend(d),
+                Err(p) => std::panic::resume_unwind(p),
+            }
+        }
+        done
+    });
+    // A Cancel that came after the last item was taken, which no thread may have seen.
+    crate::progress::check()?;
+    done.sort_unstable_by_key(|(k, _)| *k);
+    let out: Vec<T> = done.into_iter().map(|(_, r)| r).collect::<Result<_>>()?;
+    if out.len() == n { Ok(out) } else { Err(DataError::Format("a part of the file was never encoded".into())) }
+}
+
 /// The rows of a group (ids from `base + 1`, `rows` of them) that the sample still holds, and
 /// where in the sample each one sits. The sample is in id order (groups are read in order and
 /// the sampler keeps order), so the search starts at the group's first possible id and stops at its last.
@@ -3732,6 +4226,49 @@ fn rows_held<T>(items: &[T], id: impl Fn(&T) -> u64, base: u64, rows: usize) -> 
 mod tests {
     use super::*;
     use parquet::column::page::{Page, PageMetadata, PageReader};
+
+    /// A group large enough to be encoded on several threads gives the file one thread writes,
+    /// byte for byte, with the same values counted as written as null, over two groups.
+    #[test]
+    fn columns_encoded_on_several_threads_give_the_same_file() {
+        use crate::{Coord, Geometry};
+        let fields = [
+            Field::new("n", FieldType::Integer),
+            Field::new("x", FieldType::Double),
+            Field::new("name", FieldType::Text),
+            Field::new("open", FieldType::Boolean),
+            Field::new("day", FieldType::Date),
+            Field::new("at", FieldType::DateTime),
+        ];
+        let rows: Vec<Feature> = (0..WRITE_GROUP_ROWS as u64 + 4_000)
+            .map(|id| {
+                let geometry = (id % 7 != 0).then(|| Geometry::Point(Coord::new(id as f64 / 1e3, (id % 97) as f64)));
+                let attrs = vec![
+                    if id % 11 == 0 { Value::Text("many".into()) } else { Value::Int(id as i64 % 1000) },
+                    if id % 13 == 0 { Value::Null } else { Value::Float(id as f64 * 0.25) },
+                    Value::Text(format!("parcel {}", id % 5000)),
+                    if id % 17 == 0 { Value::Text("yes".into()) } else { Value::Bool(id % 2 == 0) },
+                    crate::Date::from_days(18_000 + (id % 400) as i64).map_or(Value::Null, Value::Date),
+                    Value::Text("2024-05-06T07:08:09".into()),
+                ];
+                Feature::new(id + 1, geometry, attrs)
+            })
+            .collect();
+        let write =
+            |threads| write_features_on(threads, GeometryType::Point, &fields, Crs::LonLat, Vec::new(), &mut |add| add(&rows)).unwrap();
+        let first: &[Feature] = &rows[..WRITE_GROUP_ROWS];
+        assert!(encode_threads(&first, 2 + fields.len(), 4) > 1, "the first group is encoded on several threads");
+        let (one, one_unfit, _) = write(1);
+        let expected_unfit: Vec<usize> = [6_322, 0, 0, 4_091, 0, 0].into();
+        assert_eq!(one_unfit, expected_unfit);
+        for threads in [2, 3, 8] {
+            let (many, unfit, _) = write(threads);
+            assert!(many == one, "{threads} threads wrote another file");
+            assert_eq!(unfit, expected_unfit, "{threads} threads");
+        }
+        let back = ParquetSource::open_bytes(one, "points").unwrap();
+        assert_eq!(back.info().count, Some(rows.len() as u64));
+    }
 
     /// An empty line has no location; a one-vertex line has a place but no shape, so it is
     /// unreadable. Both are said in one notice.

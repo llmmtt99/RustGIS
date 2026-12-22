@@ -250,34 +250,67 @@ pub(crate) fn not_utf8_names_note(columns: &[usize], encoding: &str) -> Option<c
 /// (a row the read then leaves out as unreadable is counted too). It doesn't look at Cancel: it is
 /// one pass over a file that is read whole, so of at most [`crate::io::max_bytes`].
 pub(crate) fn not_utf8(dbf: &[u8], encoding: &DbfEncoding) -> (Vec<usize>, Vec<usize>) {
-    let lossy = |text: &[u8]| encoding.malformed(text.split(|b| *b == 0).next().unwrap_or(&[]));
-    let header_len = usize::from(u16::from_le_bytes([dbf.get(8).copied().unwrap_or(0), dbf.get(9).copied().unwrap_or(0)]));
-    let rows = dbf.get(4..8).and_then(|b| <[u8; 4]>::try_from(b).ok()).map_or(0, |b| u32::from_le_bytes(b) as usize);
-    let mut names = Vec::new();
-    // Each column's width, and whether its values are text.
-    let mut columns = Vec::new();
-    for start in (32..header_len.min(dbf.len())).step_by(32) {
-        let Some(d) = dbf.get(start..start + 32).filter(|d| d.first() != Some(&0x0D)) else { break };
-        if d.get(..11).is_some_and(lossy) {
-            names.push(columns.len() + 1);
-        }
-        columns.push((usize::from(d.get(16).copied().unwrap_or(0)), d.get(11) == Some(&b'C')));
+    let mut count = NotUtf8::new(dbf, encoding);
+    for row in dbf.get(count.header_len..).unwrap_or(&[]).chunks_exact(count.row_len).take(count.rows) {
+        count.row(row, encoding);
     }
-    let mut values = vec![0; columns.len()];
-    let row_len = 1 + columns.iter().map(|(len, _)| len).sum::<usize>();
-    for row in dbf.get(header_len..).unwrap_or(&[]).chunks_exact(row_len).take(rows) {
+    count.finish()
+}
+
+/// [`not_utf8`]'s count, a row at a time, for a `.dbf` read as a stream: made from its header, then
+/// given each row of [`NotUtf8::row_len`] bytes from [`NotUtf8::header_len`] on, up to
+/// [`NotUtf8::rows`] of them.
+pub(crate) struct NotUtf8 {
+    pub header_len: usize,
+    pub row_len: usize,
+    pub rows: usize,
+    names: Vec<usize>,
+    /// Each column's width, and whether its values are text.
+    columns: Vec<(usize, bool)>,
+    values: Vec<usize>,
+}
+
+impl NotUtf8 {
+    /// From the start of a `.dbf`, its header at least (as much as the file holds).
+    pub(crate) fn new(head: &[u8], encoding: &DbfEncoding) -> Self {
+        let header_len = usize::from(u16::from_le_bytes([head.get(8).copied().unwrap_or(0), head.get(9).copied().unwrap_or(0)]));
+        let rows = head.get(4..8).and_then(|b| <[u8; 4]>::try_from(b).ok()).map_or(0, |b| u32::from_le_bytes(b) as usize);
+        let mut names = Vec::new();
+        let mut columns = Vec::new();
+        for start in (32..header_len.min(head.len())).step_by(32) {
+            let Some(d) = head.get(start..start + 32).filter(|d| d.first() != Some(&0x0D)) else { break };
+            if d.get(..11).is_some_and(|name| malformed(encoding, name)) {
+                names.push(columns.len() + 1);
+            }
+            columns.push((usize::from(d.get(16).copied().unwrap_or(0)), d.get(11) == Some(&b'C')));
+        }
+        let row_len = 1 + columns.iter().map(|(len, _)| len).sum::<usize>();
+        NotUtf8 { header_len, row_len, rows, names, values: vec![0; columns.len()], columns }
+    }
+
+    /// Counts the text values of one row that aren't valid; a row marked deleted isn't looked at.
+    pub(crate) fn row(&mut self, row: &[u8], encoding: &DbfEncoding) {
         if row.first() == Some(&b'*') {
-            continue;
+            return;
         }
         let mut at = 1;
-        for ((len, text), count) in columns.iter().zip(&mut values) {
-            if *text && row.get(at..at + len).is_some_and(lossy) {
+        for ((len, text), count) in self.columns.iter().zip(&mut self.values) {
+            if *text && row.get(at..at + len).is_some_and(|value| malformed(encoding, value)) {
                 *count += 1;
             }
             at += len;
         }
     }
-    (names, values)
+
+    /// The field names, by column, and each column's count of values.
+    pub(crate) fn finish(self) -> (Vec<usize>, Vec<usize>) {
+        (self.names, self.values)
+    }
+}
+
+/// Whether `text`, up to a NUL, isn't valid in `encoding`.
+fn malformed(encoding: &DbfEncoding, text: &[u8]) -> bool {
+    encoding.malformed(text.split(|b| *b == 0).next().unwrap_or(&[]))
 }
 
 /// Makes a `.dbf` header's last-update date (bytes 1–3: years since 1900, month, day) one `dbase`
@@ -386,6 +419,31 @@ pub(crate) struct RawTable<'a> {
     pub records: Vec<Vec<&'a [u8]>>,
     /// The records marked deleted, which aren't among `records`.
     pub deleted: usize,
+}
+
+/// Scans only the 1-byte deletion flag of each declared record without allocating a [`RawTable`].
+/// Returns `true` when the header is structurally valid and at least one declared record is marked
+/// deleted (`b'*'`).
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn has_deleted_records(dbf: &[u8]) -> bool {
+    let le16 = |at: usize| Some(usize::from(u16::from_le_bytes([*dbf.get(at)?, *dbf.get(at + 1)?])));
+    let Some(count) = dbf.get(4..8).and_then(|b| b.try_into().ok()).and_then(|b| usize::try_from(u32::from_le_bytes(b)).ok()) else {
+        return false;
+    };
+    let (Some(header_len), Some(record_len)) = (le16(8), le16(10)) else {
+        return false;
+    };
+    if record_len == 0 {
+        return false;
+    }
+    let Some(body) = dbf.get(header_len..) else {
+        return false;
+    };
+    let end = count.saturating_mul(record_len);
+    // A truncated body is scanned as far as it goes: a deleted record that starts inside the
+    // available bytes is still deleted even if its body is cut short.
+    let present = body.get(..end.min(body.len())).unwrap_or_default();
+    present.chunks(record_len).any(|record| record.first() == Some(&b'*'))
 }
 
 #[cfg(not(target_arch = "wasm32"))]

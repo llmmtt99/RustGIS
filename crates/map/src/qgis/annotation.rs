@@ -14,11 +14,12 @@
 
 use roxmltree::Node;
 
-use super::{Report, child, color, labels, symbol};
+use super::{NoteKind, Report, child, color, labels, symbol};
 use crate::Rgba;
 use crate::graphics::{self, Graphic};
 use crate::layout::TextAlign;
 use rustgis_data::Geometry;
+use rustgis_data::loss::LossCode;
 use rustgis_geom::Coord;
 
 /// The most items read from one annotation layer.
@@ -39,14 +40,23 @@ pub struct Annotation {
 /// The items of an annotation layer's `<items>`, bottom first. Notes go to `report` under
 /// `layer`.
 pub(super) fn read(node: Node, dir: &str, layer: &str, report: &mut Report) -> Vec<Annotation> {
+    read_capped(node, dir, layer, MAX_ITEMS, report)
+}
+
+fn read_capped(node: Node, dir: &str, layer: &str, max_items: usize, report: &mut Report) -> Vec<Annotation> {
     let Some(items) = child(node, "items") else { return Vec::new() };
     let all: Vec<Node> = items.children().filter(|c| c.has_tag_name("item")).collect();
-    if all.len() > MAX_ITEMS {
-        report.skipped(layer, format!("{} annotations past the first {MAX_ITEMS}", all.len() - MAX_ITEMS));
+    if all.len() > max_items {
+        report.lost(
+            layer,
+            NoteKind::Skipped,
+            LossCode::DroppedOverLimit,
+            format!("{} annotations past the first {max_items}", all.len() - max_items),
+        );
     }
     let mut read = Reading::default();
     let mut drawn: Vec<(f64, Vec<Annotation>)> = Vec::new();
-    for item in all.into_iter().take(MAX_ITEMS) {
+    for item in all.into_iter().take(max_items) {
         if item.attribute("enabled") == Some("0") {
             read.off += 1;
             continue;
@@ -111,6 +121,8 @@ struct Reading {
     plain_symbols: usize,
     /// Markers of other shapes than a circle.
     round_markers: usize,
+    /// Symbols with an arrow line, drawn as their top layers' lines.
+    arrows: usize,
     /// Text settings MappaGIS's text graphics have no place for, by name.
     unread_text: Vec<&'static str>,
 }
@@ -119,6 +131,18 @@ impl Reading {
     fn notes(&self, layer: &str, report: &mut Report) {
         // One or `count` of them, each in its own words.
         let n = |count: usize, one: &str, many: &str| if count == 1 { one.to_string() } else { format!("{count} {many}") };
+        if self.arrows > 0 {
+            report.lost(
+                layer,
+                NoteKind::Approximated,
+                LossCode::ApproximatedArrowLine,
+                n(
+                    self.arrows,
+                    "an annotation's symbol with an arrow line, drawn as one plain line in its top layer's colour and width (an arrow as wide as its body), without heads, outline, offset, dashes, markers or the layers under it",
+                    "annotations' symbols with an arrow line, drawn as one plain line in their top layer's colour and width (an arrow as wide as its body), without heads, outline, offset, dashes, markers or the layers under it",
+                ),
+            );
+        }
         let mut skipped = |text: String| report.skipped(layer, text);
         if self.off > 0 {
             skipped(n(
@@ -323,7 +347,10 @@ fn item_graphics(item: Node, dir: &str, layer: &str, read: &mut Reading, report:
             let mut g = Graphic::new(shape, geometry);
             if let Some(c) = symbol_of(want, report) {
                 let s = c.symbol;
-                read.plain_symbols += usize::from(c.stacked() || c.fills.len() > 1);
+                // A symbol with an arrow line is said once, as one (its note covers the rest).
+                let arrow = c.strokes.iter().any(|s| s.arrow.is_some());
+                read.plain_symbols += usize::from(!arrow && (c.stacked() || c.fills.len() > 1));
+                read.arrows += usize::from(arrow);
                 read.round_markers += usize::from(kind == "marker" && s.marker != crate::Marker::Circle);
                 match kind {
                     "linestring" => {
@@ -717,4 +744,25 @@ fn middle(parts: &[Vec<Coord>]) -> Option<Coord> {
         gone += d;
     }
     part.first().copied().filter(|c| c.x.is_finite() && c.y.is_finite())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Annotations past the cap are left out as a coded `dropped.over-limit` loss; an annotation
+    /// layer within the cap says nothing of it (#4599).
+    #[test]
+    fn annotations_past_the_cap_are_a_coded_loss() {
+        let run = |n: usize, cap: usize| {
+            let items = r#"<item type="marker" x="1" y="2"/>"#.repeat(n);
+            let xml = format!("<maplayer><items>{items}</items></maplayer>");
+            let doc = roxmltree::Document::parse(&xml).unwrap();
+            let mut report = Report::default();
+            let kept = read_capped(doc.root_element(), "", "Annotations", cap, &mut report);
+            (kept.len(), report.notes.into_iter().map(|n| (n.text, n.loss)).collect::<Vec<_>>())
+        };
+        assert_eq!(run(3, 2), (2, vec![("1 annotations past the first 2".to_string(), Some(LossCode::DroppedOverLimit))]));
+        assert_eq!(run(2, 2), (2, vec![]));
+    }
 }

@@ -13,8 +13,32 @@ use serde_json::{Value, json};
 use super::write_notices::Files;
 use crate::{CmdResult, OffTheWindow, Project, Session};
 
+/// Exports whose browser download or desktop-only refusal is tested in the file-command and
+/// sharing suites below (`a_browser_project_save_downloads_the_project`,
+/// `a_browser_file_command_over_the_limit_is_stopped_as_it_is_made`, and the sharing tests),
+/// rather than in the layer/map export table above.
+const TESTED_AS_FILE_COMMANDS: &[&str] = &[
+    "project.save",
+    "project.saveAs",
+    "share.webMap",
+    "share.webLayer",
+    "share.locator",
+    "share.geodataService",
+    "share.webScene",
+    "share.linkChart",
+    "share.saveWebMap",
+    "share.replaceWebLayer",
+    "share.saveWebScene",
+    "share.saveWebLinkChart",
+    "share.upload",
+];
+
+/// The declared background exports these tests list.
 fn declared_exports() -> impl Iterator<Item = &'static str> {
-    crate::cmd::all().into_iter().filter_map(|spec| matches!(spec.off_the_window, OffTheWindow::Export { .. }).then_some(spec.id))
+    crate::cmd::all()
+        .into_iter()
+        .filter_map(|spec| matches!(spec.off_the_window, OffTheWindow::Export { .. }).then_some(spec.id))
+        .filter(|id| !TESTED_AS_FILE_COMMANDS.contains(id))
 }
 
 /// A point layer, a standalone table and a raster, a layout and a report. A field name longer
@@ -217,7 +241,10 @@ const REFUSED: &[(&str, &str, &str)] = &[
     ("offline.package", "site.rgisfield", "use Package for the Field on the ribbon"),
     ("map.exportOrbit", "spin.gif", "the web app can't export an orbit; open the project in the desktop app"),
     ("map.exportBlock", "block.glb", "the web app can't export a block; open the project in the desktop app"),
+    ("animation.export", "a.zip", "exporting animations needs the desktop app"),
     ("source.publish", "unused", "publish from the desktop app"),
+    ("pg.exportLayer", "unused", "PostGIS databases are edited in the desktop app"),
+    ("stac.download", "unused", "download STAC assets in the desktop app"),
     ("share.analyzeGeoLens", "unused", "publishing to GeoLens runs in the desktop app"),
     ("share.publishGeoLens", "unused", "publishing to GeoLens runs in the desktop app"),
 ];

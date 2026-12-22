@@ -549,8 +549,8 @@ fn non_user_scopes_cannot_consume_internal_ran_handoffs() {
     let geojson = br##"{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[0,0]},"properties":{"color":"#ff0000"}}]}"##.to_vec();
     let emb_id = 9101u64;
     let zarr_id = 9102u64;
-    s.downloaded.push((emb_id, geojson));
-    s.downloaded.push((zarr_id, vec![1, 2, 3, 4]));
+    s.downloaded.push((emb_id, geojson.into()));
+    s.downloaded.push((zarr_id, vec![1, 2, 3, 4].into()));
     let trend_id = crate::cmd::cube::land(&mut s, Vec::new(), 4);
     let sql_id = 9103u64;
     let sql_out = rustgis_data::source::duckdb::Output::default();
@@ -581,6 +581,15 @@ fn non_user_scopes_cannot_consume_internal_ran_handoffs() {
     let err = forward(&mut s, plug_id, "cube.trend", trend_p).unwrap_err();
     assert!(err.contains("reserved for the app"), "cube.trend plugin: {err}");
     assert!(s.trend_results.iter().any(|(k, ..)| *k == trend_id), "trend_results entry must remain intact");
+
+    // cube.reduce with "ran" (a summary the web app read, #3883)
+    let reduce_id = crate::cmd::cube::land_for(&mut s, "cube.reduce", Vec::new(), 4);
+    let reduce_p = json!({"ran": reduce_id});
+    let err = s.run_scoped(agent.clone(), &Call::command("cube.reduce", reduce_p.clone())).unwrap_err();
+    assert!(err.contains("reserved for the app"), "cube.reduce agent: {err}");
+    let err = forward(&mut s, plug_id, "cube.reduce", reduce_p).unwrap_err();
+    assert!(err.contains("reserved for the app"), "cube.reduce plugin: {err}");
+    assert!(s.trend_results.iter().any(|(k, ..)| *k == reduce_id), "the summary's entry must remain intact");
 
     // layer.addSql with "ran"
     let sql_p = json!({"sql": "SELECT 1", "ran": sql_id});
@@ -838,4 +847,20 @@ fn web_map_past_the_feature_limit_still_refuses_a_layer_it_cannot_place() {
     assert!(err.contains("Unplaceable"), "{err}");
     assert!(s.notices_since(mark).iter().all(|n| !n.text.contains("feature limit")), "{:?}", s.notices_since(mark));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn file_reach_never_widens_forbidden_and_hold_restricts_it() {
+    use crate::render::rustgis_tiles::{address::Reach, cache};
+
+    let mut s = Session::new(Project::default());
+    let prev = s.receiving(Some(Reach::Forbidden));
+    assert_eq!(s.file_reach(&json!({"path": "/tmp/a.rgis"})), Reach::Forbidden);
+    assert_eq!(s.file_reach(&json!({"text": "{}"})), Reach::Forbidden);
+    s.receiving(prev);
+
+    let url = "http://10.254.253.252/forbidden-hold-regression.tif";
+    let named = crate::received::hold([url], Reach::Forbidden);
+    named.say(&mut s, "test file");
+    assert_eq!(cache::ceiling_for(url), Reach::Public);
 }

@@ -7,13 +7,18 @@ publish = false
 description = "RustGIS command line: run commands and geoprocessing, render maps, inspect data"
 default-run = "mappagis-cli"
 
+[lints]
+workspace = true
+
+# The command line is a library too, so the Python package's `rustgis-mcp` runs the same `mcp`.
+[lib]
+name = "rustgis_cli"
+path = "src/lib.rs"
+
 # Branding: our CLI does not compete for the upstream `rustgis-cli` name on PATH.
 [[bin]]
 name = "mappagis-cli"
-path = "src/main.rs"
-
-[lints]
-workspace = true
+path = "src/bin/rustgis-cli.rs"
 
 [dependencies]
 rustgis-engine = { workspace = true, features = ["geolibre", "pdf"] }

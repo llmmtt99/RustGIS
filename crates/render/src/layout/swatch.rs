@@ -12,11 +12,27 @@ use rustgis_map::layout::LegendPatchShape;
 /// at the legend's edge; right, the gap before its text. Stacked, see-through (`opacity`), grown
 /// with the layer's reference scale at 1:`scale` or reaching past that, it is composited as one and
 /// cut there. A layer's drop shadow and outer glow ([`beneath`]) are cast under any swatch, a
-/// point's too, and it is then cut to its row and that room alike.
+/// point's too, and it is then cut to its row and that room alike. As drawn for the layer's own
+/// shape; a legend draws its rows by [`swatch_as`].
+#[cfg(test)]
 pub(super) fn swatch(
     pm: &mut Canvas,
-    (x, y, w, h): (f32, f32, f32, f32),
+    cell: (f32, f32, f32, f32),
     l: &rustgis_map::Layer,
+    sym: (&rustgis_map::Symbol, &[rustgis_map::LineStroke], &[rustgis_map::fills::FillLayer]),
+    opacity: f32,
+    scale: f64,
+    room: (f32, PatchSize, (f32, f32)),
+) {
+    swatch_as(pm, cell, (l, l.geometry_type()), sym, opacity, scale, room);
+}
+
+/// [`swatch`] drawn as a feature of the shape `gt`, which a legend's own patch can give a line or
+/// polygon layer's row (#3735).
+pub(super) fn swatch_as(
+    pm: &mut Canvas,
+    (x, y, w, h): (f32, f32, f32, f32),
+    (l, gt): (&rustgis_map::Layer, GeometryType),
     (s, strokes, fills): (&rustgis_map::Symbol, &[rustgis_map::LineStroke], &[rustgis_map::fills::FillLayer]),
     opacity: f32,
     scale: f64,
@@ -26,7 +42,6 @@ pub(super) fn swatch(
     if opacity <= 0.0 || opacity.is_nan() {
         return;
     }
-    let gt = l.geometry_type();
     let k = l.size_factor(scale);
     let plain = if gt == GeometryType::Polyline { strokes.is_empty() } else { fills.is_empty() };
     if let Some(b) = beneath(l, opacity) {
@@ -110,6 +125,28 @@ pub(super) fn swatch(
     if capped {
         crate::approximations::marks_capped();
     }
+}
+
+/// What a legend row draws with the legend's own `patch` (#3735): its symbol `s` with the patch's
+/// colours and width, drawn plain (none of its stacked `strokes` or `fills`), as a feature of the
+/// shape the patch gives a line or polygon row, else `gt`. A point stays a point. A line drawn as a
+/// box is clear inside unless the patch gives a fill. Without a patch, all as given.
+pub(super) fn patched<'a>(
+    (s, strokes, fills): (rustgis_map::Symbol, &'a [rustgis_map::LineStroke], &'a [rustgis_map::fills::FillLayer]),
+    patch: Option<rustgis_map::layout::LegendPatch>,
+    gt: GeometryType,
+) -> ((rustgis_map::Symbol, &'a [rustgis_map::LineStroke], &'a [rustgis_map::fills::FillLayer]), GeometryType) {
+    let Some(patch) = patch else { return ((s, strokes, fills), gt) };
+    let mut out = patch.apply(&s);
+    let shown = match (gt, patch.shape) {
+        (GeometryType::Point, _) | (_, None) => gt,
+        (_, Some(rustgis_map::layout::PatchForm::Box)) => GeometryType::Polygon,
+        (_, Some(rustgis_map::layout::PatchForm::Line)) => GeometryType::Polyline,
+    };
+    if gt == GeometryType::Polyline && shown == GeometryType::Polygon && patch.fill.is_none() {
+        out.fill = rustgis_map::Rgba::new(0, 0, 0, 0);
+    }
+    ((out, &[], &[]), shown)
 }
 
 /// The drop shadow and outer glow (#3734) layer `l`'s legend swatches cast at the layer's
@@ -220,6 +257,21 @@ fn stroke_ink(
 ) -> Option<Rect> {
     let (c, w) = st.resolve(s);
     let w = if w.is_finite() { w.max(0.0) } else { 0.0 };
+    if let Some(a) = &st.arrow {
+        // An arrow the map skips (no fill, no outline) puts no ink; markers a file gives the
+        // stroke too put theirs.
+        let line: Vec<(f64, f64)> = pts.iter().map(|&(x, y)| (f64::from(x), f64::from(y))).collect();
+        let arrow = crate::line_arrows::ink(&line, a, w, st.offset, wppp)
+            .filter(|_| crate::line_arrows::shows(a, c, w))
+            .and_then(|e| Rect::from_ltrb(e.min_x as f32, e.min_y as f32, e.max_x as f32, e.max_y as f32));
+        let marks = st.markers.and_then(|_| stroke_ink(pts, path, s, &rustgis_map::LineStroke { arrow: None, ..*st }, wppp));
+        return match (arrow, marks) {
+            (Some(a), Some(m)) => {
+                Rect::from_ltrb(a.left().min(m.left()), a.top().min(m.top()), a.right().max(m.right()), a.bottom().max(m.bottom()))
+            }
+            (a, m) => a.or(m),
+        };
+    }
     if let Some(m) = &st.markers {
         // Marks the map skips (no colour, no outline) put no ink.
         if !crate::line_markers::shows(m, c, w) {
@@ -303,7 +355,8 @@ pub(super) fn shows_ink(
 /// puts ink: a plain one's line stroked as [`flat_swatch`] strokes it (its joins too); a stacked
 /// line's `strokes` the map draws, as it strokes them ([`crate::line_stroke`]), an offset one as
 /// wide as its width and twice its offset, mitred, as its shifted line's corners are
-/// (`offset_polyline`), a marked one as far as [`crate::line_markers::reach`]; a stacked polygon's
+/// (`offset_polyline`), a marked one as far as [`crate::line_markers::reach`], an arrow where it
+/// is drawn ([`crate::line_arrows::ink`]); a stacked polygon's
 /// box and its outline. `None` for no shape. [`swatch`] keeps it within its row and the room its
 /// row leaves empty.
 pub(super) fn swatch_ink(
@@ -324,11 +377,15 @@ pub(super) fn swatch_ink(
     }
     let path = swatch_line_path(cell, across)?;
     let b = path.bounds();
+    let pts = swatch_line(cell, across);
     strokes
         .iter()
         .filter_map(|st| {
             let (c, w) = st.resolve(s);
             let w = if w.is_finite() { w.max(0.0) } else { 0.0 };
+            if st.arrow.is_some() {
+                return stroke_ink(&pts, &path, s, st, wppp);
+            }
             if let Some(m) = &st.markers {
                 // Marks the map skips (no colour, no outline) put no ink.
                 if !crate::line_markers::shows(m, c, w) {
@@ -520,11 +577,7 @@ pub(super) fn stacked_swatch(
             if l.draws_fill_levels() {
                 // Level by level, as the map draws a feature's fills in levels: those at or below
                 // its outline's level, the outline, then those above.
-                let ordered: Vec<(u8, rustgis_map::fills::FillLayer)> = {
-                    let mut v: Vec<_> = fills.iter().enumerate().map(|(i, f)| (f.level_at(i), *f)).collect();
-                    v.sort_by_key(|(lv, _)| *lv);
-                    v
-                };
+                let ordered = rustgis_map::fills::in_levels(fills);
                 let top = ordered.last().map_or(0, |(lv, _)| *lv);
                 let outline = l.fill_outline_level.unwrap_or(top);
                 let none = rustgis_map::Rgba::new(0, 0, 0, 0);
@@ -604,6 +657,19 @@ pub(super) fn composited(
     opacity: f32,
     draw: impl FnOnce(&mut Canvas, (f32, f32)),
 ) -> bool {
+    composited_cut(pm, (x, y, w, h), None, opacity, draw)
+}
+
+/// [`composited`], cut to `cut` (in the canvas's pixels, within the box) rather than to the box
+/// when given: a picture cut to a circle, an ellipse or a rounded rectangle (#5200).
+#[must_use]
+pub(super) fn composited_cut(
+    pm: &mut Canvas,
+    (x, y, w, h): (f32, f32, f32, f32),
+    cut: Option<tiny_skia::Path>,
+    opacity: f32,
+    draw: impl FnOnce(&mut Canvas, (f32, f32)),
+) -> bool {
     // A box wholly off the canvas shows nothing: not drawn, so its marks left out aren't said as if
     // they showed (#4079).
     if x >= pm.width() as f32 || y >= pm.height() as f32 || x + w <= 0.0 || y + h <= 0.0 {
@@ -622,13 +688,14 @@ pub(super) fn composited(
     let Some(r) = Rect::from_xywh(x, y, w, h) else { return true };
     let Some(mut picture) = pm.sub(cw, ch) else { return false };
     draw(&mut picture, (left, top));
+    let path = cut.unwrap_or_else(|| PathBuilder::from_rect(r));
     let clip = if picture.is_recording() {
         // A recording keeps what lies past its picture's edge, so it is cut here, at the box.
-        Some(crate::vector::Clip { path: PathBuilder::from_rect(r), rule: FillRule::Winding, transform: Transform::identity() })
+        Some(crate::vector::Clip { path, rule: FillRule::Winding, transform: Transform::identity() })
     } else {
         // Pixels are cut in the picture, by a mask its size rather than the page's.
         if let Some(mut m) = Mask::new(cw, ch) {
-            m.fill_path(&PathBuilder::from_rect(r), FillRule::Winding, true, Transform::from_translate(-left, -top));
+            m.fill_path(&path, FillRule::Winding, true, Transform::from_translate(-left, -top));
             picture.pixels().apply_mask(&m);
         }
         None
@@ -666,7 +733,7 @@ mod tests {
         };
         let none = Vec::<String>::new();
         assert_eq!(said(1_000.0, 1.0, (10.0, 10.0)), none);
-        let capped = "Lines outside any layer: 1 line(s) have more marks than are drawn, as a stroke draws at most 20,000 marks on a line, those past the map's edge for a drop shadow or outer glow included; zooming in, or a longer interval between marks placed at an interval, may draw them all";
+        let capped = "Lines outside any layer: 1 line(s) have more marks or arrows than are drawn, as a stroke draws at most 20,000 of them on a line (fewer arrows along huge curves), those past the map's edge for a drop shadow or outer glow included; zooming in, or a longer interval between marks placed at an interval, may draw them all";
         assert_eq!(said(100_000.0, 1.0, (10.0, 10.0)), vec![capped.to_string()]);
         assert_eq!(said(100_000.0, 0.0, (10.0, 10.0)), none);
         // Past the left edge, about 27,000 of its marks still on the canvas: said. Past the right

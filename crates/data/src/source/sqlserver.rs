@@ -1280,11 +1280,13 @@ impl SqlServerSource {
     /// and the fields, in the order of the select, with the geometry's box in longitude/latitude
     /// (`None` for one with no place there, [`Reproject::read`]). `None` without an id or a
     /// geometry MappaGIS reads. A value of a date field that isn't a date MappaGIS holds is null, counted in `unread` ([`Batch::unread_dates`]).
-    fn row_feature(&self, r: &Row, unread: &mut Vec<usize>) -> Option<(Feature, Option<Extent>)> {
+    /// Last, whether the geometry kept only some of its parts ([`wkb::decode_parts`]).
+    fn row_feature(&self, r: &Row, unread: &mut Vec<usize>) -> Option<(Feature, Option<Extent>, bool)> {
         let id = id_of(at(r, 0))?;
-        let super::Placed { geometry, lonlat } = self.reproject.read(wkb::decode(bytes_of(at(r, 1))?)?)?;
+        let (geometry, part) = wkb::decode_parts(bytes_of(at(r, 1))?)?;
+        let super::Placed { geometry, lonlat } = self.reproject.read(geometry)?;
         let attrs = self.info.fields.iter().enumerate().map(|(k, f)| attr_of(f.ty, at(r, k + 2), unread, k)).collect();
-        Some((Feature { id, geometry: Some(geometry), attrs }, lonlat))
+        Some((Feature { id, geometry: Some(geometry), attrs }, lonlat, part))
     }
 
     /// Reads what a request asks for, each statement timing out after `timeout` seconds (else the
@@ -1335,32 +1337,29 @@ impl SqlServerSource {
             (matched, query(&sql)?)
         };
         out.matched = matched;
+        let mut part_kept = 0usize;
         for r in &rows {
             // Dates that aren't ones are counted in the rows kept.
             let mut unread = Vec::new();
-            let Some((f, lonlat)) = self.row_feature(r, &mut unread) else {
+            let Some((f, lonlat, part)) = self.row_feature(r, &mut unread) else {
                 out.skipped += 1;
                 continue;
             };
             // Kept as the table holds it, placed in longitude/latitude to compare with the view.
             if Reproject::within(lonlat.as_ref(), req.extent.as_ref()) {
                 super::add_unread_dates(&mut out.unread_dates, &unread);
+                part_kept += usize::from(part);
                 out.features.push(f);
             }
         }
         out.complete = stride(matched, limit) <= 1 && rows.len() as u64 >= matched;
+        out.notes.extend(super::part_kept_note(part_kept));
         Ok(out)
     }
 
-    /// [`FeatureSource::visit_chunks`], failing once the server has sent nothing for `idle`.
-    fn walk_chunks(
-        &self,
-        extent: Option<Extent>,
-        bytes: usize,
-        visit: &mut dyn FnMut(Vec<Feature>) -> Result<()>,
-        idle: Duration,
-    ) -> Result<Batch> {
-        let mut chunks = super::chunk_memory::Chunker::new(bytes, visit)?;
+    /// Walks the table into `sink` (chunks, or a whole read that takes each type of a collection
+    /// as a row), failing once the server has sent nothing for `idle`.
+    fn walk_rows(&self, extent: Option<Extent>, mut sink: super::chunk_memory::ReadRows<'_>, idle: Duration) -> Result<Batch> {
         let req = Request { extent, limit: usize::MAX, own: None };
         let mut out = Batch { complete: true, ..Batch::default() };
         if self.reproject.is_lonlat()
@@ -1385,22 +1384,26 @@ impl SqlServerSource {
         };
         let bound = self.bound();
         let bound: Vec<&str> = bound.iter().map(String::as_str).collect();
+        let mut part_kept = 0usize;
         self.conn.walk(&sql, &bound, idle, |r| {
             out.matched += 1;
+            let body = bytes_of(at(&r, 1));
+            let held = super::split::check_server_wkb(&sink, body)?;
             let mut unread = Vec::new();
             match self.row_feature(&r, &mut unread) {
                 None => out.skipped += 1,
                 // Kept as the table holds it, placed in longitude/latitude to compare with the box.
-                Some((f, lonlat)) => {
+                Some((f, lonlat, part)) => {
                     if Reproject::within(lonlat.as_ref(), req.extent.as_ref()) {
                         super::add_unread_dates(&mut out.unread_dates, &unread);
-                        chunks.push(f)?;
+                        part_kept += usize::from(super::split::push(&mut sink, f, part, body, held)?);
                     }
                 }
             }
             crate::progress::step(1)
         })?;
-        chunks.flush()?;
+        sink.finish()?;
+        out.notes.extend(super::split::lost_note(&sink, part_kept));
         Ok(out)
     }
 }
@@ -1480,6 +1483,11 @@ impl FeatureSource for SqlServerSource {
         &self.info
     }
 
+    /// A `geography` column's polygons lie on the left of their rings, SQL Server's left-hand rule.
+    fn polygon_on_left(&self) -> bool {
+        self.geography
+    }
+
     fn numbers_rows(&self) -> bool {
         self.projection.numbered
     }
@@ -1522,7 +1530,30 @@ impl FeatureSource for SqlServerSource {
     /// stops the statement once it finds it closed. A wait on a lock is bounded by the session's
     /// lock timeout (30 seconds), as for any read.
     fn visit_chunks(&self, extent: Option<Extent>, bytes: usize, visit: &mut dyn FnMut(Vec<Feature>) -> Result<()>) -> Result<Batch> {
-        self.walk_chunks(extent, bytes, visit, WALK_IDLE)
+        let chunks = super::chunk_memory::Chunker::new(bytes, visit)?;
+        self.walk_rows(extent, super::chunk_memory::ReadRows::Chunks(chunks), WALK_IDLE)
+    }
+
+    fn splits_kinds(&self) -> bool {
+        true
+    }
+
+    fn splits_in_one_read(&self) -> bool {
+        true
+    }
+
+    fn visit_every_kind(
+        &self,
+        check_workspace: &dyn Fn(usize) -> Result<()>,
+        workspace_left: &dyn Fn() -> usize,
+        split: &super::split::SplitProgress,
+        visit: &mut dyn FnMut(Feature, usize) -> Result<()>,
+    ) -> Option<Result<Batch>> {
+        Some(self.walk_rows(
+            None,
+            super::chunk_memory::ReadRows::Whole { check_workspace, workspace_left: Some(workspace_left), visit, split: Some(split) },
+            WALK_IDLE,
+        ))
     }
 }
 
@@ -2165,7 +2196,9 @@ mod tests {
         assert!(ended(&mut writer, walker), "session {walker} still waits on the lock");
         // With nothing to cancel it, a walk fails once the server has sent nothing for its bound.
         let walker = spid();
-        let idle = src.walk_chunks(None, 64 * 1024, &mut |_| Ok(()), Duration::from_secs(2));
+        let mut discard = |_| Ok(());
+        let chunks = super::super::chunk_memory::Chunker::new(64 * 1024, &mut discard).unwrap();
+        let idle = src.walk_rows(None, super::super::chunk_memory::ReadRows::Chunks(chunks), Duration::from_secs(2));
         assert!(matches!(&idle, Err(DataError::Format(m)) if m.contains("sent nothing for 2 seconds")), "{idle:?}");
         assert!(ended(&mut writer, walker), "session {walker} still waits on the lock");
         writer.run("ROLLBACK");

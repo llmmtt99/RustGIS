@@ -1965,15 +1965,17 @@ pub fn read(file_name: &str, bytes: &[u8], opts: &Options) -> Result<Vec<(Datase
             // longitude/latitude.
             ds.held_in = *c;
             let (mut lost, mut placed, mut beyond) = (0usize, 0usize, 0usize);
+            let (mut all, generation) = (rustgis_geom::Extent::EMPTY, crate::raster::crs::grid_generation());
             for (f, varying) in ds.features.rows().zip(&flags) {
                 crate::progress::check()?;
                 if let Some(g) = f.geometry() {
-                    match crate::io::places_lonlat_extent(g, t) {
-                        Some(e) => {
-                            placed += 1;
-                            beyond += usize::from(e.beyond_lonlat());
-                        }
-                        None => lost += 1,
+                    let (e, ok) = crate::io::places_lonlat(g, t);
+                    all = all.union(&e);
+                    if ok {
+                        placed += 1;
+                        beyond += usize::from(e.beyond_lonlat());
+                    } else {
+                        lost += 1;
                     }
                     ds.zm_dropped |= *varying;
                     varying_count += usize::from(*varying);
@@ -1985,6 +1987,8 @@ pub fn read(file_name: &str, bytes: &[u8], opts: &Options) -> Result<Vec<(Datase
                 }
             }
             ds.features.retain_rows(|f| f.geometry().is_some());
+            // The rows left out have no geometry, so the box is theirs as well.
+            ds.features.keep_lonlat_extent(*c, generation, all);
             rep.messages.extend(crate::io::kept_unplaced_note("features", lost, placed == 0, *c));
             rep.messages.extend(crate::io::beyond_lonlat_note("features", beyond, *c));
         }
@@ -3345,7 +3349,7 @@ mod tests {
         assert!(rep.messages.iter().any(|m| m.contains("1 3DSOLID")), "{:?}", rep.messages);
         // The missing block and the block inserting itself are left out, counted.
         assert_eq!(rep.skipped, 2, "{:?}", rep.messages);
-        let col = |ds: &Dataset, f: &str, i: usize| ds.value(i, ds.field_index(f).unwrap()).clone();
+        let col = |ds: &Dataset, f: &str, i: usize| ds.value(i, ds.field_index(f).unwrap()).to_value();
         // Tree points: the block's base point (1, 1) placed at the insert, then 10 along the
         // insert's x axis (rotated 90°) for the second column.
         let trees: Vec<Coord> = points
@@ -4239,7 +4243,7 @@ mod tests {
             assert_eq!(ds.geometry_type, GeometryType::Polygon);
             assert_eq!(ds.features.len(), 1);
             if tilted {
-                let Value::Float(z) = ds.value(0, 8) else { panic!("hatch elevation") };
+                let crate::ValueRef::Float(z) = ds.value(0, 8) else { panic!("hatch elevation") };
                 assert!((z - 0.1 / 2.0_f64.sqrt()).abs() < 1e-14);
             } else {
                 assert_eq!(ds.value(0, 8), &Value::Float(0.1));

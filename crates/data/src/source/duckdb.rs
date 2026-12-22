@@ -2,10 +2,12 @@
 //! addresses and the tables of a DuckDB database) and the tables of DuckDB database files, run
 //! through the `duckdb` program when it is installed.
 //!
-//! A query's result is written as GeoParquet in the cache folder, in longitude/latitude, sorted
-//! along a Hilbert curve and with a bounding-box covering, so the GeoParquet provider reads a large
-//! one a view at a time. A result mixing geometry types becomes one file per type. Nothing links to
-//! DuckDB: without the program, queries report how to get it.
+//! A query's result is written as GeoParquet in the cache folder, in longitude/latitude or kept in
+//! its own coordinate system, sorted along a Hilbert curve and with a bounding-box covering, so the
+//! GeoParquet provider reads a large one a view at a time. The system is said both in the `geo`
+//! metadata and on the geometry column's Parquet type (`GEOPARQUET_VERSION 'BOTH'`, DuckDB 1.5),
+//! so readers of either find it. A result mixing geometry types becomes one file per type. Nothing
+//! links to DuckDB: without the program, queries report how to get it.
 //!
 //! The SQL reaches DuckDB only as a string literal handed to its `query()` table function, which
 //! runs a single SELECT: it can't end the statement, run other statements (`COPY`, `ATTACH`,
@@ -18,6 +20,7 @@ pub use super::external::ReloadWorkspace;
 use super::external::{self, TempFile, fnv1a, stamp, touch};
 use crate::secrets::Secret;
 use crate::{DataError, Result};
+use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -48,9 +51,9 @@ const ZM: &str = "__rustgis_zm";
 
 /// What a converted table is written as: raised when that changes (dates as dates in 2, nanosecond
 /// timestamps as timestamps in 3, the rows that lost Z or M values counted in 4, kept in its own
-/// coordinate system in 5), so a table converted before is converted again rather than kept as it
-/// was.
-const CONVERSION: u32 = 5;
+/// coordinate system in 5, that system on the geometry column's Parquet type too in 6), so a table
+/// converted before is converted again rather than kept as it was.
+const CONVERSION: u32 = 6;
 
 /// A database named by commands: DuckDB files, PostgreSQL connections (also queryable through
 /// DuckDB's `postgres` extension), or live-only MySQL, MariaDB and SQL Server connections.
@@ -153,23 +156,104 @@ type Passwords = std::collections::HashMap<String, Entry>;
 
 static PASSWORDS: std::sync::LazyLock<std::sync::Mutex<Passwords>> = std::sync::LazyLock::new(Default::default);
 
-fn lock() -> std::sync::MutexGuard<'static, Passwords> {
-    PASSWORDS.lock().unwrap_or_else(|e| e.into_inner())
+/// A project read's own password cache, shared with the threads it opens databases on.
+type Isolated = std::sync::Arc<std::sync::Mutex<Passwords>>;
+
+thread_local! {
+    static ISOLATED_PASSWORDS: RefCell<Option<Isolated>> = const { RefCell::new(None) };
+}
+
+/// The password cache this thread's connections use, for a thread it starts to use too
+/// ([`PasswordScope::enter`]): a project read's own ([`with_isolated_passwords`]), so a worker
+/// opening its databases never falls back to the session's saved connections' logins.
+#[derive(Clone, Default)]
+pub struct PasswordScope(Option<Isolated>);
+
+/// This thread's password cache, to hand to a thread it starts ([`PasswordScope`]).
+pub fn password_scope() -> PasswordScope {
+    PasswordScope(ISOLATED_PASSWORDS.with(|cache| cache.borrow().clone()))
+}
+
+/// Restores a thread's own password cache when a [`PasswordScope::enter`] ends.
+pub struct EnteredPasswords(Option<Isolated>);
+
+impl Drop for EnteredPasswords {
+    fn drop(&mut self) {
+        ISOLATED_PASSWORDS.with(|cache| *cache.borrow_mut() = self.0.take());
+    }
+}
+
+impl PasswordScope {
+    /// Uses this cache on this thread until the guard goes.
+    pub fn enter(&self) -> EnteredPasswords {
+        EnteredPasswords(ISOLATED_PASSWORDS.with(|cache| cache.replace(self.0.clone())))
+    }
+}
+
+/// Runs a project-file read with a password cache of its own on this thread, holding only the
+/// passwords typed for an address: the open project's saved connections' logins stay its own,
+/// as the project read hasn't landed. Passwords parsed during the read stay local to it.
+/// Database opens started after the project lands choose their logins separately.
+pub fn with_isolated_passwords<T>(read: impl FnOnce() -> T) -> T {
+    let typed: Passwords = with_passwords(|all| {
+        all.iter()
+            .filter(|(_, e)| e.connection_id.is_none())
+            .map(|(dsn, e)| (dsn.clone(), Entry { password: e.password.clone(), connection_id: None }))
+            .collect()
+    });
+    let _restore = PasswordScope(Some(std::sync::Arc::new(std::sync::Mutex::new(typed)))).enter();
+    read()
+}
+
+/// Runs `work` on this thread with a private copy of the current password cache: passwords
+/// remembered during `work` stay available to later queries in the same ordered run (such as
+/// sequential `layer.addSql` steps in a task or script) without mutating global session state
+/// until the commands land (#4846).
+pub fn with_local_passwords<T>(work: impl FnOnce() -> T) -> T {
+    let scoped: Passwords = with_passwords(|all| {
+        all.iter().map(|(k, e)| (k.clone(), Entry { password: e.password.clone(), connection_id: e.connection_id.clone() })).collect()
+    });
+    let _restore = PasswordScope(Some(std::sync::Arc::new(std::sync::Mutex::new(scoped)))).enter();
+    work()
+}
+
+/// Whether this thread currently uses an isolated password cache ([`with_isolated_passwords`],
+/// [`with_local_passwords`], or [`with_given_password`]).
+pub fn has_local_passwords() -> bool {
+    ISOLATED_PASSWORDS.with(|cache| cache.borrow().is_some())
+}
+
+/// Runs `work` on this thread with `password` supplied for `dsn`, without adding it to the
+/// session's global password cache: a background `layer.addSql` read uses the command's password
+/// while leaving global session state unchanged until the command lands (#4846).
+pub fn with_given_password<T>(dsn: &str, password: &str, work: impl FnOnce() -> T) -> T {
+    with_local_passwords(|| {
+        remember_password(dsn, password);
+        work()
+    })
+}
+
+fn with_passwords<T>(use_cache: impl FnOnce(&mut Passwords) -> T) -> T {
+    match ISOLATED_PASSWORDS.with(|cache| cache.borrow().clone()) {
+        Some(isolated) => use_cache(&mut isolated.lock().unwrap_or_else(|e| e.into_inner())),
+        None => use_cache(&mut PASSWORDS.lock().unwrap_or_else(|e| e.into_inner())),
+    }
 }
 
 /// Remembers a connection's password for this session, as typed for its address (the saved
 /// connections' own are activated by [`set_connection_password`]): projects name connections
 /// without them, and libpq's `PGPASSWORD` or `~/.pgpass` serve when it isn't remembered.
 pub fn remember_password(dsn: &str, password: &str) {
-    lock().insert(dsn.to_string(), Entry { password: Secret::new(password), connection_id: None });
+    with_passwords(|all| {
+        all.insert(dsn.to_string(), Entry { password: Secret::new(password), connection_id: None });
+    });
 }
 
 /// Makes saved connection `id`'s password the one connections to `dsn` use (`Some`), replacing
 /// whatever was remembered for the address; or takes away a password a saved connection
 /// activated there, whichever one (`None`), leaving one typed for the address.
 pub fn set_connection_password(dsn: &str, id: &str, password: Option<&str>) {
-    let mut all = lock();
-    match password {
+    with_passwords(|all| match password {
         Some(p) => {
             all.insert(dsn.to_string(), Entry { password: Secret::new(p), connection_id: Some(id.to_string()) });
         }
@@ -178,48 +262,50 @@ pub fn set_connection_password(dsn: &str, id: &str, password: Option<&str>) {
                 all.remove(dsn);
             }
         }
-    }
+    });
 }
 
 /// Whether this driver's exact address slot is currently owned by saved connection `id`.
 /// Unlike runtime selection, this also accounts for a later explicitly typed address password.
 pub fn has_connection_password(dsn: &str, id: &str) -> bool {
-    lock().get(dsn).is_some_and(|entry| entry.connection_id.as_deref() == Some(id))
+    with_passwords(|all| all.get(dsn).is_some_and(|entry| entry.connection_id.as_deref() == Some(id)))
 }
 
 /// Tries an explicitly supplied password, restoring the previous address slot and its ownership
 /// when `refused` classifies the outcome as an authentication refusal. Other failures retain
 /// the new password. Never holds the cache lock during network I/O.
 pub fn try_connection_password<T>(dsn: &str, id: &str, password: &str, run: impl FnOnce() -> T, refused: impl FnOnce(&T) -> bool) -> T {
-    let previous = lock().insert(dsn.to_string(), Entry { password: Secret::new(password), connection_id: Some(id.to_string()) });
+    let previous =
+        with_passwords(|all| all.insert(dsn.to_string(), Entry { password: Secret::new(password), connection_id: Some(id.to_string()) }));
     let result = run();
     if refused(&result) {
-        let mut all = lock();
-        // A concurrent login or Forget supersedes this attempt, even if the server refused it.
-        if all.get(dsn).is_some_and(|entry| entry.connection_id.as_deref() == Some(id) && entry.password.expose() == password) {
-            if let Some(previous) = previous {
-                all.insert(dsn.to_string(), previous);
-            } else {
-                all.remove(dsn);
+        with_passwords(|all| {
+            // A concurrent login or Forget supersedes this attempt, even if the server refused it.
+            if all.get(dsn).is_some_and(|entry| entry.connection_id.as_deref() == Some(id) && entry.password.expose() == password) {
+                if let Some(previous) = previous {
+                    all.insert(dsn.to_string(), previous);
+                } else {
+                    all.remove(dsn);
+                }
             }
-        }
+        });
     }
     result
 }
 
 /// Takes away every password saved connection `id` activated.
 pub fn forget_connection_password(id: &str) {
-    lock().retain(|_, e| e.connection_id.as_deref() != Some(id));
+    with_passwords(|all| all.retain(|_, e| e.connection_id.as_deref() != Some(id)));
 }
 
 /// Takes away every password a saved connection activated, leaving the typed ones.
 pub fn forget_connection_passwords() {
-    lock().retain(|_, e| e.connection_id.is_none());
+    with_passwords(|all| all.retain(|_, e| e.connection_id.is_none()));
 }
 
 /// The password remembered for a connection this session, if any.
 pub(crate) fn remembered_password(dsn: &str) -> Option<String> {
-    lock().get(dsn).map(|e| e.password.expose().to_string())
+    with_passwords(|all| all.get(dsn).map(|e| e.password.expose().to_string()))
 }
 
 /// The password a database client's own environment variable gives for `kind` (`postgres`:
@@ -242,12 +328,12 @@ fn ambient_password_in(kind: &str, get: impl Fn(&str) -> Option<String>) -> Opti
 
 /// Whether a password is remembered for a connection this session, typed or activated.
 pub fn has_password(dsn: &str) -> bool {
-    lock().contains_key(dsn)
+    with_passwords(|all| all.contains_key(dsn))
 }
 
 /// Whether a password typed for this address (not one a saved connection activated) is remembered.
 pub fn has_explicit_password(dsn: &str) -> bool {
-    lock().get(dsn).is_some_and(|e| e.connection_id.is_none())
+    with_passwords(|all| all.get(dsn).is_some_and(|e| e.connection_id.is_none()))
 }
 
 /// The remembered password of a query's database, handed to DuckDB's PostgreSQL client in its
@@ -947,8 +1033,10 @@ fn run_kept_in(dir: &Path, q: &Query<'_>, confined: bool, selected: Option<Famil
     let from = format!("query({})", literal(sql));
 
     // The result's columns, from DuckDB binding the query (not running it).
+    crate::progress::check()?;
     let described =
         fetch(dir, &prelude, q.database, &format!("SELECT column_name, column_type FROM (DESCRIBE FROM {from})"), QUERY_TIMEOUT)?;
+    crate::progress::check()?;
     let columns: Vec<Column> = described
         .as_array()
         .into_iter()
@@ -988,7 +1076,7 @@ fn run_kept_in(dir: &Path, q: &Query<'_>, confined: bool, selected: Option<Famil
     };
     for f in Family::ALL {
         script.push_str(&format!(
-            " COPY (SELECT * EXCLUDE ({DIM}, {ZM}){bbox} FROM r WHERE {DIM} = {} ORDER BY ST_Hilbert({g}, {hilbert})) TO {} (FORMAT parquet, ROW_GROUP_SIZE 16384);",
+            " COPY (SELECT * EXCLUDE ({DIM}, {ZM}){bbox} FROM r WHERE {DIM} = {} ORDER BY ST_Hilbert({g}, {hilbert})) TO {} (FORMAT parquet, ROW_GROUP_SIZE 16384, GEOPARQUET_VERSION 'BOTH');",
             dimension(f),
             literal(&tmp(f).display().to_string())
         ));
@@ -1059,7 +1147,8 @@ fn run_kept_in(dir: &Path, q: &Query<'_>, confined: bool, selected: Option<Famil
         }
     }
     // The parts take their final names; the families not in the result are removed with their
-    // guards.
+    // guards. Check Cancel before publishing so a cancelled run leaves no files behind (#4846).
+    crate::progress::check()?;
     for p in &out.parts {
         let from = tmp(p.family);
         std::fs::rename(&from, &p.path)?;
@@ -1258,6 +1347,32 @@ fn ours(name: &str) -> bool {
 mod tests {
     use super::*;
 
+    #[test]
+    fn a_project_reads_own_passwords_reach_the_threads_it_starts() {
+        // A cache of the test's own, so another test that clears the session's can't clear it.
+        let _own = PasswordScope(Some(Default::default())).enter();
+        let (saved, typed) = ("host=scope-test-saved dbname=a", "host=scope-test-typed dbname=a");
+        set_connection_password(saved, "scope-test", Some("saved"));
+        remember_password(typed, "typed");
+        let seen = with_isolated_passwords(|| {
+            let scope = password_scope();
+            std::thread::scope(|threads| {
+                std::thread::Builder::new()
+                    .spawn_scoped(threads, || {
+                        let _passwords = scope.enter();
+                        (has_password(saved), has_password(typed))
+                    })
+                    .unwrap()
+                    .join()
+                    .unwrap()
+            })
+        });
+        // Outside the read, the session's own cache is back.
+        let after = has_password(saved);
+        assert_eq!(seen, (false, true));
+        assert!(after);
+    }
+
     /// A stand-in `duckdb` that writes its arguments and its standard input to files beside it.
     #[cfg(unix)]
     fn recording_duckdb(dir: &Path) -> PathBuf {
@@ -1407,7 +1522,7 @@ mod tests {
         assert!(!has_password(b));
         assert_eq!(remembered_password(a).as_deref(), Some("explicit"));
         assert_eq!(password(Some(&Database::Postgres(a.into()))).as_deref(), Some("explicit"));
-        lock().remove(a);
+        with_passwords(|all| all.remove(a));
     }
 
     #[test]
@@ -1732,6 +1847,21 @@ mod tests {
         // placed where it is in longitude/latitude…
         let first = |path: &Path| {
             let source = open(path);
+            // Read back with nothing assumed, and the system said on the column's type as well as
+            // in the `geo` metadata.
+            assert!(source.info().notes.is_empty(), "{:?}", source.info().notes);
+            let md = parquet::file::reader::FileReader::metadata(
+                &parquet::file::reader::SerializedFileReader::new(std::fs::File::open(path).unwrap()).unwrap(),
+            )
+            .clone();
+            let column = md.file_metadata().schema_descr().columns().iter().find(|c| c.name() == "g").unwrap().clone();
+            let Some(parquet::basic::LogicalType::Geometry(native)) = column.logical_type_ref() else { panic!("{column:?}") };
+            let geo: serde_json::Value = serde_json::from_str(
+                md.file_metadata().key_value_metadata().unwrap().iter().find(|kv| kv.key == "geo").unwrap().value.as_deref().unwrap(),
+            )
+            .unwrap();
+            let projected = source.coord_crs() != crate::raster::Crs::LonLat;
+            assert_eq!((native.crs.is_some(), geo["columns"]["g"].get("crs").is_some()), (projected, projected), "{native:?} {geo}");
             let batch = source.read(&crate::source::Request { extent: None, limit: 1, own: None }).unwrap();
             let Some(crate::Geometry::Point(c)) = batch.features.into_iter().next().unwrap().geometry else { panic!() };
             (source.coord_crs(), c, source.info().extent)

@@ -13,21 +13,11 @@ use crate::source::external::{self, TempFile, fnv1a, output_with_budget, stamp, 
 use crate::source::gdal::command;
 use crate::{DataError, Result};
 
-/// Raster file types read through GDAL. (Not `.vrt`, which can point GDAL at any file on the
-/// machine, nor `.xyz`, more often a point cloud than a grid.)
-pub const EXTENSIONS: &[&str] = &[
-    "jp2", "j2k", "img", "dem", "nc", "nc4", "hdf", "hdf5", "h5", "he5", "bil", "bsq", "bip", "envi", "grd", "rst", "sdat", "kea", "ers",
-    "ntf", "nitf", "ecw", "sid", "gsb", "bt", "rsw",
-];
+/// Raster file types read through GDAL ([`super::GDAL_RASTER_EXTENSIONS`]).
+pub use super::{GDAL_RASTER_EXTENSIONS as EXTENSIONS, is_gdal_raster_name};
 
 /// Most subdatasets listed from one file.
 const MAX_SUBDATASETS: usize = 256;
-
-/// Whether a file name is a raster read through GDAL.
-pub fn is_gdal_raster_name(name: &str) -> bool {
-    let ext = Path::new(name).extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
-    EXTENSIONS.contains(&ext.as_str())
-}
 
 fn extension(src: &Path) -> String {
     let s = src.to_string_lossy();
@@ -64,7 +54,11 @@ fn drivers(src: &Path) -> Result<&'static [&'static str]> {
         "bt" => &["BT"],
         "rsw" => &["RMF"],
         // Esri File Geodatabase raster datasets (GDAL 3.7+).
-        "gdb" => &["OpenFileGDB"],
+        // GDAL would open the geodatabase's files, and wait on a named pipe among them (#4585).
+        "gdb" => match crate::filegdb::special_file(src) {
+            Some(why) => return Err(DataError::Format(why)),
+            None => &["OpenFileGDB"],
+        },
         _ => return Err(DataError::Unsupported(format!("{}: not a raster type read through GDAL", src.display()))),
     })
 }
@@ -1027,6 +1021,16 @@ mod tests {
     fn every_type_has_its_drivers() {
         assert!(EXTENSIONS.iter().all(|e| drivers(Path::new(&format!("a.{e}"))).is_ok()));
         assert!(drivers(Path::new("a.vrt")).is_err() && drivers(Path::new("a.tif")).is_err());
+        // A geodatabase holding a table file that isn't a regular file isn't given to GDAL, whose
+        // open would wait on a named pipe (#4585).
+        let dir = tempfile::tempdir().unwrap();
+        let gdb = dir.path().join("odd.gdb");
+        std::fs::create_dir_all(gdb.join("a00000004.gdbtablx")).unwrap();
+        let refused = drivers(&gdb).unwrap_err();
+        assert_eq!(refused.to_string(), "its file a00000004.gdbtablx isn't a regular file");
+        assert!(crate::filegdb::refuses(&refused));
+        std::fs::remove_dir(gdb.join("a00000004.gdbtablx")).unwrap();
+        assert!(drivers(&gdb).is_ok());
     }
 
     /// An ER Mapper header opens only its own data beside it: one linking to another file, or

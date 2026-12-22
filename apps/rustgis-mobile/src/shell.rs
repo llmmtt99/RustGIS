@@ -96,6 +96,7 @@ struct Kept {
     open: Option<&'static str>,
     picture: Option<Vec<rustgis_engine::geom::Coord>>,
     layout_picture: bool,
+    layout_picture_for: Option<(u64, u64)>,
 }
 
 impl Kept {
@@ -106,6 +107,7 @@ impl Kept {
             open: ui.pending_open,
             picture: ui.pending_picture.clone(),
             layout_picture: ui.pending_layout_picture,
+            layout_picture_for: ui.pending_layout_picture_for,
         }
     }
 
@@ -116,6 +118,7 @@ impl Kept {
         ui.pending_open = self.open;
         ui.pending_picture = self.picture;
         ui.pending_layout_picture = self.layout_picture;
+        ui.pending_layout_picture_for = self.layout_picture_for;
     }
 }
 
@@ -994,6 +997,32 @@ fn services(settings: bool, secrets: Option<Arc<dyn SecretStore>>) -> rustgis_ui
                 }
             }
         }));
+        let updated_checked = reread.clone();
+        services.update_pref_checked =
+            Some(Box::new(move |key: &str, value: &mut dyn FnMut(Option<&str>) -> Result<Option<String>, ()>| {
+                use rustgis_engine::prefs::Updated;
+                use rustgis_ui_egui::PrefUpdate;
+                let result = rustgis_engine::prefs::update_checked(key, |held| value(held).map_err(|()| Updated::Newer));
+                *updated_checked.lock().unwrap_or_else(|e| e.into_inner()) = None;
+                match result {
+                    Ok(Updated::Saved(set_aside)) => {
+                        settings_saved(Ok(set_aside));
+                        PrefUpdate::Saved
+                    }
+                    Ok(Updated::Unchanged) => PrefUpdate::Unchanged,
+                    Ok(Updated::Busy) => PrefUpdate::Busy,
+                    Ok(Updated::Newer) => {
+                        log::warn!(
+                            "kept stored preference \"{key}\" because it changed concurrently, is unreadable, or is from a newer MappaGIS"
+                        );
+                        PrefUpdate::Refused
+                    }
+                    Err(error) => {
+                        settings_saved(Err(error));
+                        PrefUpdate::Failed
+                    }
+                }
+            }));
         let ready = Arc::new(Mutex::new(Vec::new()));
         let reload = ready.clone();
         services.overtaken_prefs = Some(Box::new(move || std::mem::take(&mut *reload.lock().unwrap_or_else(|e| e.into_inner()))));

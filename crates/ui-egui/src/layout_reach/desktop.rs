@@ -129,10 +129,103 @@ fn surfaces() -> Vec<Surface> {
         let surface = Surface::new(name, vec![("ui.tab", json!({"tab": tab.clone()}))], move |a, _| a.ui.tab == tab);
         all.push(if home { surface.bare() } else { surface.whole() });
     }
+    // View with terrain on and a block cut to a box: the Terrain button's menu (a block's controls), which
+    // the sample's flat map leaves disabled. Over elevation tiles, so no DEM layer is needed.
+    let terrain = json!({"tiles": "https://example.com/{z}/{x}/{y}.png", "exaggeration": 2,
+        "block": {"extent": [-8412303, 692092, -8403954, 697691], "depth": 400}});
+    all.push(
+        Surface::new("ribbon View, terrain block", vec![("ui.tab", json!({"tab": "View"})), ("map.terrain", terrain)], |a, _| {
+            a.ui.tab == "View" && a.session.map().view.terrain.as_ref().is_some_and(|t| t.block.is_some())
+        })
+        .whole()
+        // The terrain command's own notice is not this surface's, but a refused command is: say it, then clear.
+        .then(|app, _| {
+            assert!(!app.session.notices.iter().any(|n| n.error), "the terrain surface's commands were refused");
+            app.session.notices.clear();
+        }),
+    );
     for pane in PANES {
         let commands = pane_command(pane).map(|id| vec![cities.clone(), (id, Value::Null)]).unwrap_or_default();
         all.push(Surface::new(format!("pane {pane:?}"), commands, move |a, _| a.ui.right == Some(pane)));
     }
+    all.push(Surface::new("error toast", vec![], |a, _| !a.map.toasts.is_empty()).then(|app, _| {
+        // Longer than History keeps, for its Copy whole message.
+        let context = "original workspace details ".repeat(100);
+        app.session.notify(format!("[error.memory-budget-exceeded] {TOAST}\n\n{context}"), true);
+    }));
+    // A command's own failure: what it left, and its fix (Select By Attributes…) beside Show in Messages.
+    all.push(
+        Surface::new("failed command toast with its fix", vec![], |a, _| a.map.toasts.iter().any(|toast| toast.failed.is_some())).then(
+            |app, _| {
+                let _ = app.run("select.zoomTo", json!({}));
+            },
+        ),
+    );
+    all.push(
+        Surface::new("Messages, History with a failed command's entry open", vec![("ui.pane.diagnosticLog", Value::Null)], |a, _| {
+            a.ui.right == Some(RightPane::DiagnosticLog)
+                && a.ui.messages_tab == Some(crate::diagnosticlog::Tab::History)
+                && a.session.diagnostics.records().iter().any(|r| r.failed.is_some())
+        })
+        .then(|app, _| {
+            let _ = app.run("select.zoomTo", json!({}));
+            app.map.toasts.clear();
+            app.ui.messages_tab = Some(crate::diagnosticlog::Tab::History);
+            app.ui.history_focus = app.session.notices.iter().rev().find(|n| n.failed().is_some()).and_then(|n| n.record());
+        }),
+    );
+    all.push(
+        Surface::new("Messages, History tab", vec![("ui.pane.diagnosticLog", Value::Null)], |a, _| {
+            a.ui.right == Some(RightPane::DiagnosticLog) && a.ui.messages_tab == Some(crate::diagnosticlog::Tab::History)
+        })
+        .then(|app, _| app.ui.messages_tab = Some(crate::diagnosticlog::Tab::History)),
+    );
+    all.push(
+        Surface::new("Messages, Needs attention tab with a missing source", vec![("ui.pane.diagnosticLog", Value::Null)], |a, _| {
+            a.ui.right == Some(RightPane::DiagnosticLog)
+                && a.ui.messages_tab == Some(crate::diagnosticlog::Tab::NeedsAttention)
+                && rustgis_engine::attention::sources(&a.session.project).count() == 1
+        })
+        .then(|app, _| {
+            app.ui.messages_tab = Some(crate::diagnosticlog::Tab::NeedsAttention);
+            let Some(layer) = app.session.map_mut().layers.first_mut() else { return };
+            let mut source = rustgis_engine::map::source::SourceLayer::default();
+            source.path = Some("missing.geojson".into());
+            source.error = Some("File is missing".into());
+            layer.source = Some(source);
+        }),
+    );
+    // A layer Check Geometry flagged, its features listed with their own buttons and pager.
+    all.push(
+        Surface::new("Messages, Needs attention tab with invalid geometry listed", vec![("ui.pane.diagnosticLog", Value::Null)], |a, _| {
+            a.ui.right == Some(RightPane::DiagnosticLog)
+                && a.ui.messages_tab == Some(crate::diagnosticlog::Tab::NeedsAttention)
+                && rustgis_engine::attention::geometry::rows(&a.session.project, &a.session.geometry_checks, a.session.opened).count() == 1
+        })
+        .then(|app, _| {
+            app.ui.messages_tab = Some(crate::diagnosticlog::Tab::NeedsAttention);
+            let layer = crate::diagnosticlog::flag_invalid_parcels(app, 25);
+            app.ui.resolved_attention.geometry_open.insert(layer);
+        }),
+    );
+    // Excluding: the row's reason field open, some features excluded (Show excluded) and a layer
+    // with exclusions not checked since the project opened.
+    all.push(
+        Surface::new("Messages, Needs attention tab excluding with a reason", vec![("ui.pane.diagnosticLog", Value::Null)], |a, _| {
+            a.ui.right == Some(RightPane::DiagnosticLog)
+                && a.ui.messages_tab == Some(crate::diagnosticlog::Tab::NeedsAttention)
+                && a.ui.resolved_attention.excluding.is_some()
+        })
+        .then(|app, _| {
+            app.ui.messages_tab = Some(crate::diagnosticlog::Tab::NeedsAttention);
+            let layer = crate::diagnosticlog::flag_invalid_parcels(app, 25);
+            crate::diagnosticlog::exclude_some(app, layer, 5);
+            app.ui.resolved_attention.geometry_open.insert(layer);
+            app.ui.resolved_attention.excluded_open = true;
+            app.ui.resolved_attention.excluding =
+                Some(crate::diagnosticlog::Excluding::new(layer, crate::diagnosticlog::ExcludeTarget::Row));
+        }),
+    );
     for tab in ["general", "source", "display", "query", "time"] {
         let topic = crate::layerprops::Topic::parse(tab);
         all.push(Surface::new(
@@ -190,6 +283,22 @@ fn surfaces() -> Vec<Surface> {
             }
         }),
     );
+    // Add Data's question for a GeoParquet with nested columns (#3889): copy or link, and the columns to read.
+    let parquet = "places.parquet";
+    all.push(
+        Surface::new("add data, GeoParquet with nested columns", vec![], move |_, ctx| {
+            ctx.memory(|m| m.area_rect(Id::unique(("choose_layers", parquet))).is_some())
+        })
+        .then(move |app, _| {
+            let columns: Vec<Value> =
+                ["names", "names.primary", "names.common", "categories", "brand", "sources", "addresses", "socials", "websites"]
+                    .iter()
+                    .map(|p| json!({"path": p, "kind": if p.contains('.') { "value" } else { "list" }}))
+                    .collect();
+            let listing = json!({"count": 1, "layers": ["places"], "link": {"linked": true, "copy": true}, "columns": columns});
+            app.ui.choosing.push(crate::layerchooser::Chooser::landed(app.session.opened, parquet, listing));
+        }),
+    );
     let table = ("table.open", json!({"layer": "Cities"}));
     let layout = ("layout.new", json!({"page": "a4", "template": "map"}));
     let designer = ("ui.modelDesigner", Value::Null);
@@ -199,6 +308,7 @@ fn surfaces() -> Vec<Surface> {
     all.push(Surface::new("pane Script, long script", vec![("ui.pane.script", Value::Null)], |a, _| a.ui.right == Some(RightPane::Script)));
     all.push(Surface::new("Script window", vec![("ui.script.window", json!({"detached": true}))], |a, _| a.workflow.script_window.out));
     all.push(Surface::new("table window", vec![table.clone(), ("ui.table.window", json!({"detached": true}))], |a, _| a.table.window.out));
+    all.push(Surface::new("Label Weights window", vec![("ui.labelWeights", Value::Null)], |a, _| a.ui.label_weights));
     // A right pane in a window of its own: the Symbology pane, one of the fullest.
     let symbology_out = ("ui.pane.window", json!({"pane": "Symbology", "detached": true}));
     all.push(Surface::new("Symbology window", vec![cities.clone(), symbology.clone(), symbology_out], |a, _| {
@@ -293,6 +403,37 @@ fn surfaces() -> Vec<Surface> {
     all.push(Surface::new("recovery result", vec![], |app, _| app.autosave.replay_summary.is_some()).then(|app, _| {
         app.autosave.replay_summary = Some("Changes before “Add Feature” are back. Do that step and any after it again.".into());
     }));
+    all.push(Surface::new("confirm georeference", vec![], |app, _| app.workflow.georef_asking()).then(|app, _| {
+        use rustgis_engine::data::raster::{ColorHint, Crs, GeoTransform, Raster};
+        let gt = GeoTransform { origin_x: 0.0, origin_y: 1.0, pixel_width: 0.5, pixel_height: -0.5 };
+        let mut add = |name: &str| {
+            let Ok(r) = Raster::new(name, 2, 2, vec![vec![0.0; 4]], gt, Crs::LonLat, None, ColorHint::Gray, "Float32") else {
+                return None;
+            };
+            Some(app.session.map_mut().add_raster(name, rustgis_engine::map::RasterLayer::from_path(r, "x.tif")))
+        };
+        let (Some(a), Some(b)) = (add("scan A"), add("scan B")) else { return };
+        let _ = app.run_ui("ui.georeference", &json!({"layer": a}));
+        app.workflow.georef.push((true, ["1".into(), "2".into(), "3".into(), "4".into()]));
+        let _ = app.run_ui("ui.georeference", &json!({"layer": b}));
+        // Switch away from Contents and close Workflows behind the modal so layout_reach checks
+        // the modal itself without trying to right-click layer rows blocked by the modal backdrop.
+        app.ui.left = Some(LeftPane::Sources);
+        app.ui.right = None;
+    }));
+    all.push(Surface::new("confirm points system", vec![], |app, _| app.workflow.georef_asking()).then(|app, _| {
+        use rustgis_engine::data::raster::{ColorHint, Crs, GeoTransform, Raster};
+        let gt = GeoTransform { origin_x: 0.0, origin_y: 1.0, pixel_width: 0.5, pixel_height: -0.5 };
+        let Ok(r) = Raster::new("scan A", 2, 2, vec![vec![0.0; 4]], gt, Crs::LonLat, None, ColorHint::Gray, "Float32") else { return };
+        let a = app.session.map_mut().add_raster("scan A", rustgis_engine::map::RasterLayer::from_path(r, "x.tif"));
+        let _ = app.run_ui("ui.georeference", &json!({"layer": a}));
+        // Points typed in the map's system (Web Mercator), then asked for in degrees.
+        app.workflow.transform = "Affine".into();
+        app.workflow.georef.push((true, ["1".into(), "2".into(), "-412305".into(), "4926696".into()]));
+        crate::analysispane::request_points_crs(app, Crs::LonLat);
+        app.ui.left = Some(LeftPane::Sources);
+        app.ui.right = None;
+    }));
     all.push(Surface::new("assistant offer", vec![("ui.pane.assistant", Value::Null)], |a, _| {
         a.ui.right == Some(RightPane::Assistant) && a.connect.detected.as_ref().is_some_and(|names| !names.is_empty())
     }));
@@ -315,6 +456,14 @@ fn surfaces() -> Vec<Surface> {
             a.ui.right == Some(RightPane::Format) && a.layout.selected.is_some()
         })
         .then(select_legend),
+    );
+    // A text with a background and a shadow (#3458), so its Background and Shadow rows are checked.
+    let blank = ("layout.new", json!({"page": "a4", "template": "blank"}));
+    all.push(
+        Surface::new("view layout, shadow format", vec![blank, ("ui.pane.format", Value::Null)], |a, _| {
+            a.ui.right == Some(RightPane::Format) && a.layout.selected.is_some()
+        })
+        .then(select_shadowed_text),
     );
     all.push(Surface::new("view designer", vec![designer.clone()], |a, _| a.mb.shown()));
     all.push(Surface::new("view designer, pane", vec![designer, cities, symbology], move |a, _| a.mb.shown() && with_pane(a)));
@@ -356,11 +505,17 @@ impl Window for Harness<'_> {
     }
 }
 
+/// The error the toast surface shows; its toast is kept while the check probes it.
+const TOAST: &str = "The output grid is too large.";
+
 /// The app's window, keeping what the check reads of each frame.
 fn harness() -> Harness<'static> {
     let mut h: Harness = egui_kittest::Harness::builder().with_size(SIZES[0]).with_step_dt(0.25).build_ui_state(
         |ui, app: &mut RustGisApp| {
             let ctx = ui.ctx().clone();
+            for toast in app.map.toasts.iter_mut().filter(|toast| toast.text == TOAST || toast.failed.is_some()) {
+                toast.at = ctx.input(|i| i.time);
+            }
             app.logic(&ctx);
             app.ui(ui);
             if let Some(review) = ctx.data(|d| d.get_temp::<rustgis_engine::policy::Review>(Id::unique("connected_agent_approval_fixture")))
@@ -386,6 +541,14 @@ fn select_legend(app: &mut RustGisApp, _: &egui::Context) {
     let legend = json!({"kind": "legend", "fit": "adjustColumnsAndSize", "sizes": "nested",
         "wrapWidth": 22.5, "titleBold": false, "layerNameBold": false, "labelBold": false});
     let added = app.run("layout.addElement", legend).expect("a legend is added");
+    app.layout.selected = added["element"].as_u64().map(|id| id as u32);
+}
+
+/// Adds a text with a background and a shadow and selects it, so its Shadow rows are checked
+/// (#3458).
+fn select_shadowed_text(app: &mut RustGisApp, _: &egui::Context) {
+    let text = json!({"kind": "text", "text": "Title", "background": {}, "shadow": {}});
+    let added = app.run("layout.addElement", text).expect("a text is added");
     app.layout.selected = added["element"].as_u64().map(|id| id as u32);
 }
 

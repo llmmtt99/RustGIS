@@ -21,12 +21,50 @@ pub struct Chooser {
     pick: bool,
     /// Copy into the project or link to the file, for a file Add Data can link (`"link"`).
     link: Option<Link>,
+    /// A GeoParquet's nested columns, read as fields only when ticked (`"columns"`, #3889): each
+    /// path with its kind, none ticked at first, as reading them takes memory for every row.
+    columns: Vec<(String, String, bool)>,
     /// The project it was opened for (`Session::opened`): another project opened since drops it,
     /// so its layers never go to the wrong project.
     opened: u64,
+    /// Asked for while a project was being read to open: it is for that project once it opens.
+    #[cfg(not(target_arch = "wasm32"))]
+    follows_open: bool,
     /// Set when it is dropped (answered, cancelled, closed, or its project replaced): the listing
     /// still on its way stops between a GeoPackage's tables.
     stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
+}
+
+#[cfg(test)]
+impl Chooser {
+    /// The file it asks about.
+    pub(crate) fn path(&self) -> &str {
+        &self.path
+    }
+}
+
+#[cfg(test)]
+impl Chooser {
+    /// A chooser whose listing (`listing`) has landed, for the project `opened`, as the layout
+    /// test shows it.
+    pub(crate) fn landed(opened: u64, path: &str, listing: Value) -> Self {
+        let slot: crate::Slot<Result<Value, String>> = crate::Slot::default();
+        *slot.lock().unwrap_or_else(|e| e.into_inner()) = Some(Ok(listing));
+        Chooser {
+            path: path.to_string(),
+            listing: Some(slot),
+            layers: Vec::new(),
+            filter: String::new(),
+            encoding: String::new(),
+            pick: false,
+            link: None,
+            columns: Vec::new(),
+            opened,
+            #[cfg(not(target_arch = "wasm32"))]
+            follows_open: false,
+            stop: Default::default(),
+        }
+    }
 }
 
 impl Drop for Chooser {
@@ -65,7 +103,8 @@ fn links(path: &str) -> bool {
 }
 
 /// Whether a file lists its layers without reading their features, so it can ask which to add:
-/// a File Geodatabase (or one of its tables), a GeoPackage, a DuckDB database or a file GDAL reads.
+/// a File Geodatabase (or one of its tables), a GeoPackage, a DuckDB database, a file GDAL reads,
+/// or an ArcGIS package (unpacked first, the listing's Cancel stopping it).
 /// Files read whole (KML, GPX, zips), those that always hold one layer (GeoParquet, FlatGeobuf,
 /// LAS/LAZ) and those whose "layer" means something else (a DXF's drawing layers, a spreadsheet's
 /// sheet) add as before.
@@ -73,7 +112,12 @@ pub fn lists_layers(path: &str) -> bool {
     if cfg!(target_arch = "wasm32") {
         return false;
     }
-    let lower = path.trim().trim_end_matches(['/', '\\']).to_ascii_lowercase();
+    let trimmed = path.trim().trim_end_matches(['/', '\\']);
+    #[cfg(not(target_arch = "wasm32"))]
+    if rustgis_engine::data::raster::aig::is_grid_path(trimmed) {
+        return false;
+    }
+    let lower = trimmed.to_ascii_lowercase();
     if lower.ends_with(".gdb") || lower.ends_with(".gdbtable") {
         return true;
     }
@@ -84,8 +128,22 @@ pub fn lists_layers(path: &str) -> bool {
             return true;
         }
     }
+    // An ArcGIS package, unpacked to list the datasets it holds (#4159).
+    #[cfg(not(target_arch = "wasm32"))]
+    if is_package(trimmed) {
+        return true;
+    }
     // Of the formats read in place, only a GeoPackage holds several layers.
     lower.ends_with(".gpkg")
+}
+
+/// Whether `path` names an ArcGIS package (#4159), skipping an Arc/Info grid folder named like one (#4633).
+#[cfg(not(target_arch = "wasm32"))]
+pub fn is_package(path: &str) -> bool {
+    let trimmed = path.trim().trim_end_matches(['/', '\\']);
+    let lower = trimmed.to_ascii_lowercase();
+    crate::ESRI_PACKAGE_EXTS.iter().any(|ext| lower.ends_with(&format!(".{ext}")))
+        && !rustgis_engine::data::raster::aig::is_grid_path(trimmed)
 }
 
 /// Adds a file the user dropped, picked or double-clicked: a project opens, and a file with
@@ -115,8 +173,11 @@ pub fn add_file(app: &mut RustGisApp, path: &str) -> Result<Value, String> {
         return add(app, json!({"path": path}));
     }
     let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
-    let slot = list_in_background(path, stop.clone(), |slot, work| crate::work_off_frame("rustgis-list-layers", slot, work));
+    let wake = app.frame_ctx.clone();
+    let slot = list_in_background(path, stop.clone(), wake, |slot, work| crate::work_off_frame("rustgis-list-layers", slot, work));
     let opened = app.session.opened;
+    #[cfg(not(target_arch = "wasm32"))]
+    let follows_open = crate::reading_a_project(app);
     app.ui.choosing.push(Chooser {
         path: path.to_string(),
         listing: Some(slot),
@@ -125,7 +186,10 @@ pub fn add_file(app: &mut RustGisApp, path: &str) -> Result<Value, String> {
         encoding: String::new(),
         pick,
         link: None,
+        columns: Vec::new(),
         opened,
+        #[cfg(not(target_arch = "wasm32"))]
+        follows_open,
         stop,
     });
     Ok(json!({"choosing": path}))
@@ -138,6 +202,7 @@ pub fn add_file(app: &mut RustGisApp, path: &str) -> Result<Value, String> {
 fn list_in_background(
     path: &str,
     stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    wake: Option<egui::Context>,
     start: impl FnOnce(&crate::Slot<Result<Value, String>>, Box<dyn FnOnce() + Send>),
 ) -> crate::Slot<Result<Value, String>> {
     let slot: crate::Slot<Result<Value, String>> = crate::Slot::default();
@@ -148,6 +213,11 @@ fn list_in_background(
         Box::new(move || {
             let result = list_layers(&listed, stop);
             *out.lock().unwrap_or_else(|e| e.into_inner()) = Some(result);
+            // Done, cancelled or failed: the window draws again, so what it says (a folder left
+            // from unpacking a package) is said with the app idle too.
+            if let Some(wake) = wake {
+                wake.request_repaint();
+            }
         }),
     );
     slot
@@ -155,11 +225,24 @@ fn list_in_background(
 
 /// What [`list_in_background`] runs on its thread: `info.fileLayers` with Add Data's question,
 /// which a `stop` already set (or set while it runs) leaves unmade. The listing itself still runs to
-/// the end.
+/// the end, but for a package's, whose unpack and datasets look at it. What it said of the datasets
+/// it left out (a File Geodatabase's past its 512th) is kept in `"leftOutSaid"`, for the app to say
+/// when it offers the rest ([`show`]).
 fn list_layers(path: &str, stop: std::sync::Arc<std::sync::atomic::AtomicBool>) -> Result<Value, String> {
     let _stop = rustgis_engine::data::progress::also_stop_when(stop);
     let mut session = rustgis_engine::Session::new(rustgis_engine::Project::default());
-    session.run("info.fileLayers", &json!({"path": path, "link": true}))
+    // Its notices aren't read: the app says the unpacking folders a package's listing couldn't
+    // remove, cancelled or not (#4159).
+    #[cfg(not(target_arch = "wasm32"))]
+    session.leave_packages_left_behind();
+    let mark = session.notice_mark();
+    let mut listing = session.run("info.fileLayers", &json!({"path": path, "link": true}))?;
+    let over = Some(rustgis_engine::data::loss::LossCode::DroppedOverLimit);
+    let said: Vec<&str> = session.notices_since(mark).iter().filter(|n| n.loss() == over).map(|n| n.text.as_str()).collect();
+    if !said.is_empty() {
+        listing["leftOutSaid"] = json!(said);
+    }
+    Ok(listing)
 }
 
 /// Adds a file, read on a thread of its own when the desktop app reads it so ([`crate::readjob`]).
@@ -170,9 +253,11 @@ pub(crate) fn add(app: &mut RustGisApp, p: Value) -> Result<Value, String> {
     app.run("layer.addData", p)
 }
 
-/// Adds the layers ticked, each by name (a failure is told, by the command, and the rest still
-/// added), or the whole file when none are listed; `linked` as the user answered (#2350).
-fn add_chosen(app: &mut RustGisApp, path: &str, layers: &[String], linked: Option<bool>, encoding: &str) {
+/// The requests that add the layers ticked of `path` (none ticked: the whole file); `linked` as the
+/// user answered (#2350). Each is by name (a failure is told, by the command, and the rest still
+/// added), but for the datasets of a package, two or more of them in one request: its Undo step,
+/// its look through the package and its memory check are one for the selection (#4652).
+fn requests(path: &str, layers: &[String], linked: Option<bool>, encoding: &str, columns: &[String]) -> Vec<Value> {
     let with = |mut p: Value| {
         if let Some(linked) = linked {
             p["stream"] = json!(linked);
@@ -180,16 +265,50 @@ fn add_chosen(app: &mut RustGisApp, path: &str, layers: &[String], linked: Optio
         if !encoding.is_empty() {
             p["encoding"] = json!(encoding);
         }
+        if !columns.is_empty() {
+            p["columns"] = json!(columns);
+        }
         p
     };
-    if layers.is_empty() {
-        let _ = add(app, with(json!({"path": path})));
+    #[cfg(not(target_arch = "wasm32"))]
+    if is_package(path) && layers.len() > 1 {
+        return vec![with(json!({"path": path, "layers": layers}))];
     }
-    // After any file read before them, in turn.
-    for layer in layers {
-        let _ = add(app, with(json!({"path": path, "layer": layer})));
+    if layers.is_empty() {
+        return vec![with(json!({"path": path}))];
+    }
+    layers.iter().map(|layer| with(json!({"path": path, "layer": layer}))).collect()
+}
+
+/// Adds the layers ticked ([`requests`]), after any file read before them, in turn.
+fn add_chosen(app: &mut RustGisApp, path: &str, layers: &[String], linked: Option<bool>, encoding: &str, columns: &[String]) {
+    for p in requests(path, layers, linked, encoding, columns) {
+        let _ = add(app, p);
     }
     app.map.invalidate();
+}
+
+/// The Add Data request for a file whose listing (`listed`) gave one layer, or failed: the whole
+/// file, but a package's one entry of a geodatabase in it by that entry ([`one_class`], #4687),
+/// as the whole geodatabase would be sized, and refused if over the memory budget.
+fn one_layer_request(path: &str, listed: Result<Value, String>) -> Value {
+    match listed.ok().and_then(|v| one_class(path, &v)) {
+        Some(layer) => json!({"path": path, "layer": layer}),
+        None => json!({"path": path}),
+    }
+}
+
+/// The one layer a package's listing gives when its name is under a geodatabase in it
+/// (`p30/a.gdb/roads`: a feature class, a table or a raster), which Add Data takes as `"layer"`.
+fn one_class(path: &str, listing: &Value) -> Option<String> {
+    #[cfg(not(target_arch = "wasm32"))]
+    if is_package(path) && listing["count"].as_u64() == Some(1) {
+        let layer = listing["layers"][0].as_str()?;
+        let lower = layer.to_ascii_lowercase();
+        return lower.find(".gdb/").is_some_and(|at| at + 5 < layer.len()).then(|| layer.to_string());
+    }
+    let _ = (path, listing);
+    None
 }
 
 /// Whether a listing found several layers in the file.
@@ -197,35 +316,88 @@ fn several(listing: &Value) -> bool {
     listing["count"].as_u64().is_some_and(|n| n > 1)
 }
 
+/// The files asked for while a project was read to open, for the project it replaced (`was`): they
+/// are for the project it opened.
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn follow_open(app: &mut RustGisApp, was: u64) {
+    let opened = app.session.opened;
+    for c in app.ui.choosing.iter_mut().filter(|c| c.follows_open && c.opened == was) {
+        c.opened = opened;
+        c.follows_open = false;
+    }
+}
+
+/// The files asked for while a project was read to open that didn't open: dropped (their listings
+/// stopped), as they were for it, not the project still open. How many, for the notice.
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn open_not_landed(app: &mut RustGisApp) -> usize {
+    let before = app.ui.choosing.len();
+    app.ui.choosing.retain(|c| !c.follows_open);
+    before - app.ui.choosing.len()
+}
+
 /// Shows the first file waiting to be chosen from; one that turns out to hold a single layer (or
 /// can't be listed) is added as it would have been.
 pub fn show(app: &mut RustGisApp, ctx: &egui::Context) {
-    // Files chosen from for a project since replaced (new, open, sample) are dropped.
+    // Files chosen from for a project since replaced (new, open, sample) are dropped, and said.
     let opened = app.session.opened;
+    let before = app.ui.choosing.len();
     app.ui.choosing.retain(|c| c.opened == opened);
+    let dropped = before - app.ui.choosing.len();
+    if dropped == 1 {
+        app.session.notify(tl!("A file chosen for a project that was replaced wasn't added: add it again.").to_string(), false);
+    } else if dropped > 1 {
+        let text = crate::i18n::fmt(
+            "{n} files chosen for a project that was replaced weren't added: add them again.",
+            &[("n", &dropped.to_string())],
+        );
+        app.session.notify(text, false);
+    }
+    // One asked for the project open before another started opening waits for the open to end: a
+    // file with one layer would be added to the project that replaces it.
+    #[cfg(not(target_arch = "wasm32"))]
+    let waits = app.ui.choosing.first().is_some_and(|c| !c.follows_open) && crate::reading_a_project(app);
+    #[cfg(target_arch = "wasm32")]
+    let waits = false;
     let Some(c) = app.ui.choosing.first_mut() else { return };
     if let Some(slot) = &c.listing {
-        let landed = slot.lock().unwrap_or_else(|e| e.into_inner()).take();
+        let landed = if waits { None } else { slot.lock().unwrap_or_else(|e| e.into_inner()).take() };
         match landed {
             None => ctx.request_repaint_after(std::time::Duration::from_millis(100)),
             Some(Ok(v)) if (c.pick && several(&v)) || v["link"].is_object() => {
                 if c.pick && several(&v) {
                     c.layers =
                         v["layers"].as_array().into_iter().flatten().filter_map(Value::as_str).map(|l| (l.to_string(), true)).collect();
+                    // Those the listing left out aren't offered: said, as the listing said them.
+                    for text in v["leftOutSaid"].as_array().into_iter().flatten().filter_map(Value::as_str) {
+                        let over = rustgis_engine::data::loss::LossCode::DroppedOverLimit;
+                        app.session.say(rustgis_engine::data::loss::Note::loss(over, text));
+                    }
+                    // A package's datasets whose layers couldn't be listed, offered by name: said
+                    // here, as one left unticked isn't read after.
+                    if let Some(text) = v["unlistedSaid"].as_str() {
+                        app.session.notify(text, false);
+                    }
                 }
                 // One that can't be read whole can only be linked.
                 c.link = v["link"]["copy"].as_bool().map(|copy| {
                     let rule = v["link"]["linked"] == true;
                     Link { linked: !copy || rule, copy, rule, tables: several(&v), answered: false }
                 });
+                c.columns = v["columns"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|c| Some((c["path"].as_str()?.to_string(), c["kind"].as_str().unwrap_or_default().to_string(), false)))
+                    .collect();
                 c.listing = None;
             }
             // One layer, or a listing error: layer.addData adds it, or says what is wrong.
-            Some(_) => {
+            Some(listed) => {
                 let path = c.path.clone();
                 app.ui.choosing.remove(0);
                 // A failure is told by the command.
-                let _ = add(app, json!({"path": path}));
+                let _ = add(app, one_layer_request(&path, listed));
                 app.map.invalidate();
                 return;
             }
@@ -267,6 +439,9 @@ pub fn show(app: &mut RustGisApp, ctx: &egui::Context) {
                 && c.layers.is_empty()
             {
                 link_choice(ui, link, &t);
+                if !c.columns.is_empty() {
+                    column_choice(ui, &mut c.columns, &t);
+                }
                 if c.path.to_ascii_lowercase().ends_with(".shp") {
                     ui.horizontal_wrapped(|ui| {
                         let label = ui.label(tl!("dBASE encoding"));
@@ -336,8 +511,19 @@ pub fn show(app: &mut RustGisApp, ctx: &egui::Context) {
         let geojson = path.trim().to_ascii_lowercase().ends_with(".geojson");
         let linked = c.link.as_ref().filter(|l| geojson || l.answered || l.linked != l.rule).map(|l| l.linked);
         let encoding = c.encoding.trim().to_owned();
+        let columns: Vec<String> = c.columns.iter().filter(|(_, _, on)| *on).map(|(p, _, _)| p.clone()).collect();
+        // Asked for the project open before another started opening: not added to that one. It
+        // stays, to answer once the open ends.
+        #[cfg(not(target_arch = "wasm32"))]
+        let for_the_open = c.follows_open || !crate::reading_a_project(app);
+        #[cfg(target_arch = "wasm32")]
+        let for_the_open = true;
+        if !for_the_open {
+            app.session.notify(tl!("A project is opening: wait for it, or cancel it, then try again.").to_string(), false);
+            return;
+        }
         app.ui.choosing.remove(0);
-        add_chosen(app, &path, &layers, linked, &encoding);
+        add_chosen(app, &path, &layers, linked, &encoding, &columns);
     } else if cancel || !open {
         app.ui.choosing.remove(0);
     }
@@ -371,10 +557,60 @@ fn link_choice(ui: &mut egui::Ui, link: &mut Link, t: &Tokens) {
     }
 }
 
+/// A GeoParquet's nested columns (#3889), each a checkbox, none ticked at first: one ticked is
+/// read as a field too, a list, map or struct as its JSON text. At most as many as
+/// `layer.addData` reads can be ticked; past that the others are greyed out.
+fn column_choice(ui: &mut egui::Ui, columns: &mut [(String, String, bool)], t: &Tokens) {
+    ui.label(egui::RichText::new(tl!("Nested columns")).strong());
+    ui.add(
+        egui::Label::new(
+            egui::RichText::new(crate::i18n::fmt(
+                "Read the ones ticked as fields too: a list, map or struct as its JSON text. Each takes memory for every row. At most {n} at once.",
+                &[("n", &rustgis_engine::data::source::parquet::MAX_COLUMNS.to_string())],
+            ))
+            .color(t.text_dim),
+        )
+        .wrap(),
+    );
+    egui::Frame::NONE.stroke(egui::Stroke::new(1.0, t.border)).corner_radius(6).inner_margin(6).show(ui, |ui| {
+        egui::ScrollArea::vertical().id_salt("nested_columns").max_height(132.0).auto_shrink([false, true]).show(ui, |ui| {
+            let full = columns.iter().filter(|(_, _, on)| *on).count() >= rustgis_engine::data::source::parquet::MAX_COLUMNS;
+            for (path, kind, on) in columns.iter_mut() {
+                let kind = match kind.as_str() {
+                    "list" => tl!("list"),
+                    "map" => tl!("map"),
+                    "struct" => tl!("struct"),
+                    _ => tl!("value"),
+                };
+                let label = crate::i18n::fmt("{path} ({kind})", &[("path", path.as_str()), ("kind", kind)]);
+                ui.add_enabled(*on || !full, egui::Checkbox::new(on, label));
+            }
+        });
+    });
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use rustgis_engine::{Project, Session};
+
+    /// A package's one listed layer under a geodatabase is added by it (#4687); one that is a
+    /// dataset, a file, a listing of several, or a failed listing isn't.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn a_packages_one_feature_class_is_added_by_it() {
+        let one = |layer: &str| json!({"count": 1, "layers": [layer]});
+        assert_eq!(one_class("G.mpkx", &one("p30/a.gdb/roads")).as_deref(), Some("p30/a.gdb/roads"));
+        assert_eq!(one_class("G.MPKX", &one("p30/A.GDB/roads")).as_deref(), Some("p30/A.GDB/roads"));
+        assert_eq!(one_class("G.mpkx", &one("p30/a.gdb")), None);
+        assert_eq!(one_class("G.mpkx", &one("p30/towns.geojson")), None);
+        assert_eq!(one_class("G.mpkx", &json!({"count": 2, "layers": ["p30/a.gdb/roads", "p30/a.gdb/rivers"]})), None);
+        assert_eq!(one_class("data.gdb", &one("roads")), None);
+        // The request the chooser sends for its one layer.
+        assert_eq!(one_layer_request("G.mpkx", Ok(one("p30/a.gdb/roads"))), json!({"path": "G.mpkx", "layer": "p30/a.gdb/roads"}));
+        assert_eq!(one_layer_request("G.mpkx", Ok(one("p30/towns.geojson"))), json!({"path": "G.mpkx"}));
+        assert_eq!(one_layer_request("G.mpkx", Err("unreadable".into())), json!({"path": "G.mpkx"}));
+    }
 
     /// A `.sde` file dropped or added opens the geodatabase form filled from it, and adds no layer.
     #[test]
@@ -423,7 +659,10 @@ mod tests {
             encoding: String::new(),
             pick: true,
             link: None,
+            columns: Vec::new(),
             opened,
+            #[cfg(not(target_arch = "wasm32"))]
+            follows_open: false,
             stop: Default::default(),
         }
     }
@@ -512,9 +751,35 @@ mod tests {
         h.run_steps(2);
         assert!(h.state().ui.choosing.is_empty());
         assert_eq!(h.state().session.notices_since(mark).len(), 1, "a failure is told once");
+        // A listing that left datasets out (a File Geodatabase past its 512th) offers the rest and
+        // says those left out once, as a loss; a listing that left none out says nothing (#4585).
+        let said = "many: 8 datasets past the first 512 aren't listed: t512, t513, t514, t515, t516 and 3 more";
+        let mark = h.state().session.notice_mark();
+        let many = json!({"count": 2, "layers": ["t000", "t001"], "leftOut": 8, "leftOutSaid": [said]});
+        h.state_mut().ui.choosing.push(listed(opened, "/data/many.gdb", Ok(many)));
+        h.run_steps(2);
+        assert_eq!(h.state().ui.choosing.first().map(|c| c.layers.len()), Some(2));
+        let notices: Vec<_> = h.state().session.notices_since(mark).iter().map(|n| (n.text.clone(), n.loss())).collect();
+        assert_eq!(notices, [(said.to_string(), Some(rustgis_engine::data::loss::LossCode::DroppedOverLimit))]);
+        h.get_by_label("Cancel").click();
+        h.run_steps(2);
+        // A package's datasets whose layers couldn't be listed are offered by name, and said once.
+        let said = "Broken.ppkx: the layers of 2 datasets couldn't be listed, so each is listed by its name: a.gpkg; b.gpkg";
+        let mark = h.state().session.notice_mark();
+        let broken = json!({"count": 3, "layers": ["a.gpkg", "b.gpkg", "towns.geojson"], "unlistedSaid": said});
+        h.state_mut().ui.choosing.push(listed(opened, "/data/Broken.ppkx", Ok(broken)));
+        h.run_steps(2);
+        assert_eq!(h.state().ui.choosing.first().map(|c| c.layers.len()), Some(3));
+        let notices: Vec<_> = h.state().session.notices_since(mark).iter().map(|n| (n.text.clone(), n.loss())).collect();
+        assert_eq!(notices, [(said.to_string(), None)]);
+        h.get_by_label("Cancel").click();
+        h.run_steps(2);
+        assert!(h.state().ui.choosing.is_empty());
         // Cancel adds nothing.
+        let mark = h.state().session.notice_mark();
         h.state_mut().ui.choosing.push(listed(opened, &kml, Ok(json!({"count": 2, "layers": names.clone()}))));
         h.run_steps(2);
+        assert!(h.state().session.notices_since(mark).is_empty());
         h.get_by_label("Cancel").click();
         h.run_steps(2);
         assert!(h.state().ui.choosing.is_empty());
@@ -664,6 +929,38 @@ mod tests {
         assert!(layers[..2].iter().all(|l| !l.is_streamed()));
     }
 
+    /// A GeoParquet's nested columns are offered unticked (#3889): added untouched, none is asked
+    /// for; one ticked goes in `"columns"` (here a path the file hasn't, which the add then says).
+    #[test]
+    fn a_geoparquets_nested_columns_are_read_only_when_ticked() {
+        use egui_kittest::kittest::Queryable;
+        let path = format!("{}/../engine/testdata/reading-losses/xy.parquet", env!("CARGO_MANIFEST_DIR"));
+        let mut h = harness(RustGisApp::new(Session::new(Project::default())));
+        let asked = |h: &mut egui_kittest::Harness<'static, RustGisApp>, tick: bool| {
+            let opened = h.state().session.opened;
+            let listing = json!({"count": 1, "layers": ["xy"], "link": {"linked": false, "copy": true},
+                "columns": [{"path": "names", "kind": "struct"}, {"path": "names.primary", "kind": "value"}]});
+            h.state_mut().ui.choosing.push(listed(opened, &path, Ok(listing)));
+            h.run_steps(2);
+            h.get_by_label("Nested columns");
+            let name = h.get_by_label("names.primary (value)");
+            use egui_kittest::kittest::NodeT;
+            assert_eq!(name.accesskit_node().toggled(), Some(egui::accesskit::Toggled::False));
+            if tick {
+                name.click();
+                h.run_steps(2);
+            }
+            let mark = h.state().session.notice_mark();
+            h.get_by_label("Add").click();
+            h.run_steps(4);
+            assert!(h.state().ui.choosing.is_empty());
+            h.state().session.notices_since(mark).iter().any(|n| n.text.contains("1 column asked for isn't in the file: names.primary"))
+        };
+        assert!(!asked(&mut h, false), "nothing ticked: no column asked for");
+        assert!(asked(&mut h, true), "the one ticked is asked for");
+        assert_eq!(h.state().session.map().layers.len(), 2);
+    }
+
     /// A GeoPackage whose question starts at "Link to the file" for a rule that links some table
     /// says, until the user answers, that each table follows its own size (#2977), with the list of
     /// tables or without it (Ask Which Layers to Add off); a file answered, one that copies all,
@@ -731,10 +1028,18 @@ mod tests {
         let gpkg = gpkg.display().to_string();
         let inline = |_: &crate::Slot<Result<Value, String>>, work: Box<dyn FnOnce() + Send>| work();
         let landed = |slot: crate::Slot<Result<Value, String>>| slot.lock().unwrap().take().expect("the work ran").unwrap();
-        let told = landed(list_in_background(&gpkg, Arc::new(AtomicBool::new(true)), inline));
+        // Stopped (as on Cancel), it still wakes the window, which then says what it left.
+        // A new context asks for its first frames itself: drawn until it doesn't.
+        let wake = egui::Context::default();
+        for _ in 0..4 {
+            wake.run_ui(egui::RawInput::default(), |_| {}).textures_delta.clear();
+        }
+        assert!(!wake.has_requested_repaint(), "settled");
+        let told = landed(list_in_background(&gpkg, Arc::new(AtomicBool::new(true)), Some(wake.clone()), inline));
+        assert!(wake.has_requested_repaint(), "the window is woken when the listing ends");
         assert_eq!(told["layers"], json!(["a", "b"]));
         assert!(told.get("link").is_none(), "stopped: no question made: {told}");
-        let free = landed(list_in_background(&gpkg, Arc::new(AtomicBool::new(false)), inline));
+        let free = landed(list_in_background(&gpkg, Arc::new(AtomicBool::new(false)), None, inline));
         assert_eq!(free["link"], json!({"linked": false, "copy": true}), "not stopped: a question: {free}");
     }
 
@@ -787,11 +1092,75 @@ mod tests {
         if cfg!(target_arch = "wasm32") {
             return;
         }
-        for p in ["/data/roads.gdb", "/data/roads.gdb/", "/data/roads.gdb/a00000009.gdbtable", "x.gpkg", "x.duckdb"] {
+        // ArcGIS packages too, in any case (#4159).
+        for p in [
+            "/data/roads.gdb",
+            "/data/roads.gdb/",
+            "/data/roads.gdb/a00000009.gdbtable",
+            "x.gpkg",
+            "x.duckdb",
+            "x.ppkx",
+            "X.MPKX",
+            "x.lpkx",
+            "x.mpk",
+            "x.lpk",
+        ] {
             assert!(lists_layers(p), "{p}");
         }
-        for p in ["x.geojson", "x.kml", "x.zip", "x.dxf", "x.xlsx", "x.tif", "x.csv", "x.parquet", "x.fgb", "x.las", "x.laz", "x.shp"] {
+        for p in [
+            "ppkx",
+            "x.geojson",
+            "x.kml",
+            "x.zip",
+            "x.dxf",
+            "x.xlsx",
+            "x.tif",
+            "x.csv",
+            "x.parquet",
+            "x.fgb",
+            "x.las",
+            "x.laz",
+            "x.shp",
+            "x.ppkx.zip",
+        ] {
             assert!(!lists_layers(p), "{p}");
         }
+        assert!(is_package("C:/data/Chile.PPKX") && !is_package("Chile.ppkx.zip") && !is_package("ppkx"));
+        // An Arc/Info grid folder named like a package goes straight to Add Data, not the package chooser (#4633).
+        let grid_dir = std::env::temp_dir().join(format!("rustgis-LayerChooser-aig-{}", std::process::id())).join("Rain.LPK");
+        let _ = std::fs::remove_dir_all(grid_dir.parent().unwrap());
+        std::fs::create_dir_all(&grid_dir).unwrap();
+        std::fs::write(grid_dir.join("hdr.adf"), b"GRID1.2").unwrap();
+        let grid_path = grid_dir.display().to_string();
+        assert!(!is_package(&grid_path), "grid folder named .lpk must not be treated as a package");
+        assert!(!lists_layers(&grid_path), "grid folder named .lpk must not open the layer chooser");
+        let _ = std::fs::remove_dir_all(grid_dir.parent().unwrap());
+    }
+
+    /// The datasets ticked of a package go in one request (one Undo step, one look through the
+    /// package, one memory check), one ticked by its name, as before; every other file keeps a
+    /// request for each layer (#4652).
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn a_package_s_ticked_datasets_are_one_request() {
+        let ticked = |names: &[&str]| names.iter().map(|n| n.to_string()).collect::<Vec<_>>();
+        let two = ticked(&["p30/a.geojson", "p30/b.geojson"]);
+        assert_eq!(requests("C:/data/Chile.ppkx", &two, None, "", &[]), [json!({"path": "C:/data/Chile.ppkx", "layers": two})]);
+        // The answers go with it.
+        assert_eq!(
+            requests("Chile.mpkx", &two, Some(true), "cp1252", &[]),
+            [json!({"path": "Chile.mpkx", "layers": two, "stream": true, "encoding": "cp1252"})]
+        );
+        // One ticked is added by its name, as a layer of a package is exempt from the sizing of all of it.
+        let one = ticked(&["p30/a.geojson"]);
+        assert_eq!(requests("Chile.ppkx", &one, None, "", &[]), [json!({"path": "Chile.ppkx", "layer": "p30/a.geojson"})]);
+        assert_eq!(requests("Chile.ppkx", &[], None, "", &[]), [json!({"path": "Chile.ppkx"})]);
+        // A GeoPackage's tables, and what isn't a package, one request each.
+        let tables = ticked(&["roads", "rivers"]);
+        assert_eq!(
+            requests("two.gpkg", &tables, None, "", &[]),
+            [json!({"path": "two.gpkg", "layer": "roads"}), json!({"path": "two.gpkg", "layer": "rivers"})]
+        );
+        assert_eq!(requests("Chile.ppkx.zip", &two, None, "", &[]).len(), 2);
     }
 }
